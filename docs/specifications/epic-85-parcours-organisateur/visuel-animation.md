@@ -6,7 +6,7 @@ Le visuel de l’édition était réglé depuis **Flyer**, qui le fournissait au
 
 - L’écran présente trois exemples du modèle et **Importer une image**. La sélection affiche un aperçu du recadrage avant **Enregistrer le visuel**. L’organisateur peut remplacer ou retirer son choix. Une nouvelle édition ou un clone commence sans visuel choisi. Une image déposée depuis le flyer est déjà le visuel choisi de son édition.
 - Le lecteur autorisé peut consulter le visuel. Seul un gestionnaire habilité peut le modifier lorsque l’édition est en brouillon, configurée, publiée ou en cours. Le changement confirme la nouvelle version de l’édition. La revue et l’Assistant relisent leur contrôle facultatif après ajout ou retrait. Le lien historique d’édition du flyer retrouve ce même écran et le retour au contrôle d’origine.
-- Les lecteurs web voient le visuel lorsque l’édition est visible publiquement. **Ses animations** sur une fiche commerce Live utilise la miniature carrée. Les cartes illustrées de Marketplace et de **Découvrir** dans Live utilisent la miniature paysage. La fiche publique et la fiche Pro utilisent la version de fiche. Au retrait, chaque lecteur reprend son repli habituel. Le PDF existant signale la régénération lorsqu’il ne correspond plus à la présentation courante.
+- Les lecteurs web voient le visuel lorsque l’édition est visible publiquement. **Ses animations** sur une fiche commerce Live utilise la miniature carrée. Les cartes illustrées de Marketplace, de **Découvrir** et de **Mon carnet** dans Live utilisent la miniature paysage. La fiche publique et la fiche Pro utilisent la version de fiche. Au retrait, chaque lecteur reprend son repli habituel. Le PDF existant signale la régénération lorsqu’il ne correspond plus à la présentation courante.
 
 ## Images et contrat
 
@@ -15,7 +15,7 @@ L’import accepte JPEG, PNG et WebP fixes jusqu’à **5 Mio**, de 64 pixels mi
 | Usage | Dimensions maximales | Poids maximal |
 | --- | --- | --- |
 | Vignette compacte Live dans Ses animations | 216 × 216 px | 15 Kio |
-| Carte Marketplace et Découvrir dans Live | 480 × 270 px | 35 Kio |
+| Carte Marketplace, Découvrir et Mon carnet dans Live | 480 × 270 px | 35 Kio |
 | Fiche | 1 600 px sur le côté le plus long | 300 Kio |
 
 Les six modèles implémentés possèdent chacun trois images distinctes livrées dans le backend. Le manifeste rattache les exemples à leur modèle. La sélection enregistre une copie sur l’édition pour préserver le choix lors d’une révision du catalogue d’images. Le contrôle d’exhaustivité suit le registre des moteurs, y compris les modèles dont l’activation est conditionnée par le catalogue.
@@ -37,11 +37,36 @@ Sur un écran court, le bouton s’atteint en poursuivant la lecture de la carte
 
 - La carte charge le paysage à l’approche de l’écran. La version de fiche se charge à son ouverture.
 - Si le paysage échoue, le pictogramme du modèle occupe le bandeau réservé. Une édition sans image garde le pictogramme compact. Une réponse ancienne qui fournit seulement un visuel historique garde sa miniature à droite.
-- L’aperçu organisateur identifie l’usage paysage pour la fiche et les cartes de **Découvrir**, et l’usage carré pour les listes compactes de Live. Le guide Animation montre ces deux aperçus.
+- L’aperçu organisateur identifie l’usage paysage pour la fiche et les cartes de **Découvrir** et **Mon carnet**, et l’usage carré pour les listes compactes de Live. Le guide Animation montre ces deux aperçus.
 
 Pour E85-CA-27, vérifier le cadrage du Passeport et du Jeu des vitrines à 320,
 390 et 1 280 px, les périodes avec une seule carte ou des cartes mixtes, le repli
 sans déplacement du bouton, les requêtes d’image et le retour clavier à la carte.
+
+## Couverture des cartes de Mon carnet
+
+Une carte de **Mon carnet** illustrée reprend le bandeau paysage de **Découvrir**
+avec son recadrage centré. En haut à gauche, la pastille opaque affiche le cycle
+de l’animation, y compris **En attente de clôture** et le repère de fraîcheur
+lors d’une lecture incertaine. Le résultat personnel, la progression et les actions
+se lisent sous le visuel. Une image indisponible laisse place au pictogramme
+dans le bandeau réservé. Sans URL de paysage, la carte utilise le format compact.
+
+Le tableau de bord Live projette `visuel_vignette_url` pour les participations
+autorisées de la page. L’URL désigne le visuel courant d’une édition publique selon
+les mêmes contrôles que la route d’image. Le champ est facultatif et nullable.
+La lecture groupée sélectionne deux colonnes sur les 50 identifiants distincts
+au maximum de la page, avec un rattachement documentaire indexé. La requête
+charge uniquement les références. Le garde de visibilité peut ajouter sa lecture
+de politique habituelle. Le navigateur charge l’image publique à l’approche de
+l’écran. Une demande locale de tombola peut conserver l’URL publique de sa propre
+animation reçue à l’inscription. Sa carte affiche le repère de demande sous l’image.
+
+Relier E85-CA-27 à LIVE-UX-01, LIVE-UX-07 et LIVE-UX-08. Vérifier le bandeau, la
+lecture à 200 %, le repli et le retour clavier sur un carnet mixte. L’ordre de
+livraison est backend puis frontend Live. Le champ facultatif permet au frontend
+de traiter une réponse plus ancienne. Le jeu de démonstration fournit déjà les
+deux éditions nécessaires à la recette.
 
 ## Critères de livraison
 
@@ -49,7 +74,7 @@ sans déplacement du bouton, les requêtes d’image et le retour clavier à la 
 | --- | --- | --- |
 | E85-CA-25 | Choisir un exemple ou importer une image, la relire depuis le flyer et revenir au contrôle de publication. | Parcours navigateur Animation sur téléphone et bureau, accès en lecture seule et lien historique. |
 | E85-CA-26 | Chacun des six modèles propose exactement trois exemples distincts. Une édition garde la sélection confirmée. | Contrôle d’exhaustivité backend et refus d’un exemple étranger au modèle. |
-| E85-CA-27 | Le même visuel apparaît sur les supports autorisés, aux dimensions et budgets attendus. | Tests de conversion, lecture publique et lecture Pro. Vérifier le rendu, les octets transférés, un ancien PNG et une édition sans visuel. [Carte Découvrir](#couverture-des-cartes-découvrir-dans-live) |
+| E85-CA-27 | Le même visuel apparaît sur les supports autorisés, aux dimensions et budgets attendus. | Tests de conversion, lectures publique, personnelle Live et Pro. Vérifier le rendu, les octets transférés, un ancien PNG et une édition sans visuel. [Carte Découvrir](#couverture-des-cartes-découvrir-dans-live) · [Carte Mon carnet](#couverture-des-cartes-de-mon-carnet) |
 | E85-CA-28 | Remplacement, retrait ou refus laissent un seul choix courant. Un reçu rejoué retrouve la version confirmée. | Commandes et concurrence PostgreSQL isolées, empreinte du PDF, ancienne URL après retrait et refus inter-tenant. |
 | E85-CA-29 | Une édition de recette est illustrée et une autre conserve son repli. Les guides indiquent le geste au bon endroit. | Génération locale, contrats embarqués, guides Animation et Commerçant rendus et accessibles. |
 

@@ -171,6 +171,8 @@ version interne conserve les commentaires et l’audit. Les critères **E85-CA-2
 
 Pour E85-CA-27, les cartes **Découvrir → Animations** exploitent le paysage bord à bord comme les coffrets. **Ses animations** sur la fiche commerce affiche la miniature carrée. [Rendu](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-découvrir-dans-live) · [Vérifications locales](../../specifications/epic-85-parcours-organisateur/verification-livraison.md#couvertures-de-découvrir)
 
+**Mon carnet** réutilise la vignette paysage et superpose l’état de l’animation. [Rendu et contrat](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-de-mon-carnet)
+
 ## Impacts et passage à la spécification
 
 | Sujet | Impact initial |

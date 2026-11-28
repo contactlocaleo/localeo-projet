@@ -203751,6 +203751,18 @@
             ],
             "title": "Statut Animation"
           },
+          "visuel_vignette_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visuel Vignette Url",
+            "description": "Vignette paysage du visuel courant si l’animation est visible publiquement."
+          },
           "nouvelles_non_lues": {
             "anyOf": [
               {

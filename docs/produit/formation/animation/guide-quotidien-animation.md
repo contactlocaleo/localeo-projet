@@ -217,7 +217,7 @@ Utilisez **Vérifier l’enregistrement** si l’action est proposée. Tant que 
 Ouvrez **Publication → Visuel de l’animation**. Vous pouvez aussi y accéder par **Ajouter un visuel** depuis la revue de publication.
 
 1. Choisissez l’un des trois exemples du modèle ou **Importer une image**. Pour l’import, utilisez un fichier JPEG, PNG ou WebP fixe de 5 Mio maximum. Une image horizontale de 1 600 × 900 px avec le sujet au centre facilite le recadrage.
-2. Vérifiez le cadrage paysage pour la fiche et les cartes **Découvrir**. L’aperçu carré correspond à **Ses animations** dans les fiches commerce de Live. Choisissez **Enregistrer le visuel**. Si vous êtes arrivé depuis un contrôle, revenez à la revue pour le relire.
+2. Vérifiez le cadrage paysage pour la fiche et les cartes **Découvrir** et **Mon carnet** dans Live. L’aperçu carré correspond à **Ses animations** dans les fiches commerce de Live. Choisissez **Enregistrer le visuel**. Si vous êtes arrivé depuis un contrôle, revenez à la revue pour le relire.
 3. Une fois l’édition visible en ligne, l’image apparaît dans Marketplace, Live et la fiche Localeo Pro. Régénérez le flyer pour y intégrer la modification. Vous pouvez remplacer ou retirer le visuel depuis le même écran.
 
 ![L’écran présente les trois exemples du modèle et les deux aperçus du visuel enregistré.](illustrations/guide-quotidien/visuel-animation-1280.png)

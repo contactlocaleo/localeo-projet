@@ -9,6 +9,10 @@ l’emplacement réservé. Sans visuel, le pictogramme tient dans la carte compa
 Dans **Ses animations** sur une fiche commerce, le visuel est carré à droite
 du titre. [Rendu et formats](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-découvrir-dans-live)
 
+Dans **Mon carnet**, le même bandeau présente le cycle de l’animation en haut à
+gauche dans une pastille contrastée. La progression, le résultat personnel et les
+actions se lisent sous le bandeau. [Rendu du carnet](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-de-mon-carnet)
+
 ## Vignettes et raccourcis — 22 novembre 2026
 
 Dans le parcours, l'itinéraire et le QR personnel appartiennent à la vignette du

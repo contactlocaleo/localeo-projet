@@ -215,3 +215,39 @@ La recette complète du jeu de démonstration sur PostgreSQL 18 donne 12 réussi
 La première passe `2026-11-28T11-44-04-158Z-2HyrJF` compte 70 réussites et sept écarts sur la hauteur d’image et les attentes des tests concernés. Après correction, `2026-11-28T11-50-26-506Z-nSlzAy` confirme les trois scénarios de couverture et les retours de navigation. Elle isole un écart de fixture dans le contrôle du premier écran, qui s’exécutait avec le paysage. `2026-11-28T11-52-19-736Z-jD7Xdx` valide les trois scénarios de compatibilité et de stabilité avec les entrées prévues. Les rapports sont conservés sous `localeo-marketplace/test-results/visual-runs/`.
 
 Le choix de variante est local à l’interface et utilise les URL, budgets et contrôles de visibilité du contrat existant. Les deux exemples proviennent du catalogue déjà livré. Les règles et données de génération, les migrations et la configuration de diffusion relèvent du [périmètre du visuel partagé](visuel-animation.md#images-et-contrat).
+
+### Couvertures de Mon carnet
+
+Le complément d’E85-CA-27 a été réalisé et vérifié localement sur les bases
+Backend `2ca8fd9e`, Marketplace `05bec98` et Animation `5b324bc`, avec les
+modifications de travail. [Rendu, visibilité et contrat](visuel-animation.md#couverture-des-cartes-de-mon-carnet)
+
+- Chromium vérifie le recadrage bord à bord à 320, 390 et 1 280 px, le cycle en
+  surimpression, le résultat personnel dans le corps et les cartes mixtes.
+  Un visuel absent garde le format compact. Un 404 conserve le bandeau et son
+  pictogramme. À 320 px et texte agrandi à 200 %, la pastille et le pictogramme
+  restent lisibles ensemble. Les trois tests passent dans `2026-11-28T14-53-06-768Z-8aFh2S`.
+  [Recette Mon carnet](../../../../localeo-marketplace/tests/visual/live-audit-carnet.spec.cjs)
+- Six contrôles passent dans `2026-11-28T14-54-26-366Z-BdvZyq` pour le carnet vide
+  et mixte, le reçu de tombola, le retour clavier à la participation et les
+  couvertures de Découvrir aux trois largeurs. Les deux rapports proviennent
+  de builds isolés, avec API simulées. Les 27 tests Node ciblés et ESLint hors
+  sorties de travail passent. [Retour clavier](../../../../localeo-marketplace/tests/visual/live-return-continuity.spec.cjs)
+- Les 66 tests backend ciblés et les 795 contrôles d’architecture et de domaine
+  passent. Le champ facultatif `visuel_vignette_url` des deux contrats canoniques
+  correspond aux exports hors ligne. [Contrat E41](../epic-41-api/openapi.json) · [Contrat E42](../epic-42-localeo-live/openapi.json)
+- Cinq scénarios passent sur PostgreSQL 18 jetable. Le carnet suit la visibilité
+  publique, le remplacement et le retrait du visuel. Pour 1, 10 et 50 animations
+  distinctes, les 15 lectures du carnet sont complétées par une seule lecture
+  groupée des visuels, avec ou sans suivi de préparation. La première passe du
+  test comptait toutes les lectures dans le plafond de 15 et échouait sur ces
+  deux cas. La relance contrôle séparément les deux budgets. `EXPLAIN ANALYZE`
+  retourne 50 références à 55 et à 550 rattachements, en 2,902 et 2,831 ms sur
+  cette base locale, avec 709 et 736 blocs en cache.
+  [Recette PostgreSQL](../../../../localeo-backend/tests/security/test_rappels_live_postgres_e73.py)
+- La légende de l’aperçu Animation a été recapturée avec l’exemple **Passage
+  validé en boutique**. Les 31 pages du PDF ont été rendues et relues. Le contrôle
+  de synchronisation et la recette d’accès en navigateur à 390 et 1 024 px
+  retrouvent les octets du PDF canonique. Le guide Commerçant couvre la version
+  de fiche utilisée dans Pro. La recette de démonstration reprend les éditions
+  illustrée et sans visuel du jeu existant. [Guide Animation](../../../livrables/formation/animation/guide-quotidien-localeo-animation.pdf) · [Recette de démonstration](../../exploitation/demonstration/realisation-recette.md)
