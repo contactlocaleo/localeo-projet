@@ -1606,3 +1606,9 @@ personnel. Le centre permet de retirer une entrée sur l’installation courante
 [Critères E73-LCN-01 à 05](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-carnet-notifications)
 et [preuves propres à l’évolution](../../specifications/epic-73-animation-et-ou-coffrets/verification-livraison.md#carnet-et-notifications-live--26-novembre-2026).
 La clôture historique d’E73 reste la référence pour la livraison initiale.
+## Retours d’audit du 28 novembre 2026
+
+**E73-EVO-LIVE-AUDIT-20261128.** [Critères AL-01 à AL-09](../../specifications/epic-73-animation-et-ou-coffrets/audit-live-20261128.md).
+Le lot traite la navigation du programme pendant le chargement, la fin prévue
+et les gestes qui suivent dans le carnet, les lots et les messages. La clôture
+historique de l’epic garde son propre bilan.

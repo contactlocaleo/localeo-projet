@@ -1,5 +1,9 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+**28 novembre 2026 — E73-EVO-LIVE-AUDIT-20261128.** [Critères et recette des
+retours d’audit Live](audit-live-20261128.md), de la navigation du programme
+aux lots, au passeport, aux messages et à la récupération du carnet.
+
 **22 novembre 2026 — E73-EVO-DASHBOARD-JOUR** :
 [activité du jour/sept jours et rappels personnels, DJ-01 à DJ-09](ux-productivite-organisateur.md#évolution-du-22-novembre-2026--tableau-de-bord-quotidien).
 Implémentation locale réalisée : inscriptions effectives, passages, retraits et

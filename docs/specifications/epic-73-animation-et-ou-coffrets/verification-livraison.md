@@ -1,5 +1,55 @@
 # E73 — Vérification, migration et livraison
 
+## Retours d’audit Live — 28 novembre 2026
+
+[Comportements, contrats et critères AL-01 à AL-09](audit-live-20261128.md).
+Les vérifications portent sur les arbres locaux basés sur Projet `e0fbbbc`,
+Marketplace `8940378` et Backend `04812835`, avec les modifications de ce lot.
+
+| Critères | Vérifications locales |
+| --- | --- |
+| AL-01 | Cinq scénarios Chromium réussis sur 375 × 812. Activation pendant le chargement, clavier avec filtre Passeport, résultat vide, erreur et déplacement volontaire. Rapport `2026-11-28T12-34-38-473Z-a7fpDg`. |
+| AL-02 et AL-03 | Trois scénarios Chromium réussis sur la partition paginée, le retour, les filtres, leur remise à zéro et l’état de clôture attendue avec inscriptions fermées. Rapport `2026-11-28T12-41-55-914Z-8weaKD`. Tests PostgreSQL sur la borne exacte, le démarrage et la fin franchis entre deux pages, le total, l’isolation des curseurs et la recherche sans filtre. |
+| AL-04 et AL-05 | Compteur de retraits, états partiels, lot exact, date et heure et fin prévue personnelle vérifiés. Les huit scénarios des maquettes habitant passent sur le parcours révisé, dont confirmation du tampon, relecture incertaine, continuité et QR long avec texte agrandi. Rapport `2026-11-28T12-39-31-213Z-CN6iFG`. |
+| AL-06 | Le retour depuis une nouvelle de clôture conserve le filtre et retrouve le focus de la nouvelle au clavier. Le test passe sur le rejeu `2026-11-28T12-48-26-773Z-PDwK2g`, après avoir ciblé la commande d’ouverture parmi les deux boutons de la nouvelle. Le scénario de lecture tardive du filtre passe aussi dans la recette ciblée précédente. |
+| AL-07 et AL-08 | Annuaire, coffrets, tombolas en ligne et sur place, lien de récupération depuis l’installation, erreur puis confirmation des préférences et restauration d’un carnet après fichier illisible. Rapports `2026-11-28T12-39-31-213Z-CN6iFG` et `2026-11-28T12-44-01-138Z-R0Pdcp`. |
+| AL-09 | La frise est visible dans le bloc principal des six moteurs à 320 px, et le détail du parcours est déplié pour Passeport, Chasse, Vitrines et Juste Prix. Les contrôles incluent le texte à 200 %. Les quatre parcours ont réussi dans `2026-11-28T12-48-26-773Z-PDwK2g`. Les deux tombolas ont réussi après attente du montage dans `2026-11-28T12-52-06-441Z-INiTO0`. |
+
+**Backend et contrats.** 69 tests isolés réussis sur le filtre, le calendrier
+personnel, les gardes QR, les notifications et les réponses OpenAPI. Les
+opérations et composants modifiés dans E41 et E42 viennent des générateurs
+hors ligne. Le contrôle des consommateurs relève zéro différence sur les
+70 opérations de Pro et les 445 opérations d’Animation. Les dates du programme
+et les événements de notification réutilisent les projections existantes.
+
+**PostgreSQL jetable.** Les trois tests de recherche ciblés passent. À 24 et
+240 animations, les deux filtres chargent chacun 12 cartes avec six requêtes
+SQL, total compris. Les plans de pages et de décompte sont dans
+`localeo-backend/.artifacts/e73-live-audit-20261128/recherche-plans.json`.
+Le test historique de parité du catalogue échoue aussi sur le dépôt à
+`04812835` avant cette modification. La reproduction est conservée dans
+`compatibilite-baseline-04812835.xml`, avec le rapport du lot dans le même dossier.
+
+**Marketplace.** 72 tests Node ciblés réussis sur les lectures, les dates,
+les retours entre écrans, le carnet et le stockage. ESLint passe
+sur 548 fichiers sources sélectionnés par Git. L’exploration exhaustive des
+répertoires du poste échoue sur des sorties locales protégées.
+
+La première recette Chromium à trois workers a été interrompue après des
+délais de montage de Live. Le lot ciblé suivant a produit 31 réussites sur 34.
+Les relectures navigateur conservent les attentes de comportement. Le formulaire
+d’inscription à 320 px et l’état vide de Mes lots passent après stabilisation
+de la lecture initiale (`2026-11-28T12-44-01-138Z-R0Pdcp` et
+`2026-11-28T12-47-03-940Z-RAIsHT`). Les captures de la fin prévue personnelle
+et du tampon à 320 px ainsi que celle de la tombola sur place à 390 px ont été
+relues. Les deux cas de limite d’essais à 320 px passent sur le rejeu
+`2026-11-28T12-50-11-192Z-jqs44U`, avec l’état invalide visible dans le carnet.
+
+Le générateur fournit déjà les dates publiées et les accès utilisés par ces
+parcours. La recette a utilisé des fixtures et un PostgreSQL jetable. La
+vérification du déploiement sur TEST, les gestes sur téléphone et les essais
+avec outils d’assistance ont leurs propres preuves à produire.
+
 ## Carnet et notifications Live — 26 novembre 2026
 
 Évolution [E73-EVO-LIVE-CARNET-NOTIFICATIONS](localeo-live-entree-unique.md#e73-evo-live-carnet-notifications).

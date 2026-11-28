@@ -1,5 +1,9 @@
 # E73 — Localeo Live, entrée unique des animations
 
+Les [retours d’audit du 28 novembre](audit-live-20261128.md) précisent l’accès
+aux rubriques du programme, le repère après la fin prévue et les parcours qui
+mènent à une prochaine action dans Live.
+
 ## E73-EVO-LIVE-CARNET-NOTIFICATIONS
 
 **26 novembre 2026.** L’habitant peut faire le tri dans Localeo Live. Il
@@ -155,6 +159,12 @@ Carnet et fiche affichent une information lorsque l’échéance est passée mai
 que l’animation reste ouverte : **La date de fin prévue est atteinte.
 L’animation reste disponible jusqu’à sa clôture.** Un dernier état en mémoire
 reste signalé comme tel ; cette information ne crée aucune permission.
+
+**28 novembre 2026.** Les [critères AL-02 et AL-03](audit-live-20261128.md#évolutions-et-critères-dacceptation)
+font apparaître **En attente de clôture** et **Fin prévue le …** pour cette
+même situation. La rubrique de Découvrir exploite la lecture paginée quand
+la capacité est annoncée. L’avertissement et les actions gardent leur fonction
+distincte du repère de calendrier.
 
 La fin d’animation est une borne exclusive : le 20 novembre sélectionné dans
 Animation se termine à minuit Paris le 21. L’affichage habitant présente le

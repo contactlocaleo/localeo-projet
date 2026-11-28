@@ -119,6 +119,12 @@ Les raccourcis « En ce moment » et « Prochainement » partagent une ligne ; l
 texte agrandi peut se répartir à l'intérieur de chaque raccourci. Les cartes
 gardent au moins 16 px avant « Voir ma participation » ou « Voir l’animation ».
 
+**28 novembre 2026.** Le raccourci d’une rubrique demandé pendant la lecture
+garde son arrivée après le chargement. La rubrique **En attente de clôture**
+et son compteur utilisent la sélection paginée quand le service la fournit.
+Le badge et la fin prévue accompagnent le statut et l’action réellement
+autorisée. [Critères AL du programme](../../specifications/epic-73-animation-et-ou-coffrets/audit-live-20261128.md).
+
 Mes lots conserve « Marquer comme vu » pour un lot nouveau et le retire après
 confirmation locale. Les textes explicatifs de ce repère et « Vu sur cet
 appareil » disparaissent. Les états de retrait ou d'utilisation restent distincts.

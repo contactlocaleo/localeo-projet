@@ -4147,6 +4147,24 @@
               "title": "Inclure Total"
             },
             "description": "Inclure le total des résultats correspondant aux filtres."
+          },
+          {
+            "name": "fin_prevue_depassee",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Avec statut_public=EN_COURS, vrai retient les fins prévues atteintes. Faux retient les fins futures ou absentes de la projection. Le curseur conserve le filtre et son instant de référence.",
+              "title": "Fin Prevue Depassee"
+            },
+            "description": "Avec statut_public=EN_COURS, vrai retient les fins prévues atteintes. Faux retient les fins futures ou absentes de la projection. Le curseur conserve le filtre et son instant de référence."
           }
         ],
         "responses": {
@@ -14782,6 +14800,31 @@
             "minLength": 1,
             "pattern": "\\S",
             "title": "Statut"
+          },
+          "date_debut": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Debut"
+          },
+          "date_fin": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Fin",
+            "description": "Borne exclusive de fin prévue de l’animation. La clôture et les actions autorisées sont des faits distincts."
           },
           "ville": {
             "anyOf": [

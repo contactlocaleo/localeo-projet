@@ -305,3 +305,11 @@ L'ajout depuis la vue detaillee du coffret ne requiert pas de nouvelle API backe
 ## 7. OpenAPI et erreurs
 
 Une vue OpenAPI 3.1 dediee doit maintenant etre initialisee. Elle couvre les schemas, exemples, erreurs standard, regles d'idempotence et identifiants de correlation. Elle reutilise les erreurs `400`, `401`, `403`, `404`, `409`, `422`, `429` et `503`. Aucun contrat ne doit exposer directement un modele ORM.
+## Programme et fin prévue — 28 novembre 2026
+
+Avec `recherche_clotures_attendues: 1` dans la configuration Live, la recherche
+publique accepte `fin_prevue_depassee` pour `statut_public=EN_COURS`. Chaque
+sous-ensemble applique la même sélection de communes et de filtres. La
+pagination conserve l’instant de comparaison de sa première lecture.
+La lecture personnelle d’une participation peut exposer les dates effectives
+du jeu, dont la fin prévue exclusive. Voir les [critères et contrats AL](../epic-73-animation-et-ou-coffrets/audit-live-20261128.md#contrat-responsabilités-et-compatibilité).

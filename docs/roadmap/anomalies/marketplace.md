@@ -7,6 +7,14 @@ Les accents et formulations des anciennes notes sont normalisés sans changer le
 
 ## Signalement identifié
 
+### Correctif du 28 novembre 2026 — raccourci Prochainement pendant le chargement
+
+L’insertion des cartes « En ce moment » après le clic déplaçait le titre de la
+rubrique demandée en dehors de la fenêtre, alors que le focus restait dessus.
+Le déplacement final suit la rubrique demandée, tant que la lecture correspond
+à la même sélection et que l’habitant n’a pas repris la navigation ailleurs.
+[Comportement et reproduction AL-01](../../specifications/epic-73-animation-et-ou-coffrets/audit-live-20261128.md#correctif-du-programme)
+
 ### Correctif du 26 novembre 2026 — clic sur l’alerte de publication d’une animation
 
 Le clic sur l’alerte de publication pouvait laisser Live sur sa page précédente
