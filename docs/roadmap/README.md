@@ -1,5 +1,7 @@
 # Roadmap par etat
 
+**27 novembre 2026 — EPIC 88, À faire.** Localeo Tâches donne à l’équipe une PWA de gestion quotidienne accessible directement, depuis l’ERP et depuis le CRM, avec échéances, saisie riche, pièces jointes et alertes WebPush et e-mail. [Cadrage](a-faire/epic-88-localeo-taches-backlog.md) · [Spécification V1](../specifications/epic-88-localeo-taches/README.md)
+
 **27 novembre 2026 — EPIC 87, À faire.** Migrer les batchs vers trois modes de déclenchement PostgreSQL. Dans Localeo Ops, un administrateur pourra retrouver tous les éléments d’un batch dans la journée, distinguer ceux traités, en erreur ou en retard et demander une reprise ciblée. [Cadrage](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) · [Spécification et matrice de migration](../specifications/epic-87-ordonnancement-postgresql-supervision-batchs/README.md)
 
 **26 novembre 2026 — EPIC 86, À faire.** Accès support autonome à Localeo
@@ -263,12 +265,12 @@ Le bilan conserve la dette préexistante de lecture bornée et les actions de li
 
 Classement consolidé le 18 septembre 2026, complété le 22 octobre par les EPIC 74 et 75. Les backlogs des applications sont
 réunis dans les dossiers d'état, avec un seul fichier par EPIC. Le suivi inclut
-les 87 identifiants du tronc commun et trois identifiants applicatifs distincts.
+les 88 identifiants du tronc commun et trois identifiants applicatifs distincts.
 
 | Etat | Epics | Dossier |
 | --- | ---: | --- |
 | Terminees | 65 | [terminees/](terminees/README.md) |
-| A faire | 10 | [a-faire/](a-faire/README.md) |
+| A faire | 11 | [a-faire/](a-faire/README.md) |
 | En cours | 12 | [en-cours/](en-cours/README.md) |
 | Abandonnees | 2 | [abandonnees/](abandonnees/README.md) |
 | Fusionnee | 1 | Epic 61 reprise dans l'[Epic 60](terminees/epic-60-vision-360-commercialisation-backlog.md) |
@@ -472,6 +474,7 @@ précise la provenance et les divergences historiques conservées.
 | 85 | En cours | [Parcours organisateur et maquettes](en-cours/epic-85-parcours-organisateur-backlog.md). Refonte des onglets et du contenu des fiches d’animation. |
 | 86 | A faire | [Support autonome en lecture seule dans Animation et Pro](a-faire/epic-86-support-autonome-lecture-seule-backlog.md) · Compte nominatif, passkey, menu client complet, audit des lectures et budgets de charge. |
 | 87 | A faire | [Ordonnancement PostgreSQL et supervision des batchs dans Localeo Ops](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) |
+| 88 | A faire | [Localeo Tâches](a-faire/epic-88-localeo-taches-backlog.md) · PWA interne, collaboration, échéances, saisie riche et pièces jointes. |
 | Autres identifiants du tronc commun | Terminees | Statut produit consolide conserve ; les anciennes mentions de stories a faire ne rouvrent pas ces epics. |
 
 Les changements des Epics 5, 12 et 47 corrigent des incoherences entre les

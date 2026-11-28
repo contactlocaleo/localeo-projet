@@ -32,6 +32,8 @@ Les dossiers dédiés portent l’identifiant complet de leur epic en préfixe. 
 
 ## Priorités en cours et à cadrer
 
+- **À faire · EPIC 88 — Localeo Tâches.** La V1 spécifie la PWA interne, ses accès direct et depuis l’ERP et le CRM, les échéances partagées, le texte riche, les pièces jointes privées et les alertes. [Spécification et recette](epic-88-localeo-taches/README.md) · [Cadrage et critères](../roadmap/a-faire/epic-88-localeo-taches-backlog.md)
+
 - **EPIC 81 — Clarté des parcours publics Marketplace**, [spécification](epic-81-parcours-ux-marketplace/README.md) : cinq orientations de présentation P1 et deux portes conditionnelles de contenu/recette Stripe, issues du workshop du 18 novembre 2026 ; critères E81-CA-01 à E81-CA-10, preuves d'implémentation et recette encore à produire.
 
 - **Extension E73 — 17 novembre 2026 : parcours organisateur**, [E73-EVO-PARCOURS-ORGANISATEUR](epic-73-animation-et-ou-coffrets/parcours-organisateur.md) : six améliorations réalisées localement après audit et contre-expertise ; PO-01 à PO-30 et CU existants, contrats synchronisés et preuves synthétiques consignées. Qualification humaine/physique et mesures restant ouvertes, clôture historique conservée.
@@ -139,6 +141,7 @@ Les dossiers dédiés portent l’identifiant complet de leur epic en préfixe. 
 | 84 | [Adhérents hors commune dans Localeo Animation](epic-84-adherents-hors-commune-animation/README.md) | En cours | Backend, Animation, Commerçant et Marketplace/Live |
 | 85 | [Parcours organisateur dans Localeo Animation](epic-85-parcours-organisateur/README.md) | En cours | Animation et backend ERP |
 | 87 | [Ordonnancement PostgreSQL et supervision dans Localeo Ops](epic-87-ordonnancement-postgresql-supervision-batchs/README.md) | À faire | Backend, ERP et Localeo Ops |
+| 88 | [Localeo Tâches](epic-88-localeo-taches/README.md) | À faire | Backend, PWA Tâches, navigation CRM et accès ERP |
 
 ## Contrats et historique
 

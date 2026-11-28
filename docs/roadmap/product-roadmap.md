@@ -1,5 +1,7 @@
 # Roadmap produit
 
+**27 novembre 2026 — EPIC 88, À faire.** Répartir les tâches du quotidien entre collègues, joindre les documents utiles et retrouver ses échéances à la connexion. L’application installable s’ouvre aussi depuis l’ERP et le CRM. [Cadrage et critères](a-faire/epic-88-localeo-taches-backlog.md) · [Spécification V1](../specifications/epic-88-localeo-taches/README.md)
+
 **27 novembre 2026 — EPIC 87, À faire.** Une opération confirmée reprend après une panne applicative. Localeo Ops permet d’en suivre la progression et d’intervenir sur l’élément concerné. [Cadrage et critères](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md)
 
 **26 novembre 2026 — EPIC 86, À faire.** Donner aux agents Localeo un accès nominatif pour consulter le menu d’un gestionnaire, d’un titulaire ou d’un salarié depuis Animation ou Pro. [Cadrage](a-faire/epic-86-support-autonome-lecture-seule-backlog.md)
@@ -32,13 +34,13 @@ E72 — accès salariés est terminée le 1er novembre 2026 selon E72-DEC-CLOTUR
 
 ## État global consolidé au 27 novembre 2026
 
-Le tronc commun comprend 87 identifiants, dont 63 epics terminees, 9 a faire,
+Le tronc commun comprend 88 identifiants, dont 63 epics terminees, 10 a faire,
 12 en cours, 2 abandonnees et 1 fusionnee. L'Epic 61 est absorbee par l'Epic 60.
 Les documents sont ranges par etat dans l'[index de la roadmap](README.md).
 
 | Etat | Epics |
 | --- | --- |
-| A faire | `EPIC-54`, `EPIC-58`, `EPIC-62`, `EPIC-64`, `EPIC-67`, `EPIC-75`, `EPIC-79`, `EPIC-86`, `EPIC-87` |
+| A faire | `EPIC-54`, `EPIC-58`, `EPIC-62`, `EPIC-64`, `EPIC-67`, `EPIC-75`, `EPIC-79`, `EPIC-86`, `EPIC-87`, `EPIC-88` |
 | En cours | `EPIC-55`, `EPIC-68`, `EPIC-71`, `EPIC-74`, `EPIC-76`, `EPIC-77`, `EPIC-78`, `EPIC-80`, `EPIC-81`, `EPIC-83`, `EPIC-84`, `EPIC-85` |
 | Termine | 63 epics : toutes les autres epics de `EPIC-01` a `EPIC-60`, et `EPIC-63`/`EPIC-65`/`EPIC-66`/`EPIC-69`/`EPIC-70`/`EPIC-72`/`EPIC-73`/`EPIC-82`, hors `EPIC-05` et `EPIC-12` |
 | Abandonne | `EPIC-05` : QR commercant remplace par l'Epic 10 ; `EPIC-12` : flux manuel decommissionne par l'Epic 39 |
@@ -53,7 +55,7 @@ un seul fichier par sujet. Trois identifiants applicatifs complètent ce tronc :
 | [EPIC-MARKETPLACE-54](a-faire/epic-marketplace-54-harmonisation-identite-visuelle-marketplace-backlog.md) | Identité visuelle ; distinct du calendrier de l'Avent 54 | À faire (classement courant ; implémentation locale documentée, revue et recette attendues) |
 | [EPIC-PRES-CONTENU-001](terminees/epic-animation-edition-prestations.md) | Édition directe des prestations ; le futur sas reste dans l'EPIC 62 | Terminée (parcours existant) |
 
-Le total consolidé est de **90 identifiants, dont 65 terminés, 10 à faire, 12 en cours,
+Le total consolidé est de **91 identifiants, dont 65 terminés, 11 à faire, 12 en cours,
 2 abandonnés et 1 fusionné**. L'ancien numéro local Marketplace 53 (pagination)
 est rattaché à l'EPIC 57, sans ajouter d'identifiant ni le confondre avec la tombola.
 

@@ -644,6 +644,32 @@ le contrat HTTP 503. La base locale a été arrêtée après vérification.
 dépôts touchés. Test enregistré dans le commit backend `baa559c`, à la demande
 de l'utilisateur. Aucun déploiement ou réparation distante vérifié.
 
+### 27 novembre 2026 — reproduction sur DEMO
+
+La barre de recherche Marketplace affiche « Recherche indisponible » pour
+Latresne et Martignas. Sur le backend `1.0.0+ae191f0`, sa requête
+`GET /public/commercialisation/recherche` répond 503
+`CATALOGUE_ANIMATION_EN_PREPARATION` (`LOC-372b750e-8374-4fe4-b971-2cce52c2db4b`
+pour Latresne). La liste dédiée des villes renvoie Latresne en HTTP 200.
+
+Le contrôle du catalogue Animation bloque les suggestions globales lorsqu'une
+animation publique a un `nom_recherche` manquant. Le nombre de lignes à
+reprendre sur DEMO reste à confirmer en base. Le même 503 a été reproduit sur
+TEST. La procédure ci-dessus s'applique à chaque environnement autorisé.
+
+Des sondes ont également observé des 502 Render sur l'API et le backoffice
+DEMO entre 20 h 54 et 20 h 56 (heure de Paris), avec `x-render-routing:
+dynamic-paid-error` (`rndr-id c3919505-3b1e-4fbb` pour une recherche de ville).
+À 21 h 05, `/sante`, la liste des villes et le backoffice répondaient 200.
+Les suggestions de la Marketplace répondaient toujours 503. La cause des 502
+reste à établir. Dans Chromium, la page `/recherche?q=Latresne&type=VILLE`
+permet d'ouvrir la fiche Latresne. La touche Entrée dans la barre de recherche
+mène également à une page de résultats utilisable malgré le 503 des suggestions.
+
+Les deux tests HTTP ciblés et le test de reprise bornée sur PostgreSQL jetable
+passent sur le backend local `d4e26d90`. Les guides Commerçant et Animation
+décrivent les parcours de gestion, distincts des suggestions de la Marketplace.
+
 ## ANO-BE-E73-CORS-COFFRETS — Origine Coffrets TEST absente du CORS
 
 Signalement du **30 octobre 2026** depuis `https://test-coffrets.localeo.city`.
