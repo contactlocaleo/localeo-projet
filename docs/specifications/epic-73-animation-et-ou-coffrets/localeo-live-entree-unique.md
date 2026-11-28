@@ -15,7 +15,49 @@ répartir le titre et les commandes sur deux lignes.
 une ligne avec des nombres à deux chiffres. Leurs noms accessibles gardent la
 période complète et la portée du compteur.
 
+## Évolution du 28 novembre 2026 — vignettes mobiles et fiches de détail
+
+### E73-EVO-LIVE-VIGNETTES-MOBILES
+
+La maquette validée fixe deux niveaux de lecture. Jusqu’à 600 px, la
+vignette présente l’essentiel à gauche et le visuel carré à droite.
+L’habitant ouvre la fiche en touchant la vignette. Elle rassemble le
+contenu complet et place l’action principale près de l’identité. Au-delà
+de 600 px, les listes gardent leur présentation existante.
+
+| Critère | Comportement observable attendu |
+| --- | --- |
+| **E73-VM-01** | À 320 et 390 px, la vignette présente le titre, les repères essentiels propres à sa rubrique, le visuel carré de 86 px maximum à droite et un chevron de détail. Un visuel absent ou indisponible garde le même emplacement avec le pictogramme approprié. Le lien principal couvre la vignette et possède un nom accessible. Les commandes indépendantes restent ciblables. |
+| **E73-VM-02** | Dans **Découvrir → Animations**, le type, le titre, la commune et la date utile accompagnent le visuel. La ligne **Achat requis** apparaît lorsque la condition est publiée. Dans **Mon carnet**, l’avancement ou le résultat personnel tient la même place. Les états critiques de cycle, d’inscription, de récupération et de fraîcheur restent identifiables lorsqu’ils s’appliquent. |
+| **E73-VM-03** | L’en-tête de la fiche d’animation mobile place le visuel à droite de l’identité. **Votre défi** présente l’essentiel et les conditions avant **M’inscrire à cette animation**. Le bloc **Mon parcours** présente mission, progression et prochain geste autorisé. Le passeport permet **Présenter mon QR** dès que cet accès est confirmé. À taille de texte standard, le premier geste nominal est visible à 320 × 568 et 390 × 844. Les consignes, lots, lieux, détails, règlement et parcours existants restent consultables. |
+| **E73-VM-04** | Dans **Mes lots**, le libellé et la provenance se lisent dans la vignette. L’état **À retirer** et l’échéance publiée, ou le repère historique, se lisent sur la ligne inférieure. La fiche fournit le lieu et les consignes de retrait. **Présenter mon bon** reste lié à l’accès personnel confirmé. L’historique conserve la date et l’heure du retrait lorsqu’elles sont connues. |
+| **E73-VM-05** | Dans **Découvrir → Commerçants**, la vignette présente le nom, l’activité disponible et l’adresse courte. La fiche affiche les horaires publiés et **Y aller** avec une adresse exploitable. Les raccourcis des étapes du parcours personnel gardent leur accès propre. |
+| **E73-VM-06** | Dans **Découvrir → Coffrets**, la vignette présente le prix confirmé et la durée renseignée. La fiche permet de découvrir les expériences et d’accéder à l’achat lorsque l’offre le permet. Dans **Mon carnet**, le coffret personnel présente son état et son échéance. Le détail donne accès au prochain geste et au QR personnel lorsqu’il est autorisé. |
+| **E73-VM-07** | Les retours préservent la commune, les filtres, la position et le focus. La recette couvre le texte à 200 %, les noms accessibles, le clavier, les cibles tactiles et le rendu à 1 280 px. Les lectures, droits et commandes suivent les projections et contrats existants. |
+
+Cette évolution concerne la présentation dans Localeo Live, la projection
+publique des commerces et les deux légendes d’aperçu dans Localeo Animation.
+Le [format des images et leur
+recadrage](../epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-découvrir-dans-live)
+réutilisent les visuels et le jeu de démonstration courant. Le guide
+Animation décrit les deux cadrages. Le guide Commerçant décrit les gestes
+dans Localeo Pro à partir du bon et du QR fournis par Live.
+[Preuves et limites](verification-livraison.md#e73-evo-live-vignettes-mobiles)
+
+L’annuaire `GET /public/animation-locale/commercants` et la fiche
+`GET /public/animation-locale/commercants/{commercant_id}` renvoient
+`type_commercant_libelle`. C’est le libellé du référentiel déjà diffusé
+dans la [recherche publique et la page du commerce](../epic-41-api/openapi.json).
+Le champ est facultatif et nullable. Live omet la ligne d’activité lorsqu’une
+réponse ancienne ou une typologie absente ne la renseigne pas. La jointure
+gauche sur la clé primaire de la typologie enrichit les lignes existantes
+dans la requête paginée qui applique les critères de visibilité. [Contrat Live](../epic-42-localeo-live/openapi.json)
+
 ## Vignettes de Découvrir et Mon carnet — 28 novembre 2026
+
+Cette décision décrit le bandeau historique et la présentation sur grand
+écran. La [maquette mobile validée](#e73-evo-live-vignettes-mobiles) remplace
+les dispositions de cette section jusqu’à 600 px.
 
 Les cartes d’animation de **Découvrir → Animations** et de **Mon carnet**
 reprennent le même bandeau pleine largeur. Ce gabarit succède au format compact

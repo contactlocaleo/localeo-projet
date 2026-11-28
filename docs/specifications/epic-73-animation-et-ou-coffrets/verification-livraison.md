@@ -1,5 +1,80 @@
 # E73 — Vérification, migration et livraison
 
+## E73-EVO-LIVE-VIGNETTES-MOBILES
+
+**28 novembre 2026.** [Maquette et critères VM-01 à VM-07](localeo-live-entree-unique.md#e73-evo-live-vignettes-mobiles).
+
+| Critères | Vérifications attendues | État |
+| --- | --- | --- |
+| VM-01 | Découvrir et Mon carnet montrent le visuel à droite à 320 et 390 px. Le cadrage est vérifié avec une image récente, un ancien format, une image absente et une erreur de chargement. Les tests mesurent aussi la présentation à 1 280 px. | Marketplace `2026-11-28T18-37-11-359Z-SLTIUy` et `2026-11-28T18-42-42-346Z-SIpzJW`. |
+| VM-02 et VM-03 | Achat requis publié, conditions avant l’inscription, ouverture du formulaire, inscription et retour au bon accès. Sur la fiche personnelle, le QR du passeport et les raccourcis de la chasse, des vitrines et du juste prix sont visibles au premier écran des cas nominaux testés. | Marketplace `2026-11-28T18-40-22-469Z-ZZx4Vj` et `2026-11-28T18-44-55-306Z-rBv64s` (fiche publique). Reprise, inscriptions et QR dans `2026-11-28T18-42-42-346Z-SIpzJW`. |
+| VM-04 | Lots, consignes de remise, présentation du bon exact, actualisation après retour du commerçant et date du retrait dans l’historique. | Quatre scénarios Marketplace à 320 et 390 px dans `2026-11-28T18-20-02-863Z-KMH9h7`. |
+| VM-05 et VM-06 | Type d’activité et adresse courte, horaires, itinéraire, prix et durée du coffret. Pagination du catalogue, accès aux expériences et reprise du lien d’origine. QR personnel du coffret, historique et retour à la vignette. | Cinq scénarios Marketplace à 320 et 390 px dans `2026-11-28T18-27-11-524Z-KDK3ZI`. Coffret personnel dans `2026-11-28T18-42-42-346Z-SIpzJW`. |
+| VM-07 et E85-CA-27 | Passage clavier, restauration de la commune, de la pagination, de la position et du focus, texte à 200 %, cadrage à 1 280 px et aperçu organisateur. | Marketplace `2026-11-28T18-40-22-469Z-ZZx4Vj`, `2026-11-28T18-40-22-437Z-X90Qa8`, `2026-11-28T18-37-11-359Z-SLTIUy` et recette Animation ci-dessous. |
+
+Le Carnet réutilise les projections de progression déjà lues et ne
+demande pas la fiche publique pour chaque vignette. À l’ouverture d’une
+participation sur mobile, une lecture publique fournit à la fois le
+visuel, les lots et les informations dépliables. Le QR et les commandes
+du parcours restent liés à la lecture de l’accès personnel.
+
+La recette de l’historique des lots retrouve le focus, avec le volet
+ouvert. Son assertion de comptage agrège la lecture du badge avec
+celle de la liste. Elle retrouve trois lectures pour deux attendues
+sur les sources de départ et sur l’arbre de travail. Comparaison
+Marketplace `2026-11-28T18-23-01-971Z-3L8Sdw`. Dans la recette élargie
+`2026-11-28T18-42-42-343Z-0ZHumN`, treize scénarios passent. Deux
+assertions concernant le compteur des lots en cas d’échec de lecture
+échouent aussi avec les sources de départ de la vue. Rapports de
+comparaison `2026-11-28T18-45-22-664Z-twyVFW` et
+`2026-11-28T18-45-57-573Z-IxoH7C`. Le rejeu des tests
+`library-backup.test.cjs` et `live-installation.test.cjs` retrouve
+sur l’arbre de travail et au commit `576011c` les six mêmes erreurs
+d’initialisation des fonctions exposées aux tests navigateur.
+
+Le portail Animation basé sur `4c5aa96`, avec les légendes locales, a été
+construit dans `tmp/live-vignettes-mobiles-guide-dist`. Le banc
+`node tests/browser/flyer-navigation.mjs` passe à 320, 390 et 1 280 px
+dans `tmp/flyer-navigation-g9ZS5R`. Il vérifie les cinq images et les deux
+légendes, puis la sélection, le retrait du visuel et le retour à la revue.
+La capture du guide provient de la passe dédiée `tmp/flyer-navigation-5MhjJV`.
+
+Le générateur a rendu les 31 pages du guide Animation. Le sommaire conserve
+ses 30 destinations. La comparaison des pages rendues isole la modification
+à la page 15, relue avec sa nouvelle capture. `npm run guide:check`
+confirme l’identité de la copie embarquée. Le scénario
+`node tests/browser/animation-guide.mjs --access-only` passe sur le build
+`tmp/live-vignettes-mobiles-guide-access-dist`. Il vérifie l’accès
+clavier, le PDF servi et le lien quand la messagerie d’assistance échoue.
+
+Le guide Commerçant a été relu sur la remise du bon, le QR personnel et le
+visuel publié dans Pro. La remise et la validation y commencent à partir
+du même bon et du même QR. Le guide Animation reprend les cadrages au geste
+**Choisir le visuel de l’animation**. La recette utilise la configuration
+et les données de démonstration existantes.
+
+### Typologie publique du commerce
+
+Les huit tests de `tests/integration/test_commercants_live.py` passent
+sur PostgreSQL 18 jetable, dont le libellé du commerce exact en annuaire
+et en fiche, le champ absent ou nul et les refus de visibilité. L’annuaire
+effectue une requête à 25 et 100 commerces par page. La fiche effectue
+également une requête. Sur une population de 102 commerces, le plan
+renvoie 26 lignes sous `Limit` pour une page de 25. Les 792 contrôles
+d’architecture passent. Rapports Backend sous
+`.artifacts/e73-vm-merchant-activity/`.
+
+Les générateurs OpenAPI E41 et E42 ont été exécutés hors ligne. La
+comparaison du schéma runtime avant/après isole le champ facultatif
+`type_commercant_libelle` dans les deux réponses. Les deux documents
+canoniques reprennent ces propriétés.
+
+La recette élargie compte 801 réussites et un échec dans le scénario
+`test_chasse_invitation_publication_et_etape_jouee_chez_adherent_detache`.
+Le double `FlyerTemoin` manque la méthode `photographier_illustration`
+appelée à la validation de publication. Le même échec est reproduit sur
+le commit de départ `4b83233d` dans le rapport `baseline-adherents.xml`.
+
 ## Vignettes de Découvrir et Mon carnet — 28 novembre 2026
 
 [Comportements des cartes et critères E73-IA-06 et E85-CA-27](localeo-live-entree-unique.md#vignettes-de-découvrir-et-mon-carnet--28-novembre-2026).

@@ -24775,6 +24775,18 @@
           "commune": {
             "$ref": "#/components/schemas/CommuneCommerceLivePayload"
           },
+          "type_commercant_libelle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type Commercant Libelle",
+            "description": "Libellé public du type de commerce, si disponible."
+          },
           "image_url": {
             "anyOf": [
               {
@@ -66631,6 +66643,18 @@
           },
           "commune": {
             "$ref": "#/components/schemas/CommuneCommerceLivePayload"
+          },
+          "type_commercant_libelle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Type Commercant Libelle",
+            "description": "Libellé public du type de commerce, si disponible."
           },
           "image_url": {
             "anyOf": [

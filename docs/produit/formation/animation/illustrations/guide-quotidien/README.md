@@ -877,6 +877,23 @@ node tests/browser/animation-guide.mjs --only=bilan --captures-only
 
 Depuis le portail, construire le bundle isolé avec `node scripts/build-pwa-tests.mjs` et `ANIMATION_TEST_DIST=tmp/e85-visuel-decouvrir-guide-dist`. Lancer `node tests/browser/flyer-navigation.mjs` avec le même répertoire de build, `ANIMATION_VISUAL_GUIDE_ONLY=1` et `ANIMATION_VISUAL_MANIFEST` pointant vers le manifeste des visuels dans le backend. La recette simule la session et les API de la fiche sur un port local éphémère.
 
+## Cadrage des cartes Live sur mobile — 28 novembre 2026
+
+[Visuel de l’animation](visuel-animation-1280.png) montre le paysage pour la
+fiche et les cartes sur grand écran, et le carré pour les cartes mobiles et
+les miniatures. La capture provient du portail Animation basé sur `4c5aa96`
+avec les deux légendes locales, à 1 280 px avec données fictives. Elle est
+issue de `tmp/flyer-navigation-5MhjJV/visuel-animation-1280.png`.
+
+Depuis `localeo-animation`, la recette utilise le build isolé
+`ANIMATION_TEST_DIST=tmp/live-vignettes-mobiles-guide-dist` généré par
+`node scripts/build-pwa-tests.mjs`. Elle exécute
+`node tests/browser/flyer-navigation.mjs` avec
+`ANIMATION_VISUAL_GUIDE_ONLY=1`, `ANIMATION_VISUAL_PORT=8183` et
+`ANIMATION_VISUAL_MANIFEST` pointant vers le manifeste du backend. Le
+scénario vérifie les cinq images et les deux légendes avant de capturer la
+rubrique.
+
 ## Communication communale le 27 novembre 2026
 
 La [capture de la liste](communication-communale-liste-1280.png) montre les

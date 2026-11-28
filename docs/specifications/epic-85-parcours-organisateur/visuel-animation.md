@@ -6,7 +6,7 @@ Le visuel de l’édition était réglé depuis **Flyer**, qui le fournissait au
 
 - L’écran présente trois exemples du modèle et **Importer une image**. La sélection affiche un aperçu du recadrage avant **Enregistrer le visuel**. L’organisateur peut remplacer ou retirer son choix. Une nouvelle édition ou un clone commence sans visuel choisi. Une image déposée depuis le flyer est déjà le visuel choisi de son édition.
 - Le lecteur autorisé peut consulter le visuel. Seul un gestionnaire habilité peut le modifier lorsque l’édition est en brouillon, configurée, publiée ou en cours. Le changement confirme la nouvelle version de l’édition. La revue et l’Assistant relisent leur contrôle facultatif après ajout ou retrait. Le lien historique d’édition du flyer retrouve ce même écran et le retour au contrôle d’origine.
-- Les lecteurs web voient le visuel lorsque l’édition est visible publiquement. **Ses animations** sur une fiche commerce Live utilise la miniature carrée. Les cartes illustrées de Marketplace, de **Découvrir** et de **Mon carnet** dans Live utilisent la miniature paysage. La fiche publique et la fiche Pro utilisent la version de fiche. Au retrait, chaque lecteur reprend son repli habituel. Le PDF existant signale la régénération lorsqu’il ne correspond plus à la présentation courante.
+- Les lecteurs web voient le visuel lorsque l’édition est visible publiquement. **Ses animations** sur une fiche commerce Live utilise la miniature carrée. Les cartes illustrées de Marketplace, de **Découvrir** et de **Mon carnet** dans Live utilisent la miniature paysage. Dans Live, **Découvrir** et **Mon carnet** la recadrent dans un carré sur mobile. La fiche publique et la fiche Pro utilisent la version de fiche. Au retrait, chaque lecteur reprend son repli habituel. Le PDF existant signale la régénération lorsqu’il ne correspond plus à la présentation courante.
 
 ## Images et contrat
 
@@ -15,7 +15,7 @@ L’import accepte JPEG, PNG et WebP fixes jusqu’à **5 Mio**, de 64 pixels mi
 | Usage | Dimensions maximales | Poids maximal |
 | --- | --- | --- |
 | Vignette compacte Live dans Ses animations | 216 × 216 px | 15 Kio |
-| Carte Marketplace, Découvrir et Mon carnet dans Live | 480 × 270 px | 35 Kio |
+| Carte Marketplace, Découvrir et Mon carnet dans Live, avec recadrage carré mobile dans Live | 480 × 270 px | 35 Kio |
 | Fiche | 1 600 px sur le côté le plus long | 300 Kio |
 
 Les six modèles implémentés possèdent chacun trois images distinctes livrées dans le backend. Le manifeste rattache les exemples à leur modèle. La sélection enregistre une copie sur l’édition pour préserver le choix lors d’une révision du catalogue d’images. Le contrôle d’exhaustivité suit le registre des moteurs, y compris les modèles dont l’activation est conditionnée par le catalogue.
@@ -28,29 +28,34 @@ Les exemples sont conçus comme des couvertures Live lumineuses, lisibles en vig
 
 ## Couverture des cartes Découvrir dans Live
 
-**Décision du 28 novembre 2026.** Dans **Découvrir → Animations** et **Mon
-carnet**, un bandeau de 160 px couvre la largeur de chaque carte d’animation.
-Il mesure 88 px à 600 px de large et 650 px de haut au maximum. Un libellé long
-peut agrandir le bandeau à la lecture avec texte agrandi. Le titre, les dates et
-l’action se lisent sous le bandeau, et le badge du cycle reste en haut à
-gauche. La grille de Découvrir garde ses colonnes sur ordinateur, même
-lorsqu’une période comporte une seule carte.
+**Décision du 28 novembre 2026.** À partir de 601 px, dans **Découvrir →
+Animations** et **Mon carnet**, un bandeau de 160 px couvre la largeur de
+chaque carte d’animation. Le titre, les dates et l’action se lisent sous le
+bandeau et le badge du cycle reste en haut à gauche. La grille de Découvrir
+garde ses colonnes sur ordinateur, même lorsqu’une période comporte une
+seule carte.
+
+Jusqu’à 600 px, la [maquette validée E73](../epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-vignettes-mobiles)
+remplace le bandeau initial par un carré à droite du titre. Les repères
+utiles sont à gauche ou sur la ligne inférieure de la vignette. L’illustration
+de repli occupe le même carré.
 
 - Quand `visuel_vignette_url` est fourni, le paysage est recadré au centre. La carte le charge à l’approche de l’écran et la version de fiche se charge à son ouverture.
-- Une réponse publique plus ancienne affiche le visuel compact ou historique centré dans le même bandeau. Une image absente ou indisponible laisse place au pictogramme illustré du modèle sur fond papier, avec la même hauteur.
-- L’aperçu organisateur identifie l’usage paysage pour la fiche et les cartes de **Découvrir** et **Mon carnet**, et l’usage carré pour les listes compactes de Live. Le guide Animation montre ces deux aperçus.
+- Une réponse publique plus ancienne affiche le visuel compact ou historique centré dans le même emplacement. Une image absente ou indisponible laisse place au pictogramme illustré du modèle sur fond papier.
+- L’aperçu organisateur distingue **Fiche et cartes Live sur grand écran** et **Cartes Live sur mobile et miniatures**. Le guide Animation montre ces deux cadrages.
 
 Pour E85-CA-27, vérifier le cadrage du Passeport et du Jeu des vitrines à 320,
 390 et 1 280 px, les périodes avec une seule carte ou des cartes mixtes, le repli
-sans déplacement du bouton, les requêtes d’image et le retour clavier à la carte.
+sans déplacement du reste de la vignette, les requêtes d’image et le retour
+clavier à la carte.
 
 ## Couverture des cartes de Mon carnet
 
-Les cartes d’animation de **Mon carnet** reprennent le gabarit et le repli
-illustré de **Découvrir**. La pastille opaque affiche le cycle de l’animation
-quand il est connu, y compris **En attente de clôture** et le repère de
-fraîcheur lors d’une lecture incertaine. Le résultat personnel, la progression
-et les actions se lisent sous le titre.
+Les cartes d’animation de **Mon carnet** reprennent les cadrages et le repli
+illustré de **Découvrir**. La vignette présente le cycle de l’animation quand
+il est utile, y compris **En attente de clôture** et le repère de fraîcheur
+lors d’une lecture incertaine. Le résultat personnel et la progression se
+lisent sous le titre.
 
 Le tableau de bord Live projette `visuel_vignette_url` pour les participations
 autorisées de la page. L’URL désigne le visuel courant d’une édition publique selon
@@ -60,13 +65,15 @@ au maximum de la page, avec un rattachement documentaire indexé. La requête
 charge uniquement les références. Le garde de visibilité peut ajouter sa lecture
 de politique habituelle. Le navigateur charge l’image publique à l’approche de
 l’écran. Une demande locale de tombola peut conserver l’URL publique de sa propre
-animation reçue à l’inscription. Sa carte affiche le repère de demande sous l’image.
+animation reçue à l’inscription. Sa carte affiche le repère de demande avec
+l’identité.
 
-Relier E85-CA-27 à LIVE-UX-01, LIVE-UX-07 et LIVE-UX-08. Vérifier le bandeau, la
-lecture à 200 %, le repli et le retour clavier sur un carnet mixte. L’ordre de
-livraison est backend puis frontend Live. Le champ facultatif permet au frontend
-de traiter une réponse plus ancienne. Le jeu de démonstration fournit déjà les
-deux éditions nécessaires à la recette.
+Relier E85-CA-27 à LIVE-UX-01, LIVE-UX-07 et LIVE-UX-08. Vérifier le carré
+mobile, le bandeau sur grand écran, la lecture à 200 %, le repli et le retour
+clavier sur un carnet mixte. Le contrat initial livre le backend avant le
+frontend Live. Le recadrage mobile réutilise le champ facultatif, qui permet
+de traiter une réponse plus ancienne. Le jeu de démonstration fournit déjà
+les deux éditions nécessaires à la recette.
 
 ## Miniatures dans les listes de Localeo Animation
 

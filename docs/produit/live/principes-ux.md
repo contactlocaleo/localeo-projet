@@ -2,16 +2,35 @@
 
 ## Couvertures dans Découvrir — 28 novembre 2026
 
-Dans **Découvrir → Animations** et **Mon carnet**, le bandeau paysage ouvre la
-carte sur toute sa largeur. Le pictogramme du jeu sur fond papier occupe le même
-espace quand le visuel est absent ou indisponible. Une pastille contrastée
-présente le cycle de l’animation en haut à gauche. Le titre, les dates et les
-actions se lisent sous le bandeau. [Rendu et formats](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-découvrir-dans-live)
+À partir de 601 px, dans **Découvrir → Animations** et **Mon carnet**, le
+bandeau paysage ouvre la carte sur toute sa largeur. La pastille du cycle
+occupe son coin supérieur gauche. Dans **Ses animations** sur une fiche
+commerce, le visuel est carré à droite du titre. [Rendu et formats](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-découvrir-dans-live)
 
-Découvrir présente les repères d’inscription ensemble sous les dates. Mon
-carnet rend le suivi et le résultat personnel lisibles sous le titre. Dans
-**Ses animations** sur une fiche commerce, le visuel est carré à droite du
-titre. [Rendu du carnet](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-de-mon-carnet)
+## Vignettes mobiles et fiches de détail — 28 novembre 2026
+
+Jusqu’à 600 px, les vignettes d’animation, de lot, de commerce et de coffret
+placent l’identité à gauche et le visuel carré à droite. Toute la vignette
+donne accès au détail quand une destination existe. Une image absente ou
+indisponible garde le même emplacement avec l’illustration de repli.
+
+- **Découvrir → Animations** rapproche le nom, le type, la commune et la date
+  utile. **Achat requis** reste visible sous l’identité si la règle est
+  publiée. **Mon carnet** met en avant l’avancement ou le résultat personnel
+  et conserve les repères d’accès et de fraîcheur utiles.
+- **Mes lots** garde le lot, sa provenance, son état et l’échéance connue dans
+  la vignette. La fiche présente le retrait et le bon selon leur disponibilité.
+- **Découvrir → Commerçants** garde le nom, l’activité renseignée et l’adresse
+  courte. Les horaires publiés et **Y aller** sont accessibles dans la fiche.
+- **Découvrir → Coffrets** affiche le prix confirmé et la durée de validité
+  renseignée. Dans **Mon carnet**, l’état d’utilisation et l’échéance
+  personnelle accompagnent le titre.
+
+La fiche d’animation place les conditions essentielles avant l’inscription ou
+le prochain geste autorisé près de l’identité. Les sections de détail donnent
+accès aux consignes, lots, lieux, règlement et parcours personnel. Le retour
+retrouve la vignette d’origine et les filtres du catalogue.
+[Critères et périmètre](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-vignettes-mobiles)
 
 ## Vignettes et raccourcis — 22 novembre 2026
 

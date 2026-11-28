@@ -1,5 +1,13 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## Évolution du 28 novembre 2026 — vignettes mobiles de Live
+
+**E73-EVO-LIVE-VIGNETTES-MOBILES.** La maquette validée fixe les listes mobiles
+de **Découvrir**, **Mon carnet** et **Mes lots**, ainsi que l’accès à leurs
+fiches. Les [critères VM-01 à VM-07](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-vignettes-mobiles)
+et [leurs preuves](../../specifications/epic-73-animation-et-ou-coffrets/verification-livraison.md#e73-evo-live-vignettes-mobiles)
+se rattachent au bilan historique d’E73 et au format E85-CA-27.
+
 ## Évolution du 28 novembre 2026 — iconographie commune
 
 **E73-EVO-ICONOGRAPHIE-COMMUNE.** Le catalogue Phosphor Bold complet et les
