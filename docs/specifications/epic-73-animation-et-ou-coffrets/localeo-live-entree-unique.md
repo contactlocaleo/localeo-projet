@@ -2841,6 +2841,26 @@ par les habitants dans Live.
 
 [Recette de l’évolution](verification-livraison.md#enseignes-peintes-live-26-novembre-2026)
 
+<a id="e73-live-iconographie-commune"></a>
+
+## Adoption de Localeo Pictogrammes — 28 novembre 2026
+
+Le choix de la [planche commune](../../architecture/transverse/identite-entetes-applications.md#pictogrammes-communs--28-novembre-2026)
+actualise la représentation attendue pour E73-IP-01 et E73-IP-03. Les
+pictogrammes monochromes accompagnent les actions et les états de Live et
+Marketplace/Coffrets. Les illustrations cobalt, azur et orange accompagnent
+les jeux, parcours et récompenses aux emplacements d’au moins 24 px.
+Les paires tombola/bon, passeport/carnet, lot/coffret, chasse/découverte et
+lieu/itinéraire restent lisibles avec leur libellé.
+
+Le retour « Visite validée » du passeport présente le sceau couleur. La liste
+des visites utilise le tracé compact avec le libellé de l’état. Une étape à
+compléter, un état inconnu ou une erreur utilisent leur signe et leur texte
+propres. Les composants partagés appliquent ces représentations aux projections
+existantes.
+La recette couvre les rendus de Live et Coffrets et les critères de navigation,
+de focus, de mouvement réduit et de couleurs forcées de la même évolution.
+
 <a id="e73-evo-live-vignettes"></a>
 
 ## Évolution du 21 novembre 2026 — vignettes carnet, cadeau et agenda

@@ -2154,6 +2154,16 @@ sans confondre build local et version servie. Résultats réels à consigner au 
 
 Référence : [E73-IP-01 à IP-06](localeo-live-entree-unique.md#e73-evo-live-iconographie-premium).
 
+**Adoption de la planche commune, 28 novembre 2026.** Les composants de
+présentation associent les noms des glyphes de Live et Marketplace aux
+symboles [Localeo Pictogrammes](../../architecture/transverse/identite-entetes-applications.md#pictogrammes-communs--28-novembre-2026).
+Le trait compact accompagne les commandes et les états. Les emplacements
+illustratifs reçoivent la variante couleur à partir de 24 px. La taille
+du cadre et les conditions du rendu de chaque état appartiennent au parcours.
+
+Les paragraphes suivants documentent la conception et les preuves de la
+famille du 21 novembre.
+
 Le viewport reste de 24 unités ; la révision artistique 02 utilise un dessin
 de 48 unités ramené à cette taille, pour doser séparément contours et gravures.
 `LiveActivityIcon({ name, variant })`

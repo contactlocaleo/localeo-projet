@@ -409,8 +409,10 @@ vide à côté de toute la progression et du bouton. Utiliser la largeur disponi
 avant d'augmenter la hauteur. Conserver les marqueurs du carnet et un seul cadre
 expressif de tampons ou ticket.
 
-Les pictogrammes utilitaires partagent un dessin et un sens : carnet, parcours,
-boîte pour coffret, cadeau pour lot, ticket pour bon, QR pour présenter son code.
+Les pictogrammes utilitaires partagent un dessin et un sens, selon la
+[planche commune](../../architecture/transverse/identite-entetes-applications.md#pictogrammes-communs--28-novembre-2026).
+Le carnet, la carte de chasse, le coffret, le cadeau et le bon numérique ont
+leur propre silhouette. Le QR à présenter se distingue du scan et du PIN.
 La coche indique un fait accompli confirmé ; expiration, annulation et refus ont
 un repère distinct et leur libellé. Les icônes de navigation et gestes essentiels
 restent accompagnées de mots courts. Une illustration ou un état local n'accorde
@@ -554,33 +556,27 @@ L’iconographie est une exigence majeure de qualité de Live. Une simple
 substitution de pictogrammes génériques ne suffit pas : les objets doivent
 être reconnaissables, soignés et cohérents aux tailles réellement utilisées.
 
-La famille vectorielle locale reprend papier, encre et orange de la signature
-Marketplace. Le vert reste réservé aux validations réussies. Deux niveaux de
-détail partagent une même silhouette : compact pour navigation et commandes,
-illustratif pour objets et états vides. Les libellés des destinations et gestes
-essentiels restent visibles ; aucune information ne dépend de la couleur seule.
+La [planche Localeo Pictogrammes](../../architecture/transverse/identite-entetes-applications.md#pictogrammes-communs--28-novembre-2026),
+retenue le 28 novembre, donne deux niveaux de lecture. La navigation et les
+commandes utilisent le trait compact. Les objets, parcours et états vides
+utilisent les silhouettes couleur aux emplacements d’au moins 24 px. Les
+libellés des destinations et des gestes essentiels rendent le sens explicite.
 
-Ticket à souche pour tombola, livret pour passeport, carte pliée pour chasse,
-vignette au coin décollé pour collection, empreinte encrée pour tampon,
-cadeau avec ruban pour Mes lots, carnet relié pour Mon carnet, panneau pour
-Découvrir, boîte à couvercle pour coffret et coupon vertical pour bon numérique.
-Le coupon ne reprend pas le ticket de tombola, le carnet ne reprend pas le
-passeport, le coffret reste distinct du cadeau. Les repères génériques ne
-prétendent pas connaître un type d’animation absent.
+La tombola utilise le ticket incliné, le passeport le livret, la chasse la
+carte pliée et Découvrir la boussole. Le carnet, le bon numérique, le cadeau
+et le coffret conservent chacun une silhouette distincte. Le tampon de passage
+confirmé prend la forme d’un sceau. L’illustration conserve le sens de l’état
+présenté par le parcours, avec le libellé correspondant.
 
 Les tampons pleins représentent uniquement une validation confirmée ; les
 empreintes à compléter et les états inconnus restent distincts. Les flyers
 personnalisés, textes, droits et actions gardent leur rôle. La refonte
 n’ajoute ni mouvement décoratif ni nouvel état métier.
 
-La direction **Enseignes peintes**, retenue le 26 novembre, associe brique,
-safran, bleu ardoise et ivoire sur huit pictogrammes de Live. Le panneau
-directionnel, l’auvent rayé et le carnet relié évoquent la vie de quartier.
-Le dessin compact privilégie la silhouette. Des tranches et des reflets
-apportent du relief au format illustratif. Les tampons de validation, les
-commandes, les repères Marketplace et le mode à couleurs forcées reposent
-sur **Papier doux**. Voir la
-[décision Enseignes peintes](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-enseignes-peintes).
+Le mode à couleurs forcées utilise les symboles monochromes. La
+[décision Enseignes peintes du 26 novembre](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-enseignes-peintes)
+documente la déclinaison précédente. Les critères de lecture et de
+reconnaissance sont précisés par [l’adoption de la planche commune](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-live-iconographie-commune).
 
 La recette compare la planche vectorielle et les écrans réels avant/après,
 à 320/390/1280 px, avec texte agrandi, navigation clavier et états dégradés.

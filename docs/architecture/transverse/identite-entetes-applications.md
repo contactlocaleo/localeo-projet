@@ -281,3 +281,41 @@ depuis [Localeo Animation](../../../../localeo-animation/README.md) avec son
 Chromium Playwright. La planche PNG/SVG et l’aperçu HTML aux tailles d’usage
 sont générés dans `tmp/iconographie-gestion/`. Comparer les registres des deux
 dépôts après une évolution commune.
+
+## Pictogrammes communs — 28 novembre 2026
+
+La planche **Localeo Pictogrammes** retenue pour les interfaces réunit
+[122 symboles d’interface](../../../livrables/design/iconographie/localeo-pictogrammes/localeo-icons.svg)
+et [20 illustrations de jeu](../../../livrables/design/iconographie/localeo-pictogrammes/localeo-jeu.svg).
+Elle s’applique à Live et Marketplace/Coffrets, à Pro et Animation, ainsi
+qu’aux interfaces internes servies par le backend. Chaque application livre
+sa copie locale des ressources pour son propre déploiement.
+
+| Consommateur | Dossier des copies dans son dépôt |
+| --- | --- |
+| Live et Marketplace/Coffrets | `public/icons/` |
+| Pro et Animation | `src/assets/icons/` |
+| ERP et outils internes | `app/infrastructure/erp/` |
+
+- Afficher les symboles d’interface en trait monochrome à 16–20 px pour les
+  commandes, liens et états. Les repères de rubrique reprennent les mêmes
+  silhouettes au format du composant. Le texte, le focus et la cible tactile
+  portent le sens des commandes.
+- Utiliser les illustrations à partir de 24 px pour les objets et les
+  parcours de jeu. Le cobalt, l’azur et l’orange complètent les surfaces
+  papier et blanc de la charte. Sur un fond sombre ou en couleurs forcées,
+  choisir le tracé qui hérite de la couleur de texte lorsque l’illustration
+  ne rend pas le signe suffisamment distinct.
+- Distinguer QR à présenter, scan et PIN, lieu et itinéraire, lot et coffret,
+  participants et équipe. Pour les états, associer le signe au libellé visible.
+  Le tampon de passage illustre une validation confirmée par le système.
+
+Les symboles SVG repris par plusieurs interfaces gardent le même identifiant.
+Un pictogramme décoratif accompagne le libellé existant. Une commande à icône
+seule garde son nom accessible. Les nouveaux dessins se vérifient dans les
+écrans concernés sur fonds clairs et sombres, sur mobile et au clavier.
+
+Dans Pro, le grand pictogramme « Scanner un QR code » repose sur le jeton
+papier de la charte, à l’intérieur de sa carte bleu nuit. Le support clair
+donne du contraste aux aplats du dessin. Les commandes monochromes de
+bandeau prennent leur contraste de la couleur du texte.

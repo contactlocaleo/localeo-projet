@@ -8,6 +8,7 @@ Ce dossier documente les choix communs a plusieurs EPIC.
 | --- | --- |
 | Affichage, saisie, tri ou échéance de dates/horaires | [Affichage des dates](affichage-dates.md) |
 | Logo, nom, actions ou adaptation mobile d’un en-tête | [Identité des en-têtes](identite-entetes-applications.md) |
+| Icône de commande, d’état ou de jeu | [Pictogrammes communs](identite-entetes-applications.md#pictogrammes-communs--28-novembre-2026) |
 | Liste de gestion, recherche ou changement de page | [Pagination des listes de gestion](conventions-backoffice.md#pagination-des-listes-de-gestion) |
 | Règle, contrat, lecture ou commande | [Matrice de contrôles](controle-architecture.md) pour sélectionner les conventions et preuves |
 
