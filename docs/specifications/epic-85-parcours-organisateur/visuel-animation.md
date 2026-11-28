@@ -68,13 +68,43 @@ livraison est backend puis frontend Live. Le champ facultatif permet au frontend
 de traiter une réponse plus ancienne. Le jeu de démonstration fournit déjà les
 deux éditions nécessaires à la recette.
 
+## Miniatures dans les listes de Localeo Animation
+
+Dans **Animations**, **À traiter** et **Mes archives**, un visuel enregistré
+apparaît dans un carré de 44 px à gauche du titre, sur téléphone et sur ordinateur.
+L’édition peut être en brouillon. Sans visuel enregistré, l’emplacement contient
+une image barrée et la ligne indique **Aucun visuel** sous le titre. Un échec de
+chargement ou une réponse ancienne sans référence affiche **Visuel indisponible**.
+Le titre garde son rôle d’ouverture de fiche. Le retour et l’actualisation
+relisent la liste avec le contexte et le focus du parcours.
+
+- `GET /protected/animation-locale/lectures-globales/animations` renvoie le champ
+  facultatif et nullable `visuel_vignette_compacte_url`. La projection ajoute une
+  lecture documentaire groupée après pagination, pour les identifiants autorisés
+  de la page. Elle sélectionne le dernier original et applique les mêmes
+  conditions de lecture que la fiche organisateur.
+- Cette URL privée désigne `/protected/animation-locale/animations/{id}/visuel/image?variante=compacte&v={revision}`.
+  La lecture vérifie la session, la permission de lecture, le partenaire et la
+  commune. Elle résout le choix courant, sert le WebP carré de 216 px et 15 Kio
+  maximum, et réutilise la conversion bornée pour les PNG historiques. Le
+  paramètre de révision renouvelle l’affichage au remplacement. Le GET sans
+  variante continue de servir le PNG. Les réponses binaires restent privées.
+- Le navigateur charge les seules miniatures proches de l’écran et annule les
+  téléchargements devenus obsolètes. Vérifier le nombre de requêtes et les
+  octets transférés, la compatibilité, les refus et le retrait avec les [budgets
+  AP-08 et AP-22](../epic-73-animation-et-ou-coffrets/ux-productivite-organisateur.md#performance-données-et-migrations).
+
+Le stockage et le jeu de démonstration fournissent déjà les sources et les
+deux états à vérifier. Livrer le contrat backend avant le portail et mettre à
+jour le guide Animation. Le guide Commerçant décrit le visuel dans la fiche Pro.
+
 ## Critères de livraison
 
 | ID | Résultat observable | Preuve |
 | --- | --- | --- |
 | E85-CA-25 | Choisir un exemple ou importer une image, la relire depuis le flyer et revenir au contrôle de publication. | Parcours navigateur Animation sur téléphone et bureau, accès en lecture seule et lien historique. |
 | E85-CA-26 | Chacun des six modèles propose exactement trois exemples distincts. Une édition garde la sélection confirmée. | Contrôle d’exhaustivité backend et refus d’un exemple étranger au modèle. |
-| E85-CA-27 | Le même visuel apparaît sur les supports autorisés, aux dimensions et budgets attendus. | Tests de conversion, lectures publique, personnelle Live et Pro. Vérifier le rendu, les octets transférés, un ancien PNG et une édition sans visuel. [Carte Découvrir](#couverture-des-cartes-découvrir-dans-live) · [Carte Mon carnet](#couverture-des-cartes-de-mon-carnet) |
+| E85-CA-27 | Le même visuel apparaît sur les supports autorisés, aux dimensions et budgets attendus. | Tests de conversion et des lectures Animation, Live, Marketplace et Pro. Vérifier le rendu, les octets transférés, un ancien PNG et une édition sans visuel. [Listes Animation](#miniatures-dans-les-listes-de-localeo-animation) · [Carte Découvrir](#couverture-des-cartes-découvrir-dans-live) · [Carte Mon carnet](#couverture-des-cartes-de-mon-carnet) |
 | E85-CA-28 | Remplacement, retrait ou refus laissent un seul choix courant. Un reçu rejoué retrouve la version confirmée. | Commandes et concurrence PostgreSQL isolées, empreinte du PDF, ancienne URL après retrait et refus inter-tenant. |
 | E85-CA-29 | Une édition de recette est illustrée et une autre conserve son repli. Les guides indiquent le geste au bon endroit. | Génération locale, contrats embarqués, guides Animation et Commerçant rendus et accessibles. |
 

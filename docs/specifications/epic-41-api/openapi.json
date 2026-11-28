@@ -120771,7 +120771,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PageAnimationsProductivitePayload"
+                  "$ref": "#/components/schemas/PageAnimationsAvecVisuelsPayload"
                 }
               }
             }
@@ -127920,6 +127920,7 @@
           "Animation locale"
         ],
         "summary": "Consulter Image Visuel Animation",
+        "description": "Sert le PNG courant, ou la miniature WebP avec variante=compacte. La lecture vérifie l’accès et le visuel courant.",
         "operationId": "consulter_image_visuel_animation",
         "parameters": [
           {
@@ -127931,6 +127932,23 @@
               "format": "uuid",
               "title": "Animation Id"
             }
+          },
+          {
+            "name": "variante",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "const": "compacte",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Variante"
+            }
           }
         ],
         "responses": {
@@ -127938,6 +127956,12 @@
             "description": "Successful Response",
             "content": {
               "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
                 "schema": {
                   "type": "string",
                   "format": "binary"
@@ -149617,6 +149641,145 @@
   },
   "components": {
     "schemas": {
+      "AnimationListeProductivitePayload": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "nom": {
+            "type": "string",
+            "title": "Nom"
+          },
+          "commune": {
+            "$ref": "#/components/schemas/CommuneAnimationPayload"
+          },
+          "modele_code": {
+            "type": "string",
+            "title": "Modele Code"
+          },
+          "statut": {
+            "type": "string",
+            "title": "Statut"
+          },
+          "date_debut": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Debut"
+          },
+          "date_fin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Fin"
+          },
+          "participants": {
+            "type": "integer",
+            "title": "Participants",
+            "default": 0
+          },
+          "validations": {
+            "type": "integer",
+            "title": "Validations",
+            "default": 0
+          },
+          "alertes": {
+            "type": "integer",
+            "title": "Alertes",
+            "default": 0
+          },
+          "workflow": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Workflow"
+          },
+          "next_action": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Action"
+          },
+          "recommandation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RecommandationAnimationPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reemploi": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReemploiAnimationPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "visuel_vignette_compacte_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visuel Vignette Compacte Url",
+            "description": "URL privée du visuel courant au format compact, ou null en l’absence de visuel enregistré."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "nom",
+          "commune",
+          "modele_code",
+          "statut",
+          "workflow"
+        ],
+        "title": "AnimationListeProductivitePayload"
+      },
       "LotLiaisonsPayload": {
         "properties": {
           "resultats": {
@@ -149654,6 +149817,46 @@
           "participations"
         ],
         "title": "LotLiaisonsRequest"
+      },
+      "PageAnimationsAvecVisuelsPayload": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AnimationListeProductivitePayload"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Items"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          },
+          "hasMore": {
+            "type": "boolean",
+            "title": "Hasmore"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observedat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "nextCursor",
+          "hasMore",
+          "observedAt"
+        ],
+        "title": "PageAnimationsAvecVisuelsPayload"
       },
       "PasseportCoffretLivePayload": {
         "properties": {

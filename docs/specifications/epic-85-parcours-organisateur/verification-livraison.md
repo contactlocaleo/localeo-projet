@@ -251,3 +251,54 @@ modifications de travail. [Rendu, visibilité et contrat](visuel-animation.md#co
   retrouvent les octets du PDF canonique. Le guide Commerçant couvre la version
   de fiche utilisée dans Pro. La recette de démonstration reprend les éditions
   illustrée et sans visuel du jeu existant. [Guide Animation](../../../livrables/formation/animation/guide-quotidien-localeo-animation.pdf) · [Recette de démonstration](../../exploitation/demonstration/realisation-recette.md)
+
+### Miniatures dans les listes de Localeo Animation
+
+Les vérifications locales utilisent les bases Backend `212e7268` et Animation
+`6ab648c` avec l’évolution. [Rendu et contrat](visuel-animation.md#miniatures-dans-les-listes-de-localeo-animation)
+
+- **E85-CA-27.** Les six profils Chromium passent à 320, 390, 768, 1 280 et
+  1 440 px, et à 390 px avec le texte à 200 %. Ils vérifient la miniature à
+  gauche du titre, le titre long, les deux replis et la prochaine action.
+  À 390 et 1 280 px, la recette vérifie aussi le retrait, le remplacement, le
+  réessai d’une lecture, la conservation de la miniature durant un échec de
+  pagination, le retour clavier à la ligne filtrée et le chargement de l’image
+  d’une archive seulement à l’approche de l’écran. Le fichier de recette mesure
+  216 × 216 px et 10 360 octets. Rapport local `tmp/visuel-liste-qa/listes-m8lXUK`.
+  [Recette des listes](../../../../localeo-animation/tests/browser/mobile-first-lists.mjs)
+- PostgreSQL 18 vérifie le choix courant en brouillon et dans les archives,
+  le dérivé WebP existant, le PNG historique, le remplacement, le retrait et
+  les refus d’accès. Le premier passage backend compte 917 réussites, dont
+  796 contrôles d’architecture et de domaine. Deux vérifications ont été
+  reprises. Le test HTTP, qui attendait un autre en-tête de cache, passe avec
+  la valeur `no-store` réellement appliquée aux réponses protégées. La relance
+  ciblée sur la version finale du code confirme les quatre scénarios choisis.
+  [Recette des images privées](../../../../localeo-backend/tests/security/test_illustration_flyer_postgres.py)
+- Le banc AP-08/AP-22, rejoué seul après des dépassements de latence au premier
+  passage, passe à 25 et 100 lignes pour 1 000 et 10 000 animations. Les trois
+  requêtes SQL du dépôt incluent une seule lecture documentaire. Les maxima
+  sur cinq lectures enrichies à cache chaud sont de 88 à 251 ms. Les plans
+  utilisent l’index du rattachement à 10 000 animations. Le scénario mixte à
+  dix opérateurs mesure 455 ms au maximum sur ce poste. Rapports locaux
+  `tmp/visuel-liste-backend-20261128155501-30408`.
+  [Banc PostgreSQL](../../../../localeo-backend/tests/security/test_productivite_animation_postgres.py)
+- Les deux opérations et leurs schémas concordent avec les exports hors ligne
+  dans E41 et dans le contrat embarqué Animation. Les 95 chemins de l’export
+  E42 sont identiques au contrat Live. [Contrat E41](../epic-41-api/openapi.json) · [Contrat Animation](../../../../localeo-animation/src/imports/openapi.json)
+- TypeScript, ESLint et la construction PWA passent. Le passage complet
+  `pnpm test` compte 444 réussites sur 445, avec un délai dépassé de 15 secondes
+  sur le diagnostic de démarrage PWA. La relance séquentielle des
+  `browser-runner.test.mjs` et `flyer-http-contracts.test.mjs` passe ses six tests,
+  diagnostic PWA compris.
+- **E85-CA-29.** Le guide Animation montre la liste mixte et précise l’usage
+  du cadrage carré. Les 31 pages ont été rendues, les pages 2, 4 et 15
+  modifiées ont été relues et les autres rendus correspondent à l’édition
+  précédente. Les 60 liens internes et les 31 signets sont présents.
+  `pnpm guide:check` confirme la copie embarquée. Le banc navigateur vérifie
+  les accès par le compte et par Aide et support, ainsi que le PDF servi, à
+  390 et 1 024 px.
+  [Guide Animation](../../../livrables/formation/animation/guide-quotidien-localeo-animation.pdf) · [Recette d’accès](../../../../localeo-animation/tests/browser/animation-guide.mjs)
+- Le guide Commerçant décrit le visuel de la fiche Pro. Le contrôle du jeu de
+  démonstration a porté sur le générateur et les éditions illustrée et sans
+  visuel décrites par la recette existante.
+  [Guide Commerçant](../../produit/formation/commercant/guide-quotidien-commercant.md) · [Recette du jeu existant](../../exploitation/demonstration/realisation-recette.md)

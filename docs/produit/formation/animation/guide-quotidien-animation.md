@@ -34,7 +34,9 @@ Dans **Rappels et autres alertes**, choisissez **Supprimer de mon tableau de bor
 
 ## 3 · Retrouver une animation et réutiliser ses filtres
 
-Dans **Animations**, recherchez le nom d’une édition. Repérez le badge **Statut**, par exemple **En cours**, avant la période. La ligne indique aussi la prochaine action et le motif d’une intervention éventuelle. Vous retrouvez le même statut en ouvrant la fiche.
+Dans **Animations**, recherchez le nom d’une édition. La miniature à gauche du titre affiche le visuel enregistré. Une image barrée et **Aucun visuel** signalent une édition sans image. Vous retrouvez ces repères dans **À traiter** et **Mes archives**.
+
+Repérez le badge **Statut**, par exemple **En cours**, avant la période. La ligne indique aussi la prochaine action et le motif d’une intervention éventuelle. Vous retrouvez le même statut en ouvrant la fiche.
 
 Au-dessus de la liste, **Préparations** ouvre vos travaux à reprendre et **Mes archives** ouvre les éditions archivées.
 
@@ -42,7 +44,7 @@ Au-dessus de la liste, **Préparations** ouvre vos travaux à reprendre et **Mes
 2. Ouvrez l’édition par son nom, ou choisissez sa prochaine action pour rejoindre le dossier concerné. **Retour aux animations** vous ramène à la même page avec vos critères.
 3. Pour retrouver une sélection habituelle, choisissez son nom dans **Vue**. **À traiter** affiche les animations qui demandent une intervention.
 
-![Le badge En cours apparaît avant les dates. La prochaine action permet d’ouvrir le dossier concerné.](illustrations/guide-quotidien/liste-animations-1024.png)
+![Les Vitrines de Valmont affichent leur miniature à gauche du titre. Les Escales de Valmont indiquent Aucun visuel.](illustrations/guide-quotidien/liste-animations-1024.png)
 
 ### Enregistrer une vue pour la prochaine fois
 
@@ -217,7 +219,7 @@ Utilisez **Vérifier l’enregistrement** si l’action est proposée. Tant que 
 Ouvrez **Publication → Visuel de l’animation**. Vous pouvez aussi y accéder par **Ajouter un visuel** depuis la revue de publication.
 
 1. Choisissez l’un des trois exemples du modèle ou **Importer une image**. Pour l’import, utilisez un fichier JPEG, PNG ou WebP fixe de 5 Mio maximum. Une image horizontale de 1 600 × 900 px avec le sujet au centre facilite le recadrage.
-2. Vérifiez le cadrage paysage pour la fiche et les cartes **Découvrir** et **Mon carnet** dans Live. L’aperçu carré correspond à **Ses animations** dans les fiches commerce de Live. Choisissez **Enregistrer le visuel**. Si vous êtes arrivé depuis un contrôle, revenez à la revue pour le relire.
+2. Vérifiez le cadrage paysage pour la fiche et les cartes **Découvrir** et **Mon carnet** dans Live. L’aperçu carré correspond aux miniatures dans la liste Animation et dans **Ses animations** sur les fiches commerce de Live. Choisissez **Enregistrer le visuel**. Si vous êtes arrivé depuis un contrôle, revenez à la revue pour le relire.
 3. Une fois l’édition visible en ligne, l’image apparaît dans Marketplace, Live et la fiche Localeo Pro. Régénérez le flyer pour y intégrer la modification. Vous pouvez remplacer ou retirer le visuel depuis le même écran.
 
 ![L’écran présente les trois exemples du modèle et les deux aperçus du visuel enregistré.](illustrations/guide-quotidien/visuel-animation-1280.png)

@@ -173,6 +173,8 @@ Pour E85-CA-27, les cartes **Découvrir → Animations** exploitent le paysage b
 
 **Mon carnet** réutilise la vignette paysage et superpose l’état de l’animation. [Rendu et contrat](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-de-mon-carnet)
 
+Dans **Animations**, **À traiter** et **Mes archives**, le visuel enregistré apparaît à gauche du titre. Une image barrée et le libellé **Aucun visuel** repèrent une édition sans image. [Rendu et contrat](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#miniatures-dans-les-listes-de-localeo-animation)
+
 ## Impacts et passage à la spécification
 
 | Sujet | Impact initial |

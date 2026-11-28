@@ -1,5 +1,26 @@
 # Captures du guide utilisateur Animation
 
+## Repérer le visuel d’une animation le 28 novembre 2026
+
+La [liste sur ordinateur](liste-animations-1024.png) montre une édition
+illustrée et une édition qui affiche **Aucun visuel**. La
+[liste sur téléphone](liste-animations-390.png) et
+[l’arrivée dans Animations](accueil-animations-390.png) montrent la miniature
+à gauche du titre et la prochaine action.
+
+Les captures proviennent du portail construit depuis la base `6ab648c` avec
+l’évolution E85. L’API simulée de Valmont sert une vignette carrée tirée du
+visuel modèle **Vitrines de fête**. Depuis Animation, utiliser un build et
+des sorties isolés sur un port local éphémère.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/visuel-liste-qa/build-v2'
+$env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/visuel-liste-qa/guide-capture-v2'
+$env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/visuel-liste-qa/captures-v2'
+node scripts/build-pwa-tests.mjs
+node tests/browser/animation-guide.mjs --only=liste-animations --captures-only
+```
+
 ## Retrouver les lots de plusieurs animations le 27 novembre 2026
 
 Le geste « Retrouver les lots et rappeler les bénéficiaires » utilise la
