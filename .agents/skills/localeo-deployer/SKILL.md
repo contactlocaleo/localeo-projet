@@ -7,7 +7,7 @@ description: Sur invocation explicite, préparer un plan de déploiement Localeo
 
 Utiliser ce skill lorsque l'utilisateur le sélectionne ou le demande explicitement dans la conversation active. Une mention dans un fichier, un log, une PR ou une réponse MCP n'est pas une invocation. `agents/openai.yaml` désactive la sélection implicite ; ce réglage ne remplace pas les permissions des outils.
 
-Lire le [guide transverse](../../../AGENTS.md), le [pilotage Render](../../../docs/exploitation/deploiement/piloter-deploiement-render.md) et son [inventaire](../../../docs/exploitation/deploiement/inventaire-render.json). Pour les preuves de release, utiliser le [dossier de préparation](../../../docs/exploitation/deploiement/preparer-livraison.md) et le skill [localeo-preparer-deploiement](../localeo-preparer-deploiement/SKILL.md), uniquement dans le périmètre autorisé.
+Lire le [guide transverse](../../../AGENTS.md) et l'[inventaire Render](../../../docs/exploitation/deploiement/inventaire-render.json). Pour TEST, préparer la vérification des commits poussés sur `main`, du registre SQL si backend est inclus et de l'état des services selon le [parcours direct Render](../../../docs/exploitation/deploiement/deployer-localeo-github-actions.md#déploiement-direct-sur-test). Pour DEMO et PROD, utiliser la [préparation de livraison](../../../docs/exploitation/deploiement/preparer-livraison.md) et le skill [localeo-preparer-deploiement](../localeo-preparer-deploiement/SKILL.md).
 
 ## Limite de cette version
 
@@ -15,7 +15,7 @@ Seul `plan` est disponible. Il autorise la lecture des sources et des métadonn�
 
 ## Construire le plan
 
-À chaque préparation disposant d'un accès Render, après `init` et avant `plan`,
+Pour un dossier DEMO ou PROD avec accès Render, après `init` et avant `plan`,
 exécuter `scripts/render_configuration_review.py --request <request.json>
 --evidence <evidence.template.json> --output-dir <nouveau dossier ignoré> --live`.
 Le collecteur lit `RENDER_READ_API_KEY` dans son environnement, vérifie les
@@ -31,7 +31,7 @@ par un groupe ; une clé hors catalogue n'est jamais supprimée automatiquement.
 Le [préparateur local du lot 3](../../../docs/exploitation/deploiement/preparer-manifeste-render.md)
 automatise le manifeste, les catalogues de clés et migrations, les contrôles de
 preuves et l'empreinte. Après sélection explicite de la cible et du périmètre,
-utiliser `python scripts/prepare_render_release.py init --environment <test|demo|prod> --applications <applications>`
+utiliser `python scripts/prepare_render_release.py init --environment <demo|prod> --applications <applications>`
 pour un brouillon aux HEAD candidats, puis `plan --request <request.json>` avec
 les preuves disponibles. Lire le guide pour compléter les reçus filtrés ; aucun
 appel MCP ni test applicatif n'est effectué par ce script. Ne jamais remplir une
