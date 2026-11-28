@@ -4,6 +4,20 @@ Les [retours d’audit du 28 novembre](audit-live-20261128.md) précisent l’ac
 aux rubriques du programme, le repère après la fin prévue et les parcours qui
 mènent à une prochaine action dans Live.
 
+## Correctif du 28 novembre 2026 — présentation de Découvrir sur mobile
+
+Dans Animations, Commerçants et Coffrets, le sélecteur de commune partage la
+ligne du titre Découvrir à taille de texte standard. Son panneau ouvert utilise
+toute la largeur du bandeau et affiche les noms complets. Le texte agrandi peut
+répartir le titre et les commandes sur deux lignes.
+
+À 320 et 390 px, les raccourcis En cours, En attente et À venir tiennent sur
+une ligne avec des nombres à deux chiffres. Leurs noms accessibles gardent la
+période complète et la portée du compteur. Le badge d’état figure sur la
+couverture des cartes qui en disposent, y compris lors du repli vers le
+pictogramme. Il reste en tête des cartes sans couverture paysage.
+[Couverture des cartes Découvrir](../epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-découvrir-dans-live).
+
 ## E73-EVO-LIVE-CARNET-NOTIFICATIONS
 
 **26 novembre 2026.** L’habitant peut faire le tri dans Localeo Live. Il
