@@ -13,10 +13,34 @@ répartir le titre et les commandes sur deux lignes.
 
 À 320 et 390 px, les raccourcis En cours, En attente et À venir tiennent sur
 une ligne avec des nombres à deux chiffres. Leurs noms accessibles gardent la
-période complète et la portée du compteur. Le badge d’état figure sur la
-couverture des cartes qui en disposent, y compris lors du repli vers le
-pictogramme. Il reste en tête des cartes sans couverture paysage.
-[Couverture des cartes Découvrir](../epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-découvrir-dans-live).
+période complète et la portée du compteur.
+
+## Vignettes de Découvrir et Mon carnet — 28 novembre 2026
+
+Les cartes d’animation de **Découvrir → Animations** et de **Mon carnet**
+reprennent le même bandeau pleine largeur. Ce gabarit succède au format compact
+des animations sans visuel de ces deux vues. Le badge du cycle de l’animation
+reste en haut à gauche avec son pictogramme et son libellé. Le titre, la
+commune, les dates et l’action conservent leurs repères quand la photo est
+remplacée par le pictogramme du jeu. [Dimensions et formats E85](../epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-découvrir-dans-live).
+
+Dans Découvrir, **Déjà inscrit** et **Inscriptions fermées** partagent une
+ligne sous les dates et peuvent se lire sur plusieurs lignes si nécessaire.
+Le bouton conserve sa destination publique ou personnelle selon l’accès
+connu. Sur mobile, les raccourcis de périodes et la recherche occupent une
+rangée commune quand l’espace le permet. À 600 px de large et 650 px de haut
+au maximum, les dates se lisent en texte, le type de jeu et la commune
+partagent une ligne s’ils tiennent et l’aperçu du jeu suit le bouton.
+L’effort, les conditions et le bénéfice se lisent avant l’action. Les
+boutons de Découvrir s’alignent au bas des cartes de leur rangée sur ordinateur.
+
+Dans Mon carnet, le suivi personnel, les tampons et le résultat confirmé se
+lisent sous le titre. Un reçu local indique la demande enregistrée et garde
+son geste de récupération. Une lecture périmée garde **Dernier état connu**.
+Les projections et les accès existants déterminent le libellé et l’action.
+La [recette E73-IA-06 et E85-CA-27](verification-livraison.md#vignettes-de-découvrir-et-mon-carnet--28-novembre-2026)
+compare les variantes à 320 × 568, 390 × 844 et 1 280 px, au clavier et avec
+texte agrandi.
 
 ## E73-EVO-LIVE-CARNET-NOTIFICATIONS
 
@@ -2365,7 +2389,7 @@ du 8 novembre sont consignés au bilan et ne valent pas déploiement.
 
 ## Évolution du 8 novembre 2026 — performance des lectures Live (E73-EVO-LIVE-PERFORMANCE)
 
-**Complément du 28 novembre 2026.** Le visuel choisi dans **Publication → Visuel de l’animation** alimente les vignettes et la fiche. **Découvrir → Animations** utilise le paysage de 480 × 270 px et 35 Kio maximum en couverture. **Ses animations** sur la fiche commerce demande le carré de 216 px et 15 Kio maximum. Pour E73-LH-08 et E73-LP-11, le pictogramme garde l’espace du bandeau annoncé en cas d’erreur et reste compact quand aucun visuel n’est prévu. La visibilité et le choix courant sont vérifiés à la lecture. [Rendu et recette E85-EVO-VISUEL](../epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-découvrir-dans-live)
+**Complément du 28 novembre 2026.** Le visuel choisi dans **Publication → Visuel de l’animation** alimente les vignettes et la fiche. **Découvrir → Animations** utilise le paysage de 480 × 270 px et 35 Kio maximum en couverture. **Ses animations** sur la fiche commerce demande le carré de 216 px et 15 Kio maximum. Pour E73-LH-08 et E73-LP-11, le pictogramme remplace le visuel absent ou indisponible dans l’emplacement réservé à chaque vue. La visibilité et le choix courant sont vérifiés à la lecture. [Rendu et recette E85-EVO-VISUEL](../epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-découvrir-dans-live)
 
 **Spécification demandée, implémentation non engagée dans cette phase.** Cette
 évolution traite tous les constats API-01 à API-08 et LIVE-01 à LIVE-03 du

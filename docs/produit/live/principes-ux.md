@@ -2,16 +2,16 @@
 
 ## Couvertures dans Découvrir — 28 novembre 2026
 
-Dans **Découvrir → Animations**, le visuel paysage ouvre la carte sur toute sa
-largeur, comme pour les coffrets. Le titre, les dates et les actions restent
-sous le bandeau. Un échec de chargement affiche le pictogramme du jeu dans
-l’emplacement réservé. Sans visuel, le pictogramme tient dans la carte compacte.
-Dans **Ses animations** sur une fiche commerce, le visuel est carré à droite
-du titre. [Rendu et formats](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-découvrir-dans-live)
+Dans **Découvrir → Animations** et **Mon carnet**, le bandeau paysage ouvre la
+carte sur toute sa largeur. Le pictogramme du jeu sur fond papier occupe le même
+espace quand le visuel est absent ou indisponible. Une pastille contrastée
+présente le cycle de l’animation en haut à gauche. Le titre, les dates et les
+actions se lisent sous le bandeau. [Rendu et formats](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-découvrir-dans-live)
 
-Dans **Mon carnet**, le même bandeau présente le cycle de l’animation en haut à
-gauche dans une pastille contrastée. La progression, le résultat personnel et les
-actions se lisent sous le bandeau. [Rendu du carnet](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-de-mon-carnet)
+Découvrir présente les repères d’inscription ensemble sous les dates. Mon
+carnet rend le suivi et le résultat personnel lisibles sous le titre. Dans
+**Ses animations** sur une fiche commerce, le visuel est carré à droite du
+titre. [Rendu du carnet](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-de-mon-carnet)
 
 ## Vignettes et raccourcis — 22 novembre 2026
 

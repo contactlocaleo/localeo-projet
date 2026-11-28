@@ -1,5 +1,29 @@
 # E73 — Vérification, migration et livraison
 
+## Vignettes de Découvrir et Mon carnet — 28 novembre 2026
+
+[Comportements des cartes et critères E73-IA-06 et E85-CA-27](localeo-live-entree-unique.md#vignettes-de-découvrir-et-mon-carnet--28-novembre-2026).
+La recette locale porte sur les arbres basés sur Projet `0f33d41` et
+Marketplace `eb1c578`, avec les modifications de ce lot.
+
+| Contrôle | Résultats locaux |
+| --- | --- |
+| Photographie, absence et erreur de chargement | Les six scénarios E85-CA-27 de `live-iconography-discovery.spec.cjs` et `live-audit-carnet.spec.cjs` passent à 320, 390 et 1 280 px dans `2026-11-28T16-04-49-216Z-bajB08`. Ils comparent la hauteur du bandeau, les repères du titre et de l’action, le contraste du badge et les lectures d’image séparées entre carte et fiche. Le premier lot IA-06 a dépassé 5 s pendant le chargement de Live ou du programme. |
+| Inscription, accès et résultat personnel | Les 26 tests Node sur le cycle, la présentation, la navigation et le carnet passent. La première recette Chromium `2026-11-28T15-59-13-098Z-m3eVHt` confirme les trois scénarios de reçu local de `e74-tombola-email.spec.cjs` et les 18 scénarios du suivi commun dans les six moteurs. Le reporter a rencontré un verrou de fichier dans OneDrive en fin de lot. |
+| Inscription déjà connue et inscriptions fermées | `live-registered-animations.spec.cjs` confirme les deux repères sous les dates et le lien personnel à 390 et 1 280 px ainsi qu’à 320 px avec texte à 200 %. Les trois scénarios passent dans `2026-11-28T16-23-00-698Z-GrY2Gl` après avoir attendu l’ouverture de la fiche et du catalogue. |
+| Commandes et vignette historique | Les trois scénarios de `live-card-actions-layout.spec.cjs` passent dans `2026-11-28T16-13-20-008Z-TEW9oX`. Ils vérifient le partage par UUID public, sa cible tactile de 44 px, le focus avec texte à 200 % et le visuel de **Ses animations**. Le rejeu utilise un UUID valide et attend la première lecture avant les mesures. |
+| Retour au programme et Flyer | `2026-11-28T16-19-26-051Z-EJqIn6` confirme le retour avec trois pages et restitution du focus à 320 et 1 280 px, la notification de résultat à 320 px et le Flyer dans les cas renseigné, absent ou en erreur. Les deux tests LH-07/08 de ce lot dépassaient la barre basse à 390 × 844. |
+| Compteurs et premier bouton à 390 × 844 | Les trois compteurs à deux chiffres occupent une seule rangée aux deux largeurs testées, 320 et 390 px, dans `2026-11-28T16-25-13-121Z-F0vNsg`. Ce rapport confirme aussi IA-06 à 390 px. Le rejeu LH-07/08 `2026-11-28T16-25-13-184Z-TBCNVA` mesure 21,02 px entre le bouton et la barre basse sans défilement, avec un visuel historique et sans photo. |
+| Premier bouton à 320 px | Le premier bouton est entièrement visible sans défilement dans les scénarios IA-06 à 320 × 568 et Accueil allégé à 320 × 844. Le lot `2026-11-28T16-28-26-094Z-vFHP5T` valide les deux après le resserrement de l’en-tête. Le scénario IA-06 vérifie également le focus de recherche et le texte à 200 %. |
+
+Le périmètre de l’évolution est la présentation dans Marketplace des
+projections publiques et des accès locaux déjà chargés. Les scénarios
+utilisent des données de test locales. Le générateur fournit déjà les
+projections consommées par les cartes.
+Les guides Commerçant et Animation couvrent les gestes de consultation et de
+publication côté gestion. Le changement de gabarit concerne les cartes
+visibles par l’habitant.
+
 ## Retours d’audit Live — 28 novembre 2026
 
 [Comportements, contrats et critères AL-01 à AL-09](audit-live-20261128.md).

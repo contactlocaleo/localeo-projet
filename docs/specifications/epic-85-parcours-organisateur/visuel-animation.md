@@ -28,15 +28,16 @@ Les exemples sont conçus comme des couvertures Live lumineuses, lisibles en vig
 
 ## Couverture des cartes Découvrir dans Live
 
-**Décision du 28 novembre 2026.** Dans **Découvrir → Animations**, la couverture
-paysage remplace le carré à droite lorsque `visuel_vignette_url` est fourni. Le
-bandeau de 160 px, comme pour les coffrets, couvre la largeur de la carte avec un
-recadrage centré. La grille garde ses colonnes sur ordinateur, même lorsqu’une
-période comporte une seule carte. Les dates et les actions se lisent sous l’image.
-Sur un écran court, le bouton s’atteint en poursuivant la lecture de la carte.
+**Décision du 28 novembre 2026.** Dans **Découvrir → Animations** et **Mon
+carnet**, un bandeau de 160 px couvre la largeur de chaque carte d’animation.
+Il mesure 88 px à 600 px de large et 650 px de haut au maximum. Un libellé long
+peut agrandir le bandeau à la lecture avec texte agrandi. Le titre, les dates et
+l’action se lisent sous le bandeau, et le badge du cycle reste en haut à
+gauche. La grille de Découvrir garde ses colonnes sur ordinateur, même
+lorsqu’une période comporte une seule carte.
 
-- La carte charge le paysage à l’approche de l’écran. La version de fiche se charge à son ouverture.
-- Si le paysage échoue, le pictogramme du modèle occupe le bandeau réservé. Une édition sans image garde le pictogramme compact. Une réponse ancienne qui fournit seulement un visuel historique garde sa miniature à droite.
+- Quand `visuel_vignette_url` est fourni, le paysage est recadré au centre. La carte le charge à l’approche de l’écran et la version de fiche se charge à son ouverture.
+- Une réponse publique plus ancienne affiche le visuel compact ou historique centré dans le même bandeau. Une image absente ou indisponible laisse place au pictogramme illustré du modèle sur fond papier, avec la même hauteur.
 - L’aperçu organisateur identifie l’usage paysage pour la fiche et les cartes de **Découvrir** et **Mon carnet**, et l’usage carré pour les listes compactes de Live. Le guide Animation montre ces deux aperçus.
 
 Pour E85-CA-27, vérifier le cadrage du Passeport et du Jeu des vitrines à 320,
@@ -45,12 +46,11 @@ sans déplacement du bouton, les requêtes d’image et le retour clavier à la 
 
 ## Couverture des cartes de Mon carnet
 
-Une carte de **Mon carnet** illustrée reprend le bandeau paysage de **Découvrir**
-avec son recadrage centré. En haut à gauche, la pastille opaque affiche le cycle
-de l’animation, y compris **En attente de clôture** et le repère de fraîcheur
-lors d’une lecture incertaine. Le résultat personnel, la progression et les actions
-se lisent sous le visuel. Une image indisponible laisse place au pictogramme
-dans le bandeau réservé. Sans URL de paysage, la carte utilise le format compact.
+Les cartes d’animation de **Mon carnet** reprennent le gabarit et le repli
+illustré de **Découvrir**. La pastille opaque affiche le cycle de l’animation
+quand il est connu, y compris **En attente de clôture** et le repère de
+fraîcheur lors d’une lecture incertaine. Le résultat personnel, la progression
+et les actions se lisent sous le titre.
 
 Le tableau de bord Live projette `visuel_vignette_url` pour les participations
 autorisées de la page. L’URL désigne le visuel courant d’une édition publique selon
