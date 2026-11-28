@@ -32534,6 +32534,18 @@
             }
           },
           {
+            "name": "inclure_tirages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Inclut la première page des tirages qualifiés, avec son propre curseur.",
+              "default": false,
+              "title": "Inclure Tirages"
+            },
+            "description": "Inclut la première page des tirages qualifiés, avec son propre curseur."
+          },
+          {
             "name": "x-localeo-live-secret",
             "in": "header",
             "required": false,
@@ -32556,7 +32568,15 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RecompensesLivePayload"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/RecompensesAvecTiragesLivePayload"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RecompensesLivePayload"
+                    }
+                  ],
+                  "title": "Response Consulter Recompenses Live Public Localeo Live Installations  Installation Id  Recompenses Get"
                 }
               }
             }
@@ -93355,6 +93375,176 @@
         }
       }
     },
+    "/public/localeo-live/installations/{installation_id}/participations-personnelles/lot": {
+      "post": {
+        "tags": [
+          "Messages organisateur"
+        ],
+        "summary": "Lier Participations Personnelles",
+        "description": "Lie jusqu’à 50 accès distincts et retourne le résultat de chaque preuve.",
+        "operationId": "lier_participations_personnelles_public_localeo_live_installations__installation_id__participations_personnelles_lot_post",
+        "parameters": [
+          {
+            "name": "installation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Installation Id"
+            }
+          },
+          {
+            "name": "x-localeo-live-secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Localeo-Live-Secret"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LotLiaisonsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LotLiaisonsPayload"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Demande invalide",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentification requise",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Action non autorisée",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource ou reçu introuvable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Version, aperçu ou état en conflit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Accès expiré",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Document trop volumineux",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Encodage non supporté",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Contenu invalide",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fréquence dépassée",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Transaction indisponible, consulter le reçu",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/public/localeo-live/installations/{installation_id}/messages": {
       "get": {
         "tags": [
@@ -149427,6 +149617,44 @@
   },
   "components": {
     "schemas": {
+      "LotLiaisonsPayload": {
+        "properties": {
+          "resultats": {
+            "items": {
+              "$ref": "#/components/schemas/ResultatLiaisonPayload"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Resultats"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "resultats"
+        ],
+        "title": "LotLiaisonsPayload"
+      },
+      "LotLiaisonsRequest": {
+        "properties": {
+          "participations": {
+            "items": {
+              "$ref": "#/components/schemas/PreuveLiaisonRequest"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Participations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "participations"
+        ],
+        "title": "LotLiaisonsRequest"
+      },
       "PasseportCoffretLivePayload": {
         "properties": {
           "gain_animation_id": {
@@ -185430,6 +185658,99 @@
           "apercu_url"
         ],
         "title": "ExempleVisuelPayload"
+      },
+      "PreuveLiaisonRequest": {
+        "properties": {
+          "participant_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Participant Id"
+          },
+          "token": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "format": "password",
+            "title": "Token",
+            "writeOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "participant_id",
+          "token"
+        ],
+        "title": "PreuveLiaisonRequest"
+      },
+      "RecompensesAvecTiragesLivePayload": {
+        "properties": {
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RecompenseLive"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "incomplet": {
+            "type": "boolean",
+            "title": "Incomplet"
+          },
+          "tirages_a_venir": {
+            "$ref": "#/components/schemas/TiragesAVenirLivePayload"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "generated_at",
+          "items",
+          "next_cursor",
+          "incomplet",
+          "tirages_a_venir"
+        ],
+        "title": "RecompensesAvecTiragesLivePayload"
+      },
+      "ResultatLiaisonPayload": {
+        "properties": {
+          "participant_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Participant Id"
+          },
+          "statut": {
+            "type": "string",
+            "enum": [
+              "LIE",
+              "REFUSE",
+              "INDISPONIBLE"
+            ],
+            "title": "Statut"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "participant_id",
+          "statut"
+        ],
+        "title": "ResultatLiaisonPayload"
       },
       "VisuelAnimationPayload": {
         "properties": {

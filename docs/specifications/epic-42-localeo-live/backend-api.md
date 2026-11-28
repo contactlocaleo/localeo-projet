@@ -53,6 +53,42 @@ l’heure absolue d’affichage. Le circuit distinct des campagnes organisateur
 conserve son TTL de 24 heures et sa programmation propre ; voir la
 [procédure de diagnostic](../../exploitation/technique/reprendre-notifications-sortantes.md#localeo-live-installé-sur-un-téléphone).
 
+## Lectures groupées du carnet et des lots — 28 novembre 2026
+
+« Mon carnet » et « Mes lots » envoient un `POST` à
+`/public/localeo-live/installations/{installation_id}/participations-personnelles/lot`
+pour lier de 1 à 50 participations par actualisation. L’en-tête
+`X-Localeo-Live-Secret` authentifie l’installation active. Le corps JSON
+`participations` contient un `participant_id` distinct et son `token` personnel
+par entrée. La requête accepte jusqu’à 24 Kio, avec des jetons de 256 caractères
+au maximum. Les clients de la liaison unitaire conservent leur contrat.
+
+Le serveur vérifie les accès avant puis après verrouillage et écrit les suivis
+et leurs preuves en une transaction. La réponse privée `no-store` associe
+chaque `participant_id` soumis à `LIE`, `REFUSE` ou `INDISPONIBLE`. Un jeton
+invalide, expiré, révoqué ou destiné à une autre participation est refusé
+individuellement. Une définition publiée indisponible donne `INDISPONIBLE`.
+Le secret ou l’installation refusés donnent un `401` pour la requête entière.
+Les accès manquants restent signalés par Live et la personne peut actualiser
+les suivants. Les jetons sont transmis dans le corps, hors URL et hors réponse.
+
+`GET /public/localeo-live/installations/{installation_id}/recompenses?inclure_tirages=true`
+ajoute `tirages_a_venir` à la première lecture des récompenses. Cette page
+utilise le même `page_size`, le même filtre de participation et son propre
+`next_cursor`. La suite de chaque liste utilise son API et son curseur. Sur
+« Mes lots » sans filtre, le badge du menu utilise la page déjà lue par l’écran
+et complète le décompte en suivant le curseur des récompenses, dans sa borne
+existante de 40 pages. Il suit l’actualisation de l’écran et les changements
+d’accès. Un filtre de participation conserve une lecture globale pour le badge.
+Une réponse ancienne sans `tirages_a_venir` déclenche la lecture séparée des
+tirages. Après une erreur serveur de la lecture groupée, les deux lectures
+séparées permettent de récupérer une source encore disponible.
+
+Les projections, les règles de qualification, les repères des lots déjà vus et
+le stockage personnel restent régis par les contrats ci-dessous et les critères
+[E73 CB03 et LS-11](../epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md).
+Le backend doit fournir la liaison par lot avant la publication du client Live.
+
 ## Récompenses personnelles et tirages qualifiés — 3 novembre 2026
 
 Deux lectures complètent le carnet, avec `X-Localeo-Live-Secret`, une

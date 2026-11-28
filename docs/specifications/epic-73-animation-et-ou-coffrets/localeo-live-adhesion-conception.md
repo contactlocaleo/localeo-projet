@@ -2001,7 +2001,7 @@ reprise ; aucune fusion par animation/e-mail, inscription ni gain créé. Les
 projections privées sont invalidées au refus ou changement d’accès/installation.
 GET et ouverture d’un résumé ne valident ni commerce, ni remise, ni consentement.
 
-Reprise par le POST existant `participations-personnelles` : **50 accès par
+Conception du 9 novembre. Reprise par le POST `participations-personnelles` : **50 accès par
 action**, **2 en vol**, puis **2 lectures agrégées de 12 objets** par page.
 Aucun appel par tampon/carte ni pagination automatique. Suite/reprise explicite,
 échec partiel signalé, accès locaux séparés conservés. Seul le refus
@@ -2010,6 +2010,12 @@ ne le déclenche pas. Budget conservé lors des notifications de changement
 d’installation pour éviter une boucle de créations. Tester 10/100 accès et
 concurrence avec transport simulé ; capacité SQL existante suivie par LA-16,
 aucune nouvelle requête backend ni charge TEST.
+
+Depuis le 28 novembre, le [contrat groupé](../epic-42-localeo-live/backend-api.md#lectures-groupées-du-carnet-et-des-lots--28-novembre-2026)
+relaie les 50 preuves dans une seule requête, avec un résultat par accès.
+Les limites de reprise et de renouvellement continuent de s’appliquer.
+« Mes lots » lit ensemble la première page des gains et celle des tirages. Le
+badge utilise la même première page lorsque la liste est globale.
 
 La prochaine action utilise les seuls objets confirmés chargés et indique une
 couverture partielle. Aucun calcul d’éligibilité ; un coffret seulement mémorisé

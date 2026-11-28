@@ -7,6 +7,19 @@ Les accents et formulations des anciennes notes sont normalisés sans changer le
 
 ## Signalement identifié
 
+### Correctif du 28 novembre 2026 — appels personnels de Mon carnet et Mes lots
+
+Le chargement envoyait une liaison par participation. Mes lots relisait aussi
+les récompenses pour le badge de navigation et chargeait les tirages à part.
+Live lie désormais jusqu’à 50 accès par requête. La première lecture de Mes
+lots fournit aussi les tirages et alimente le badge de la vue globale.
+[Contrat et limites des lectures groupées](../../specifications/epic-42-localeo-live/backend-api.md#lectures-groupées-du-carnet-et-des-lots--28-novembre-2026)
+
+Sur la fixture Chromium à 390 px, huit participations déclenchent une liaison
+groupée dans chaque écran. Les appels de liaison, de récompenses et de tirages
+passent de onze à deux sur Mes lots, avec zéro annulation de la lecture des gains.
+[Scénario de comptage](../../../../localeo-marketplace/tests/visual/live-audit-carnet.spec.cjs)
+
 ### Correctif du 28 novembre 2026 — raccourci Prochainement pendant le chargement
 
 L’insertion des cartes « En ce moment » après le clic déplaçait le titre de la
