@@ -6395,3 +6395,106 @@ Le correctif porte sur la présentation Animation et réutilise ses lectures,
 commandes et données existantes. Les scénarios synthétiques du portail
 suffisent à la recette de cette disposition. Le guide Commerçant documente la
 validation côté commerce et sa copie embarquée correspond à son PDF canonique.
+
+<a id="e73-evo-iconographie-commune"></a>
+
+## Iconographie commune — 28 novembre 2026
+
+La recette locale porte sur les [critères d’iconographie E73](localeo-live-entree-unique.md#e73-evo-iconographie-commune).
+Elle utilise les bases Projet `c245781`, Marketplace `576011c`, Pro `81ae781`,
+Animation `4c5aa96` et Backend `4b83233d`, avec les changements de ce lot.
+Les commandes et illustrations continuent d’utiliser les projections des
+parcours existants. Les changements de présentation et de cache public ne
+requièrent ni migration ni adaptation du générateur de démonstration.
+
+- **E73-IP-01 et IP-05.** Les deux SVG sont identiques dans les cinq dépôts.
+  Leurs empreintes SHA-256 commencent par `5cedc99b3dea` et `f978d1f04bf5`.
+  Chromium a chargé et rendu les 124 symboles d’interface et les 20
+  illustrations depuis ces fichiers. La planche est disponible dans
+  `localeo-marketplace/test-results/planche-catalogue-integre-808c9b14.png`.
+- **E73-IP-05 et IP-06.** Dans l’ERP, les recettes locales couvrent 35
+  scénarios de navigation, 24 scénarios de fiche commerçant, les six bandeaux
+  à huit largeurs et Control à cinq largeurs. La fiche et Control vérifient le
+  repli monochrome. La fiche et le menu couvrent le clavier, le focus, les
+  filtres et le texte à 200 %. Les 36 tests PWA isolés et les 796 contrôles
+  d’architecture et de domaine réussissent. Les recettes navigateur sont
+  `erp-menu-ux.cjs`, `header-mobile.cjs`, `commercants-erp-ux.cjs` et
+  `control-header-mobile.cjs`. Le dossier
+  `localeo-backend/tmp/iconographie-erp-mx0ompqu/` contient leurs captures et
+  les rapports `pwa-python-pinned.xml` et `architecture.xml`.
+- **E73-IP-01, IP-03 et IP-06 dans Live.** Le build `c10a0ca847a83f544ef0`
+  du rapport `test-results/visual-runs/2026-11-28T17-45-06-785Z-ms4X5T`
+  couvre la planche des composants et ses sept empreintes, les trois titres,
+  Tout, et les 18 combinaisons des six moteurs à 320, 390 et 1 280 px avec
+  le texte à 200 %. Les trois largeurs E85 vérifient le repli à 44 px et la
+  position du bouton avec couverture fournie, défaillante ou absente. Les
+  captures du Passeport, du sceau confirmé et de Découvrir ont été relues.
+  Le Passeport distingue aussi la dernière progression connue d’une lecture
+  confirmée. La navigation a été vérifiée en couleurs forcées.
+- Le passage `ms4X5T` réussit 40 scénarios sur 49. La reprise `eJfvch`
+  valide sept des neuf scénarios restants, dont la marque Coffrets et les
+  fiches IA-05, après attente du rendu. L’assertion de lecture des récompenses
+  dans Mes lots suit la mutualisation de `aaf7d5b`, avec un GET récompenses et
+  un GET tirages. Des changements concomitants du gabarit et des actions de
+  Mes lots ont été inclus dans les builds suivants.
+- Le rapport `test-results/visual-runs/2026-11-28T18-01-09-591Z-YgAANH`
+  vérifie le repli E85 à 1 280 px et le pictogramme de 44 px des nouvelles
+  vignettes carrées à 320 et 390 px. Les deux anciennes assertions E85
+  mobiles attendent le bandeau pleine largeur en cours de remplacement.
+  À ces deux largeurs, Mes lots réussit les contrôles des pictogrammes, des
+  états, du compteur et des lectures. Le scénario échoue ensuite sur
+  l’ouverture de la vignette de lot externe dans la présentation concomitante.
+- Le rapport `test-results/visual-runs/2026-11-28T18-07-50-880Z-UpJHw0`
+  réussit dix scénarios sur douze. Il vérifie le centrage à 44 px aux trois
+  largeurs et le Passeport dans la carte personnelle compacte. Le parcours
+  présente une seule rangée de tampons à 48 px au-dessus du détail, avec
+  commande clavier et distinction entre une lecture confirmée et la
+  dernière progression connue. La chasse a aussi été vérifiée dans ce
+  build. Les captures à 390 px ont été relues. Les deux parcours intégrés
+  LM 4–7 s’arrêtent sur la couleur attendue pour l’ancien bouton du carnet
+  dans la nouvelle vignette compacte.
+  La vérification ciblée du parcours QR, lecture incertaine et confirmation
+  réussit à 320 et 390 px sur ce même build. Le sceau « VALIDÉ » apparaît
+  à la confirmation, avec mouvement réduit respecté. Le résultat et les
+  captures sont dans `captures/verification-ciblee-sceau/`.
+- **Mise à jour Live.** Les 18 tests de `tests/security/live-update.test.cjs`
+  réussissent, dont le calcul d’empreinte par contenu des deux SVG. La
+  recette `live-update-lifecycle.spec.cjs` du build `c10a0ca847a83f544ef0`
+  vérifie le cycle multi-onglets et le chargement des 124 symboles et 20
+  illustrations avec le worker actif et le réseau coupé.
+  Le contrôle hors ligne réussit également sur le build `59b7227fbc9c6813b8d0`
+  du rapport `UpJHw0`.
+- **Pro.** Les cinq scénarios Chromium vérifient le scanner et la remise
+  de lot, dont le repli monochrome du scanner. Le guide Commerçant reprend
+  11 captures. Ses 18 pages, 18 signets et 34 liens ont été vérifiés. Le
+  contrôle `capture-merchant-guide.mjs --check-guide --verify-only` vérifie
+  l’accès au PDF à 390 et 1 440 px avec l’assistance indisponible.
+  Les preuves sont dans `localeo-commercant/tmp/iconographie-20261128/`.
+- **Animation.** Le profil `gains` de `animation-workspace-ux.mjs` valide le
+  pictogramme de remise et son repli en couleurs forcées sur quatre largeurs.
+  Les 128 scénarios de `lots-remises.mjs`, la recette PWA à cinq largeurs
+  et les contrôles `pnpm typecheck` et `pnpm lint` réussissent. Le Pilotage
+  est rendu à 390 et 1 024 px.
+  Le guide Animation reprend 24 captures. Ses 31 pages, 31 signets et
+  60 liens sont relus. `animation-guide.mjs --access-only` vérifie l’accès
+  au PDF à 390 et 1 024 px. Les preuves sont dans
+  `localeo-animation/tmp/iconographie-20261128/`.
+- Les deux copies embarquées correspondent aux PDF canoniques. Leurs
+  empreintes SHA-256 commencent par `b113fda989f2` pour Pro et `23aa338bce2f`
+  pour Animation. Les contrôles `check_guidance.py --changed --all-markdown`
+  et `sync_documentation.py --check-sources` réussissent dans Projet.
+
+La suite générale `npm run test:security` de Marketplace rencontre des
+erreurs dans les fixtures navigateur qui chargent directement le carnet.
+Les erreurs `saveParticipationEntry`, `saveLibraryEntry` et `getLiveMeta`
+ont été reproduites depuis la base `576011c` isolée. La mesure WL-10, qui a
+dépassé le budget pendant la campagne large, passe en relance isolée sur la
+base et sur l’arbre livré avec `node --test tests/security/live-workshop-presentation.test.cjs`.
+
+La chaîne critique d’Animation s’arrête sur le retour vers « Résultats et
+objectifs ». Le même échec est reproduit sur le build de la base `4c5aa96`
+dans `tmp/iconographie-20261128/shell-original-rapide/report.json`. Le profil
+Pilotage `--critical` rencontre également un appel de fixture absent
+(`daily-second/workflow`) avec le catalogue précédent.
+La recette complémentaire de rafraîchissement de session a été interrompue
+pendant les rechargements de Vite.

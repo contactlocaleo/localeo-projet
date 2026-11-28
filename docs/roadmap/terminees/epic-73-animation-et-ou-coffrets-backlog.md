@@ -1,5 +1,15 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## Évolution du 28 novembre 2026 — iconographie commune
+
+**E73-EVO-ICONOGRAPHIE-COMMUNE.** Le catalogue Phosphor Bold complet et les
+illustrations de jeu validées s’appliquent à Live, Coffrets, Pro, Animation et
+aux interfaces internes. Live reprend aussi les empreintes de parcours et
+le sceau de visite confirmée. Les
+[critères visuels](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-iconographie-commune)
+et les [preuves du lot](../../specifications/epic-73-animation-et-ou-coffrets/verification-livraison.md#e73-evo-iconographie-commune)
+complètent le bilan historique d’E73.
+
 ## Évolution du 22 novembre 2026 — pilotage unifié
 
 **E73-EVO-DASHBOARD-PILOTAGE**, implémentation demandée après validation de la

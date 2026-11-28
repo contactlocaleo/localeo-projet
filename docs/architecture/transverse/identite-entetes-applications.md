@@ -284,12 +284,14 @@ dépôts après une évolution commune.
 
 ## Pictogrammes communs — 28 novembre 2026
 
-La planche **Localeo Pictogrammes** retenue pour les interfaces réunit
-[122 symboles d’interface](../../../livrables/design/iconographie/localeo-pictogrammes/localeo-icons.svg)
+La planche **Localeo Pictogrammes** réunit
+[124 symboles d’interface](../../../livrables/design/iconographie/localeo-pictogrammes/localeo-icons.svg)
 et [20 illustrations de jeu](../../../livrables/design/iconographie/localeo-pictogrammes/localeo-jeu.svg).
+Les symboles d’interface utilisent Phosphor Bold 2.1.1 sur une grille de 24.
+Le sprite distribué contient l’avis et le texte de la licence MIT.
 Elle s’applique à Live et Marketplace/Coffrets, à Pro et Animation, ainsi
 qu’aux interfaces internes servies par le backend. Chaque application livre
-sa copie locale des ressources pour son propre déploiement.
+une copie identique des deux SVG canoniques avec son propre build.
 
 | Consommateur | Dossier des copies dans son dépôt |
 | --- | --- |
@@ -297,20 +299,25 @@ sa copie locale des ressources pour son propre déploiement.
 | Pro et Animation | `src/assets/icons/` |
 | ERP et outils internes | `app/infrastructure/erp/` |
 
-- Afficher les symboles d’interface en trait monochrome à 16–20 px pour les
-  commandes, liens et états. Les repères de rubrique reprennent les mêmes
-  silhouettes au format du composant. Le texte, le focus et la cible tactile
-  portent le sens des commandes.
-- Utiliser les illustrations à partir de 24 px pour les objets et les
-  parcours de jeu. Le cobalt, l’azur et l’orange complètent les surfaces
-  papier et blanc de la charte. Sur un fond sombre ou en couleurs forcées,
-  choisir le tracé qui hérite de la couleur de texte lorsque l’illustration
-  ne rend pas le signe suffisamment distinct.
+- Afficher les symboles d’interface dans la couleur héritée du texte, en
+  général à 16–20 px dans la gestion. Dans Live, la barre de navigation les
+  affiche à 28 px, avec un accent cobalt pour l’onglet actif. Les titres
+  Mon carnet, Mes lots et Découvrir les affichent à 32 px. Le libellé, le
+  focus visible et la cible tactile rendent chaque commande identifiable.
+- Utiliser les illustrations sur une grille de 48 à partir de 24 px. Les
+  aplats ardoise, sauge et terre cuite s’appuient sur les surfaces papier et
+  blanc de la charte. En couleurs forcées, ou si le contraste sur fond sombre
+  l’exige, afficher le symbole monochrome dans la couleur du texte.
 - Distinguer QR à présenter, scan et PIN, lieu et itinéraire, lot et coffret,
   participants et équipe. Pour les états, associer le signe au libellé visible.
-  Le tampon de passage illustre une validation confirmée par le système.
+  L’empreinte pleine d’un passage indique une validation confirmée par le
+  système. Le contour pointillé et la croix repèrent respectivement une
+  étape à compléter et une tentative incorrecte.
 
 Les symboles SVG repris par plusieurs interfaces gardent le même identifiant.
+Les identifiants `localeo-tout` et `localeo-reduire` couvrent le filtre Tout
+et le volet ouvert de Live. Les deux SVG font partie de l’empreinte de build
+et des ressources publiques hors ligne de Live.
 Un pictogramme décoratif accompagne le libellé existant. Une commande à icône
 seule garde son nom accessible. Les nouveaux dessins se vérifient dans les
 écrans concernés sur fonds clairs et sombres, sur mobile et au clavier.

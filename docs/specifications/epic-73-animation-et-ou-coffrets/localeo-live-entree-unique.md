@@ -2908,6 +2908,34 @@ existantes.
 La recette couvre les rendus de Live et Coffrets et les critères de navigation,
 de focus, de mouvement réduit et de couleurs forcées de la même évolution.
 
+<a id="e73-evo-iconographie-commune"></a>
+
+## Évolution du 28 novembre 2026 — iconographie commune
+
+**E73-EVO-ICONOGRAPHIE-COMMUNE.** La version validée de la
+[planche commune](../../architecture/transverse/identite-entetes-applications.md#pictogrammes-communs--28-novembre-2026)
+s’applique aux quatre applications et aux outils internes. Elle actualise les
+rendus de l’adoption initiale ci-dessus et les critères **E73-IP-01, IP-03,
+IP-05 et IP-06**.
+
+| Critères | Résultat attendu |
+| --- | --- |
+| E73-IP-01 | Les 124 symboles de commande et d’état utilisent Phosphor Bold. Les trois destinations de Live affichent une icône à 28 px au-dessus du libellé et un accent cobalt sur l’onglet actif. Le titre reprend sa silhouette à 32 px. Les 59 symboles de gestion supplémentaires font partie de la même famille. |
+| E73-IP-03 | Les 20 illustrations en aplats évoquent l’objet ou le geste du jeu. Une carte sans couverture présente le pictogramme du modèle à 44 px près du titre et du bouton, dans la zone réservée par le gabarit E85. Le passeport présente les empreintes à 48 px au-dessus de « Le détail de mon parcours ». Le sceau « VALIDÉ » accompagne le retour de visite confirmée. |
+| E73-IP-05 | La planche est rendue à partir des ressources utilisées par les applications. Les copies sont comparées au canon et les rendus font l’objet d’une recette dans Live, Coffrets, Pro, Animation, l’ERP et Control. |
+| E73-IP-06 | Les libellés, noms accessibles, cibles et repères de focus permettent d’agir sur mobile et au clavier. Les dessins utilisent le tracé monochrome en couleurs forcées. Les états de passage restent compréhensibles par leur forme et leur libellé. |
+
+Les validations, les refus et les états incertains proviennent des projections
+existantes. Une empreinte pleine est réservée à une validation confirmée. Les
+scénarios existants des six moteurs servent à vérifier la présentation et le
+parcours du Passeport commerçant. Cette évolution porte sur des ressources
+statiques et leur présentation, ce qui écarte tout impact sur les contrats API,
+le schéma et le générateur de démonstration. Le build de Live inclut les deux
+sprites dans son empreinte et sa liste de ressources publiques hors ligne.
+
+Les [preuves et limites](verification-livraison.md#e73-evo-iconographie-commune)
+suivent la recette de ce lot, y compris les guides Commerçant et Animation.
+
 <a id="e73-evo-live-vignettes"></a>
 
 ## Évolution du 21 novembre 2026 — vignettes carnet, cadeau et agenda

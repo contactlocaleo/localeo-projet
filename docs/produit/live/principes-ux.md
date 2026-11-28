@@ -560,12 +560,13 @@ L’iconographie est une exigence majeure de qualité de Live. Une simple
 substitution de pictogrammes génériques ne suffit pas : les objets doivent
 être reconnaissables, soignés et cohérents aux tailles réellement utilisées.
 
-La [planche Localeo Pictogrammes](../../architecture/transverse/identite-entetes-applications.md#pictogrammes-communs--28-novembre-2026),
-retenue le 28 novembre, donne deux niveaux de lecture. Les commandes et les
-états compacts utilisent les symboles en trait. Les objets, parcours, états vides
-et repères de rubrique illustrés utilisent les silhouettes couleur aux
-emplacements d’au moins 24 px. Les libellés des destinations et des gestes
-essentiels rendent le sens explicite.
+Les commandes, états compacts et repères de navigation utilisent Phosphor
+Bold dans la couleur du texte. Les trois destinations de Live affichent leur
+icône à 28 px et reprennent leur silhouette à 32 px dans les titres. Les
+objets et parcours utilisent des illustrations en aplats à partir de 24 px.
+Dans une carte sans couverture, le dessin du jeu apparaît à 44 px près du
+titre et de l’action. Les libellés des destinations et des gestes essentiels
+rendent le sens explicite. [Planche Localeo Pictogrammes](../../architecture/transverse/identite-entetes-applications.md#pictogrammes-communs--28-novembre-2026)
 
 La tombola utilise le ticket incliné, le passeport le livret, la chasse la
 carte pliée et Découvrir la boussole. Le carnet, le bon numérique, le cadeau
@@ -573,15 +574,18 @@ et le coffret conservent chacun une silhouette distincte. Le tampon de passage
 confirmé prend la forme d’un sceau. L’illustration conserve le sens de l’état
 présenté par le parcours, avec le libellé correspondant.
 
-Les tampons pleins représentent uniquement une validation confirmée ; les
-empreintes à compléter et les états inconnus restent distincts. Les flyers
-personnalisés, textes, droits et actions gardent leur rôle. La refonte
-n’ajoute ni mouvement décoratif ni nouvel état métier.
+Le passeport présente la progression et les empreintes de 48 px au-dessus du
+détail du parcours. Les tampons pleins représentent uniquement une validation
+confirmée. Les états à compléter, inconnus et incorrects sont reconnaissables
+par leur forme et leur libellé. Le retour de visite confirmée affiche le sceau
+« VALIDÉ ». Réserver le mouvement au retour de validation et respecter la
+préférence de mouvement réduit. Les flyers personnalisés et les actions
+prennent leurs données dans les parcours et droits correspondants.
 
 Le mode à couleurs forcées utilise les symboles monochromes. La
 [décision Enseignes peintes du 26 novembre](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-enseignes-peintes)
 documente la déclinaison précédente. Les critères de lecture et de
-reconnaissance sont précisés par [l’adoption de la planche commune](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-live-iconographie-commune).
+reconnaissance figurent dans la [décision d’intégration de l’iconographie commune](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-iconographie-commune).
 
 La recette compare la planche vectorielle et les écrans réels avant/après,
 à 320/390/1280 px, avec texte agrandi, navigation clavier et états dégradés.

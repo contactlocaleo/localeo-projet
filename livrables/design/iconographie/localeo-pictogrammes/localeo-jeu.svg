@@ -1,22 +1,142 @@
 <svg xmlns="http://www.w3.org/2000/svg">
-<symbol id="localeo-jeu-decouvrir" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18.5" fill="#125DFF"/><path d="M32.98 14.79c.9-.33 1.78.55 1.45 1.45l-4.82 13.37-13.37 4.82c-.9.33-1.78-.55-1.45-1.45l4.82-13.37Z" fill="#F5FAFF"/><path d="M32.98 14.79c.9-.33 1.78.55 1.45 1.45l-4.82 13.37-10-10Z" fill="#FF681F"/></g></symbol>
-<symbol id="localeo-jeu-passeport" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-11 24 24)"><rect x="10.4" y="5.5" width="27.2" height="37" rx="5.1" fill="#125DFF"/><path d="M14.75 6.15h.72v35.7h-.72a3.75 3.75 0 0 1-3.75-3.75V9.9a3.75 3.75 0 0 1 3.75-3.75Z" fill="#22A7FF"/><circle cx="25.9" cy="20.5" r="7.55" fill="#F5FAFF"/><path d="M18.95 20.5h13.9m-6.95-6.95c-4.55 4.23-4.55 9.67 0 13.9 4.55-4.23 4.55-9.67 0-13.9Z" stroke="#125DFF" stroke-width="1.55"/><rect x="20.7" y="32.1" width="10.4" height="2.75" rx="1.375" fill="#F5FAFF"/></g></g></symbol>
-<symbol id="localeo-jeu-chasse" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14.2c0-1 .55-1.9 1.4-2.34l9.1-4.68a2.65 2.65 0 0 1 2.43.02l10.15 5.44c.68.37 1.48.4 2.2.1l7.65-3.27A2.2 2.2 0 0 1 42 11.5v23.4a2.7 2.7 0 0 1-1.65 2.49l-8.96 3.75a2.7 2.7 0 0 1-2.32-.12l-10.1-5.33a2.7 2.7 0 0 0-2.4-.06l-7.35 3.54A2.25 2.25 0 0 1 6 37.14Z" fill="#125DFF"/><path d="M17.58 6.9q.73-.04 1.35.3l10.15 5.44q.58.31 1.24.32v28.4q-.65 0-1.25-.34l-10.1-5.33q-.62-.33-1.39-.29Z" fill="#22A7FF"/><path d="M11.6 29.6h2.7m3.45-3.25h2.7m3.2 2.15h2.2" stroke="#F5FAFF" stroke-width="2.65"/><circle cx="33.7" cy="22.85" r="6.75" fill="#F5FAFF"/><path d="m31.17 20.32 5.06 5.06m0-5.06-5.06 5.06" stroke="#FF681F" stroke-width="2.75"/></g></symbol>
-<symbol id="localeo-jeu-vitrines" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6.45" y="6.45" width="35.1" height="35.1" rx="6.8" fill="#125DFF"/><rect x="11.25" y="11.25" width="8.25" height="10.95" rx="2.2" fill="#F5FAFF"/><rect x="11.25" y="25.6" width="8.25" height="11.15" rx="2.2" fill="#F5FAFF"/><rect x="23" y="11.25" width="13.75" height="25.5" rx="2.9" fill="#90D7FF"/><path d="M29.35 16.1a.62.62 0 0 1 1.17 0l.8 3.15a2 2 0 0 0 1.5 1.5l2.65.7a.62.62 0 0 1 0 1.17l-2.65.7a2 2 0 0 0-1.5 1.5l-.8 3.15a.62.62 0 0 1-1.17 0l-.8-3.15a2 2 0 0 0-1.5-1.5l-2.65-.7a.62.62 0 0 1 0-1.17l2.65-.7a2 2 0 0 0 1.5-1.5Z" fill="#FF681F"/></g></symbol>
-<symbol id="localeo-jeu-tombola" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-12 24 24)"><path d="M9 13h30a4 4 0 0 1 4 4v4.05a2.95 2.95 0 0 0 0 5.9V31a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-4.05a2.95 2.95 0 0 0 0-5.9V17a4 4 0 0 1 4-4Z" fill="#FF681F"/><path d="M20.7 17.6q.47-1 1 0l1.65 3.46 3.8.45q1.1.12.3.9l-2.77 2.65.75 3.75q.18 1.1-.77.56l-3.46-1.83-3.45 1.83q-.97.54-.76-.56l.73-3.75-2.77-2.65q-.8-.78.3-.9l3.8-.45Z" fill="#111C43"/><path d="M32.75 17.4v2.35m0 3.1v2.35m0 3.1v2.35" stroke="#F5FAFF" stroke-width="2.1"/></g></g></symbol>
-<symbol id="localeo-jeu-tampon" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4.25c2.4 0 4.1 2.75 6.3 3.65 2.2.9 5.35 0 7.2 1.8 1.8 1.8 1 5 1.9 7.2.85 2.2 4.35 4.3 4.35 7.1s-3.5 4.9-4.35 7.1c-.9 2.2-.1 5.4-1.9 7.2-1.85 1.8-5 0-7.2 1.8-2.2.9-3.9 3.65-6.3 3.65s-4.1-2.75-6.3-3.65c-2.2-.9-5.35 0-7.2-1.8-1.8-1.8-1-5-1.9-7.2-.85-2.2-4.35-4.3-4.35-7.1s3.5-4.9 4.35-7.1c.9-2.2.1-5.4 1.9-7.2 1.85-1.8 5-.9 7.2-1.8 2.2-.9 3.9-3.65 6.3-3.65Z" fill="#125DFF"/><circle cx="24" cy="24" r="12.9" fill="#22A7FF"/><path d="m17.75 24.3 4.22 4.16 8.28-8.56" stroke="#F5FAFF" stroke-width="4.1"/></g></symbol>
-<symbol id="localeo-jeu-lot" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 18.9C18 18.9 9.2 17.2 9.2 11.1c0-3.1 2.4-5.1 5.1-5.1 4.3 0 7.8 4.7 9.7 8.4C25.9 10.7 29.4 6 33.7 6c2.7 0 5.1 2 5.1 5.1 0 6.1-8.8 7.8-14.8 7.8ZM19.8 15.1c-1.6-2.9-3.6-5.7-5.5-5.7-1 0-1.7.7-1.7 1.7 0 2.2 3.5 3.6 7.2 4Zm8.4 0c3.7-.4 7.2-1.8 7.2-4 0-1-.7-1.7-1.7-1.7-1.9 0-3.9 2.8-5.5 5.7Z" fill="#FF681F" fill-rule="evenodd"/><rect x="5" y="18.3" width="38" height="8" rx="3.5" fill="#125DFF"/><path d="M8.4 28.5h31.2v8.4a5.1 5.1 0 0 1-5.1 5.1h-21a5.1 5.1 0 0 1-5.1-5.1Z" fill="#125DFF"/><rect x="20.9" y="17.65" width="6.2" height="24.5" rx="1.2" fill="#FF681F"/></g></symbol>
-<symbol id="localeo-jeu-coffret" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 25.2h37.6v10.5a5.1 5.1 0 0 1-5.1 5.1H10.3a5.1 5.1 0 0 1-5.1-5.1Z" fill="#125DFF"/><path d="M5.2 22.9v-2.4A10.5 10.5 0 0 1 15.7 10h16.6a10.5 10.5 0 0 1 10.5 10.5v2.4Z" fill="#22A7FF"/><path d="M21.2 20.7h5.6a2 2 0 0 1 2 2v7.7a2 2 0 0 1-2 2h-5.6a2 2 0 0 1-2-2v-7.7a2 2 0 0 1 2-2Zm2.8 3.5a1.5 1.5 0 0 0-.9 2.7v1.7a.9.9 0 0 0 1.8 0v-1.7a1.5 1.5 0 0 0-.9-2.7Z" fill="#FF681F" fill-rule="evenodd"/></g></symbol>
-<symbol id="localeo-jeu-tirage" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19.25h18c1.55 0 2.95.64 3.91 1.82l4.66 5.65c.78.96 1.21 2.15 1.21 3.38v6.55A5.65 5.65 0 0 1 37.13 42.3H10.87a5.65 5.65 0 0 1-5.65-5.65V30.1c0-1.23.43-2.42 1.21-3.38l4.66-5.65A5.05 5.05 0 0 1 15 19.25ZM14.5 22.7a1.55 1.55 0 1 0 0 3.1h19a1.55 1.55 0 1 0 0-3.1Z" fill="#125DFF" fill-rule="evenodd"/><path d="m15.4 8.55 12.15-3.5a2.25 2.25 0 0 1 2.78 1.54l4.8 16.66H17.35l-3.5-11.92a2.25 2.25 0 0 1 1.55-2.78Z" fill="#FF681F"/><path d="m18.8 12.9 7-2.05M20.35 17.8l5.4-1.6" fill="none" stroke="#F5FAFF" stroke-width="2.65"/><rect x="18.8" y="32" width="10.4" height="3.25" rx="1.6" fill="#22A7FF"/></g></symbol>
-<symbol id="localeo-jeu-gagnant" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12.45 10.2H6.5a3.3 3.3 0 0 0-3.3 3.3v1.7a10.5 10.5 0 0 0 10.5 10.5h4.4v-4.1h-4.4a6.4 6.4 0 0 1-6.4-6.4v-.9h5.15Zm23.1 0h5.95a3.3 3.3 0 0 1 3.3 3.3v1.7a10.5 10.5 0 0 1-10.5 10.5h-4.4v-4.1h4.4a6.4 6.4 0 0 0 6.4-6.4v-.9h-5.15Z" fill="#125DFF" fill-rule="evenodd"/><rect x="21.2" y="27.5" width="5.6" height="12.25" rx="2" fill="#125DFF"/><rect x="12.85" y="37.3" width="22.3" height="5.6" rx="2.8" fill="#125DFF"/><path d="M14 6.75h20a3.1 3.1 0 0 1 3.1 3.1v8.7a13.1 13.1 0 0 1-26.2 0v-8.7a3.1 3.1 0 0 1 3.1-3.1Z" fill="#FF681F"/><path d="M24 11.7c.92 4.2 2.55 5.85 6.75 6.75-4.2.92-5.83 2.55-6.75 6.75-.91-4.2-2.55-5.83-6.75-6.75 4.2-.9 5.84-2.55 6.75-6.75Z" fill="#F5FAFF"/></g></symbol>
-<symbol id="localeo-jeu-carnet" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 13.9C19.2 10.6 13.8 9.2 8.35 9.7A3.55 3.55 0 0 0 5.1 13.2v21.5a3.05 3.05 0 0 0 3.35 3.02c5.76-.45 11.06 1.08 15.55 4Z" fill="#125DFF"/><path d="M24 13.9c4.8-3.3 10.2-4.7 15.65-4.2a3.55 3.55 0 0 1 3.25 3.5v21.5a3.05 3.05 0 0 1-3.35 3.02c-5.76-.45-11.06 1.08-15.55 4Z" fill="#22A7FF"/><path d="M31.35 10.68q2.35-.77 5.1-.98v13.35a.73.73 0 0 1-1.18.58l-1.35-1.06-1.4 1.06a.73.73 0 0 1-1.17-.59Z" fill="#FF681F"/><path d="M10.9 18.8q4.32.15 8.22 1.98m-8.22 4.48q4.32.15 8.22 1.98m9.88 1.98q3.52-1.66 7.8-1.99" stroke="#F5FAFF" stroke-width="2.3"/></g></symbol>
-<symbol id="localeo-jeu-juste-prix" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M23.6 6.5h13.8a4.15 4.15 0 0 1 4.15 4.15v13.75a4.15 4.15 0 0 1-1.21 2.94l-14.82 14.8a4.15 4.15 0 0 1-5.87 0L5.84 28.34a4.15 4.15 0 0 1 0-5.87L20.67 7.72a4.15 4.15 0 0 1 2.93-1.22Z" fill="#FF681F"/><circle cx="33.1" cy="14.65" r="3.15" fill="#F5FAFF"/><path d="M16.1 22.6a5.4 5.4 0 0 1 10.62 1.42c0 3.6-4.38 3.12-4.38 6.45" stroke="#111C43" stroke-width="3.05"/><circle cx="22.34" cy="35.4" r="1.75" fill="#111C43"/></g></symbol>
-<symbol id="localeo-jeu-itineraire" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M13.3 36.4h15.8a6.1 6.1 0 0 0 0-12.2H18.7a6.1 6.1 0 0 1 0-12.2h11.4" stroke="#125DFF" stroke-width="4.5"/><circle cx="10.7" cy="36.4" r="5.25" fill="#22A7FF"/><circle cx="10.7" cy="36.4" r="2.05" fill="#F5FAFF"/><path d="M35.1 5a8 8 0 0 1 8 8.15c0 4.1-4.4 8.85-6.8 11.35a1.77 1.77 0 0 1-2.4 0c-2.4-2.5-6.8-7.25-6.8-11.35A8 8 0 0 1 35.1 5Z" fill="#FF681F"/><circle cx="35.1" cy="13" r="3.1" fill="#F5FAFF"/></g></symbol>
-<symbol id="localeo-jeu-etape" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="10.2" y="6.1" width="4.7" height="34.9" rx="2.35" fill="#125DFF"/><path d="M14.9 9.6q7.2-5.66 15.8-1.43 4.37 2.18 9.03.79a.94.94 0 0 1 1.04 1.46l-4.78 6.03 4.8 5.56a.94.94 0 0 1-.49 1.54q-5.01 1.37-10.31-1.27-7.94-3.91-15.09 1.62Z" fill="#22A7FF"/><path d="M24.7 12.25a1.2 1.2 0 0 1 1.7 0l2.46 2.46a1.2 1.2 0 0 1 0 1.7l-2.46 2.46a1.2 1.2 0 0 1-1.7 0l-2.47-2.46a1.2 1.2 0 0 1 0-1.7Z" fill="#F5FAFF"/><rect x="6.1" y="37.8" width="12.9" height="4.6" rx="2.3" fill="#125DFF"/></g></symbol>
-<symbol id="localeo-jeu-bon-numerique" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8.8 11.2h30.4a4.6 4.6 0 0 1 4.6 4.6v3.8a4.4 4.4 0 0 0 0 8.8v3.8a4.6 4.6 0 0 1-4.6 4.6H8.8a4.6 4.6 0 0 1-4.6-4.6v-3.8a4.4 4.4 0 0 0 0-8.8v-3.8a4.6 4.6 0 0 1 4.6-4.6ZM15.7 16.2a1.35 1.35 0 1 1 0 2.7 1.35 1.35 0 0 1 0-2.7Zm0 6.45a1.35 1.35 0 1 1 0 2.7 1.35 1.35 0 0 1 0-2.7Zm0 6.45a1.35 1.35 0 1 1 0 2.7 1.35 1.35 0 0 1 0-2.7Z" fill="#125DFF" fill-rule="evenodd"/><path d="M23 20h12.4M23 28h8.4" fill="none" stroke="#F5FAFF" stroke-width="3.2"/></g></symbol>
-<symbol id="localeo-jeu-remise-lot" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M28.7 12.8c-4.8 0-9.5-1.4-9.5-4.5 0-1.8 1.4-3 3-3 2.5 0 4.8 2.7 6.5 5.1 1.7-2.4 4-5.1 6.5-5.1 1.6 0 3 1.2 3 3 0 3.1-4.7 4.5-9.5 4.5Z" fill="#FF681F"/><rect x="17.4" y="13.45" width="22.6" height="4.1" rx="1.75" fill="#FF681F"/><path d="M20 19h7.4v5.2H20Zm10.05 0h7.4v3.05a2.15 2.15 0 0 1-2.15 2.15h-5.25Z" fill="#FF681F"/><path d="M12.4 30.5 19.8 26a5 5 0 0 1 2.55-.7h7.8a2.85 2.85 0 0 1 0 5.7h-5.3a1.14 1.14 0 0 0 0 2.28h7.9l6.55-3.93a2.85 2.85 0 0 1 3.05 4.81l-9.1 6.1a4.65 4.65 0 0 1-2.55.78H12.4Z" fill="#125DFF"/><rect x="4.35" y="28" width="9.4" height="14.35" rx="2.7" fill="#22A7FF"/></g></symbol>
-<symbol id="localeo-jeu-scanner-qr" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7.25 17.2v-6.1a3.85 3.85 0 0 1 3.85-3.85h6.1m13.6 0h6.1a3.85 3.85 0 0 1 3.85 3.85v6.1m0 13.6v6.1a3.85 3.85 0 0 1-3.85 3.85h-6.1m-13.6 0h-6.1a3.85 3.85 0 0 1-3.85-3.85v-6.1" fill="none" stroke="#125DFF" stroke-width="4.5"/><path d="M15.45 13.7h4.8A1.75 1.75 0 0 1 22 15.45v4.8A1.75 1.75 0 0 1 20.25 22h-4.8a1.75 1.75 0 0 1-1.75-1.75v-4.8a1.75 1.75 0 0 1 1.75-1.75Zm.95 2.7v2.9h2.9v-2.9Zm11.35-2.7h4.8a1.75 1.75 0 0 1 1.75 1.75v4.8A1.75 1.75 0 0 1 32.55 22h-4.8A1.75 1.75 0 0 1 26 20.25v-4.8a1.75 1.75 0 0 1 1.75-1.75Zm.95 2.7v2.9h2.9v-2.9ZM15.45 26h4.8A1.75 1.75 0 0 1 22 27.75v4.8a1.75 1.75 0 0 1-1.75 1.75h-4.8a1.75 1.75 0 0 1-1.75-1.75v-4.8A1.75 1.75 0 0 1 15.45 26Zm.95 2.7v2.9h2.9v-2.9Z" fill="#22A7FF" fill-rule="evenodd"/><rect x="26" y="26" width="3.1" height="3.1" rx="0.7" fill="#22A7FF"/><rect x="31.15" y="31.15" width="3.15" height="3.15" rx="0.7" fill="#22A7FF"/><path d="M9.7 24h28.6" fill="none" stroke="#FF681F" stroke-width="3.15"/></g></symbol>
-<symbol id="localeo-jeu-preparation" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10.25" width="32" height="32" rx="6" fill="#125DFF"/><path d="M17.2 9.4h2.35a4.45 4.45 0 0 1 8.9 0h2.35a2.35 2.35 0 0 1 2.35 2.35v2.2A2.35 2.35 0 0 1 30.8 16.3H17.2a2.35 2.35 0 0 1-2.35-2.35v-2.2A2.35 2.35 0 0 1 17.2 9.4Zm6.8-2.05a1.57 1.57 0 1 0 0 3.14 1.57 1.57 0 0 0 0-3.14Z" fill="#22A7FF" fill-rule="evenodd"/><path d="m14.5 23.1 2.3 2.35 4.46-4.5M26 23.6h7.4m-18.9 9.15 2.3 2.35 4.46-4.5M26 33.25h7.4" fill="none" stroke="#F5FAFF" stroke-width="2.95"/></g></symbol>
-<symbol id="localeo-jeu-objectif" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 9.3a16.8 16.8 0 1 1 0 33.6 16.8 16.8 0 0 1 0-33.6Zm0 4.65a12.15 12.15 0 1 0 0 24.3 12.15 12.15 0 0 0 0-24.3Z" fill="#125DFF" fill-rule="evenodd"/><path d="M21.3 17.85a8.25 8.25 0 1 1 0 16.5 8.25 8.25 0 0 1 0-16.5Zm0 3.75a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z" fill="#22A7FF" fill-rule="evenodd"/><path d="m21.3 26.1 14.45-14.45" fill="none" stroke="#FF681F" stroke-width="4.25"/><path d="m32.55 13.1.7-4.65a2.4 2.4 0 0 1 .85-1.45l4.8-3.6c.8-.6 1.66.04 1.57.94l-.41 3.5 3.43-.18c1-.06 1.42.95.78 1.6l-4.65 4.53a2.4 2.4 0 0 1-1.42.65l-4.5.26Z" fill="#FF681F"/></g></symbol>
-<symbol id="localeo-jeu-commerce" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8.4 19.7h31.2v16.8a5.4 5.4 0 0 1-5.4 5.4h-2.6V31.3a2.55 2.55 0 0 0-2.55-2.55h-3.1a2.55 2.55 0 0 0-2.55 2.55v10.6h-9.6a5.4 5.4 0 0 1-5.4-5.4Z" fill="#125DFF"/><rect x="12.65" y="29.1" width="7.4" height="6.8" rx="1.4" fill="#22A7FF"/><path d="M10.1 7.25h27.8a3.2 3.2 0 0 1 2.98 2.05l3.05 7.85c.17.44.27.91.27 1.4v1.25a6.73 6.73 0 0 1-13.47.13 6.73 6.73 0 0 1-13.46 0A6.73 6.73 0 0 1 3.8 19.8v-1.25c0-.49.1-.96.27-1.4L7.12 9.3a3.2 3.2 0 0 1 2.98-2.05Z" fill="#22A7FF"/><path d="M20.4 7.25h7.2l3.12 10.5v2.05a6.72 6.72 0 0 1-13.44 0v-2.05Z" fill="#FF681F"/></g></symbol>
+<symbol id="localeo-jeu-decouvrir" viewBox="0 0 48 48">
+      <circle cx="26.2" cy="26.2" r="17" fill="#d9e7e7"/>
+      <circle cx="22.7" cy="22.8" r="17" fill="#234453"/>
+      <path d="m32.4 13.2-5.25 14.2-14.1 5.15 5.3-14.2Z" fill="#fbf3e5"/>
+      <path d="m32.4 13.2-5.25 14.2-8.8-9.05Z" fill="#d9b792"/>
+      <path d="M22.7 9v2.2m0 23.2v2.2M9 22.8h2.2m23 0h2.2" fill="none" stroke="#d9e7e7" stroke-width="1.45" stroke-linecap="round"/></symbol>
+<symbol id="localeo-jeu-passeport" viewBox="0 0 48 48">
+      <g transform="rotate(-11 24 24)">
+        <rect x="12" y="9" width="29" height="34" rx="4" fill="#d9b792"/>
+        <rect x="8" y="6" width="30" height="35" rx="4" fill="#234453"/>
+        <path d="M13 9.2v28.6" stroke="#527581" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="25.4" cy="22" r="7.1" fill="none" stroke="#fbf3e5" stroke-width="1.75"/>
+        <ellipse cx="25.4" cy="22" rx="3.2" ry="7.1" fill="none" stroke="#fbf3e5" stroke-width="1.25"/>
+        <path d="M19 22h12.8m-10 11.2h7.4" fill="none" stroke="#fbf3e5" stroke-width="1.4" stroke-linecap="round"/>
+      </g></symbol>
+<symbol id="localeo-jeu-chasse" viewBox="0 0 48 48">
+      <g transform="rotate(-9 24 24)">
+        <path d="m6 13 12-4.5 12 4.7 12-4.7v27l-12 4.7-12-4.7L6 40Z" fill="#234453"/>
+        <path d="m7.2 13.8 10.8-4v25.4L7.2 39.2Z" fill="#527581"/>
+        <path d="m18 9.8 12 4.4v25.4L18 35.2Z" fill="#234453"/>
+        <path d="m30 14.2 10.8-4.7v25.3L30 39.6Z" fill="#d9e7e7"/>
+        <path d="M11.1 29.5c5.6-7.8 11.9 2.7 18.3-2.35l4-4.25" fill="none" stroke="#fbf3e5" stroke-width="1.8" stroke-dasharray="1.25 3.1" stroke-linecap="round"/>
+        <path d="m33.1 15.7 4.7 4.7m0-4.7-4.7 4.7" fill="none" stroke="#9a6249" stroke-width="2.4" stroke-linecap="round"/>
+      </g></symbol>
+<symbol id="localeo-jeu-vitrines" viewBox="0 0 48 48">
+      <rect x="9" y="11" width="34" height="28" rx="4" fill="#d9b792" transform="rotate(7 26 25)"/>
+      <rect x="5" y="9.2" width="35" height="28" rx="4" fill="#234453"/>
+      <path d="M9 13h12v18H9Zm15 0h12v18H24Z" fill="#d9e7e7"/>
+      <path d="m11.4 29 3.4-7.8L18 29Z" fill="#527581"/>
+      <path d="M30 14.8c.35 3.5 1.6 5 5.2 5.7-3.6.6-4.85 2.1-5.2 5.6-.5-3.5-1.7-5-5.1-5.6 3.4-.7 4.6-2.2 5.1-5.7Z" fill="#9a6249"/></symbol>
+<symbol id="localeo-jeu-tombola" viewBox="0 0 48 48">
+      <g transform="rotate(10 24 24)">
+        <path d="M10 17h28a3.5 3.5 0 0 1 3.5 3.5V24a3.2 3.2 0 0 0 0 6.4v3.1A3.5 3.5 0 0 1 38 37H10a3.5 3.5 0 0 1-3.5-3.5v-3.1a3.2 3.2 0 0 0 0-6.4v-3.5A3.5 3.5 0 0 1 10 17Z" fill="#d9b792"/>
+      </g>
+      <g transform="rotate(-17 24 24)">
+        <path d="M9 11.3h30a3.5 3.5 0 0 1 3.5 3.5v3.8a3 3 0 0 0 0 6v3.1a3.5 3.5 0 0 1-3.5 3.5H9a3.5 3.5 0 0 1-3.5-3.5v-3.1a3 3 0 0 0 0-6v-3.8A3.5 3.5 0 0 1 9 11.3Z" fill="#9a6249"/>
+        <path d="M31 12.4v18" stroke="#fbf3e5" stroke-width="1.4" stroke-dasharray="1.5 2.5" opacity=".85"/>
+        <path d="m19 15.2 1.8 3.7 4 .6-2.9 2.85.7 4.05-3.6-1.9-3.55 1.9.67-4.05-2.9-2.85 4-.6Z" fill="#fbf3e5"/>
+      </g></symbol>
+<symbol id="localeo-jeu-tampon" viewBox="0 0 48 48">
+      <g transform="rotate(-11 24 24)">
+        <path d="M24.2 5.3c10.9-.2 18.9 7.9 18.8 18.65-.1 10.5-8.4 18.6-18.9 18.7C13 42.8 5.3 34.8 5 24.6c-.3-10.65 8.05-19.1 19.2-19.3Z" fill="#42695b"/>
+        <circle cx="24" cy="24" r="14.4" fill="none" stroke="#fbf3e5" stroke-width="1.45" stroke-dasharray="37 1.6 18 .9 41"/>
+        <path d="m17.1 24.4 4.4 4.55 9.6-9.6" fill="none" stroke="#fbf3e5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="m37.8 12.9 1.9 1.65M7.9 32l.4 1.7" fill="none" stroke="#fbf3e5" stroke-width="1.05" opacity=".72" stroke-linecap="round"/>
+      </g></symbol>
+<symbol id="localeo-jeu-lot" viewBox="0 0 48 48">
+      <path d="M10 23h29v15a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4Z" fill="#234453"/>
+      <path d="M11 26h27v11a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3Z" fill="#527581"/>
+      <path d="M21.3 23h6v19h-6Z" fill="#d9b792"/>
+      <g transform="rotate(-12 24 18)">
+        <rect x="6" y="15" width="36" height="9" rx="2.7" fill="#42695b"/>
+        <path d="M21.3 15h6v9h-6Z" fill="#d9b792"/>
+        <path d="M24 15c-6.3 0-10.2-1.55-10.2-4.5a3.35 3.35 0 0 1 3.5-3.1c3.25 0 5.6 3.1 6.7 7.6 1.2-4.5 3.5-7.6 6.8-7.6a3.3 3.3 0 0 1 3.4 3.1c0 2.95-3.85 4.5-10.2 4.5Z" fill="none" stroke="#9a6249" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>
+      </g></symbol>
+<symbol id="localeo-jeu-coffret" viewBox="0 0 48 48">
+      <path d="M6 24h36v12a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6Z" fill="#234453"/>
+      <path d="M8 27h32v8a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5Z" fill="#527581"/>
+      <path d="M7 21.5h34v4.8H7Z" fill="#d9b792"/>
+      <path d="M6.6 23 5.7 19.7a7 7 0 0 1 5-8.5l24-6.4a6.8 6.8 0 0 1 8.2 5l.9 3.1Z" fill="#234453"/>
+      <path d="M9.5 18.8a5 5 0 0 1 3.6-6l21.8-5.9a4.9 4.9 0 0 1 5.9 3.5Z" fill="#527581"/>
+      <rect x="20.7" y="25.1" width="7.3" height="7.5" rx="2" fill="#9a6249"/>
+      <path d="M24.4 28v1.8" stroke="#fbf3e5" stroke-width="1.45" stroke-linecap="round"/></symbol>
+<symbol id="localeo-jeu-tirage" viewBox="0 0 48 48">
+      <path d="m19.8 25.25-5.6-12.5a3.3 3.3 0 0 1 1.65-4.43l12.3-5.3a3.3 3.3 0 0 1 4.4 1.7l5.35 12.3Z" fill="#d9b792"/>
+      <path d="m20.5 12.5 8.3-3.55m-6.1 8.05 5.2-2.2" stroke="#9a6249" stroke-width="1.65" stroke-linecap="round"/>
+      <path d="M11 20.5h26a3.9 3.9 0 0 1 3.5 2.25l2.3 5V37a4 4 0 0 1-4 4H9.2a4 4 0 0 1-4-4v-9.2l2.35-5.05A3.9 3.9 0 0 1 11 20.5Z" fill="#234453"/>
+      <path d="M5.3 27.9h37.4v9.2a4 4 0 0 1-4 4H9.3a4 4 0 0 1-4-4Z" fill="#527581"/>
+      <path d="M16.25 24.3h15.5" stroke="#fbf3e5" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="localeo-jeu-gagnant" viewBox="0 0 48 48">
+      <path d="M16 12H8.3v3.8c0 5.6 4.2 8.5 9.65 8.5m14-12.3h7.75v3.8c0 5.6-4.2 8.5-9.65 8.5" fill="none" stroke="#527581" stroke-width="2.85" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M15 7h18v10.4a9 9 0 1 1-18 0Z" fill="#d9b792"/>
+      <path d="M22 24.6h4v11h-4Z" fill="#234453"/>
+      <rect x="14.4" y="35" width="19.2" height="6.1" rx="2.7" fill="#234453"/>
+      <path d="m24 12 1.35 2.7 2.85.45-2.05 2 .48 2.9L24 18.65l-2.63 1.4.48-2.9-2.05-2 2.85-.45Z" fill="#9a6249"/></symbol>
+<symbol id="localeo-jeu-carnet" viewBox="0 0 48 48">
+      <g transform="rotate(-9 24 24)">
+        <path d="M5 12c7-2 13 0 19 5v24c-6-5-12-7-19-5Z" fill="#234453"/>
+        <path d="M24 17c6-5 12-7 19-5v24c-7-2-13 0-19 5Z" fill="#527581"/>
+        <path d="M6 9c7-3 13-1 18 4v23c-5-4-11-6-18-4Z" fill="#fbf3e5"/>
+        <path d="M24 13c5-5 11-7 18-4v23c-7-2-13 0-18 4Z" fill="#d9e7e7"/>
+        <path d="M31 10c3-1 5-1 7-.4v11l-3-2-4 1.9Z" fill="#9a6249"/>
+        <path d="M11 17c3-.5 5-.2 8 1m-8 6c3-.5 5-.2 8 1" fill="none" stroke="#527581" stroke-width="1.5" stroke-linecap="round"/>
+      </g></symbol>
+<symbol id="localeo-jeu-juste-prix" viewBox="0 0 48 48">
+      <path d="M11 24 25 10h12a4 4 0 0 1 4 4v11L27 39a3.8 3.8 0 0 1-5.4 0L11 29.3a3.8 3.8 0 0 1 0-5.3Z" fill="#d9e7e7" transform="rotate(8 26 24)"/>
+      <path d="M7.8 23.6 22.6 8.8H35a4 4 0 0 1 4 4v11.6L24.2 39.2a3.8 3.8 0 0 1-5.3 0L7.8 28.8a3.7 3.7 0 0 1 0-5.2Z" fill="#9a6249"/>
+      <circle cx="32.7" cy="15.1" r="2.25" fill="#fbf3e5"/>
+      <path d="M18.3 22.8a4.05 4.05 0 1 1 6.55 3.18c-1.5 1.1-2.35 1.9-2.35 3.4m0 3.65h.1" fill="none" stroke="#fbf3e5" stroke-width="2.3" stroke-linecap="round"/></symbol>
+<symbol id="localeo-jeu-itineraire" viewBox="0 0 48 48">
+      <path d="M12 37h10.25a6.35 6.35 0 0 0 0-12.7h-6.1a5.25 5.25 0 0 1 0-10.5H25" fill="none" stroke="#527581" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="8.95" cy="37" r="4.55" fill="#9a6249"/>
+      <path d="M41.5 13.55c0 5.75-7 12.05-7 12.05s-7-6.3-7-12.05a7 7 0 1 1 14 0Z" fill="#234453"/>
+      <circle cx="34.5" cy="13.55" r="2.75" fill="#fbf3e5"/></symbol>
+<symbol id="localeo-jeu-etape" viewBox="0 0 48 48">
+      <g transform="rotate(-8 24 24)">
+        <path d="M11 10c5-3 10-2.65 15-.6 5 2 8.8 1.9 12-.2v18c-3.2 2.1-7 2.2-12 .2-5-2.05-10-2.4-15 .6Z" fill="#527581"/>
+        <path d="M11 11.5c5.15-2.4 10-2 15.8 0L11 22Z" fill="#42695b"/>
+        <path d="M11 8v32m-3.4 0h7.8" fill="none" stroke="#234453" stroke-width="3.05" stroke-linecap="round"/>
+        <path d="m27.5 14.5 3.65 3.7-3.65 3.7-3.65-3.7Z" fill="#d9b792"/>
+      </g></symbol>
+<symbol id="localeo-jeu-bon-numerique" viewBox="0 0 48 48">
+      <path d="M17 9h20a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4Z" fill="#d9b792" transform="rotate(9 27 26)"/>
+      <path d="M12 5h22a4 4 0 0 1 4 4v10a4 4 0 0 0 0 8v11a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V27a4 4 0 0 0 0-8V9a4 4 0 0 1 4-4Z" fill="#234453"/>
+      <path d="M14.8 13H31m-16.2 7.5H31" stroke="#fbf3e5" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M15.1 30v4.9m4.9-4.9v4.9m5-4.9v4.9m4.9-4.9v4.9" stroke="#d9e7e7" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="localeo-jeu-remise-lot" viewBox="0 0 48 48">
+      <g transform="rotate(10 29 16)">
+        <rect x="20" y="6.7" width="17.5" height="17.5" rx="3" fill="#527581"/>
+        <path d="M26.4 6.7h4.9v9l-2.45-1.55-2.45 1.55Z" fill="#d9b792"/>
+      </g>
+      <path d="m5 33.1 8.5-4.9c2.5-1.4 5.3-1.55 7.8-.24l4.4 2.25h5.3a2.55 2.55 0 0 1 2.55 2.6l5.9-3.8a2.35 2.35 0 0 1 2.8 3.7l-8.4 6.5a7.8 7.8 0 0 1-5.85 1.55l-12.95-1.7-6.3 3Z" fill="#42695b"/>
+      <path d="M23.8 35.2h6.35a2.8 2.8 0 0 0 2.6-1.45" fill="none" stroke="#fbf3e5" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="localeo-jeu-scanner-qr" viewBox="0 0 48 48">
+      <rect x="10" y="10" width="28" height="28" rx="6" fill="#d9e7e7"/>
+      <path d="M6 16v-5a5 5 0 0 1 5-5h5m16 0h5a5 5 0 0 1 5 5v5m0 16v5a5 5 0 0 1-5 5h-5m-16 0h-5a5 5 0 0 1-5-5v-5" fill="none" stroke="#234453" stroke-width="3.1" stroke-linecap="round"/>
+      <rect x="14" y="14" width="8" height="8" rx="1.2" fill="#234453"/>
+      <rect x="26" y="14" width="8" height="8" rx="1.2" fill="#234453"/>
+      <rect x="14" y="27" width="8" height="8" rx="1.2" fill="#234453"/>
+      <path d="M27 27h3v4h4v4h-7Z" fill="#234453"/>
+      <path d="M10.5 24.45h27" stroke="#9a6249" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="localeo-jeu-preparation" viewBox="0 0 48 48">
+      <g transform="rotate(-9 24 24)">
+        <rect x="13" y="11.1" width="26.5" height="31" rx="4" fill="#d9b792"/>
+        <rect x="8.5" y="8.5" width="27.5" height="32" rx="4" fill="#234453"/>
+        <rect x="14.8" y="5.75" width="15" height="6.9" rx="2.3" fill="#527581"/>
+        <path d="m14.1 22.5 2 2.05 3.5-3.6m-5.5 10.2 2 2.05 3.5-3.6m4.1-7.15h6.25m-6.25 8.8h6.25" fill="none" stroke="#fbf3e5" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+      </g></symbol>
+<symbol id="localeo-jeu-objectif" viewBox="0 0 48 48">
+      <circle cx="24.8" cy="27.2" r="16.4" fill="#d9e7e7"/>
+      <circle cx="21.5" cy="24.7" r="16.35" fill="#234453"/>
+      <circle cx="21.5" cy="24.7" r="10.9" fill="#fbf3e5"/>
+      <circle cx="21.5" cy="24.7" r="5.4" fill="#527581"/>
+      <path d="M21.5 24.7 38.9 7.65m-8.1.35 8.35-.6-.6 8.1" fill="none" stroke="#9a6249" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="localeo-jeu-commerce" viewBox="0 0 48 48">
+      <path d="M9 19h30v17a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4Z" fill="#234453"/>
+      <path d="M11.8 29h9.4v6.2h-9.4Z" fill="#d9e7e7"/>
+      <path d="M26 40V28.6h7.6V40Z" fill="#fbf3e5"/>
+      <path d="M11.5 9h25L42 18.6V21a4.45 4.45 0 0 1-9 0 4.5 4.5 0 0 1-9 0 4.5 4.5 0 0 1-9 0 4.45 4.45 0 0 1-9 0v-2.4Z" fill="#d9b792"/>
+      <path d="M18.2 9H24v12a4.5 4.5 0 0 1-9 0v-2.3ZM30.1 9H36.5l5.5 9.7V21a4.45 4.45 0 0 1-9 0v-2.3Z" fill="#9a6249"/></symbol>
 </svg>

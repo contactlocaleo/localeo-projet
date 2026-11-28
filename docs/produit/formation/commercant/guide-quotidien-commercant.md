@@ -1,6 +1,6 @@
 # Localeo Pro · Votre guide au quotidien
 
-<!-- Source canonique du PDF embarqué. Édition du 28 novembre 2026. Chaque section de niveau 2 ouvre une page. Captures de Localeo Pro avec des exemples fictifs. -->
+<!-- Source canonique du PDF embarqué. Édition du 28 novembre 2026. Chaque section de niveau 2 ouvre une page. Captures de Localeo Pro avec les pictogrammes communs et des exemples fictifs. -->
 
 <!-- Sommaire : Prendre en main Localeo Pro -->
 

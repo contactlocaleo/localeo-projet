@@ -1,5 +1,23 @@
 # Illustrations du guide quotidien commerçant
 
+## Pictogrammes communs du 28 novembre 2026
+
+Les captures montrent les repères mis à jour dans la préparation, la validation,
+la remise de lot, la fiche animation, la page publique, l’activité, la facture,
+les réglages, les accès salariés et l’aide. Elles proviennent de Localeo Pro
+sur la base `81ae781` avec les sprites communs, sous Chromium et avec des
+réponses API fictives. La recette bloque les requêtes externes.
+
+Depuis `localeo-commercant`, reproduire les captures à relire dans un dossier
+local avant leur copie dans le guide.
+
+```powershell
+$env:LOCALEO_TEST_SUPPORT = 'true'
+$env:LOCALEO_TEST_DIST = 'tmp/iconographie-20261128/pro-capture-build'
+node scripts/build-browser-tests.mjs
+node scripts/capture-merchant-guide.mjs --dist tmp/iconographie-20261128/pro-capture-build --output tmp/iconographie-20261128/pro-captures --report-dir tmp/iconographie-20261128/pro-capture-report --port 8281 --only 01-accueil,02-validation,14-lot,16-preparation,25-visuel-animation,05-horaires,08-activite,11-facturation,18-reglages,19-equipe,13-guide-aide
+```
+
 ## Préparation des animations du 26 novembre 2026
 
 `16-preparation.png` montre les deux états et la frise lorsque la préparation

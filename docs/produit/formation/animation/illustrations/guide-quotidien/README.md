@@ -1,5 +1,34 @@
 # Captures du guide utilisateur Animation
 
+## Pictogrammes communs du 28 novembre 2026
+
+Les captures de cette édition proviennent du portail construit sur la base
+`4c5aa96` avec les sprites communs. Les données et réponses API sont fictives.
+La recette utilise Chromium sur un port local éphémère.
+
+Depuis `localeo-animation`, reproduire les écrans de gestion et le Pilotage
+dans des dossiers de travail.
+
+```powershell
+$env:ANIMATION_TEST_SUPPORT = 'true'
+$env:ANIMATION_TEST_DIST = 'tmp/iconographie-20261128/guide-capture-build'
+$env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/iconographie-20261128/guide-captures'
+$env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/iconographie-20261128/guide-capture-report'
+node scripts/build-generation-tests.mjs
+node tests/browser/animation-guide.mjs --captures-only
+$env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/iconographie-20261128/pilotage-capture-report-'
+node tests/browser/dashboard-pilotage-guide.mjs
+```
+
+Les cadrages spécialisés reprennent les scénarios de création et choix des
+commerces (`po-creation-continuite.mjs`), de préparation mobile
+(`hunt-guided-workflow.mjs`, `HUNT_GUIDE_CAPTURE_ONLY=1`), de produits du Juste
+Prix (`juste-prix-products.mjs --guide-captures`), de visuel
+(`flyer-navigation.mjs`, `ANIMATION_VISUAL_GUIDE_ONLY=1` avec le manifeste des
+modèles), de messages (`communication-communale.mjs`) et de tirages
+(`tirages-global.mjs`) sous `tests/browser/`. Les commandes complètes et les
+correspondances des fichiers sont détaillées dans leurs rubriques ci-dessous.
+
 ## Repérer le visuel d’une animation le 28 novembre 2026
 
 La [liste sur ordinateur](liste-animations-1024.png) montre une édition
