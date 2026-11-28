@@ -40,6 +40,6 @@ Pour livrer le backend seul, préparer un bundle non versionné puis vérifier s
 
 ## Livrer une évolution
 
-Identifier les applications affectées dans la spécification ; garder les détails propres à chaque moteur ou interface dans le même dossier métier. Réutiliser les identifiants d’arbitrage existants. Vérifier séparément chaque dépôt concerné. Si des commits sont demandés, les créer par dépôt ; si une release est préparée, renseigner ses SHAs dans un manifeste. Un commit local ne constitue ni un push ni un déploiement. Aucun sous-module ni dépôt Git parent n’est requis.
+Identifier les applications affectées dans la spécification ; garder les détails propres à chaque moteur ou interface dans le même dossier métier. Réutiliser les identifiants d’arbitrage existants. Vérifier séparément chaque dépôt concerné. Si des commits sont demandés, les créer par dépôt. Pour DEMO et PROD, renseigner les SHA dans un manifeste. Pour TEST, suivre le [parcours direct sur Render](docs/exploitation/deploiement/deployer-localeo-github-actions.md#déploiement-direct-sur-test). Un commit local ne constitue ni un push ni un déploiement. Aucun sous-module ni dépôt Git parent n’est requis.
 
 [repositories.json](repositories.json) décrit les chemins relatifs et les commandes. [Le manifeste initial](releases/reorganisation-2026-09-18.json) enregistre les HEAD avant réorganisation ; il ne représente pas une release déployée.
