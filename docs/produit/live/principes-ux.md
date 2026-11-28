@@ -557,10 +557,11 @@ substitution de pictogrammes génériques ne suffit pas : les objets doivent
 être reconnaissables, soignés et cohérents aux tailles réellement utilisées.
 
 La [planche Localeo Pictogrammes](../../architecture/transverse/identite-entetes-applications.md#pictogrammes-communs--28-novembre-2026),
-retenue le 28 novembre, donne deux niveaux de lecture. La navigation et les
-commandes utilisent le trait compact. Les objets, parcours et états vides
-utilisent les silhouettes couleur aux emplacements d’au moins 24 px. Les
-libellés des destinations et des gestes essentiels rendent le sens explicite.
+retenue le 28 novembre, donne deux niveaux de lecture. Les commandes et les
+états compacts utilisent les symboles en trait. Les objets, parcours, états vides
+et repères de rubrique illustrés utilisent les silhouettes couleur aux
+emplacements d’au moins 24 px. Les libellés des destinations et des gestes
+essentiels rendent le sens explicite.
 
 La tombola utilise le ticket incliné, le passeport le livret, la chasse la
 carte pliée et Découvrir la boussole. Le carnet, le bon numérique, le cadeau

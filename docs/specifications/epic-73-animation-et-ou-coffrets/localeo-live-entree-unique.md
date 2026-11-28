@@ -2867,6 +2867,15 @@ les jeux, parcours et récompenses aux emplacements d’au moins 24 px.
 Les paires tombola/bon, passeport/carnet, lot/coffret, chasse/découverte et
 lieu/itinéraire restent lisibles avec leur libellé.
 
+Les titres **Mon carnet**, **Mes lots** et **Découvrir** affichent le carnet,
+le lot et la boussole de la planche couleur. Le repère **Commerçants** reprend
+l’illustration de boutique dans Découvrir, dans l’annuaire et sur la fiche
+d’animation. Les pictogrammes d’illustration de la fiche d’animation se posent
+sur la surface de la carte avec un fond transparent. Les vignettes de jeu sans
+visuel reprennent le dessin du modèle, y compris dans **Ses animations** d’un
+commerce. Dans Découvrir, les cartes côte à côte s’alignent sur la carte la
+plus haute de leur rangée. Sur une seule colonne, la hauteur suit le contenu.
+
 Le retour « Visite validée » du passeport présente le sceau couleur. La liste
 des visites utilise le tracé compact avec le libellé de l’état. Une étape à
 compléter, un état inconnu ou une erreur utilisent leur signe et leur texte
