@@ -306,8 +306,10 @@ une copie identique des deux SVG canoniques avec son propre build.
   focus visible et la cible tactile rendent chaque commande identifiable.
 - Utiliser les illustrations sur une grille de 48 à partir de 24 px. Les
   aplats ardoise, sauge et terre cuite s’appuient sur les surfaces papier et
-  blanc de la charte. En couleurs forcées, ou si le contraste sur fond sombre
-  l’exige, afficher le symbole monochrome dans la couleur du texte.
+  blanc de la charte. Poser les pictogrammes décoratifs et les illustrations
+  de repli directement sur la surface claire de la page ou de la carte. En
+  couleurs forcées, ou si le contraste sur fond sombre l’exige, afficher le
+  symbole monochrome dans la couleur du texte.
 - Distinguer QR à présenter, scan et PIN, lieu et itinéraire, lot et coffret,
   participants et équipe. Pour les états, associer le signe au libellé visible.
   L’empreinte pleine d’un passage indique une validation confirmée par le
