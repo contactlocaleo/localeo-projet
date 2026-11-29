@@ -1,5 +1,15 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## Évolution du 29 novembre 2026 — fiches en lecture et réponses vérifiées
+
+**E73-EVO-LIVE-LECTURE-ET-REPONSES.** La maquette validée précise le rôle de la
+fiche personnelle après qualification ou clôture. Les étapes restent
+consultables. Les joueurs du Juste Prix et du Jeu des vitrines vérifient leur
+réponse avant la confirmation. Les quatre vignettes mobiles reprennent
+l’arrondi de 12 px. Les [critères LR-01 à LR-08](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-lecture-et-reponses)
+et [la recette du lot](../../specifications/epic-73-animation-et-ou-coffrets/verification-livraison.md#e73-evo-live-lecture-et-reponses)
+complètent le bilan historique d’E73.
+
 ## Évolution du 28 novembre 2026 — vignettes mobiles de Live
 
 **E73-EVO-LIVE-VIGNETTES-MOBILES.** La maquette validée fixe les listes mobiles

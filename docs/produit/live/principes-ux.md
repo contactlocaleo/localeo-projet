@@ -1,5 +1,27 @@
 # Principes directeurs UX de Localeo Live
 
+## Fiches en lecture et réponses vérifiées — 29 novembre 2026
+
+Sur les fiches publique et personnelle, placez **Retour** et **Actualiser**
+en tête. Dans l’état **En cours**, **Partager** diffuse l’adresse publique
+de l’animation. Dans la fiche personnelle jouable, gardez une frise unique
+et un prochain geste visible près de l’identité. Placez le PIN autorisé
+dans le volet replié **Autre moyen de validation** de l’étape concernée.
+
+À qualification ou clôture confirmée par le Backend, réservez la fiche
+personnelle et les étapes à la consultation et à l’actualisation. Rendez
+lisibles la qualification, le tirage annoncé ou le résultat disponible.
+Les étapes disponibles, les lots, les conditions et les échanges restent
+consultables. Le QR de participation, les réponses, les validations et le
+partage disparaissent. Dans **Mes lots**, le bon suit le parcours de remise.
+
+Pour le Juste Prix et le Jeu des vitrines, rendez visibles les essais
+restants. La vérification présente la réponse choisie et permet de la
+modifier avant la confirmation. Le reçu suit la confirmation du serveur.
+Placez la preuve du passage en boutique dans son propre volet. Les quatre
+vignettes mobiles ont des angles de 12 px jusqu’à 600 px.
+[Critères et périmètre](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-lecture-et-reponses)
+
 ## Couvertures dans Découvrir — 28 novembre 2026
 
 À partir de 601 px, dans **Découvrir → Animations** et **Mon carnet**, le

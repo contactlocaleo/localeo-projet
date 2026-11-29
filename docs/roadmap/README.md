@@ -1,5 +1,10 @@
 # Roadmap par etat
 
+**29 novembre 2026 — E73-EVO-LIVE-LECTURE-ET-REPONSES.** Les fiches Live
+passent en consultation après qualification ou clôture confirmée. Le Juste
+Prix et le Jeu des vitrines montrent la réponse à vérifier avant son envoi.
+[Critères et recette](../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-lecture-et-reponses)
+
 **27 novembre 2026 — EPIC 88, À faire.** Localeo Tâches donne à l’équipe une PWA de gestion quotidienne accessible directement, depuis l’ERP et depuis le CRM, avec échéances, saisie riche, pièces jointes et alertes WebPush et e-mail. [Cadrage](a-faire/epic-88-localeo-taches-backlog.md) · [Spécification V1](../specifications/epic-88-localeo-taches/README.md)
 
 **27 novembre 2026 — EPIC 87, À faire.** Migrer les batchs vers trois modes de déclenchement PostgreSQL. Dans Localeo Ops, un administrateur pourra retrouver tous les éléments d’un batch dans la journée, distinguer ceux traités, en erreur ou en retard et demander une reprise ciblée. [Cadrage](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) · [Spécification et matrice de migration](../specifications/epic-87-ordonnancement-postgresql-supervision-batchs/README.md)

@@ -1,5 +1,63 @@
 # E73 — Vérification, migration et livraison
 
+## E73-EVO-LIVE-LECTURE-ET-REPONSES
+
+**29 novembre 2026.** [Maquette et critères LR-01 à LR-08](localeo-live-entree-unique.md#e73-evo-live-lecture-et-reponses).
+
+| Critères | Vérifications attendues | Preuve Marketplace |
+| --- | --- | --- |
+| LR-01 et LR-04 | Actualiser les fiches publique et personnelle et contrôler les lectures faites, le retour d’actualisation et le focus. Vérifier le partage de la seule adresse publique à l’état En cours. Passer de la fin prévue à la clôture effective, puis à la confirmation du tirage. Couvrir aussi le tirage absent et le refus de lecture. | Fiche publique et réponse réseau suspendue dans `live-public-detail-fd.spec.cjs`, rapport `2026-11-29T00-45-58-212Z-l0mBBY`. Fiche personnelle dans `live-animation-workflow.spec.cjs`. |
+| LR-02 et LR-03 | Vérifier la frise, le QR autorisé et le volet PIN de l’étape. Rejouer la qualification et la clôture, l’arrivée par le lien personnel ou l’étape profonde et la vérification déjà ouverte. Contrôler la conservation des visites et de leurs preuves, du résultat, des fils existants et de leur état de lecture. Les scénarios vérifient les requêtes de validation, de réponse, d’acquittement et d’avis et l’accès au lot via **Mes lots**. | `live-common-participation-tracking.spec.cjs`, `live-animation-workflow.spec.cjs`, `live-passport-direct-validation.spec.cjs`, `live-answer-attempts.spec.cjs` et `animation-saas-public.spec.cjs`. Le périmètre d’avis et d’assistance côté service reste couvert par les tests Backend cités ci-dessous. |
+| LR-05 et LR-07 | Croiser une estimation valide avec virgule ou point, un montant invalide et la modification après vérification. Vérifier que seul le bouton de confirmation envoie des centimes entiers. Contrôler les essais restants, le reçu confirmé, le résultat définitif et le passage distinct. | `live-answer-attempts.spec.cjs` et `live-pending-passages.spec.cjs`. Rapports `2026-11-29T00-49-31-315Z-Eq0tCh`, `2026-11-29T00-56-33-715Z-TqhlqK` et `2026-11-29T00-58-01-159Z-UzRfCm`. |
+| LR-06 et LR-07 | Vérifier les choix radio, l’absence de commande lors de la vérification et de la correction, et la confirmation explicite. Couvrir la mauvaise réponse avec essais restants, la dernière tentative, la confirmation incertaine et la relecture sans nouvelle commande. Vérifier le refus de révéler les solutions ou prix avant clôture effective. | `e78-vitrines.spec.cjs` et `live-answer-attempts.spec.cjs`. Rapports `2026-11-29T00-49-31-315Z-Eq0tCh` et `2026-11-29T00-58-01-159Z-UzRfCm`. |
+| LR-01, LR-02 et LR-08 | Comparer la maquette aux quatre vignettes et aux fiches à 320 et 390 px. Vérifier les angles à 12 px jusqu’à 600 px, la transition au-delà, le texte à 200 %, le clavier et les repères accessibles. Les listes à 1 280 px gardent leur présentation. | Vignettes et seuil 600/601 px dans `2026-11-29T00-40-00-062Z-2eIMFa`, `2026-11-29T00-42-45-948Z-fEopKX` et `2026-11-29T00-45-58-212Z-l0mBBY`. Frise, contraste, texte à 200 % et premier geste dans `live-animation-workflow.spec.cjs` et `live-card-actions-layout.spec.cjs`. |
+
+La passe intégrée `2026-11-29T01-05-52-196Z-VZYsk7` couvre 42 scénarios,
+dont 38 réussis dès cette passe. Les trois reprises de chargement et le
+contrôle du focus en messagerie sont dans `2026-11-29T01-13-11-862Z-72sXoI`.
+La passe `2026-11-29T01-11-26-202Z-AAFe1o` valide 7 scénarios sur le rendu
+final, dont le partage personnel, l’actualisation, les raccourcis des jeux à
+320 px et le guide de navigation de la chasse à 320 et 390 px.
+
+Les suites du lanceur visuel et du serveur passent (13 et 22 cas). La suite
+de sécurité compte 378 cas réussis et six échecs antérieurs dans les
+fixtures de sauvegarde du carnet et d’installation. La comparaison à
+`5254778` reproduit aussi les anciens écarts visuels sur le style pressé du
+Carnet et sur la lecture publique de la dotation à 320 px.
+
+### Autorité des données et impacts
+
+- **Backend et API.** Le détail privé, les lectures profondes et le reçu de
+  commande sont servis par le même contrat. La qualification est calculée
+  par le moteur. La fermeture du moteur, la clôture effective et la
+  publication du résultat sont trois faits distincts. La recette inclut une
+  étape facultative encore autorisée par le moteur après qualification pour
+  vérifier que la fiche Live la présente en lecture seule. Les contrôles
+  d’accès, le droit de validation du professionnel et la gestion organisateur
+  restent chez leurs propriétaires. [Contrat Live](../epic-42-localeo-live/openapi.json) ·
+  [Commandes et reprise](../epic-55-moteur-animation/conception-technique.md#5-protocole-transactionnel-idempotence-et-reprise)
+  Les tests Backend `test_messages_habitants_postgres.py` et
+  `test_valorisation_animation_postgres.py` couvrent l’assistance, les reçus
+  et les avis existants. Les vérifications de cette évolution portent sur les
+  actions disponibles dans la fiche Live.
+- **Guides utilisateur.** Le guide Animation couvre déjà le seuil de
+  qualification, le budget d’essais et la distinction entre fin prévue et
+  clôture effective. Les gestes organisateur de réglage, contrôle et tirage
+  restent applicables. Le guide Commerçant commence la validation dans Pro à
+  la présentation d’un QR disponible selon la mission. La confirmation, le
+  blocage d’une étape devenue invalide et la remise d’un lot gardent leurs
+  parcours dans Pro. Les écrans qui changent ici concernent le participant
+  dans Live. [Guide Animation](../../produit/formation/animation/guide-quotidien-animation.md) ·
+  [Guide Commerçant](../../produit/formation/commercant/guide-quotidien-commercant.md)
+- **Exploitation et démonstration.** Le lot utilise les routes, capacités et
+  configurations courantes. Le schéma, les secrets, les tâches planifiées
+  et le générateur de démonstration ne nécessitent aucune évolution. Les
+  données de démonstration couvrent déjà des éditions publiées, en cours et
+  clôturées avec leurs projections de qualification. Les recettes ciblées
+  peuvent simuler les états et l’incertitude de lecture sur le lanceur
+  Marketplace existant. [Configuration E73](../../exploitation/technique/configurer-epic-73.md) ·
+  [Recettes locales](../../exploitation/marketplace/recettes-locales.md#parcours-live-ciblés)
+
 ## E73-EVO-LIVE-VIGNETTES-MOBILES
 
 **28 novembre 2026.** [Maquette et critères VM-01 à VM-07](localeo-live-entree-unique.md#e73-evo-live-vignettes-mobiles).

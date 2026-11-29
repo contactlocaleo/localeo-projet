@@ -1,5 +1,57 @@
 # E73 — Localeo Live, entrée unique des animations
 
+## Évolution du 29 novembre 2026 — fiches en lecture et réponses vérifiées
+
+### E73-EVO-LIVE-LECTURE-ET-REPONSES
+
+La maquette validée `localeo-live-fiches-et-reponses.html` précise le prochain
+geste de [VM-03](#e73-evo-live-vignettes-mobiles) et les repères du suivi commun.
+La fiche accompagne le jeu jusqu’à la qualification ou la clôture confirmée.
+Elle devient ensuite un espace de consultation et d’actualisation. Le Juste
+Prix et le Jeu des vitrines demandent une vérification de la réponse avant
+sa confirmation explicite. Les quatre vignettes mobiles reprennent l’arrondi
+de la maquette.
+
+| Critère | Comportement observable attendu |
+| --- | --- |
+| **E73-LR-01** | Les fiches d’animation publique et personnelle présentent **Retour** et **Actualiser** en tête. **Partager** est proposé uniquement dans l’état **En cours** et utilise l’adresse publique. Le retour retrouve la liste ou l’étape d’origine, avec ses filtres, sa position et son focus. |
+| **E73-LR-02** | Dans la fiche personnelle jouable, **Mon parcours** présente la mission, l’avancement réel et la frise unique **Inscrit → Qualifié → Tirage → Résultat**. Le prochain geste autorisé se lit près de l’identité. Sur le passeport, **Présenter mon QR** suit la capacité publiée. **Autre moyen de validation** est replié dans le détail de l’étape. Il permet de faire valider par PIN lorsque la projection privée l’autorise pour cette étape. |
+| **E73-LR-03** | Après qualification ou clôture confirmée, la fiche donne accès aux étapes consultables, aux lots, au règlement et aux échanges existants. Elle permet **Actualiser** et le retour. Une arrivée directe ou une confirmation restée ouverte conserve uniquement les lectures. La fiche retire le partage, le QR de participation, le PIN, les scans, la saisie d’une réponse, l’envoi et l’acquittement des échanges ainsi que le formulaire d’avis. Les bons de remise restent accessibles dans **Mes lots** selon leurs propres droits. |
+| **E73-LR-04** | La fiche qualifiée annonce **Participation qualifiée** et la date du tirage si elle est publiée. La fiche clôturée présente la clôture et le résultat personnel selon les faits disponibles. Une date de fin prévue dépassée conserve le repère **En attente de clôture** lorsque l’animation reste ouverte. L’actualisation relit les données de la fiche, annonce si elle a abouti et préserve contexte et focus. Les états incertains et les refus d’accès suivent les mécanismes existants. |
+| **E73-LR-05** | Dans une étape jouable du **Juste Prix**, la saisie en euros accepte la virgule ou le point et au plus deux décimales. **Vérifier mon estimation** affiche le montant local dans un récapitulatif. **Modifier mon estimation** restitue la saisie. **Confirmer mon estimation** envoie la commande. Après confirmation du serveur, le reçu affiche l’estimation enregistrée et le résultat prévu par la projection. |
+| **E73-LR-06** | Dans une étape jouable du **Jeu des vitrines**, les intrus proposés forment un groupe de choix unique. **Vérifier mon choix** devient disponible après sélection et affiche le choix retenu. **Modifier mon choix** conserve la sélection. La confirmation explicite transmet la réponse et le reçu confirme celle que le serveur a enregistrée. |
+| **E73-LR-07** | Les deux jeux affichent les réponses restantes projetées et expliquent leur consommation dans le récapitulatif. Le dernier essai est annoncé quand la projection l’indique. Vérifier ou modifier reste local. En cas de retour incertain, la relecture du reçu et la reprise idempotente existantes s’appliquent. Après enregistrement, le reçu et la nouvelle projection déterminent le résultat, la possibilité de rejouer et le stock d’essais. **Passage en boutique** reste un volet distinct, avec les gestes permis par l’état courant et la preuve attendue. |
+| **E73-LR-08** | Jusqu’à 600 px, les vignettes d’animation, de commerce, de coffret et de lot ont des angles arrondis de 12 px. Elles gardent la lecture compacte et le visuel carré à droite fixés par VM-01 à VM-07. Les nouveaux écrans restent utilisables au clavier et avec le texte à 200 %. |
+
+Le Backend décide de la qualification et des permissions. La fiche s’appuie
+sur `jeu.progression.eligible` et les états du tirage personnel qui attestent
+la qualification. `animation.statut` ou `animation.statut_public` indiquent
+une clôture ou une annulation confirmée avec `CLOTUREE`, `TERMINEE`, `ARCHIVEE`
+ou `ANNULEE`. La frise et les résultats suivent le tirage personnel projeté.
+`jeu.statut` décrit la capacité du moteur. La date de fin prévue, la date du
+tirage et une réponse en cours d’envoi restent des repères de suivi.
+
+Cette restriction s’applique à la présentation et aux commandes émises par
+la fiche personnelle Live et ses sous-vues. Le moteur continue de gouverner
+les gestes autorisés dans les autres parcours et pour les rôles commerçant
+et organisateur. Des étapes facultatives peuvent rester autorisées par le
+moteur au-delà du seuil de qualification. Live les propose à la consultation
+dans la limite du détail déjà accessible. Les projections privées gardent
+leurs contrôles d’accès et les prix et solutions suivent la révélation
+confirmée du Backend. Les contrats et les règles de preuve et de tirage
+existants couvrent ces cas. [Moteur](../epic-55-moteur-animation/conception-technique.md) ·
+[Contrat Live](../epic-42-localeo-live/openapi.json) ·
+[Critères de recette et impacts](verification-livraison.md#e73-evo-live-lecture-et-reponses)
+
+Pour le suivi prévu par la story E73-LA-09, la fiche en consultation affiche
+la date et le résultat du tirage. Le bouton d’ajout à l’agenda se trouve dans
+**Mes lots** et les prochaines animations se retrouvent dans **Découvrir**.
+Ce périmètre de présentation s’applique aussi à l’avis après clôture
+(E73-LA-13, CA-60) et aux échanges privés (MH-01, MH-06 et MH-09). Le service
+conserve ses règles d’accès et les avis déjà enregistrés restent dans le
+bilan organisateur. [Échanges privés](messages-habitants.md#habitant) ·
+[Recette historique RM-21-04](recette-metier.md)
+
 Les [retours d’audit du 28 novembre](audit-live-20261128.md) précisent l’accès
 aux rubriques du programme, le repère après la fin prévue et les parcours qui
 mènent à une prochaine action dans Live.
