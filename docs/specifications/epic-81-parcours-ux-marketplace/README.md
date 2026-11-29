@@ -62,3 +62,19 @@ Les changements de texte, de composition et de liens n'ajoutent en eux-mêmes ni
 - Établir un protocole de test Stripe isolé et sans effets indésirables avant tout `POST /paiements/initialiser` de recette. Tant que ce protocole manque, E81-CA-08/09 restent non vérifiés.
 
 Aucun test, achat, appel Stripe ni test utilisateur n'est déclaré réussi par cette spécification. Un bilan d'implémentation devra renseigner les résultats effectifs critère par critère, les dépôts modifiés, les anomalies, les limites de recette et les contrôles d'architecture pertinents.
+
+## E81-EVO-01 — Parcours public et accueil PC du 29 novembre 2026
+
+Le propriétaire a validé le comparatif de l'accueil, des résultats de recherche, de la commune, du commerce et du coffret préparé avec la version TEST de Bouliac. Les données de la maquette illustrent les parcours. Les vues réutilisent les informations publiées et les destinations par commune.
+
+| Critère | Résultat attendu | Preuve locale |
+| --- | --- | --- |
+| E81-CA-11 | Sur PC, l'accueil présente un fond crème et une photographie occupant la moitié droite du bandeau. La recherche, son action et l'accès à l'agenda quand il est disponible se lisent dès le premier écran. Sur mobile, la promesse du coffret et la recherche restent accessibles. | `epic81-home.spec.cjs` et découverte depuis l'accueil. |
+| E81-CA-12 | Pour une recherche générale, la commune qui correspond exactement au nom ou au code postal précède les filtres. Les résultats, les contrôles de recherche et les états de lecture restent accessibles. | `discovery-premium.spec.cjs` avec commune exacte, recherche partielle et retour. |
+| E81-CA-13 | La page de la commune propose les rubriques Coffrets, Adresses, Expériences et Animations selon les fonctions disponibles. La fiche commerce présente près du nom l'information pratique publiée et un accès aux coffrets associés. Les vignettes mobiles placent le texte à gauche et l'image à droite. | `city-premium.spec.cjs`, `desktop-layout.spec.cjs` et navigation entre les fiches. |
+| E81-CA-14 | Le prix et le nombre publié d'expériences apparaissent ensemble au premier écran de la fiche. Le libellé est « 1 expérience » ou « N expériences » et ouvre la section des expériences. La garantie et les modalités du coffret sont affichées dans le résumé. Le choix Pour moi ou À offrir adapte l'aide à l'achat. La validité et les liens juridiques précèdent le paiement. Une offre en lecture seule reste consultable. | `purchase-premium.spec.cjs` et `desktop-layout.spec.cjs` sur mobile et PC. |
+| E81-CA-15 | Le retour nomme la destination et restitue le contexte de consultation. La recherche retrouve sa saisie et ses filtres, la commune sa rubrique, et les fiches retrouvent la position de lecture et le focus du déclencheur disponible. | `discovery-premium.spec.cjs` et `city-premium.spec.cjs` au clavier. |
+
+Le mot « expériences » désigne les prestations présentées. Le champ `nature_contenu_prestations` détermine toujours leur relation avec le contenu garanti. Le prix, la validité, l'éligibilité à l'achat et le traitement du paiement restent fondés sur les contrats existants. Le choix du destinataire sert à présenter les explications appropriées dans la fiche. Les préférences territoriales et les actions publiques vers Localeo Live gardent leurs contrats.
+
+Seuls la présentation et l'état de navigation de Marketplace sont concernés. Les guides Animation et Commerçant décrivent des gestes dans leurs applications de gestion et l'édition des données publiées. Leurs étapes, libellés et captures sont applicables au parcours de gestion actuel. La présentation publique reprend les données existantes, y compris les horaires disponibles. Aucun contrat API, migration, réglage de déploiement ou générateur de démonstration n'est requis.

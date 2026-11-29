@@ -11,6 +11,8 @@
 
 ## Problème et résultat attendu
 
+La [présentation du parcours public validée le 29 novembre 2026](../../specifications/epic-81-parcours-ux-marketplace/README.md#e81-evo-01--parcours-public-et-accueil-pc-du-29-novembre-2026) est suivie par E81-EVO-01 et E81-CA-11 à E81-CA-15.
+
 **Observé en TEST :** l'accueil mobile n'explicite pas immédiatement le parcours multi-prestations chez les commerçants ; sur la fiche coffret, garantie, exemples, validité, réservation, cadeau et conditions d'achat sont dispersés ; les liens d'animation conduisent vers Localeo Live sans annoncer systématiquement ce passage ; des contenus commerçants provisoires existent en TEST. Le [parcours d'achat](../../../ateliers/ux-workshops/marketplace/2026-11-18/observations/parcours-achat-stripe.md) a été arrêté avant le bouton final, car l'initialisation crée un achat et une session avant redirection. **Aucune panne de paiement et aucun contenu provisoire en production ne sont établis.**
 
 **Hypothèses à vérifier :** un visiteur pourrait confondre le coffret avec un colis ou une carte cadeau générique, surestimer les prestations garanties, hésiter sur le destinataire du cadeau ou perdre son repère vers Live. Les effets sur la conversion et la compréhension n'ont pas été mesurés auprès de vrais utilisateurs.

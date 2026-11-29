@@ -42,3 +42,21 @@ Le premier passage Playwright a exposé un lien same-origin aboutissant à une p
 **Dépôts modifiés :** `localeo-marketplace` pour les textes, la navigation, les styles et leurs tests ; `localeo-projet` pour la spécification, le protocole et la roadmap. `localeo-backend`, `localeo-animation` et `localeo-commercant` ont été consultés ou évalués sans modification applicative. Aucun endpoint, schéma, règle de paiement, permission, migration, requête supplémentaire ou traitement périodique n'a été modifié ; les tests restent sur fixtures locales. Le générateur de démonstration n'a pas été modifié, car l'origine et la destination des contenus provisoires O-05 ne sont pas établies.
 
 Avant une clôture ou une ouverture publique : vérifier les contenus et droits visuels de l'environnement effectivement publié, confirmer les textes juridiques et chaque promesse coffret, injecter `LOCALEO_MARKETPLACE_PUBLIC_ORIGIN` dans la configuration publique du service frontend puis tester le changement de domaine sur les deux domaines déployés, lever la porte de sécurité de la recette Stripe puis documenter son résultat, et réaliser les tests auprès de vrais utilisateurs. Aucun achat réel, commit, push ou déploiement n'a été effectué dans cette réalisation.
+
+## E81-EVO-01 — Présentation publique et continuité du parcours
+
+L'accueil PC présente la photographie existante en grand format à droite, sur un bandeau crème. Les cinq vues publiques utilisent les données de catalogue et les liens existants. Le détail du coffret annonce son nombre d'expériences dès l'entête. La nature du contenu, la promesse et les modalités restent lisibles au point de décision et dans la section ouverte par ce compteur.
+
+| Critère | Résultat de la recette locale |
+| --- | --- |
+| E81-CA-11 | Les quatre scénarios `epic81-home.spec.cjs` passent à 320, 390, 430 et 1 440 px. La capture PC a été relue après le décodage de l'image. Rapport `2026-11-29T13-36-17-457Z-PN0oLA`. |
+| E81-CA-12 | Les cas `discovery-premium.spec.cjs` passent, dont deux communes partageant le même code postal, le clavier, la lecture partielle, les filtres et la pagination. Rapport `2026-11-29T13-31-55-209Z-KJaTj6`. |
+| E81-CA-13 | Les cas `city-premium.spec.cjs` passent. Les contrôles de rendu de `desktop-layout.spec.cjs` couvrent les onglets, les raccourcis flottants, la photographie à droite et les horaires publiés. Rapports `2026-11-29T13-31-55-212Z-4ihaZO`, `2026-11-29T13-38-31-857Z-zKCA0G` et `2026-11-29T13-40-42-080Z-SSgHT6`. |
+| E81-CA-14 | Les cas d'achat, de validité, de cadeau et de consultation sans paiement passent sur données simulées. Achat et compteur sont accessibles à 320 px. La fiche reste lisible à 200 %. Le test `purchase-premium.spec.cjs` vérifie le prix avant l'action, le focus et la mention des prestations indicatives lorsque le texte éditorial est renseigné. Rapports `2026-11-29T13-31-55-209Z-KJaTj6` et `2026-11-29T13-38-31-857Z-zKCA0G`. |
+| E81-CA-15 | Le trajet Accueil → Recherche → Ville → Commerce → Coffret et les retours retrouvent les sélections, la saisie et le contrôle d'origine. Depuis une autre origine, le lien Live identifie l'onglet Animations de la commune. Rapports `2026-11-29T13-31-55-209Z-KJaTj6` et `2026-11-29T13-35-09-392Z-4ExtB4`. |
+
+Les rapports sont sous `test-results/visual-runs/` dans Marketplace. Les reprises ciblées vérifient la photographie à l'arrêt des animations, le compteur après resserrement du bandeau mobile, les raccourcis après changement d'onglet et le focus sur la fiche publique. ESLint ciblé et les huit tests Node des promesses et contenus de coffret passent.
+
+Les scénarios historiques `MARKET-007` et `MARKET-008` échouent aux mêmes attentes dans le comparatif sur le SHA de départ `d5b4636`. Rapport de référence `2026-11-29T13-33-02-208Z-WO4Gje`. Ils couvrent des routes d'inscription et de suivi distinctes de la présentation du coffret. Les vérifications d'exploitation et de paiement réel E81-CA-08/09 restent ouvertes.
+
+L'évolution est réalisée localement dans Marketplace et documentée dans Projet. La vérification des guides Commerçant et Animation confirme que les gestes de publication, leurs libellés et leurs captures de gestion restent applicables. Les contrats et données publiées sont consommés sans évolution du producteur.
