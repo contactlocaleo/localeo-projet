@@ -1,5 +1,12 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## Évolution du 29 novembre 2026 — accès de la fiche animation
+
+**E73-EVO-LIVE-ACCES-FICHE.** La maquette validée allège la fiche publique
+et personnelle, donne un accès direct au parcours et dédie une page au
+règlement et aux échanges. Les [critères E73-AF](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-acces-fiche)
+complètent le bilan historique.
+
 ## Évolution du 29 novembre 2026 — en-têtes, notifications et parcours coffret
 
 **E73-EVO-LIVE-EN-TETES-NOTIFICATIONS-COFFRETS.** Les maquettes validées

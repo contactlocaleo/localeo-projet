@@ -8861,6 +8861,7 @@
           "Messages habitants"
         ],
         "summary": "Lister Personnel",
+        "description": "Filtre les échanges de la participation avant de les paginer par dernière activité et identifiant décroissants.\n\nLe curseur reste lié à la participation et aux filtres de la première page.\nLe repère hasUnread couvre tous les échanges de la participation.",
         "operationId": "lister_personnel_public_localeo_live_participations__participation_id__conversations_get",
         "parameters": [
           {
@@ -8900,6 +8901,48 @@
                 }
               ],
               "title": "Cursor"
+            }
+          },
+          {
+            "name": "statut",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "A_TRAITER",
+                    "REPONDU"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Statut"
+            }
+          },
+          {
+            "name": "motif",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "QUESTION_JEU",
+                    "PROBLEME_PARCOURS",
+                    "LOT_REMISE",
+                    "AUTRE"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Motif"
             }
           },
           {

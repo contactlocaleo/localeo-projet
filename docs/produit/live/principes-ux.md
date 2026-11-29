@@ -1,5 +1,22 @@
 # Principes directeurs UX de Localeo Live
 
+## Accès rapides de la fiche animation — 29 novembre 2026
+
+Présentez l’identité, les conditions essentielles et l’action **Continuer mon
+parcours** avant les raccourcis. Gardez l’illustration à droite du texte sur
+mobile. La frise et le prochain geste restent lisibles dans le suivi. L’accès
+**Consulter mes étapes** mène aux étapes en lecture après qualification ou
+clôture.
+
+La fiche regroupe les informations dans **Comment jouer**, **À gagner** et
+**Où jouer**, selon le type d’animation. Les icônes ont une cible d’au moins
+44 px et un nom accessible. **Conditions et règlement** ouvre une page
+dédiée. **Notifications** ouvre la boîte filtrée sur cette animation.
+**Besoin d’aide** et **Mon inscription** ouvrent une fenêtre avec retour du
+focus. **Mes échanges** affiche le motif, la date, le dernier message et le
+suivi de la réponse. Le retour du fil conserve les filtres, la ligne et le
+brouillon. [Critères AF](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-acces-fiche)
+
 ## Navigation, notifications et coffrets — 29 novembre 2026
 
 Alignez le titre de l’onglet et l’icône **Actualiser** sur la même rangée,

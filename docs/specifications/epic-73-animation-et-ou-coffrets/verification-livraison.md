@@ -1,5 +1,47 @@
 # E73 — Vérification, migration et livraison
 
+## E73-EVO-LIVE-ACCES-FICHE
+
+| Critère | Parcours et contrôle |
+| --- | --- |
+| E73-AF-01 | Les fiches publique et personnelle présentent les trois volets, le repère d’achat et les commandes d’en-tête. `live-public-detail.spec.cjs`, `live-card-actions-layout.spec.cjs` et `live-ui-consistency.spec.cjs` contrôlent les accès et l’usage au clavier. |
+| E73-AF-02 | Les étapes et la fiche gardent des repères distincts. Les cas de qualification, de clôture, de PIN et de QR utilisent les projections et reçus simulés. `live-animation-workflow.spec.cjs` et `live-passport-direct-validation.spec.cjs` couvrent la frise et la transition en lecture. |
+| E73-AF-03 | La recette suit le règlement, son lien entrant historique, le retour, les fenêtres et les notifications contextualisées. `live-public-detail-fd.spec.cjs`, `live-contact-email.spec.cjs` et `organizer-messages.spec.cjs` couvrent les accès et la confidentialité. |
+| E73-AF-04 | `resident-conversations.spec.cjs` couvre le filtre qui retrouve un fil au-delà de la première page, le brouillon, le focus, le non-lu et le reçu. Le Backend rejoue les filtres avant pagination et le refus d’un curseur d’un autre périmètre. |
+
+Les 30 contrôles HTTP, domaine et application des échanges et les deux
+scénarios PostgreSQL isolés sur la pagination filtrée ont réussi. Les
+rapports figurent sous `localeo-mh-filtres-1795962035376` dans le répertoire
+temporaire de recette. Les données, la qualification, les reçus, la portée
+des accès et les fiches de gestion continuent d’utiliser les mêmes règles.
+Les 45 tests Commerçant de contrat et de contrôle de livraison passent.
+Les trois copies de l’opération correspondent au schéma généré par FastAPI.
+
+Le premier passage ciblé de la fiche animation a validé 12 scénarios. La
+reprise a validé les 7 autres dans le rapport
+`2026-11-29T14-52-41-645Z-gcRQvp`. La recette élargie a été interrompue
+pour poursuivre ces reprises. Les 19 tests Node ciblés des accès, des échanges
+et du coffret ont réussi.
+
+Le rapport navigateur `2026-11-29T15-03-56-545Z-GUPHtl` valide l’envoi et
+la réponse à 390 px, les filtres et le focus, le changement de participation
+pendant un envoi et la reprise après un départ confirmé. Le scénario voisin
+de consultation d’un lot a été repris séparément après un délai de chargement
+de la participation dans ce rapport. La reprise à 320 px a confirmé le retour
+au lot et à la deuxième page dans `2026-11-29T15-10-06-681Z-xmpHR7`. La
+suite Node étendue a signalé des
+erreurs du harnais IndexedDB et un dépassement du seuil de durée du test de
+tri local.
+
+Marketplace porte la fiche et les écrans résidents. Le Backend ajoute deux
+paramètres facultatifs au GET personnel et réutilise le filtrage existant.
+Projet tient les deux sources de contrat à jour. Le snapshot Commerçant
+suit l’export commun et ses vues de gestion continuent de présenter les
+mêmes gestes. Les guides Commerçant et Animation ont été relus sur les
+gestes concernés. Les fixtures existantes couvrent les états de réponse.
+La recette du filtre utilise des messages synthétiques. Le Backend précède
+la Marketplace dans l’ordre de livraison.
+
 ## E73-EVO-LIVE-EN-TETES-NOTIFICATIONS-COFFRETS
 
 **29 novembre 2026.** [Critères HNC-01 à HNC-08](localeo-live-entree-unique.md#e73-evo-live-en-tetes-notifications-coffrets).

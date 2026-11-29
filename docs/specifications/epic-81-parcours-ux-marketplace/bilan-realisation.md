@@ -60,3 +60,26 @@ Les rapports sont sous `test-results/visual-runs/` dans Marketplace. Les reprise
 Les scénarios historiques `MARKET-007` et `MARKET-008` échouent aux mêmes attentes dans le comparatif sur le SHA de départ `d5b4636`. Rapport de référence `2026-11-29T13-33-02-208Z-WO4Gje`. Ils couvrent des routes d'inscription et de suivi distinctes de la présentation du coffret. Les vérifications d'exploitation et de paiement réel E81-CA-08/09 restent ouvertes.
 
 L'évolution est réalisée localement dans Marketplace et documentée dans Projet. La vérification des guides Commerçant et Animation confirme que les gestes de publication, leurs libellés et leurs captures de gestion restent applicables. Les contrats et données publiées sont consommés sans évolution du producteur.
+
+### Écran d’achat du coffret
+
+**Acheter ce coffret** ouvre l’écran d’achat avec le formulaire et le
+récapitulatif du coffret. Le résumé à droite sur PC se réorganise sur mobile.
+Le retour retrouve la fiche, le point de consultation et le bouton d’origine.
+L’ancien lien `#coffret-buybox` permet toujours d’ouvrir directement l’achat.
+Le prix et le nombre d’expériences se lisent dès le premier écran de la
+fiche. La validation du formulaire et le suivi du paiement continuent
+d’utiliser la demande et la confirmation du service d’achat.
+Après un retour à la fiche pendant l’envoi, l’habitant rouvre l’écran d’achat
+et relance la demande pour ouvrir le paiement. La reprise réutilise la même
+clé et la saisie.
+
+La recette `2026-11-29T15-09-50-661Z-qadHU8` valide l’écran d’achat à
+320, 390 et 1 440 px, les liens juridiques, l’ancre historique et le retour.
+Les commandes précédent et suivant restituent la saisie et le choix
+**À offrir**. Les captures de l’achat à 390 et 1 440 px ont été relues.
+La recette navigateur utilise une réponse de paiement simulée.
+La reprise `2026-11-29T15-15-48-876Z-UAn33U` vérifie le retour pendant
+l’envoi, la reprise de la même demande et la redirection après relance.
+Le contrôle mobile `2026-11-29T15-16-36-776Z-OC9M3f` vérifie le retour au
+bouton d’achat flottant avec sa position et son focus.

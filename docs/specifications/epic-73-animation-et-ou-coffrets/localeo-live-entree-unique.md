@@ -1,5 +1,30 @@
 # E73 — Localeo Live, entrée unique des animations
 
+## Évolution du 29 novembre 2026 — accès de la fiche animation
+
+### E73-EVO-LIVE-ACCES-FICHE
+
+La maquette validée simplifie les fiches publique et personnelle. La frise
+et l’action principale donnent accès à un parcours dédié. Les volets
+d’information et les accès secondaires suivent les critères ci-dessous.
+
+| Critère | Comportement observable |
+| --- | --- |
+| **E73-AF-01** | La fiche présente les seuls volets **Comment jouer**, **À gagner** et **Où jouer** selon l’animation. Elle garde **Achat requis** près de l’identité quand la règle est publiée, le partage dans l’état jouable et l’actualisation en tête. |
+| **E73-AF-02** | Dans la fiche personnelle, **Continuer mon parcours** mène aux étapes de la participation exacte. **Consulter mes étapes** mène aux étapes accessibles en lecture. La frise et le résultat restent visibles sur la fiche. La validation par PIN n’apparaît que dans le parcours autorisé. |
+| **E73-AF-03** | Les raccourcis nommés et utilisables au clavier ouvrent le règlement complet sur une page, les notifications filtrées sur l’animation et les fenêtres **Besoin d’aide** et **Mon inscription**. Les liens de règlement antérieurs, les filtres, le retour et le focus sont conservés. |
+| **E73-AF-04** | **Mes échanges** présente les fils de la participation avec l’état **En attente de réponse** ou **Réponse reçue**, le motif et le non-lu confirmé. Les filtres de motif et d’état s’appliquent avant pagination. Le retour du fil retrouve les filtres et le focus. L’envoi et l’acquittement restent conditionnés à l’état de la fiche et au droit du fil. Les anciens liens d’avis ouvrent le fil exact. |
+
+Le service de conversations applique les filtres facultatifs du GET
+personnel avant pagination. Le repère non lu reste global à la participation.
+Les contrats d’accès, de qualification, de notification, d’écriture et de
+reçu continuent de gouverner les gestes. Les guides des interfaces Animation
+et Commerçant gardent les mêmes gestes et libellés de gestion. Les données de
+démonstration existantes couvrent les deux états de réponse. Les paramètres
+de liste réutilisent les champs persistés. Livrer le Backend avec les filtres
+avant la Marketplace. [Échanges privés](messages-habitants.md#habitant) ·
+[Recette de l’évolution](verification-livraison.md#e73-evo-live-acces-fiche)
+
 ## Évolution du 29 novembre 2026 — en-têtes, notifications et parcours coffret
 
 ### E73-EVO-LIVE-EN-TETES-NOTIFICATIONS-COFFRETS

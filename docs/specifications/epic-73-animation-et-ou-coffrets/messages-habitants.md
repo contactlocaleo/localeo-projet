@@ -48,16 +48,19 @@ pas un environnement déployé.
 
 ### Habitant
 
-Dans la fiche personnelle Live qualifiée ou clôturée, **Mes échanges avec
-l’organisateur** ouvre les fils existants en consultation. Les avis de réponse
+Dans la fiche personnelle Live qualifiée ou clôturée, l’icône **Mes échanges**
+ouvre la page des fils existants en consultation. Les avis de réponse
 gardent leur état de lecture serveur dans cette fiche. Le formulaire et
 l’acquittement décrits ci-dessous s’appliquent dans la fiche jouable. Les règles
 d’accès et de commande du service couvrent le cycle complet de la participation.
 [Évolution de la fiche Live](localeo-live-entree-unique.md#e73-evo-live-lecture-et-reponses)
 
-Depuis la participation, l'action secondaire **Contacter l'organisateur** ouvre
-le formulaire motif/message. **Mes échanges avec l'organisateur** permet de
-retrouver les fils de cette participation, y compris sur un autre appareil après
+Dans **Mes échanges**, **Écrire à l’organisateur** ouvre le formulaire avec
+motif et message. Les filtres **Tous**, **En attente**, **Réponse reçue** et
+**Motif** sélectionnent les fils avant pagination. Les paramètres facultatifs
+`statut` et `motif` portent sur la liste personnelle. **Réponse non lue**
+reflète l’ensemble de la participation, même avec un filtre. On retrouve
+ses fils sur un autre appareil après
 récupération de son accès. Deux participations à la même animation restent
 distinctes ; l'animation seule ou une installation Live ne prouve aucun accès.
 
