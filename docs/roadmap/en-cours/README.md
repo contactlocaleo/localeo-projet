@@ -2,7 +2,9 @@
 
 [Retour à la roadmap](../README.md)
 
-Douze EPIC sont classées en cours. Ce classement ne vaut ni clôture ni déploiement.
+Treize EPIC sont classées en cours. Ce classement ne vaut ni clôture ni déploiement.
+
+- [EPIC 88 — Localeo Tâches](epic-88-localeo-taches-backlog.md). PWA interne, collaboration, pièces jointes et alertes. [Spécification et recette](../../specifications/epic-88-localeo-taches/README.md).
 
 - [EPIC 85 — Simplifier la gestion de chaque modèle d’animation](epic-85-parcours-organisateur-backlog.md). Navigation par étape, action du tirage, listes et métriques homogènes. Maquettes interactives et captures intégrées.
 

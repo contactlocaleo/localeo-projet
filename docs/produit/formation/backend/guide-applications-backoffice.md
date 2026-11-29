@@ -15,8 +15,11 @@ L’ERP est ton point de départ pour retrouver un commerce, une organisation ou
 | Accompagner l’entrée d’un commerçant dans Localeo | **Localeo OnBoard** : préparer et suivre son dossier |
 | Comprendre une difficulté et suivre sa résolution | **Localeo Support** : rechercher le dossier et traiter la demande |
 | Composer un coffret à partir des prestations locales | **Localeo Atelier** : préparer une proposition et un brouillon |
+| Répartir les tâches de l’équipe et retrouver ses échéances | **Localeo Tâches** depuis l’accueil de l’ERP ou le menu **Applications** |
 
 **Connexion TEST :** [se connecter au backoffice](https://test-backoffice.localeo.city/internal/connexion), puis ouvre le menu **Applications**. [Ouvrir l’ERP](https://test-backoffice.localeo.city/internal/erp).
+
+Pour une tâche du quotidien, ouvre **Localeo Tâches** depuis l’ERP et choisis **Nouvelle tâche**. L’application utilise ton compte personnel avec l’habilitation **Localeo Tâches**. [Aide Localeo Tâches](../../../specifications/epic-88-localeo-taches/guide-utilisateur.md)
 
 Connecte-toi avec ton compte personnel pour lire les dossiers autorisés. Ops reste réservé à l’administrateur historique : sans accès, lis sa présentation en section 2, sans chercher un compte partagé. Des droits Backoffice et Finance étendus ne donnent pas automatiquement accès à tous les outils.
 

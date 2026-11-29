@@ -1,6 +1,6 @@
 # Suivi backlog
 
-**27 novembre 2026 — EPIC 88, À faire.** Douze critères couvrent l’accès direct, depuis l’ERP et depuis le CRM, la collaboration, la vue des échéances, la saisie riche, les pièces jointes et les notifications WebPush et e-mail. [Backlog](a-faire/epic-88-localeo-taches-backlog.md)
+**29 novembre 2026 — EPIC 88, En cours.** Douze critères couvrent les accès, la collaboration, les pièces jointes et les notifications WebPush et e-mail. [Backlog](en-cours/epic-88-localeo-taches-backlog.md) · [Recette et livraison](../specifications/epic-88-localeo-taches/recette-livraison.md)
 
 **27 novembre 2026 — EPIC 87, À faire.** Les treize critères couvrent les trois modes de déclenchement, les pannes, la supervision quotidienne de tous les éléments par batch, type et état dans Ops, et la bascule par environnement. [Backlog](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md)
 
@@ -702,4 +702,4 @@ anciennes US restent historiques.
 | EPIC-85 | En cours | [Parcours organisateur et maquettes](en-cours/epic-85-parcours-organisateur-backlog.md), critères E85-CA-01 à E85-CA-12. |
 | EPIC-86 | A faire | [Support autonome en lecture seule dans Animation et Pro](a-faire/epic-86-support-autonome-lecture-seule-backlog.md), critères E86-CA-01 à E86-CA-09. |
 | EPIC-87 | A faire | Ordonnancement PostgreSQL et supervision dans Localeo Ops, critères E87-CA-01 à E87-CA-13. [Backlog](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) |
-| EPIC-88 | A faire | [Localeo Tâches](a-faire/epic-88-localeo-taches-backlog.md), critères E88-CA-01 à E88-CA-12. [Spécification et recette](../specifications/epic-88-localeo-taches/README.md) |
+| EPIC-88 | En cours | [Localeo Tâches](en-cours/epic-88-localeo-taches-backlog.md), critères E88-CA-01 à E88-CA-12. [Spécification et recette](../specifications/epic-88-localeo-taches/README.md) |

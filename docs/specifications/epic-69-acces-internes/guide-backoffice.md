@@ -13,6 +13,8 @@ la présence de ce guide ne prouve pas la mise en service sur votre environnemen
 | Finance | Consulter et exporter les données financières nécessaires ; suivi des demandes financières autorisées sur toutes les communes |
 | Backoffice + Finance | Cumuler explicitement les deux responsabilités |
 
+Dans la fiche d’un compte nominatif, cochez **Localeo Tâches** pour lui permettre de consulter et gérer les tâches de toute l’équipe. Cet accès peut être accordé aux profils **Lecteur**, **Backoffice** et **Finance**. Le retrait prend effet au prochain contrôle serveur. [Aide Localeo Tâches](../epic-88-localeo-taches/guide-utilisateur.md)
+
 L'admin historique reste réservé à l'administration et à la reprise. Seul cet
 accès ouvre SQLAdmin, les outils techniques et les commandes financières sensibles
 en V1. Attribuer Finance ne permet pas de déclencher un remboursement.

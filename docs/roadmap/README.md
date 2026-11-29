@@ -15,7 +15,7 @@ passent en consultation après qualification ou clôture confirmée. Le Juste
 Prix et le Jeu des vitrines montrent la réponse à vérifier avant son envoi.
 [Critères et recette](../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-lecture-et-reponses)
 
-**27 novembre 2026 — EPIC 88, À faire.** Localeo Tâches donne à l’équipe une PWA de gestion quotidienne accessible directement, depuis l’ERP et depuis le CRM, avec échéances, saisie riche, pièces jointes et alertes WebPush et e-mail. [Cadrage](a-faire/epic-88-localeo-taches-backlog.md) · [Spécification V1](../specifications/epic-88-localeo-taches/README.md)
+**29 novembre 2026 — EPIC 88, En cours.** Localeo Tâches donne à l’équipe une PWA accessible directement, depuis l’ERP et depuis le CRM. Le bilan suit la réalisation, les échéances, les pièces jointes et les alertes. [Cadrage](en-cours/epic-88-localeo-taches-backlog.md) · [Recette et livraison](../specifications/epic-88-localeo-taches/recette-livraison.md)
 
 **27 novembre 2026 — EPIC 87, À faire.** Migrer les batchs vers trois modes de déclenchement PostgreSQL. Dans Localeo Ops, un administrateur pourra retrouver tous les éléments d’un batch dans la journée, distinguer ceux traités, en erreur ou en retard et demander une reprise ciblée. [Cadrage](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) · [Spécification et matrice de migration](../specifications/epic-87-ordonnancement-postgresql-supervision-batchs/README.md)
 
@@ -489,7 +489,7 @@ précise la provenance et les divergences historiques conservées.
 | 85 | En cours | [Parcours organisateur et maquettes](en-cours/epic-85-parcours-organisateur-backlog.md). Refonte des onglets et du contenu des fiches d’animation. |
 | 86 | A faire | [Support autonome en lecture seule dans Animation et Pro](a-faire/epic-86-support-autonome-lecture-seule-backlog.md) · Compte nominatif, passkey, menu client complet, audit des lectures et budgets de charge. |
 | 87 | A faire | [Ordonnancement PostgreSQL et supervision des batchs dans Localeo Ops](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) |
-| 88 | A faire | [Localeo Tâches](a-faire/epic-88-localeo-taches-backlog.md) · PWA interne, collaboration, échéances, saisie riche et pièces jointes. |
+| 88 | En cours | [Localeo Tâches](en-cours/epic-88-localeo-taches-backlog.md) · PWA interne, collaboration, échéances, pièces jointes et alertes. |
 | Autres identifiants du tronc commun | Terminees | Statut produit consolide conserve ; les anciennes mentions de stories a faire ne rouvrent pas ces epics. |
 
 Les changements des Epics 5, 12 et 47 corrigent des incoherences entre les

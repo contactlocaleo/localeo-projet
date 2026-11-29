@@ -74,6 +74,8 @@ activée. Utilisez le même compte personnel que dans l'ERP ; une première conn
 sur ce domaine est nécessaire. Vous retrouvez les mêmes prospects et droits.
 L'URL conserve le chemin `/internal/crm/` après ouverture.
 
+Pour les tâches du quotidien de l’équipe, choisissez **Tâches** dans le menu sur ordinateur ou dans **Plus** sur mobile. Le raccourci s’affiche avec l’habilitation **Localeo Tâches** et utilise la session déjà ouverte sur ce domaine. Les actions de suivi des prospects restent accessibles dans **Rappels**.
+
 Si vous utilisiez déjà la PWA depuis le backoffice, installez-la à partir du
 nouveau domaine et activez volontairement ses notifications sur cet appareil.
 L'ancienne installation et ses abonnements ne sont pas transférés automatiquement.

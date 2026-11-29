@@ -4,9 +4,7 @@ Spécifications V1 du 5 octobre : [E70 — PIN](../../specifications/epic-70-val
 
 [Retour à la roadmap](../README.md)
 
-Onze EPIC sont classées à faire. Les bilans techniques et réserves de chaque backlog restent conservés.
-
-- **EPIC 88 — Localeo Tâches.** PWA interne accessible directement, depuis l’ERP et depuis le CRM. L’équipe partage les tâches du quotidien, leurs échéances et leurs pièces jointes. [Backlog](epic-88-localeo-taches-backlog.md)
+Dix EPIC sont classées à faire. Les bilans techniques et réserves de chaque backlog restent conservés.
 
 - **EPIC 87 — Ordonnancement PostgreSQL et supervision dans Localeo Ops.** Six stories couvrent la migration des batchs, le diagnostic et la reprise ciblée. [Backlog](epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md)
 

@@ -1,8 +1,8 @@
 # EPIC 88 — Recette, capacité et livraison
 
-[Spécification](README.md) · [Critères du backlog](../../roadmap/a-faire/epic-88-localeo-taches-backlog.md#critères-dacceptation)
+[Spécification](README.md) · [Critères du backlog](../../roadmap/en-cours/epic-88-localeo-taches-backlog.md#critères-dacceptation)
 
-Cette matrice indique les preuves à produire. L’état de chaque preuve métier, navigateur et capacité est **à exécuter**. Les contrôles documentaires de la spécification portent sur les liens et la traçabilité. [Matrice du cycle d’epic](../../organisation/cycle-epic.md#matrice-de-traçabilité)
+Cette matrice fixe les preuves attendues. La vérification datée précise les résultats effectivement obtenus et les essais restant à mener sur la cible. [Matrice du cycle d’epic](../../organisation/cycle-epic.md#matrice-de-traçabilité)
 
 ## Traçabilité des critères
 
@@ -64,3 +64,63 @@ Les guides Commerçant et Animation documentent les gestes des clients dans leur
 | Notifications et recette de l’ensemble | Branche les événements de tâches et leurs deux canaux au passage périodique. Le catalogue actuel sert à la première livraison, avec le mode intervalle à la bascule E87. | Cas horodatés, choix de canaux, réaffectation, révocation et remise sur appareil. E88-CA-10 à E88-CA-12, puis parcours complet et mesures de charge. |
 
 Les vérifications techniques comprennent la compatibilité de l’éditeur visuel sur mobile, l’inspection Office et la marge mémoire des traitements. Les profils de recette ci-dessus cadrent les mesures à produire avant activation.
+
+## Vérification locale du 29 novembre 2026
+
+La réalisation couvre les trois lots dans `localeo-backend`. Les migrations v340 à v343 sont additives. L’aide et le contrat suivent le lecteur et le générateur documentaires existants. [Aide](guide-utilisateur.md) · [Contrat généré](openapi.json) · [Exploitation](exploitation.md)
+
+| Critère | Preuve locale |
+| --- | --- |
+| E88-CA-01 | Shell et destinations de connexion vérifiés, manifestes et workers séparés, menu et accueil ERP testés avec les droits Tâches, réponse ERP ancienne et CRM désactivé. Installation depuis une icône et mise à jour sur appareil à vérifier sur TEST. [Frontières PWA](../../../../localeo-backend/tests/security/test_taches_pwa.py) · [Recette ERP](../../../../localeo-backend/tests/browser/erp-home-applications.cjs) |
+| E88-CA-02 | Création par le titre seul avec compte Finance nominatif, statut ouvert, responsable courant et priorité normale. Rejeu concurrent de création sur PostgreSQL. [Parcours des routes](../../../../localeo-backend/tests/integration/test_taches_e2e_postgres.py) · [Concurrence](../../../../localeo-backend/tests/integration/test_taches_core_postgres.py) |
+| E88-CA-03 | Deux éditeurs sur PostgreSQL et clôture par un tiers. Reprise dans Chromium avec conservation complète de la saisie et lecture de la description courante. [Concurrence](../../../../localeo-backend/tests/integration/test_taches_core_postgres.py) · [Parcours navigateur](../../../../localeo-backend/tests/browser/taches-parcours.cjs) |
+| E88-CA-04 | Bornes civiles à Paris, page par clé et filtre d’accès avant limite. Le navigateur utilise un autre fuseau et conserve la recherche et son focus. [Lectures PostgreSQL](../../../../localeo-backend/tests/integration/test_taches_core_postgres.py) · [Parcours navigateur](../../../../localeo-backend/tests/browser/taches-parcours.cjs) |
+| E88-CA-05 | Mise en forme au clavier et collage riche à 320, 390 et 1 280 px dans Chromium. Liens refusés neutralisés et texte conservé. [Parcours navigateur](../../../../localeo-backend/tests/browser/taches-parcours.cjs) · [Contrôles de domaine](../../../../localeo-backend/tests/domain/taches/test_taches_core_dedicated.py) |
+| E88-CA-06 | Validation des six formats. Ajout, téléchargement à l’octet près, lecture après clôture et ancien lien refusé après retrait par les routes sur stockage privé local. [Formats et service](../../../../localeo-backend/tests/domain/taches/test_taches_pieces_dedicated.py) · [Parcours des routes](../../../../localeo-backend/tests/integration/test_taches_e2e_postgres.py) |
+| E88-CA-07 | Limites à 10 Mio et 10 Mio + 1 octet, enveloppe HTTP, troisième dépôt saturé avant lecture, documents Office invalides et concurrence sur la dernière place. [Contrôles HTTP](../../../../localeo-backend/tests/security/test_taches_pieces_http.py) · [Quota PostgreSQL](../../../../localeo-backend/tests/integration/test_taches_pieces_postgres.py) |
+| E88-CA-08 | Réessai individuel sur la même fiche, clé conservée, un seul enregistrement de la tâche. Tests de réponse perdue, d’écriture incertaine et de nettoyage différé. [Parcours navigateur](../../../../localeo-backend/tests/browser/taches-parcours.cjs) · [Reprises](../../../../localeo-backend/tests/domain/taches/test_taches_pieces_dedicated.py) |
+| E88-CA-09 | Droit nominatif distinct, Finance sans CRM, refus de lecture et mutation, retrait suivi d’un réoctroi pendant un transfert. [Frontières PWA](../../../../localeo-backend/tests/security/test_taches_pwa.py) · [Révocation PostgreSQL](../../../../localeo-backend/tests/integration/test_taches_pieces_postgres.py) |
+| E88-CA-10 | Affectation avec les quatre combinaisons de canaux sur transports simulés, état de préférence et lien profond. Réception e-mail et WebPush sur appareil à vérifier sur TEST. [Remise PostgreSQL](../../../../localeo-backend/tests/integration/test_taches_notifications_postgres.py) |
+| E88-CA-11 | Créneau civil à Paris, canaux activés avant ou après échéance et tests d’ordonnancement. Cadence observée en charge simulée et passage réel à confirmer sur TEST. [Calendrier et réception](../../../../localeo-backend/tests/integration/test_taches_notifications_postgres.py) |
+| E88-CA-12 | Deux travailleurs, caducité à la clôture, réattribution, révocation, bail expiré et issue incertaine sans renvoi aveugle. [Remises et reprises](../../../../localeo-backend/tests/integration/test_taches_notifications_postgres.py) |
+
+Les guides Commerçant et Animation ont été examinés. Leur périmètre reste celui des comptes clients et partenaires. Les pages d’aide internes couvrent le parcours E88.
+
+### Capacité mesurée sur PostgreSQL local
+
+Le banc a utilisé PostgreSQL 18.3 et des données synthétiques, avec 120 lectures par parcours et par palier. Les lecteurs ont chacun un compte et une session distincts. Ils enchaînent les demandes sans temporisation au palier maximal. Les valeurs du tableau sont des latences agrégées p95 / p99 en millisecondes.
+
+| Profil | 2 000 tâches, 20 comptes | 20 000 tâches, 200 comptes |
+| --- | ---: | ---: |
+| Pool 5 + 5, un lecteur | 36 / 49 | 40 / 47 |
+| Pool 5 + 5, cinq lecteurs | 141 / 213 | 224 / 378 |
+| Pool 5 + 5, vingt lecteurs | 466 / 5 197 | 648 / 6 082 |
+| Pool 5 + 5, vingt lecteurs et remises simulées | 397 / 5 560 | 374 / 6 363 |
+| Pool 20 + 5 préchauffé, vingt lecteurs | 539 / 657 | 961 / 1 662 |
+| Pool 20 + 5 préchauffé, vingt lecteurs et remises simulées | 804 / 1 171 | 898 / 1 372 |
+
+La garde E69 est incluse. Les lectures usuelles utilisent sept requêtes SQL et le détail ou le total exact en utilisent huit. Les plans PostgreSQL utilisent les index d’équipe, de responsable et de pièces. Le total exact demandé séparément a lu les 1 500 puis 15 000 tâches ouvertes en environ 1 et 9 ms.
+
+Avec le pool par défaut, le p99 d’acquisition de connexion atteint près de six secondes au palier maximal. Avec 20 + 5 connexions préchauffées, le pire p99 par parcours est de 1,73 s. À 10N, certains p95 restent au-dessus d’une seconde, jusqu’à 1,15 s pour le total équipe. Cette comparaison a utilisé la configuration de pool existante avec des valeurs d’essai locales. Le dimensionnement par processus, la marge sous charge mixte et la prise de 99 % des rappels dans les deux minutes restent à vérifier sur TEST avec le stockage, l’analyse documentaire et les transports de la cible.
+
+### Mémoire des transferts
+
+Cinq passages par profil ont combiné le middleware ASGI, le parsing multipart, les validateurs et le stockage local. Le PNG synthétique mesurait 19,98 mégapixels et pesait 9,54 Mio. Le DOCX pesait 9,75 Mio avec 81,37 Mio après décompression.
+
+| Profil | Pic RSS | Dépôt médian agrégé | Lecture médiane agrégée |
+| --- | ---: | ---: | ---: |
+| Un PNG | 231 Mio | 14,86 Mio/s | 104,96 Mio/s |
+| Deux PNG en concurrence | 353 Mio | 13,67 Mio/s | 147,08 Mio/s |
+| PNG et DOCX en concurrence | 264 Mio | 8,61 Mio/s | 118,69 Mio/s |
+
+Le processus mesure aussi les clients ASGI. Le pic de deux PNG représente environ 249 Mio au-dessus de son niveau de départ. La marge de la cible reste à mesurer avec PostgreSQL, l’antivirus, le stockage réseau et les autres parcours actifs.
+
+### Contrôles locaux
+
+- 1 152 tests isolés réussis, incluant les règles métier, les frontières E69 et PWA et les contrôles d’architecture. La suite signale des avertissements de dépréciation de l’adaptateur SQLite utilisé par SQLAlchemy.
+- 20 scénarios PostgreSQL E69 et E88 réussis sur une base jetable, plus le parcours de bout en bout des routes Tâches et quatre scénarios de non-régression du CRM.
+- Le jeu ciblé génère trois comptes habilités, six tâches et deux pièces privées, avec alertes inactives. La recette PostgreSQL a restauré les métadonnées et les octets, puis vérifié les trois groupes d’échéances et l’accès aux deux documents par les services ordinaires. [Recette du jeu Tâches](../../../../localeo-backend/tests/integration/test_demonstration_taches_postgres.py)
+- Le lanceur complet de compatibilité de la démonstration a obtenu 13 réussites, dont le scénario du jeu complet, et un échec. Le scénario global d’installation et de restauration s’arrête à l’inventaire de `passkeys_pro`, `passkeys_pro_challenges` et `passkeys_pro_etat`. La migration v334 créait déjà ces tables à la révision de départ `48ad4aa1`, où elles étaient absentes du registre. [Migration Passkeys](../../../../localeo-backend/sql/v334_passkeys_pro.sql) · [Parcours du jeu complet](../../../../localeo-backend/tests/integration/test_demo_dataset.py)
+- Trois parcours Chromium pour Localeo Tâches à 320, 390 et 1 280 px. Quarante-cinq scénarios de l’accueil ERP couvrent profils, absence des champs dans un ancien contexte, clavier et mobile. Le pilote ERP existant a réussi ses six scénarios. Les tests PostgreSQL et navigateur E88 sont raccordés aux workflows du backend.
+- Les contrôles des sources et des liens passent. Le bundle documentaire exporte 157 documents et vérifie leurs empreintes.
+- La suite globale du dépôt documentaire compte 167 réussites, trois échecs et un test ignoré. Les échecs concernent la version de `confidentialite-live` et le gabarit des procédures Déploiement et Localeo Support. Le catalogue, les procédures et leurs tests sont identiques à leur version de départ `18f9c1a`.

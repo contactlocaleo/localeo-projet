@@ -1,6 +1,6 @@
 # Roadmap produit
 
-**27 novembre 2026 — EPIC 88, À faire.** Répartir les tâches du quotidien entre collègues, joindre les documents utiles et retrouver ses échéances à la connexion. L’application installable s’ouvre aussi depuis l’ERP et le CRM. [Cadrage et critères](a-faire/epic-88-localeo-taches-backlog.md) · [Spécification V1](../specifications/epic-88-localeo-taches/README.md)
+**29 novembre 2026 — EPIC 88, En cours.** Répartir les tâches du quotidien entre collègues, joindre les documents utiles et retrouver ses échéances à la connexion. L’application installable s’ouvre aussi depuis l’ERP et le CRM. [Cadrage et critères](en-cours/epic-88-localeo-taches-backlog.md) · [Spécification V1](../specifications/epic-88-localeo-taches/README.md)
 
 **27 novembre 2026 — EPIC 87, À faire.** Une opération confirmée reprend après une panne applicative. Localeo Ops permet d’en suivre la progression et d’intervenir sur l’élément concerné. [Cadrage et critères](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md)
 
@@ -32,16 +32,16 @@ Clôture E70 du **2 novembre 2026** : **Terminée**, 34 critères vérifiés sur
 
 E72 — accès salariés est terminée le 1er novembre 2026 selon E72-DEC-CLOTURE-TESTS : tests unitaires, d'intégration et fonctionnels des 22 critères vérifiés. Le [bilan E72](../specifications/epic-72-acces-salaries/verification-livraison.md) distingue la clôture technique des actions de mise en service. Aucun déploiement effectué.
 
-## État global consolidé au 27 novembre 2026
+## État global consolidé au 29 novembre 2026
 
-Le tronc commun comprend 88 identifiants, dont 63 epics terminees, 10 a faire,
-12 en cours, 2 abandonnees et 1 fusionnee. L'Epic 61 est absorbee par l'Epic 60.
+Le tronc commun comprend 88 identifiants, dont 63 epics terminees, 9 a faire,
+13 en cours, 2 abandonnees et 1 fusionnee. L'Epic 61 est absorbee par l'Epic 60.
 Les documents sont ranges par etat dans l'[index de la roadmap](README.md).
 
 | Etat | Epics |
 | --- | --- |
-| A faire | `EPIC-54`, `EPIC-58`, `EPIC-62`, `EPIC-64`, `EPIC-67`, `EPIC-75`, `EPIC-79`, `EPIC-86`, `EPIC-87`, `EPIC-88` |
-| En cours | `EPIC-55`, `EPIC-68`, `EPIC-71`, `EPIC-74`, `EPIC-76`, `EPIC-77`, `EPIC-78`, `EPIC-80`, `EPIC-81`, `EPIC-83`, `EPIC-84`, `EPIC-85` |
+| A faire | `EPIC-54`, `EPIC-58`, `EPIC-62`, `EPIC-64`, `EPIC-67`, `EPIC-75`, `EPIC-79`, `EPIC-86`, `EPIC-87` |
+| En cours | `EPIC-55`, `EPIC-68`, `EPIC-71`, `EPIC-74`, `EPIC-76`, `EPIC-77`, `EPIC-78`, `EPIC-80`, `EPIC-81`, `EPIC-83`, `EPIC-84`, `EPIC-85`, `EPIC-88` |
 | Termine | 63 epics : toutes les autres epics de `EPIC-01` a `EPIC-60`, et `EPIC-63`/`EPIC-65`/`EPIC-66`/`EPIC-69`/`EPIC-70`/`EPIC-72`/`EPIC-73`/`EPIC-82`, hors `EPIC-05` et `EPIC-12` |
 | Abandonne | `EPIC-05` : QR commercant remplace par l'Epic 10 ; `EPIC-12` : flux manuel decommissionne par l'Epic 39 |
 | Fusionnee | `EPIC-61` dans `EPIC-60` ; non comptee comme terminee |

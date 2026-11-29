@@ -133,6 +133,8 @@ exécutés ; l'installation sur appareils physiques reste non exécutée.
 
 Chaque dépôt conserve son mécanisme de livraison. Les interfaces possèdent l'installation et la présentation de mise à jour ; aucune règle métier n'est déplacée depuis le domaine backend. Les applications internes mutualisent ces commandes dans leur header, avec identités et scopes propres. L'ERP classique ne devient pas une PWA.
 
+Localeo Tâches utilise ce parcours, avec le manifeste et le worker sous `/internal/taches/`. La navigation privée et la remise WebPush respectent ce préfixe sur chaque origine prise en charge par le CRM. [Parcours Localeo Tâches](epic-88-localeo-taches/README.md#ouvrir-localeo-tâches)
+
 Les frontends utilisent leurs versions de contenu de build et le cycle des service workers. Le backend utilise une empreinte de ses ressources UI pour les applications internes ; les informations publiques de version ne contiennent aucune donnée de session ou métier. Les anciens liens restent accessibles. L'activation explicite est compatible avec les versions précédentes qui ne connaissent pas encore le nouveau protocole.
 
 | Impact | Traitement |

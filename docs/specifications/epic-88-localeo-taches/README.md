@@ -1,6 +1,6 @@
 # EPIC 88 — Localeo Tâches
 
-**Spécification V1 du 27 novembre 2026.** L’epic est **À faire** dans la roadmap. Les critères E88-CA-01 à E88-CA-12 restent définis dans le backlog. [Roadmap commune](../../roadmap/README.md) · [Cadrage et critères](../../roadmap/a-faire/epic-88-localeo-taches-backlog.md)
+**Spécification V1 du 27 novembre 2026.** L’epic est **En cours**. Les critères E88-CA-01 à E88-CA-12 sont définis dans le backlog. [Roadmap commune](../../roadmap/README.md) · [Cadrage et critères](../../roadmap/en-cours/epic-88-localeo-taches-backlog.md)
 
 Localeo Tâches aide l’équipe interne à se répartir le travail courant. Camille attribue à Sam la préparation d’une réunion, précise les points à traiter dans la description et joint le tableur. Sam ouvre la fiche depuis l’alerte ou son accueil, retrouve la date et les documents, puis termine la tâche.
 
@@ -57,5 +57,8 @@ Une affectation à un collègue déclenche une alerte. Pour une tâche datée, l
 - [Validation, stockage et reprise des pièces jointes](pieces-jointes.md)
 - [Événements, préférences et remise des notifications](notifications.md)
 - [Matrice des 12 critères, capacité et livraison](recette-livraison.md)
+- [Aide utilisateur](guide-utilisateur.md)
+- [Configuration et exploitation](exploitation.md)
+- [Contrat OpenAPI interne](openapi.json)
 
-Les tests d’application, de capacité et sur appareil figurent dans la recette prévisionnelle. [Cycle d’epic](../../organisation/cycle-epic.md#spécifier)
+La matrice de recette consigne les résultats locaux et les essais sur appareil et sur TEST à réaliser. [Vérification locale](recette-livraison.md#vérification-locale-du-29-novembre-2026)

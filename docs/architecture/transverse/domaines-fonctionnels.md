@@ -21,6 +21,7 @@ La couche `app/infrastructure` reste transverse : elle porte les adaptateurs SQL
 | `dam` | Images et assets media. |
 | `documentaire` | Documents, versions internes, publication et exposition documentaire. |
 | `identite_acces` | Authentification, sessions, tokens, API keys, rate limit et autorisations. |
+| `taches` | Tâches de l’équipe, affectations, échéances, pièces jointes privées et éligibilité des alertes. |
 | `animation_locale` | Enveloppe du domaine animation locale, plateforme partenaire, inscriptions, tirages et suivi. |
 
 ## Regles de classement

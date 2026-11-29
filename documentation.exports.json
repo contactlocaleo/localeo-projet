@@ -554,6 +554,14 @@
       "source_path": "docs/exploitation/exploitation/exploiter-saas-animation.md"
     },
     {
+      "path": "docs/ops/taches/guide-utilisateur.md",
+      "source_path": "docs/specifications/epic-88-localeo-taches/guide-utilisateur.md"
+    },
+    {
+      "path": "docs/ops/taches/openapi.json",
+      "source_path": "docs/specifications/epic-88-localeo-taches/openapi.json"
+    },
+    {
       "path": "docs/ops/crm/guide-utilisateur.md",
       "source_path": "docs/specifications/epic-71-crm-prospection/guide-utilisateur.md"
     },

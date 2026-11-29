@@ -2,7 +2,7 @@
 
 ## Références et état
 
-- **À faire**, cadrage du **27 novembre 2026**. Identifiant `EPIC-88` vérifié dans le tronc commun et les namespaces applicatifs. [Roadmap commune](../README.md)
+- **En cours** depuis le **29 novembre 2026**. Cadrage du 27 novembre. [Roadmap commune](../README.md)
 - Spécification V1 du 27 novembre 2026. [Parcours, contrats et recette](../../specifications/epic-88-localeo-taches/README.md)
 - Le CRM gère les actions rattachées à une fiche prospect. Localeo Tâches couvre les tâches internes du quotidien, qui peuvent être créées sans fiche prospect. [Parcours CRM de l’EPIC 71](../../specifications/epic-71-crm-prospection/parcours-regles.md)
 - Localeo Backend héberge la PWA et porte le cycle de vie des tâches. L’habilitation Tâches est gérée dans l’ERP sur les comptes internes nominatifs. [Identité et accès de l’EPIC 69](../../specifications/epic-69-acces-internes/README.md)
@@ -48,7 +48,7 @@ Par exemple, Camille attribue à Sam la préparation d’une réunion vendredi. 
 | Persistance, migrations et fichiers | **Concernés.** Prévoir une migration additive pour les tâches, métadonnées des pièces et préférences. Réutiliser le stockage privé et les contrôles de dépôt du backend. Compléter la validation du contenu des formats Office sans macros et instruire la conservation et le nettoyage des objets retirés ou associés à un dépôt interrompu. |
 | Démonstration et fixtures | **Concernées.** Prévoir deux comptes habilités au minimum, des tâches ouvertes et terminées à plusieurs échéances, des fichiers synthétiques et des transports simulés. |
 | Documentation fonctionnelle | **Concernée.** Documenter les accès dans les guides ERP et CRM ainsi que l’usage quotidien dans l’aide Tâches. Les guides Commerçant et Animation sont sans impact puisque ce parcours est réservé à l’équipe interne Localeo. [Guide des applications du back-office](../../produit/formation/backend/guide-applications-backoffice.md) · [Guide CRM](../../specifications/epic-71-crm-prospection/guide-utilisateur.md) |
-| Exploitation et déploiement | **Concernés.** Décrire l’origine HTTPS et l’installation, le stockage privé, les quotas de dépôt et le suivi des envois. Réutiliser les transports WebPush et e-mail du backend. Vérifier la compatibilité des rappels et de leur supervision avec l’ordonnancement cible. [EPIC 87](epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) |
+| Exploitation et déploiement | **Concernés.** Décrire l’origine HTTPS et l’installation, le stockage privé, les quotas de dépôt et le suivi des envois. Réutiliser les transports WebPush et e-mail du backend. Vérifier la compatibilité des rappels et de leur supervision avec l’ordonnancement cible. [EPIC 87](../a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) |
 
 ## Passage à la spécification
 
