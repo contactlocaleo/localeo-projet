@@ -1,5 +1,15 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## Évolution du 29 novembre 2026 — en-têtes, notifications et parcours coffret
+
+**E73-EVO-LIVE-EN-TETES-NOTIFICATIONS-COFFRETS.** Les maquettes validées
+alignent les commandes de navigation de Live, ajoutent le filtre par statut
+au carnet et simplifient la recherche et la lecture des notifications.
+La fiche coffret personnelle place l’utilisation et la reprise du parcours
+près de l’état et de l’échéance. Les [critères E73-HNC](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-en-tetes-notifications-coffrets)
+et [les preuves du lot](../../specifications/epic-73-animation-et-ou-coffrets/verification-livraison.md#e73-evo-live-en-tetes-notifications-coffrets)
+complètent le bilan historique.
+
 ## Évolution du 29 novembre 2026 — fiches en lecture et réponses vérifiées
 
 **E73-EVO-LIVE-LECTURE-ET-REPONSES.** La maquette validée précise le rôle de la

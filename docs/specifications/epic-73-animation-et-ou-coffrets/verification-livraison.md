@@ -1,5 +1,61 @@
 # E73 — Vérification, migration et livraison
 
+## E73-EVO-LIVE-EN-TETES-NOTIFICATIONS-COFFRETS
+
+**29 novembre 2026.** [Critères HNC-01 à HNC-08](localeo-live-entree-unique.md#e73-evo-live-en-tetes-notifications-coffrets).
+Les vérifications naviguent dans le build local Marketplace avec projections
+simulées, sur la base `dabe9ea` et les modifications de cette évolution.
+
+| Critères | Consommateurs et preuves |
+| --- | --- |
+| HNC-01 et HNC-02 | `LiveRefreshButton`, `LiveUnifiedCarnet`, `LiveLots` et `LiveAnimationTools`. Géométrie, états, sélection et retour dans `live-audit-carnet.spec.cjs`, `live-context-return.spec.cjs` et `live-public-detail-fd.spec.cjs`. Le passage `2026-11-29T10-40-40-242Z-3eMY1o` confirme les deux tailles mobiles et le clavier à 200 %. Le réessai de **Mes lots** et la conservation du bon sont confirmés dans `2026-11-29T10-44-59-588Z-FeyLhC`. La projection filtrable et les libellés de retour sont vérifiés par `live-carnet-results.test.cjs` et `live-return-navigation.test.cjs`. |
+| HNC-03 | `LiveCatalogueSearch`, `LiveDiscovery`, `LiveMerchants` et `LiveCoffretCatalogue`. `live-discovery-continuity.spec.cjs` et `live-coffret-discovery.spec.cjs` couvrent recherche, territoire, pagination et focus de retour. La passe intégrée confirme la recherche Coffrets sur plusieurs pages. `2026-11-29T10-50-32-129Z-7lcuPa` confirme le filtre À venir, le bandeau à 320 px et l’annuaire contextualisé. `2026-11-29T10-51-47-087Z-uExoEQ` confirme le défilement automatique du programme à 390 px. |
+| HNC-04 et HNC-05 | `LiveMessages` et `useLiveMessages`. Les scénarios `live-inbox-ux.spec.cjs`, `live-messages-product.spec.cjs` et `live-message-dismissal.spec.cjs` couvrent affichage, états de lecture, accès privé, réglages, pagination et retour vers le message. La reprise `2026-11-29T10-48-54-058Z-938VTV` passe huit scénarios, dont le filet unique, la rangée espacée de 14 px, le texte à 200 %, le retour depuis une participation, les préférences et le fil privé. |
+| HNC-06 à HNC-08 | `LivePersonalCoffrets`, `PassportMerchant`, `AddCoffret` et `LiveCoffretDetail`. `live-unified-carnet.spec.cjs`, `passport-merchants.spec.cjs` et `pin-validation-coffret-closure.spec.cjs` contrôlent le QR volontaire, le détail d’une prestation, le reçu et la reprise, les états terminaux et le retour. Le passage `2026-11-29T10-38-41-820Z-ym3PPu` couvre le coffret personnel à 320, 390, 768 et 1 280 px et le texte à 200 %. |
+
+Le passage intégré `2026-11-29T10-40-40-242Z-3eMY1o` a huit réussites et
+un arrêt sur le délai de démarrage de la fixture **Mes lots**. La reprise
+`2026-11-29T10-44-59-588Z-FeyLhC` confirme ce scénario avec les mêmes
+assertions de refus, statut occupé et récupération. ESLint passe sur
+`src`, `scripts` et `tests`. Les contrôles documentaires passent.
+
+Les cas de transfert du coffret depuis son lien et de lectures des
+coordonnées passent dans `2026-11-29T10-41-08-280Z-la4aDe`. Les scénarios
+PIN de la passe intégrée confirment le reçu à 390 px. La reprise
+`2026-11-29T10-48-14-278Z-WssnEA` confirme qu’une ancienne réponse QR ne se
+réaffiche pas après changement de coffret.
+
+Les préférences depuis une notification passent aussi à 320 et 1 280 px
+dans `2026-11-29T10-52-23-609Z-sOgQie`.
+
+La recette élargie de Découvrir rencontre des attentes antérieures sur
+l’aperçu mobile et sur les liens de la vignette sans nouvelle non lue. Au
+SHA `dabe9ea`, le CSS masque déjà cet aperçu et la cloche à zéro nouvelle
+sur mobile. Sur la fixture riche de `live-home-density.spec.cjs` à
+1 280 px, le bas du bouton se trouve à 884 px sur la référence et à
+987 px dans le premier passage de l’évolution, pour une navigation
+commençant à 769 px. Le défilement est nécessaire dans les deux rendus.
+La comparaison de référence est consignée dans
+`2026-11-29T10-53-24-247Z-QxW3I7` sous `test-results/hnc-reference-dabe9ea`.
+
+Le passage complet de sécurité a 379 réussites et sept échecs, dont les six
+fixtures de sauvegarde et d’installation déjà répertoriées dans la recette
+précédente. La mesure WL-10 dépasse son budget pendant le passage concurrent
+et réussit lors de sa reprise isolée.
+
+### Autorité des données et impacts
+
+Le Backend fournit les états de tirage, les notifications et les projections
+coffret. Live applique ses filtres aux lectures autorisées, et prépare une
+validation par la commande existante. Le contrat d’accès personnel, les
+capacités et l’achat Marketplace sont réutilisés. Cette évolution touche
+Marketplace et Projet. Les schémas, configurations, migrations et données
+générées relèvent des contrats et jeux existants.
+
+La relecture des guides **Commerçant** et **Animation** couvre les gestes de
+validation du commerce, de diffusion et de suivi de l’organisateur. Les
+maquettes concernent l’affichage et le chemin d’accès depuis Live habitant.
+
 ## E73-EVO-LIVE-LECTURE-ET-REPONSES
 
 **29 novembre 2026.** [Maquette et critères LR-01 à LR-08](localeo-live-entree-unique.md#e73-evo-live-lecture-et-reponses).

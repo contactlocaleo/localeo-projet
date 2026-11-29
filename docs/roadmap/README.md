@@ -1,5 +1,10 @@
 # Roadmap par etat
 
+**29 novembre 2026 — E73-EVO-LIVE-EN-TETES-NOTIFICATIONS-COFFRETS.** Live
+harmonise ses en-têtes, filtres et notifications. Le parcours coffret
+personnel rend les prestations restantes, le QR et l’historique accessibles.
+[Critères et recette](../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-en-tetes-notifications-coffrets)
+
 **29 novembre 2026 — E73-EVO-LIVE-LECTURE-ET-REPONSES.** Les fiches Live
 passent en consultation après qualification ou clôture confirmée. Le Juste
 Prix et le Jeu des vitrines montrent la réponse à vérifier avant son envoi.

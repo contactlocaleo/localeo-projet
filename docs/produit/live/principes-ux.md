@@ -1,5 +1,33 @@
 # Principes directeurs UX de Localeo Live
 
+## Navigation, notifications et coffrets — 29 novembre 2026
+
+Alignez le titre de l’onglet et l’icône **Actualiser** sur la même rangée,
+avec une respiration sous le bandeau Live. Dans une fiche, placez le retour
+contextualisé et la même icône en tête. Le nom accessible de l’actualisation
+identifie les données relues. Conservez les filtres, la position et le focus
+au retour vers la liste.
+
+Dans **Mon carnet**, placez **Statuts** à droite d’**En cours**. Un filtre
+sélectionné affiche les animations correspondantes. L’historique reste à
+part. Les bandeaux **Gagnant** et **Hors tirage** gardent leur icône et
+un texte lisible sur une ligne respirante. Dans **Découvrir**, placez le volet
+**Rechercher et filtrer** après la commune et les rubriques. L’animation en
+cours rejoint la section **En ce moment**.
+
+Dans **Notifications**, placez **Toutes / Non lues** et **Filtrer par
+animation** avant les messages. Lisez la date, l’origine et le sujet sans
+couper le texte. Donnez un repère **Non lue** et une action explicite par
+message. Le retour restitue les filtres de la liste. La lecture groupée
+s’applique aux notifications affichées que le service permet de marquer.
+
+Sur la fiche coffret personnelle, rapprochez échéance, état, progression
+et **Présenter mon QR**. Listez les prestations disponibles. Le détail de
+chaque prestation présente le commerce et, si disponible, le volet
+**Autre moyen de validation**. Les prestations utilisées et leurs dates
+connues se retrouvent dans **Historique**. Un coffret utilisé ou expiré
+reste consultable. [Critères E73-HNC](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-en-tetes-notifications-coffrets)
+
 ## Fiches en lecture et réponses vérifiées — 29 novembre 2026
 
 Sur les fiches publique et personnelle, placez **Retour** et **Actualiser**

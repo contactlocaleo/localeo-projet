@@ -37,6 +37,11 @@ de `remise_at` dans l’historique et le détail personnel du lot. Si l’horoda
 est absent, invalide ou limité à une date civile, l’interface affiche
 « Date et heure de retrait indisponibles. ».
 
+**Notifications, maquette validée le 29 novembre 2026.** La rubrique
+**Aujourd’hui** peut montrer l’heure de Paris d’une notification horodatée.
+Une date civile n’ajoute aucune heure. Les notifications **Précédentes**
+affichent leur date. [Critère E73-HNC-04](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-en-tetes-notifications-coffrets)
+
 Cette règle de présentation ne modifie ni les instants API, ni les contrôles
 d'ouverture ou d'expiration, ni les horaires pratiques des commerces, ni les
 instants exportés dans l'agenda. Les composants partagés conservent leur

@@ -1,5 +1,39 @@
 # E73 — Localeo Live, entrée unique des animations
 
+## Évolution du 29 novembre 2026 — en-têtes, notifications et parcours coffret
+
+### E73-EVO-LIVE-EN-TETES-NOTIFICATIONS-COFFRETS
+
+L’habitant retrouve le même en-tête dans les onglets de Live et accède plus
+vite à la lecture recherchée. La fiche coffret personnelle regroupe le QR,
+la validité et la progression. Les maquettes d’en-têtes, de notifications et
+du parcours coffret sont validées.
+
+| Critère | Comportement observable attendu |
+| --- | --- |
+| **E73-HNC-01** | **Mon carnet**, **Mes lots** et les trois rubriques de **Découvrir** alignent titre et actualisation à droite, 14 px sous le bandeau Live à taille de texte standard. Les fiches placent leur retour et la même commande d’actualisation en tête. Cette commande a une cible de 44 px, une icône seule et un nom accessible qui indique son périmètre. **Retour** nomme la destination et restitue la sélection, le focus et la position lorsque le contexte a été conservé. |
+| **E73-HNC-02** | Dans **Mon carnet**, le filtre **Statuts** se trouve à droite d’**En cours**. Il propose **Tous les statuts**, **Parcours en cours**, **Qualifié**, **Gagnant**, **Non gagnant**, **Hors tirage** et **Sans tirage**. Une sélection affiche les animations correspondantes parmi les objets chargés et laisse accessibles l’historique, la pagination et la récupération du carnet. Les bandes d’état sous les vignettes associent icône et texte lisible, avec un fond distinct pour le gain et les autres résultats. |
+| **E73-HNC-03** | **Découvrir → Animations** nomme **En ce moment**. Animations et Coffrets reprennent le volet **Rechercher et filtrer** des Commerçants, avec le champ de nom, les filtres propres à la rubrique et le territoire actif. La recherche et la pagination restent dans ce territoire. Le retour depuis une fiche restaure les critères appliqués et la vignette d’origine. |
+| **E73-HNC-04** | **Messages** ouvre **Notifications** avec retour contextualisé et actualisation en tête. **Toutes / Non lues** et **Filtrer par animation** condensent les contrôles. La liste distingue le jour courant et les précédentes, expose les repères disponibles et met en évidence **Non lue** par le texte et la couleur. Les réglages, la pagination, les messages prioritaires et les actions conditionnelles restent accessibles. |
+| **E73-HNC-05** | Ouvrir une notification mène à sa cible exacte. L’actualisation et le retour conservent le filtre sélectionné. **Marquer les messages affichés comme lus** porte sur les notifications éligibles affichées. L’acquittement d’une réponse privée suit les droits du fil, y compris le maintien de la lecture seule après qualification ou clôture. |
+| **E73-HNC-06** | Dans le coffret personnel, le titre, la couverture carrée et l’échéance précèdent la progression confirmée et l’unique **Présenter mon QR** de la fiche. Les prestations disponibles ouvrent chacune leur détail, avec la description et le commerçant. Les prestations utilisées se retrouvent dans **Historique**, avec leur date connue. Le parcours autorise le choix entre les prestations disponibles. |
+| **E73-HNC-07** | Le QR personnel apparaît sur action volontaire après lecture autorisée. Le détail d’une prestation disponible propose **Autre moyen de validation**, replié, lorsque le droit de présenter la demande PIN est disponible. L’ouverture du QR et la préparation du PIN ne valident aucune prestation. La confirmation du serveur fournit le reçu et la relecture détermine la progression. **Utilisé** et **Expiré** restent consultatifs. |
+| **E73-HNC-08** | Un lien personnel vérifié permet **Ajouter à mon carnet**, puis l’habitant ouvre le coffret enregistré. Un accès manquant permet la récupération volontaire. La fiche de découverte montre la présentation, le prix et la durée connus avant de poursuivre l’achat sur la Marketplace. Les droits de consultation, d’achat et d’utilisation suivent les contrats en vigueur. |
+
+Le filtre du carnet sélectionne les projections confirmées déjà disponibles
+dans la page, y compris leur dernier état connu lorsqu’une actualisation est
+partielle. Le résultat de tirage du participant prime sur son état de
+qualification. **Hors tirage** suppose un tirage réalisé. L’absence d’un gain
+dans la page ne décide jamais du résultat personnel. Dans **Découvrir →
+Coffrets**, la recherche parcourt les pages publiques du catalogue de la
+commune. La liste indique une recherche partielle si la borne de collecte
+est atteinte. Les parcours de
+notification et d’utilisation du coffret conservent les règles du Backend,
+les liens personnels et les gestes commerçants existants.
+
+[Principes UX](../../produit/live/principes-ux.md#navigation-notifications-et-coffrets--29-novembre-2026) ·
+[Vérification de cette évolution](verification-livraison.md#e73-evo-live-en-tetes-notifications-coffrets)
+
 ## Évolution du 29 novembre 2026 — fiches en lecture et réponses vérifiées
 
 ### E73-EVO-LIVE-LECTURE-ET-REPONSES
