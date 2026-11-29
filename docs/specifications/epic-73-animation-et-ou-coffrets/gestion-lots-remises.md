@@ -708,3 +708,86 @@ Ces contrôles ne valident pas les comportements métier.
 Les preuves métier, PostgreSQL, navigateurs et capacité sont raccordées dans
 le bilan de réalisation. Aucune recette déployée ni émission réelle n’est
 effectuée dans cette implémentation.
+
+## E73-EVO-NUMERO-RETRAIT
+
+Évolution du 29 novembre 2026. Le gagnant d’un lot externe présente son
+numéro de retrait à l’organisateur. Le numéro protège la remise ordinaire
+depuis **Lots et remises** et depuis le détail du gain.
+
+### Attribution et consultation
+
+- `AttributionLotLibre` reçoit un numéro aléatoire à huit chiffres dès la
+  création de l’attribution externe. La valeur est unique dans l’édition et
+  conserve les zéros initiaux. Un remplacement ou un retirage crée le numéro
+  du nouveau gagnant. Le tirage, le lot et son bénéficiaire restent liés comme
+  dans l’attribution existante.
+- Une reprise bornée et rejouable couvre les gains courants des lots externes
+  qui restent à remettre. Une correction de remise rend le numéro disponible
+  si le gain redevient à retirer. Elle en génère un si cette ancienne
+  attribution en était dépourvue.
+- Dans Live, le gagnant lit le **Numéro de retrait** dans **Mes lots → Voir
+  les consignes** ou via son lien personnel de gain. La valeur est réservée
+  au détenteur d’un accès courant à l’attribution confirmée qui reste à
+  retirer. Le détail masque la valeur pendant une actualisation et l’efface
+  au changement de lot, à la fermeture du détail ou à la perte de l’accès.
+
+### Remise ordinaire et dérogation
+
+Le gestionnaire habilité à envoyer les gains choisit **Enregistrer la
+remise** ou **Déclarer la remise du lot** selon son point d’entrée. Il saisit
+le numéro présenté et s’engage à remettre le lot après validation. Il attend
+la confirmation à l’écran pour remettre le lot au gagnant. Le domaine
+contrôle le numéro de l’attribution courante sous le verrou de la commande.
+Les droits sur la commune et l’organisation, la version attendue et le reçu
+idempotent s’appliquent à cette même commande.
+
+En cas de numéro absent, mal formé ou erroné, la remise reste à confirmer.
+Le formulaire garde le motif et les autres saisies. Cinq numéros de huit
+chiffres erronés pour le même gain pendant la fenêtre existante, de 900
+secondes par défaut, bloquent les essais suivants jusqu’à la fin de cette
+fenêtre. Après une
+réponse réseau incertaine, le gestionnaire consulte le reçu avant tout
+rejeu. Une nouvelle confirmation de la même commande conserve le résultat
+du premier enregistrement.
+
+Pour un dossier explicitement clôturé, **Forcer le retrait du lot** permet
+au gestionnaire habilité à modifier l’animation d’attester la remise sans
+numéro. La décision `FORCER_RETRAIT`, le motif et l’attestation restent
+consignés dans l’historique du dossier.
+
+### Contrats et preuves
+
+| Critère | Comportement attendu | Vérification |
+| --- | --- | --- |
+| NR-01 | Numéro stable à huit chiffres pour une attribution et différent à chaque remplacement. Reprise des attributions antérieures éligibles. | Tirage initial, remplacement, retirage, reprise PostgreSQL par lots et rejeu. |
+| NR-02 | Lecture limitée au détail frais du gain du gagnant autorisé et au lien personnel valide. | Live à 390 px et sur ordinateur. Autre installation, lot remplacé ou remis et perte de preuve d’accès. |
+| NR-03 | Remise ordinaire après vérification du numéro exact et confirmation à l’écran. Refus explicite, tentatives bornées et reçu idempotent. | Tests du domaine, du contrat et PostgreSQL. Numéro manquant ou erroné, double confirmation, remplacement concurrent et récupération du reçu. |
+| NR-04 | Retrait exceptionnel sur dossier clôturé avec motif, attestation et droits. | Tests de décision de fin et recette Animation. |
+| NR-05 | Correction traçable d’une déclaration. La remise redevient possible avec le numéro du gain. | Tests de correction, avec et sans numéro sur l’attribution avant correction. |
+| NR-06 | Mise en service après reprise et livraison des deux interfaces compatibles. | Contrats consommateurs, démonstration par lecture personnelle, contrôle du PDF Animation et procédure d’activation. |
+
+- La commande `suivi-externe` reçoit `numero_retrait` sous forme de chaîne
+  pour `REMISE_DECLAREE`. Les lectures de gestion annoncent
+  `numero_retrait_requis`. Les erreurs corrigibles de numéro répondent en
+  `422` et la limite de tentatives en `429`. Les reçus existants se relisent
+  avec leur empreinte historique. Les empreintes des commandes avec numéro
+  utilisent un HMAC.
+- `GET /public/localeo-live/installations/{installation_id}/recompenses/{gain_id}/numero-retrait`
+  renvoie `numero_retrait` avec les preuves courantes de l’installation et
+  du gain. Les lectures synthétiques portent les informations de la liste.
+  Le lien personnel enrichit seulement `GainExternePersonnel`. Les deux
+  lectures privées renvoient `Cache-Control: private, no-store`. Les accès
+  non autorisés ou à un numéro indisponible sont refusés. Les notifications
+  orientent vers les accès personnels et les journaux recensent les états
+  ou codes d’erreur sans la valeur.
+- Les contrats E41 et E42 sont générés depuis le backend. Animation utilise
+  sa copie du contrat E41. Le guide Animation illustre la confirmation
+  avec les données fictives. Le guide Commerçant couvre la validation des
+  bons en boutique. La saisie du numéro pour un lot externe relève du
+  gestionnaire dans Animation.
+- La recette de démonstration récupère le numéro via une lecture personnelle
+  avant de confirmer la remise. Les essais et la bascule du backend sont
+  décrits dans la [procédure de configuration](../../exploitation/technique/configurer-epic-73.md#numero-de-retrait-des-lots-externes).
+
+[Bilan de vérification locale](verification-livraison.md#numéro-de-retrait-des-lots-externes--29-novembre-2026).

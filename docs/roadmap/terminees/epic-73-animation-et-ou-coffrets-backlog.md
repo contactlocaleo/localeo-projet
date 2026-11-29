@@ -1657,3 +1657,12 @@ La clôture historique d’E73 reste la référence pour la livraison initiale.
 Le lot traite la navigation du programme pendant le chargement, la fin prévue
 et les gestes qui suivent dans le carnet, les lots et les messages. La clôture
 historique de l’epic garde son propre bilan.
+
+## Évolution du 29 novembre 2026 — numéro de retrait des lots externes
+
+**E73-EVO-NUMERO-RETRAIT.** Le gagnant trouve dans Live le numéro à présenter
+au retrait. Le gestionnaire le saisit dans Animation pour confirmer la remise
+ordinaire. Les lots externes attribués et encore à retirer entrent dans le
+périmètre. Après clôture explicite du dossier, le gestionnaire habilité peut
+attester la remise par le retrait exceptionnel motivé.
+[Critères NR-01 à NR-06](../../specifications/epic-73-animation-et-ou-coffrets/gestion-lots-remises.md#e73-evo-numero-retrait).

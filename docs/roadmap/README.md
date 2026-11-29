@@ -1,5 +1,10 @@
 # Roadmap par etat
 
+**29 novembre 2026 — E73-EVO-NUMERO-RETRAIT.** Le gagnant d’un lot externe
+présente le numéro affiché dans Live pour confirmer la remise dans Animation.
+L’évolution inclut les lots en cours et le retrait exceptionnel motivé d’un
+dossier clôturé. [Critères et recette](../specifications/epic-73-animation-et-ou-coffrets/gestion-lots-remises.md#e73-evo-numero-retrait).
+
 **29 novembre 2026 — E73-EVO-LIVE-EN-TETES-NOTIFICATIONS-COFFRETS.** Live
 harmonise ses en-têtes, filtres et notifications. Le parcours coffret
 personnel rend les prestations restantes, le QR et l’historique accessibles.

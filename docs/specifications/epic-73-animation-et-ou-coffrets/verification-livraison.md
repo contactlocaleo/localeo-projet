@@ -6729,3 +6729,55 @@ Pilotage `--critical` rencontre également un appel de fixture absent
 (`daily-second/workflow`) avec le catalogue précédent.
 La recette complémentaire de rafraîchissement de session a été interrompue
 pendant les rechargements de Vite.
+
+## Numéro de retrait des lots externes — 29 novembre 2026
+
+L’évolution E73-EVO-NUMERO-RETRAIT a été réalisée localement sur les bases
+Projet `00a442c`, backend `e5d5eed6`, Animation `a1b52cf` et Marketplace
+`8244339`. Le gagnant présente le numéro affiché dans Live et l’organisateur
+attend la confirmation dans Animation avant de remettre le lot. [Critères NR-01 à NR-06](gestion-lots-remises.md#e73-evo-numero-retrait).
+
+| Critères | Preuves et résultats |
+| --- | --- |
+| NR-01, NR-03 et NR-05 | Les tests `test_attribution_lot_libre_dedicated.py`, `test_suivi_lots_externes.py` et `test_tirages_libres_postgres.py` vérifient l’attribution, la reprise, le remplacement, le refus du numéro d’un autre lot, la limite d’essais, le reçu, les confirmations concurrentes et la correction d’une remise. |
+| NR-02 | Les tests d’API et PostgreSQL vérifient le secret courant de l’installation, l’accès au gain et la disparition du numéro après retrait, refus, remplacement ou perte de preuve. Quatre scénarios Playwright réussis sur le build Live isolé couvrent le détail **Mes lots**, le lien personnel, la fiche publique et le flux Analytics. |
+| NR-03 et NR-04 | Le build Animation et les recettes ciblées de **Lots et remises** et du détail de gain réussissent. Ils vérifient la saisie, le refus, la reprise, la confirmation avant remise physique et la dérogation. `test_fin_animation_postgres.py` vérifie la décision de retrait exceptionnel. |
+| NR-06 | Le comparateur contrôle 445 opérations Animation et 70 opérations Commerçant sans écart. `pnpm test` passe ses 445 tests Animation, ainsi que les contrôles de types et le lint. La recette E73 passe 32 tests Node. Le guide Animation est régénéré et synchronisé. Ses 31 pages sont relues et le lien vers le PDF réellement servi est vérifié à 390 et 1 024 px. |
+
+La reprise ciblée du backend réussit ses 16 tests, dont les scénarios
+PostgreSQL de validation, de reprise et de lecture privée, avec le correctif
+de projection du reçu. Le contrôle d’architecture a réussi ses 796 tests.
+La suite générale de
+sécurité Marketplace a réussi 380 des 386 tests. Les six erreurs concernent
+les fixtures IndexedDB déjà recensées. Les scénarios Live du numéro de
+retrait et de confidentialité Analytics réussissent sur le build isolé.
+
+Les rapports restent sous `localeo-backend/tmp/numero-retrait-pg-52bc5e80/`,
+`localeo-animation/tmp/numero-retrait-animation-revalidation-20261129/`,
+`localeo-animation/tmp/numero-retrait-guide-20261129/` et
+`localeo-marketplace/test-results/visual-runs/`.
+
+Les contrôles Projet vérifient 16 guides et 1 062 liens locaux, ainsi que
+155 sources exportées. La commande de reprise a été essayée en simulation
+et en écriture sur la base jetable déjà à jour. Les tests PostgreSQL exercent
+la reprise effective d’une attribution existante et son rejeu.
+
+Dans la recette de démonstration Vitrines, le scénario Noël confirme le
+retrait avec le numéro lu sur l’accès personnel. La variante avec passages
+atteste désormais les passages du participant non qualifié avant ses
+mauvaises réponses, conformément à la transition de jeu existante. Le
+premier essai enregistrait ces réponses avant leurs passages et échouait
+avant le tirage. Le même refus est reproduit sur le backend de départ
+`e5d5eed6`. La variante corrigée valide le retrait jusqu’à la remise et à
+la relecture du reçu sur PostgreSQL dans `demo-passages-fix.xml`. Les
+campagnes élargies ont été interrompues pendant la qualification ciblée.
+
+Sur TEST, le 29 novembre 2026, le lanceur Python a enregistré la migration
+v339. Le script autonome charge les modèles de dotation et des bons avant
+l’écriture. La reprise a équipé les deux gains éligibles en deux passages.
+La simulation finale et la lecture du schéma confirment que chaque gain
+éligible a son numéro.
+
+La qualification des interfaces est locale et la recette connectée RM-10-03
+reste à jouer sur son jeu dédié. L’activation du contrôle côté serveur suit
+la livraison des interfaces et du backend compatibles. [Procédure d’activation](../../exploitation/technique/configurer-epic-73.md#numero-de-retrait-des-lots-externes).

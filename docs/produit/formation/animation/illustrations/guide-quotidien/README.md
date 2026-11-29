@@ -1,5 +1,22 @@
 # Captures du guide utilisateur Animation
 
+## Vérifier le numéro de retrait d’un lot externe le 29 novembre 2026
+
+Le formulaire de confirmation montre **Numéro de retrait** avec la valeur
+fictive `00123456` sur [ordinateur](remise-1024.png) et sur
+[téléphone](remise-390.png). L’encart indique d’attendre la confirmation à
+l’écran avant de remettre le lot. Le portail est construit depuis la base
+Animation `a1b52cf` avec les modifications locales de remise. Les réponses API
+sont synthétiques et la capture est prise avant la confirmation.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/numero-retrait-guide-20261129/confirmation-build'
+$env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/numero-retrait-guide-20261129/confirmation-captures'
+$env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/numero-retrait-guide-20261129/confirmation-capture-report'
+node scripts/build-pwa-tests.mjs
+node tests/browser/animation-guide.mjs --only=remise --captures-only
+```
+
 ## Pictogrammes communs du 28 novembre 2026
 
 Les captures de cette édition proviennent du portail construit sur la base

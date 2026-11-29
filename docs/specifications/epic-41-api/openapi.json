@@ -140288,6 +140288,24 @@
               }
             }
           },
+          "429": {
+            "description": "Trop de tentatives de remise pour ce lot",
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Nombre de secondes avant de réessayer."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -149660,6 +149678,95 @@
           },
           "410": {
             "description": "Ressource arrivée à échéance.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/public/localeo-live/installations/{installation_id}/recompenses/{gain_id}/numero-retrait": {
+      "get": {
+        "tags": [
+          "Localeo Live"
+        ],
+        "summary": "Consulter Numero Retrait Live",
+        "operationId": "consulter_numero_retrait_live_public_localeo_live_installations__installation_id__recompenses__gain_id__numero_retrait_get",
+        "parameters": [
+          {
+            "name": "installation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Installation Id"
+            }
+          },
+          {
+            "name": "gain_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Gain Id"
+            }
+          },
+          {
+            "name": "x-localeo-live-secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Localeo-Live-Secret"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NumeroRetraitLotLivePayload"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Installation Localeo Live invalide",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Numéro de retrait indisponible",
             "content": {
               "application/json": {
                 "schema": {
@@ -184047,6 +184154,11 @@
             ],
             "title": "Statut Remise"
           },
+          "numero_retrait_requis": {
+            "type": "boolean",
+            "title": "Numero Retrait Requis",
+            "default": false
+          },
           "animation_nom": {
             "type": "string",
             "title": "Animation Nom"
@@ -184062,6 +184174,19 @@
               }
             ],
             "title": "Remise At"
+          },
+          "numero_retrait": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{8}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Numero Retrait",
+            "description": "Numéro à présenter au retrait, pour le gagnant disposant d’un lien personnel valide."
           }
         },
         "type": "object",
@@ -184298,6 +184423,11 @@
               "REMISE_DECLAREE"
             ],
             "title": "Statut Remise"
+          },
+          "numero_retrait_requis": {
+            "type": "boolean",
+            "title": "Numero Retrait Requis",
+            "default": false
           }
         },
         "type": "object",
@@ -190263,6 +190393,11 @@
             },
             "type": "array",
             "title": "Actions Disponibles"
+          },
+          "numero_retrait_requis": {
+            "type": "boolean",
+            "title": "Numero Retrait Requis",
+            "default": false
           },
           "dernier_rappel_at": {
             "anyOf": [
@@ -220532,6 +220667,19 @@
               }
             ],
             "title": "Evenement Corrige Id"
+          },
+          "numero_retrait": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{8}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Numero Retrait",
+            "description": "Numéro de retrait à huit chiffres, requis pour la remise ordinaire d’un lot externe quand la fonctionnalité est active."
           }
         },
         "additionalProperties": false,
@@ -226993,6 +227141,22 @@
           "preparation"
         ],
         "title": "PreparationPayload"
+      },
+      "NumeroRetraitLotLivePayload": {
+        "properties": {
+          "numero_retrait": {
+            "type": "string",
+            "pattern": "^[0-9]{8}$",
+            "title": "Numero Retrait",
+            "description": "Numéro à huit chiffres à présenter lors du retrait du lot externe."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "numero_retrait"
+        ],
+        "title": "NumeroRetraitLotLivePayload"
       }
     },
     "securitySchemes": {
