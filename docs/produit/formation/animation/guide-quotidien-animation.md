@@ -158,6 +158,16 @@ Dans le brouillon de l’animation, préparez les consignes que chaque commerce 
 
 Dans **Étape de préparation**, relisez les lieux, le parcours et les contenus proposés. Ouvrez les **points à résoudre avant publication** et traitez-les. Si l’application propose un démarrage forcé, lisez ses conséquences et indiquez le motif demandé avant de confirmer. Pour le Jeu des vitrines, vérifiez aussi les activités préparées par les commerces.
 
+## 9 bis · Suivre les emails d’invitation
+
+Dans la fiche de l’animation, ouvrez **Préparation**, puis **Invitations**.
+
+1. Avant l’envoi, vérifiez l’**Adresse prévue** dans **Email de notification**. Si la ligne indique **Adresse non renseignée**, vérifiez la fiche du commerce.
+2. Après l’envoi, lisez l’adresse utilisée et l’état affiché, par exemple **En attente d’envoi**, **Délivré** ou **Échec temporaire**. Après une relance, la ligne présente le dernier email.
+3. Choisissez **Actualiser** pour relire l’état de l’email. Consultez le **Statut** de l’invitation pour savoir si le commerce a répondu.
+
+![Dans cet exemple, la relance est en échec temporaire. La réponse du commerce est toujours en attente.](illustrations/guide-quotidien/invitations-email-390.png)
+
 ## 10 · Approuver les produits du Juste Prix
 
 Attendez que les commerces aient proposé leurs produits, puis vérifiez-les dans le brouillon.

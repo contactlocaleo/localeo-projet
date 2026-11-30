@@ -4,6 +4,14 @@
 
 ## Synthese
 
+### Évolution du 30 novembre 2026 — E56-EVO-SUIVI-EMAIL-INVITATION
+
+Dans **Invitations des commerçants**, chaque ligne présente l’adresse utilisée
+et l’état du dernier email d’invitation ou de relance. Avant l’envoi, la ligne
+indique l’adresse prévue ou son absence. Le statut de participation continue
+d’indiquer si le commerce a répondu.
+[Critères E56-SE-01 à SE-03 et preuves](../../specifications/epic-56-validation-participation-commercants-animation/README.md#e56-evo-suivi-email-invitation).
+
 ### Évolution du 24 novembre 2026 — E56-EVO-ACHAT-PASSEPORT
 
 L’organisateur choisit **Achat requis** ou **Visite sans achat** pour les

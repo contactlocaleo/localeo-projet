@@ -14,6 +14,65 @@ Cette Epic remplace l'inclusion implicite des commercants dans une animation par
 - [Conception technique](conception-technique.md)
 - [Registre des arbitrages](registre-arbitrages.md)
 
+<a id="e56-evo-suivi-email-invitation"></a>
+
+## Évolution du 30 novembre 2026 — Suivre les emails d’invitation
+
+La rubrique **Invitations des commerçants** affiche la réponse du commerce,
+les dates de la demande et un total d’erreurs de diffusion. Le gestionnaire
+doit également pouvoir vérifier où en est l’email de chaque invitation.
+
+| Critère | Résultat observable | Preuve attendue |
+| --- | --- | --- |
+| E56-SE-01 | Dans **Email de notification**, le gestionnaire lit l’adresse enregistrée et l’état du dernier email lié à la demande affichée. Une relance remplace l’invitation initiale dans ce suivi. Un changement de coordonnées seul laisse l’adresse du dernier email affichée. L’état de participation conserve sa propre colonne. | Projection PostgreSQL avec invitation, relance, changement d’adresse et plusieurs cycles. Rendu Animation sur téléphone et ordinateur. |
+| E56-SE-02 | Une demande à envoyer affiche l’adresse prévue, ou **Adresse non renseignée**. Sans historique exploitable, le suivi indique son indisponibilité. **Actualiser** relit la page et la synthèse avec les filtres en cours. | Données avant envoi et historiques, rendu avec un backend antérieur et relecture après changement d’état. |
+| E56-SE-03 | Le suivi est réservé à la liste authentifiée de gestion des participations de l’animation et de la commune accessibles. La lecture de la page enrichit toutes ses lignes en une seule requête SQL supplémentaire. | Test du schéma HTTP, contrôles d’accès et de portée, volume de lecture aux tailles de page 25 et 100. |
+
+Le [contrat E41](../epic-41-api/openapi.json) et sa copie Animation décrivent
+l’enrichissement additif de la liste de gestion. La participation reste
+pilotée par le domaine Animation. L’outbox email porte l’état d’acheminement.
+Le suivi lit la diffusion au plus grand `numero_relance` de la demande et
+se limite à l’adresse, au statut et au numéro de relance. L’adresse prévue
+vient de la fiche du commerce pour une demande à envoyer. Aucun changement
+de transition, de cadence, de schéma de base ou de données de démonstration
+n’est requis. Les droits, filtres, pagination et confirmations restent applicables.
+
+Le [guide Animation](../../produit/formation/animation/guide-quotidien-animation.md)
+accompagne la lecture du suivi. Le guide Commerçant décrit la réception et la
+réponse dans Pro, qui conservent leur parcours. Les procédures d’exploitation
+conservent leurs commandes de diagnostic et de reprise des emails.
+
+### Vérifications locales
+
+- Le test PostgreSQL 18 de `test_suivi_animation_lectures_postgres.py` a
+  mesuré huit requêtes par page de 25 ou 100 demandes, dont une pour le
+  suivi email. Les plans `EXPLAIN ANALYZE` confirment la cardinalité du
+  résultat pour 100 et 1 000 invitations, également avec une cohorte de
+  1 000 demandes acceptées hors filtre.
+- Le scénario HTTP du même fichier vérifie le refus 403 sans habilitation,
+  puis l’adresse et l’état du dernier email du cycle courant. Il couvre les
+  adresses prévues ou absentes, les reprises sans diffusion, le périmètre de
+  l’organisation et de la commune, et les lectures sans enrichissement de
+  Pro et de la préparation. Les deux contrats OpenAPI contiennent les mêmes
+  schémas que l’export hors ligne du Backend pour cette route.
+- La passe élargie de `scripts/validation/test_isolated.py` donne 863 réussites,
+  dont les sept scénarios PostgreSQL du fichier de suivi, et 36 échecs dans les
+  tests de capacités et de préparation. Leurs doubles de commerce manquaient
+  des faits territoriaux et d’éligibilité déjà requis par le service. Après
+  ajout de ces faits aux fixtures, la relance isolée des deux fichiers donne
+  54 réussites avec les assertions existantes.
+- `node tests/browser/animation-guide.mjs --only=invitations-email --captures-only`
+  a vérifié le parcours à 1 280, 1 024 et 390 px avec une API synthétique.
+  À 320 px et texte à 200 %, l’adresse reste lisible. Le clavier permet de
+  relire l’état de l’email en conservant le filtre et le focus.
+- `pnpm typecheck`, `pnpm lint`, les 445 tests de `pnpm test` et le build PWA
+  avec une configuration synthétique ont réussi dans Animation.
+- Le guide Animation contient une entrée dédiée au sommaire. Les 32 pages
+  ont été rendues et relues. `pnpm guide:check` et
+  `node tests/browser/animation-guide.mjs --access-only` confirment l’identité
+  du PDF servi avec le PDF canonique et les accès par le menu du compte et par
+  **Aide et support**. [Guide Animation illustré](../../../livrables/formation/animation/guide-quotidien-localeo-animation.pdf)
+
 ## Vocabulaire
 
 - **commercant selectionne** : commercant ajoute par le partenaire a la liste de sollicitation ;

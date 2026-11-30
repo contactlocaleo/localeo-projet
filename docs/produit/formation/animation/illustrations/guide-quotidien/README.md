@@ -1,5 +1,22 @@
 # Captures du guide utilisateur Animation
 
+## Suivre les emails d’invitation le 30 novembre 2026
+
+La [ligne d’invitation](invitations-email-390.png) montre sur téléphone le
+destinataire de la relance et son état **Échec temporaire**. Le commerce reste
+**En attente** de réponse. Le banc utilise des adresses fictives et le portail
+construit depuis `b2192f1` avec l’évolution locale du suivi des emails. Il
+produit aussi les vues à 1 024 et 1 280 pixels et vérifie l’actualisation au
+clavier, les filtres et le texte à 200 % sur un écran de 320 pixels.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/suivi-email-invitations-20261130/browser-dist'
+$env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/suivi-email-invitations-20261130/captures-finales'
+$env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/suivi-email-invitations-20261130/recette-finale'
+node scripts/build-pwa-tests.mjs
+node tests/browser/animation-guide.mjs --only=invitations-email --captures-only
+```
+
 ## Sélectionner au moins un commerçant le 30 novembre 2026
 
 La [sélection des commerçants](selection-reseau-creation.png) indique qu’un seul

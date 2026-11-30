@@ -124490,7 +124490,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PageAnimationPayload_DemandeParticipationCommercantPayload_"
+                  "$ref": "#/components/schemas/PageAnimationPayload_DemandeParticipationOrganisateurPayload_"
                 }
               }
             }
@@ -172693,6 +172693,308 @@
         ],
         "title": "DemandeParticipationCommercantPayload"
       },
+      "DemandeParticipationOrganisateurPayload": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "animation_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Animation Id"
+          },
+          "animation_nom": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Animation Nom"
+          },
+          "animation": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Animation"
+          },
+          "organisateur": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organisateur"
+          },
+          "commercant": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Commercant"
+          },
+          "statut": {
+            "type": "string",
+            "title": "Statut"
+          },
+          "origine": {
+            "type": "string",
+            "title": "Origine"
+          },
+          "cycle": {
+            "type": "integer",
+            "title": "Cycle"
+          },
+          "version_presentee": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version Presentee"
+          },
+          "date_limite_reponse": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Date Limite Reponse"
+          },
+          "echeance_depassee": {
+            "type": "boolean",
+            "title": "Echeance Depassee"
+          },
+          "premier_envoi_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Premier Envoi At"
+          },
+          "dernier_envoi_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dernier Envoi At"
+          },
+          "decision_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision At"
+          },
+          "motif_refus": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Motif Refus"
+          },
+          "annulation_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annulation At"
+          },
+          "annulation_motif": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annulation Motif"
+          },
+          "nb_relances": {
+            "type": "integer",
+            "title": "Nb Relances"
+          },
+          "prochaine_relance_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prochaine Relance At"
+          },
+          "motif_relance_interdite": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Motif Relance Interdite",
+            "description": "Motif serveur d'indisponibilité de la relance ; null lorsque actions.relancer est vraie."
+          },
+          "retrait_demande_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retrait Demande At"
+          },
+          "retrait_decision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retrait Decision"
+          },
+          "actions": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object",
+            "title": "Actions",
+            "description": "Capacités serveur : accepter, refuser, retirer, confirmer_pret, relancer et annuler ; traiter_retrait est aussi présent pour la Chasse. relancer et annuler valent un booléen pour tous les modèles. Les commandes revérifient droits, état et version."
+          },
+          "contenu": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contenu"
+          },
+          "contenu_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contenu Sha256"
+          },
+          "contact": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contact",
+            "description": "Nom et email du gestionnaire ayant envoye l’invitation initiale, avec ses coordonnees actuelles."
+          },
+          "idempotent_replay": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Idempotent Replay"
+          },
+          "adresse_email_prevue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Adresse Email Prevue",
+            "description": "Adresse de contact actuelle, disponible seulement si la demande est à envoyer."
+          },
+          "derniere_notification_email": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NotificationEmailParticipationPayload"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Dernier email lié à cette demande. Null en l’absence de diffusion enregistrée."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "animation_id",
+          "commercant",
+          "statut",
+          "origine",
+          "cycle",
+          "date_limite_reponse",
+          "echeance_depassee",
+          "nb_relances",
+          "actions"
+        ],
+        "title": "DemandeParticipationOrganisateurPayload"
+      },
       "DemandePin": {
         "properties": {
           "id": {
@@ -195720,6 +196022,33 @@
         ],
         "title": "NotificationCommercantAnimationPayload"
       },
+      "NotificationEmailParticipationPayload": {
+        "properties": {
+          "destinataire": {
+            "type": "string",
+            "title": "Destinataire"
+          },
+          "statut": {
+            "type": "string",
+            "title": "Statut",
+            "description": "État enregistré dans l’outbox email."
+          },
+          "numero_relance": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Numero Relance",
+            "description": "0 pour l’invitation initiale, 1 à 3 pour une relance."
+          }
+        },
+        "type": "object",
+        "required": [
+          "destinataire",
+          "statut",
+          "numero_relance"
+        ],
+        "title": "NotificationEmailParticipationPayload"
+      },
       "NotificationPin": {
         "properties": {
           "id": {
@@ -197618,6 +197947,26 @@
           "pagination"
         ],
         "title": "PageAnimationPayload[DemandeParticipationCommercantPayload]"
+      },
+      "PageAnimationPayload_DemandeParticipationOrganisateurPayload_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DemandeParticipationOrganisateurPayload"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/PaginationAnimationPayload"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "pagination"
+        ],
+        "title": "PageAnimationPayload[DemandeParticipationOrganisateurPayload]"
       },
       "PageAnimationPayload_FlyerListeAnimationPayload_": {
         "properties": {
