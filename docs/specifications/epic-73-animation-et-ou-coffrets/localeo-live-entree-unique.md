@@ -45,6 +45,13 @@ du parcours coffret sont validées.
 | **E73-HNC-07** | Le QR personnel apparaît sur action volontaire après lecture autorisée. Le détail d’une prestation disponible propose **Autre moyen de validation**, replié, lorsque le droit de présenter la demande PIN est disponible. L’ouverture du QR et la préparation du PIN ne valident aucune prestation. La confirmation du serveur fournit le reçu et la relecture détermine la progression. **Utilisé** et **Expiré** restent consultatifs. |
 | **E73-HNC-08** | Un lien personnel vérifié permet **Ajouter à mon carnet**, puis l’habitant ouvre le coffret enregistré. Un accès manquant permet la récupération volontaire. La fiche de découverte montre la présentation, le prix et la durée connus avant de poursuivre l’achat sur la Marketplace. Les droits de consultation, d’achat et d’utilisation suivent les contrats en vigueur. |
 
+Dans **Mon carnet**, une pastille bleue numérotée à la suite du titre indique
+les notifications non lues de l’animation. Elle suit le dernier mot du titre,
+même lorsqu’il occupe plusieurs lignes. Son activation ouvre **Notifications**
+avec cette animation déjà sélectionnée. Après la lecture de la dernière
+notification, le retour sur mobile place le focus sur l’accès à la fiche de
+cette animation.
+
 Le filtre du carnet sélectionne les projections confirmées déjà disponibles
 dans la page, y compris leur dernier état connu lorsqu’une actualisation est
 partielle. Le résultat de tirage du participant prime sur son état de
