@@ -302,3 +302,27 @@ Les vérifications locales utilisent les bases Backend `212e7268` et Animation
   démonstration a porté sur le générateur et les éditions illustrée et sans
   visuel décrites par la recette existante.
   [Guide Commerçant](../../produit/formation/commercant/guide-quotidien-commercant.md) · [Recette du jeu existant](../../exploitation/demonstration/realisation-recette.md)
+
+## E85-EVO-EXPLOITATION · 30 novembre 2026
+
+Recette locale de Localeo Animation sur la base `ac59271` avec les changements
+de ce lot, en Chromium sur le build PWA avec API synthétiques.
+
+| Critère | Preuve |
+| --- | --- |
+| E85-CA-18 · Frise et navigation | 39 cas de frise à 320, 390 et 1 280 px, dont le résumé mobile et le dépliage clavier. 37 cas de navigation, de liens directs et de droits. Les six modèles passent leur parcours de publication, suivi, clôture et tirage à 390 et 1 280 px. [Frise](../../../../localeo-animation/tests/browser/workflow-timeline.mjs) · [Navigation](../../../../localeo-animation/tests/browser/po-organisateur.mjs) · [Parcours par modèle](../../../../localeo-animation/tests/browser/e85-parcours-modeles.mjs) |
+| E85-CA-19 · Réglages publiés | Les trois vues chargent le réglage demandé et alignent **Actualiser**. Les liens historiques placent le focus sur le formulaire ciblé. Les essais dates à 390 et 1 280 px couvrent la capacité, le conflit, la réconciliation du reçu, la prolongation, la réouverture et la lecture seule. Les 15 cas contact couvrent notamment les droits, le mobile et le texte agrandi. [Dates](../../../../localeo-animation/tests/browser/parametres-exploitation.mjs) · [Contacts](../../../../localeo-animation/tests/browser/contact-public.mjs) |
+| E85-CA-31 · Lectures et gestes quotidiens | Les recettes vérifient le CSV dans **Détail des validations**, la lecture ciblée des événements et la restauration du filtre au retour dans **Participants**. La revue et la confirmation se font dans **Clôture**. Les 17 cas Vitrines et les 8 cas Juste Prix couvrent les gardes et la lecture du gel par lots, dont le maintien du focus et du filtre. [Exploitation](../../../../localeo-animation/tests/browser/exploitation.mjs) · [Vitrines](../../../../localeo-animation/tests/browser/e78-vitrines.mjs) · [Juste Prix](../../../../localeo-animation/tests/browser/section-refresh-juste-prix.mjs) |
+
+Les 445 tests unitaires, le contrôle TypeScript, le lint et la construction PWA
+locale ont réussi. Le [guide Animation du 30 novembre](../../../livrables/formation/animation/guide-quotidien-localeo-animation.pdf)
+a été capturé sur l’application et relu sur les 31 pages. Le banc du guide
+vérifie les gestes à 390 et 1 024 px et le PDF embarqué servi par l’application.
+`npm run guide:check` confirme son identité avec le livrable canonique.
+[Recette du guide](../../../../localeo-animation/tests/browser/animation-guide.mjs)
+
+L’évolution compose les lectures et commandes existantes dans le frontend.
+Le serveur conserve les capacités, le cycle, la qualification et le gel.
+Le schéma, les contrats partagés, la configuration de déploiement et le
+générateur de démonstration sont hors du périmètre de cette évolution d’interface.
+Les gestes du guide Commerçant s’effectuent dans Localeo Pro.

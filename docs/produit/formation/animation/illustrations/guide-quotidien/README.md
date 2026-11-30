@@ -930,3 +930,44 @@ node tests/browser/communication-communale.mjs
 
 Recopier `communication-communale-guide-1280.png` depuis le dossier des
 captures sous le nom `communication-communale-liste-1280.png`.
+
+## Exploiter une animation publiée le 30 novembre 2026
+
+Les captures proviennent de Localeo Animation, base `ac59271` avec les
+modifications de la fiche E85. Le Passeport commerçant et ses participants
+sont fictifs. La recette utilise les API simulées sur un port local
+éphémère du navigateur Chromium.
+
+- [La frise de publication](navigation-edition-1024.png) situe l’étape en cours.
+- [Participants](suivi-1024.png) présente les filtres, **Bilan provisoire**
+  et l’accès à [Événements](evenements-1024.png) dans la même rubrique.
+- [Les dates](exploitation-1024.png) et [le sélecteur mobile](exploitation-390.png)
+  montrent les accès à **Contacts**, **Tirage** et **Configuration publiée**.
+- [L’onglet Clôture](navigation-cloture-1024.png) ouvre la revue.
+  [La confirmation sur téléphone](cloture-390.png) présente les effets de la clôture.
+
+Depuis `localeo-animation`, reconstruire et rejouer les parcours.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/e85-exploitation-guide-dist'
+$env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/e85-exploitation-guide-report/capture-03'
+$env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/e85-exploitation-guide-report/capture-03/images'
+node scripts/build-pwa-tests.mjs
+node tests/browser/animation-guide.mjs --only=publication,suivi,evenements,exploitation,exploitation-contacts,exploitation-tirage,cloture --captures-only
+```
+
+Le banc couvre les deux largeurs de 390 et 1 024 pixels. L’image du sélecteur
+mobile provient du cadrage de la rubrique **Exploitation**
+(`capture-04/images/exploitation-390.png`). La liste des participants a été
+recapturée après la dernière simplification de l’en-tête
+(`capture-05/images/suivi-1024.png`).
+
+Les 31 pages du PDF ont été rendues et relues dans
+`tmp/e85-exploitation-guide-pdf`. Le sommaire mène aux 30 gestes et chacun
+propose un retour au sommaire. Après synchronisation de la copie embarquée,
+reconstruire le bundle et rejouer le scénario sans `--captures-only` pour
+vérifier le fichier servi et l’accès au clavier.
+Dans `tmp/e85-exploitation-guide-report/livraison`, le passage final vérifie
+les sept parcours, l’ouverture du PDF au clavier, son contenu identique au
+canonique et l’accès depuis **Aide et support** quand l’assistance est
+indisponible à 390 et 1 024 pixels.

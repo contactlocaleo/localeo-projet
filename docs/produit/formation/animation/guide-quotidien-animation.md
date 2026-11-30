@@ -1,6 +1,6 @@
 # Localeo Animation - Votre guide au quotidien
 
-<!-- Source canonique du PDF. Générateur dans localeo-animation/scripts/generate-animation-guide.py. Édition du 29 novembre 2026. Les captures montrent l’application réelle avec les pictogrammes communs et des données fictives. -->
+<!-- Source canonique du PDF. Générateur dans localeo-animation/scripts/generate-animation-guide.py. Édition du 30 novembre 2026. Les captures montrent l’application réelle avec les pictogrammes communs et des données fictives. -->
 
 <!-- Sommaire : Prendre en main votre espace -->
 
@@ -208,7 +208,7 @@ Utilisez **Ajouter un visuel** si vous souhaitez illustrer l’édition. Ce choi
 
 Si votre édition prévoit un tirage, vérifiez sa **Date annoncée du tirage** dans les réglages de préparation. Vous pouvez aussi y fixer des objectifs. Les objectifs sont figés à la publication.
 
-Après publication, les réglages encore accessibles et la configuration publiée se retrouvent dans **Exploitation**. Sur téléphone, le sélecteur regroupe les vues sous leur rubrique.
+Après publication, ouvrez **Exploitation** pour accéder aux réglages et à la **Configuration publiée**. Sur téléphone, ouvrez le sélecteur de la fiche pour voir les vues regroupées par rubrique. L’étape actuelle reste visible. Choisissez **Voir les étapes** pour déplier la frise.
 
 ### Si la confirmation tarde
 
@@ -259,23 +259,27 @@ Vous pouvez envoyer à tous les abonnés, choisir ceux qui ont ou non une partic
 
 Les envois depuis une animation et depuis la commune utilisent le même crédit, débité dès le premier message déposé dans Live. Si l’envoi reste incertain, vérifiez son enregistrement sur le même écran.
 
-## 15 · Vérifier la progression d’un participant
+## 15 · Suivre les participants et les événements
 
-Ouvrez l’animation concernée dans la bonne commune. Pour aider une personne, munissez-vous du nom ou de la référence de sa participation.
+Ouvrez l’édition dans la bonne commune avec le nom ou la référence du participant.
 
-1. Ouvrez **Participation**. Les indicateurs présentent la situation de l’animation. La liste des participants se trouve sur le même écran.
-2. Recherchez la personne ou filtrez les résultats. Vérifiez le nom ou la référence et, si besoin, les coordonnées masquées. Choisissez **Voir le participant** pour lire son dossier et sa progression.
-3. Pour vérifier un passage en commerce, choisissez **Validations** dans **Suivi de la participation**. Revenez à **Participants** pour retrouver les dossiers. La tombola publique recueille les inscriptions sans passage en commerce.
+1. Ouvrez **Participation → Participants** et lisez les indicateurs.
+2. Recherchez ou filtrez la liste. Vérifiez le nom, la référence ou les coordonnées masquées, puis choisissez **Voir le participant**.
+3. Pour un passage en commerce, ouvrez **Validations** si la vue est proposée. Revenez à **Participants** pour retrouver les dossiers.
 
-![Dans Participation, passez des participants aux validations et ouvrez le dossier de la personne recherchée.](illustrations/guide-quotidien/suivi-1024.png)
+![Lisez les indicateurs dans Participants ou ouvrez Événements pour retrouver une inscription ou un passage.](illustrations/guide-quotidien/suivi-1024.png)
 
-### Consulter les résultats pendant l’animation
+**Actualiser** relit la liste avec vos filtres. Pour télécharger le CSV si l’action est proposée, choisissez **Détail des validations → Exporter les validations**.
 
-Dans **Participation**, ouvrez **Bilan provisoire** pour lire les chiffres disponibles et les comparer aux objectifs. Vérifiez la date d’observation avant de partager le rapport. Après clôture, retrouvez ces résultats dans **Bilan**.
+### Consulter les événements et le bilan
+
+Ouvrez **Événements** pour lire la date, le type et le résultat. Sur téléphone, développez **Voir les détails**. Pour relire l’étape de la fiche, ouvrez **Actions → Actualiser l’avancement**.
+
+Dans **Participants**, ouvrez **Bilan provisoire** et comparez les chiffres aux objectifs. Vérifiez la date d’observation avant de les partager. Après clôture, retrouvez ces résultats dans **Bilan**.
 
 ### Si vous devez intervenir sur le parcours
 
-Vérifiez le commerce et la consigne attendue avant d’agir sur une étape ou un justificatif. Si vous devez supprimer une participation et disposez de ce droit, ouvrez le menu d’actions de la personne concernée. Relisez son identité et les conséquences affichées avant de confirmer.
+Vérifiez le commerce et la consigne avant d’agir sur une étape ou un justificatif. Pour supprimer une participation si votre accès le permet, ouvrez les actions du dossier. Vérifiez l’identité et les effets avant de confirmer.
 
 ## 16 · Rechercher dans plusieurs éditions
 
@@ -297,11 +301,17 @@ Dans **Suivre l’activité → Tirages**, choisissez **À venir**. Ce filtre af
 
 Ouvrez l’édition dans la bonne commune. Les réglages disponibles dépendent du jeu, de vos droits et de l’état de l’animation.
 
-1. Ouvrez **Exploitation → Réglages d’exploitation**. Dans **Dates et inscriptions**, examinez la période et la capacité d’accueil avant de modifier un champ autorisé.
-2. Indiquez le motif demandé et lisez les effets affichés. Après **Enregistrer les paramètres**, vérifiez les valeurs enregistrées et les supports de diffusion à régénérer.
-3. Retrouvez **Contact d’aide des habitants** et **Annoncer la date du tirage** lorsque votre édition les propose. **Configuration publiée** permet de relire les informations utilisées lors de la publication.
+1. Ouvrez **Exploitation → Dates**. Dans **Gestion des dates**, examinez la période, la fermeture des inscriptions et la capacité d’accueil avant de modifier un champ autorisé.
+2. Vérifiez l’heure de Paris. Si vous choisissez une fin à minuit, le dernier jour de l’animation est la veille de la date saisie.
+3. Indiquez le motif demandé et lisez les effets affichés. Après **Enregistrer les paramètres**, vérifiez les valeurs enregistrées et les supports de diffusion à régénérer.
 
-![Dans Exploitation, choisissez de modifier les réglages permis ou de relire la configuration publiée.](illustrations/guide-quotidien/exploitation-1024.png)
+![Dans Exploitation, ouvrez Dates pour relire les horaires en heure de Paris et la capacité d’accueil.](illustrations/guide-quotidien/exploitation-1024.png)
+
+### Retrouver les autres réglages
+
+- **Contacts** permet de mettre à jour le libellé et les coordonnées d’aide. Pour les afficher, cochez **Visible par les habitants dans Live**, vérifiez l’aperçu et choisissez **Enregistrer et publier ce contact**.
+- **Tirage** permet d’annoncer un rendez-vous aux participants qualifiés. Indiquez la date en heure de Paris, choisissez **Annoncer cette date** et vérifiez le rendez-vous affiché.
+- **Configuration publiée** permet de relire les informations de l’édition en consultation.
 
 ### Après la clôture
 

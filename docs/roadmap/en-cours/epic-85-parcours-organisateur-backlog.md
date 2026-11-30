@@ -138,6 +138,7 @@ Les six modèles ci-dessous ont une stratégie implémentée. Leur ouverture dé
 | E85-CA-17 | Ouvrir **Préparations** depuis l’en-tête de la liste, reprendre un travail et revenir avec un filtre et une recherche actifs. | Les accès à **Préparations** et **Mes archives** sont visibles. Les liens existants et le retour navigateur conservent le parcours. Le retour restaure le contexte filtré et le focus pertinent. |
 | E85-CA-18 | Ouvrir la fiche aux différentes étapes, sur ordinateur et téléphone. | Les rubriques visibles suivent l’état, le modèle et les droits. La navigation secondaire désigne sa rubrique parente. Les liens directs autorisés continuent de fonctionner. Avant clôture, le bilan provisoire se consulte depuis Participation et le lien historique Tirage explique le prérequis. |
 | E85-CA-19 | Retrouver les réglages encore ouverts après publication et examiner la configuration de l’édition. | **Exploitation** rassemble les réglages applicables et la lecture de la configuration publiée. L’interface suit les droits et les champs modifiables décidés côté serveur. Après clôture, les actions encore autorisées restent disponibles dans leur rubrique. |
+| E85-CA-31 | Exploiter une édition publiée depuis Participants, Événements ou un réglage. | La frise identifie l’étape sur tous les formats. Les réglages et l’historique ont leurs vues dédiées et leur actualisation locale. L’export des validations se trouve dans le détail des validations et la revue dans Clôture. |
 | E85-CA-20 | Ouvrir le détail d’un gain et choisir le geste à effectuer. | **Déclarer la remise du lot** est l’action principale d’un lot externe à remettre lorsque le serveur la permet. **Ajouter un suivi** ouvre sa saisie à la demande. Les deux formulaires sont distincts et leur annulation rend le focus à leur commande. |
 
 ### E85-EVO-01 — Fiche et préparation du 26 novembre 2026
@@ -172,6 +173,10 @@ version interne conserve les commentaires et l’audit. Les critères **E85-CA-2
 Pour E85-CA-27, les cartes **Découvrir → Animations** et **Mon carnet** utilisent le paysage sur grand écran et le recadrent en carré à droite sur mobile. **Ses animations** sur la fiche commerce affiche la miniature carrée. [Rendu](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-découvrir-dans-live) · [Rendu et contrat de Mon carnet](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#couverture-des-cartes-de-mon-carnet) · [Évolution et preuves mobiles](../../specifications/epic-73-animation-et-ou-coffrets/verification-livraison.md#e73-evo-live-vignettes-mobiles)
 
 Dans **Animations**, **À traiter** et **Mes archives**, le visuel enregistré apparaît à gauche du titre. Une image barrée et le libellé **Aucun visuel** repèrent une édition sans image. [Rendu et contrat](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#miniatures-dans-les-listes-de-localeo-animation)
+
+### E85-EVO-EXPLOITATION · Fiche d’exploitation du 30 novembre 2026
+
+Les maquettes remplacent la page de réglages empilés par **Dates**, **Contacts** et **Tirage**, et donnent aux **Événements** leur propre vue dans **Participation**. Elles précisent les critères **E85-CA-18 et 19** et ajoutent **E85-CA-31**. La fiche garde les lectures et les commandes autorisées par le serveur, ainsi que les liens historiques. [Parcours cible](../../specifications/epic-85-parcours-organisateur/README.md#retrouver-les-rubriques-actuelles) · [Recette](../../specifications/epic-85-parcours-organisateur/recette.md) · [Preuves](../../specifications/epic-85-parcours-organisateur/verification-livraison.md#e85-evo-exploitation--30-novembre-2026)
 
 ## Impacts et passage à la spécification
 
