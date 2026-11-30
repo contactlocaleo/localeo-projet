@@ -326,3 +326,40 @@ Le serveur conserve les capacités, le cycle, la qualification et le gel.
 Le schéma, les contrats partagés, la configuration de déploiement et le
 générateur de démonstration sont hors du périmètre de cette évolution d’interface.
 Les gestes du guide Commerçant s’effectuent dans Localeo Pro.
+
+## E85-EVO-MINIMUM-COMMERCANTS · 30 novembre 2026
+
+**E85-CA-32.** Sur Localeo Animation `bb96ec4` avec l’évolution locale,
+les douze parcours Chromium à 390 et 1 280 px passent avec API synthétique.
+Le Passeport, la Tombola locale, le Juste Prix et les Vitrines bloquent à
+zéro, passent avec un seul commerce sélectionné au clavier et transmettent
+son identifiant à la création. La Chasse réutilise un parcours dans ces
+douze cas. Le banc de préparation exerce aussi le passage avec un seul
+commerce à l’adresse complète, parmi ses 98 contrôles réussis. La Tombola
+publique crée son brouillon avec une sélection vide. Les douze cas de
+création manuelle et de reprise passent également. Les douze cas de réglage
+du seuil de qualification confirment les choix de l’organisateur en création
+et en configuration du Passeport, du Juste Prix et des Vitrines.
+[Parcours par modèle](../../../../localeo-animation/tests/browser/e85-parcours-modeles.mjs) · [Préparation guidée](../../../../localeo-animation/tests/browser/generation-preparation.mjs) · [Création manuelle](../../../../localeo-animation/tests/browser/po-creation-continuite.mjs) · [Seuil de qualification](../../../../localeo-animation/tests/browser/qualification-threshold.mjs)
+
+Le backend `d959056c` applique ses contrôles de publication existants. Les
+152 tests ciblés de domaine passent, dont un accord accepté, les accords
+manquants, le minimum personnalisé de la Chasse et les jeux classiques.
+Une exécution élargie donne 163 réussites et un échec sur le titre du
+règlement Passeport. Les tests de démonstration donnent 76 réussites et un
+échec sur le contrôle de période d’une preuve. Ces deux échecs sont constatés
+sur le backend sans modification. La démonstration et la reprise utilisent
+les règles des éditions de leurs scénarios. Les parcours Pro et Live ont
+passé leurs sélections de 26 et 34 tests, respectivement.
+[Politique de publication](../../../../localeo-backend/tests/domain/animation_locale/test_politique_participation_publication.py) · [Règles par modèle](modeles.md#minimum-de-commerçants-par-modèle)
+
+TypeScript, ESLint, 445 tests Animation et les builds de recette et PWA
+passent. Le guide Animation indique le minimum et le cas de la Tombola
+publique. Les 31 pages sont rendues, la page 8 est relue et les 30 liens du
+sommaire ont les destinations attendues. La copie embarquée est identique
+au PDF canonique. Le banc du guide vérifie les accès et le fichier servi à
+390 et 1 024 px. Le guide Commerçant décrit les gestes d’invitation et de
+mission dans Pro, qui utilisent la même procédure. L’assistant s’appuie
+sur les capacités du catalogue existant, avec le même contrat et les mêmes
+données. La vérification est locale.
+[Guide Animation](../../../livrables/formation/animation/guide-quotidien-localeo-animation.pdf) · [Guide Commerçant](../../produit/formation/commercant/guide-quotidien-commercant.md) · [Recette du guide](../../../../localeo-animation/tests/browser/animation-guide.mjs)

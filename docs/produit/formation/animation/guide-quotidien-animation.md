@@ -102,10 +102,10 @@ Une tombola publique accepte des inscriptions à distance ou sur place selon le 
 
 ## 6 · Choisir les commerces à solliciter
 
-Pendant la création d’une animation, ouvrez **Commerçants à solliciter**. Vous y retrouvez les commerces de la commune et les adhérents de votre réseau installés ailleurs.
+Pour une animation avec des commerçants, ouvrez **Commerçants à solliciter** pendant la création. Vous y retrouvez les commerces de la commune et les adhérents de votre réseau installés ailleurs. La Tombola publique peut être créée et publiée sans commerce.
 
 1. Parcourez la liste par ordre alphabétique. La commune figure sous le nom de chaque commerce. Pour une longue liste, faites défiler les résultats ou choisissez **Afficher la suite**. Si vous connaissez le début du nom, saisissez-le puis choisissez **Rechercher**.
-2. Cochez les commerces que vous voulez solliciter. Vérifiez le nombre de commerces sélectionnés avant de continuer.
+2. Cochez les commerces que vous voulez solliciter. Un seul commerce suffit pour continuer. Ajoutez-en selon votre projet.
 
 ![La case de filtre est décochée. Repérez la commune sous chaque nom avant de choisir les commerces.](illustrations/guide-quotidien/selection-reseau-creation.png)
 

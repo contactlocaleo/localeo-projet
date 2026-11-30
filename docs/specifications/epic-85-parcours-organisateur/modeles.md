@@ -2,6 +2,21 @@
 
 Depuis le catalogue, le gestionnaire choisit un modèle accessible à son organisation. Il retrouve ensuite son édition depuis la liste ou le tableau de bord. Les six fiches ci-dessous correspondent aux stratégies du moteur. L’ouverture commerciale, les droits de l’utilisateur et les commandes autorisées pour cette édition sont lus auprès du serveur. [Cadrage E85, critères E85-CA-02 à 06, 09 et 10](../../roadmap/en-cours/epic-85-parcours-organisateur-backlog.md) · [Registre des stratégies](../../../../localeo-backend/app/domaine/animation_locale/services/registre_strategies_modeles_animation.py)
 
+## Minimum de commerçants par modèle
+
+L’étape de sélection d’un modèle avec commerces exige **au moins un commerçant**. L’organisateur choisit le nombre de commerces à solliciter et peut enregistrer une préparation incomplète. À la publication, la politique de participation du backend contrôle le nombre de commerces effectivement participants, leurs accords lorsqu’ils sont requis et les conditions propres à l’édition.
+
+| Modèle | Minimum constaté en création | Minimum appliqué en création |
+| --- | --- | --- |
+| Passeport commerçant | 2 dans l’assistant | 1 |
+| Tombola locale | 1 | 1 |
+| Chasse au trésor commerçante | 1 dans la préparation guidée | 1 |
+| Juste Prix Local | 1 | 1 |
+| Jeu des vitrines | 1 | 1 |
+| Tombola publique | 0 | 0 |
+
+Le seuil de qualification des joueurs reste celui du jeu et des réglages de l’édition. Pour une Chasse, l’organisateur peut fixer un nombre de commerces participants supérieur à un dans sa préparation. La Tombola publique conserve son inscription directe, gratuite et possible sans commerce. [Politique de publication et accords E56](../epic-56-validation-participation-commercants-animation/README.md) · [Tombola publique E74](../epic-74-tombola-publique/README.md)
+
 ## De la clôture au dernier gain
 
 Pour chacun des six modèles, **Clôturer** présente la règle d’éligibilité du jeu, la population retenue et les situations exclues. La confirmation fige la population. **Préparer le tirage** ouvre directement l’aperçu des attributions possibles. **Confirmer le tirage** est le geste qui engage les lots. Un retour sur la fiche après une coupure retrouve l’opération et son résultat. Un gestionnaire qui consulte ces écrans en lecture seule voit l’état atteint et les dossiers consultables selon ses droits. [Maquette des quatre vues après publication](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/exploitation.html)

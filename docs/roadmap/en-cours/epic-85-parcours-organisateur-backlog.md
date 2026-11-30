@@ -178,6 +178,10 @@ Dans **Animations**, **À traiter** et **Mes archives**, le visuel enregistré a
 
 Les maquettes remplacent la page de réglages empilés par **Dates**, **Contacts** et **Tirage**, et donnent aux **Événements** leur propre vue dans **Participation**. Elles précisent les critères **E85-CA-18 et 19** et ajoutent **E85-CA-31**. La fiche garde les lectures et les commandes autorisées par le serveur, ainsi que les liens historiques. [Parcours cible](../../specifications/epic-85-parcours-organisateur/README.md#retrouver-les-rubriques-actuelles) · [Recette](../../specifications/epic-85-parcours-organisateur/recette.md) · [Preuves](../../specifications/epic-85-parcours-organisateur/verification-livraison.md#e85-evo-exploitation--30-novembre-2026)
 
+### E85-EVO-MINIMUM-COMMERCANTS · 30 novembre 2026
+
+**E85-CA-32.** Lorsqu’un modèle fait appel à des commerçants, l’organisateur peut passer l’étape de sélection avec un seul commerce. À zéro, l’étape invite à sélectionner un commerce. Le Passeport utilisait auparavant un minimum de deux dans l’assistant. Le contrôle des commerces effectivement participants à la publication et les seuils choisis pour l’édition restent applicables. La Tombola publique reste ouverte aux organisations sans commerce. [Règle par modèle](../../specifications/epic-85-parcours-organisateur/modeles.md#minimum-de-commerçants-par-modèle) · [Vérifications locales](../../specifications/epic-85-parcours-organisateur/verification-livraison.md#e85-evo-minimum-commercants--30-novembre-2026)
+
 ## Impacts et passage à la spécification
 
 | Sujet | Impact initial |

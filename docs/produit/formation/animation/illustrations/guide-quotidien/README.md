@@ -1,5 +1,20 @@
 # Captures du guide utilisateur Animation
 
+## Sélectionner au moins un commerçant le 30 novembre 2026
+
+La [sélection des commerçants](selection-reseau-creation.png) indique qu’un seul
+commerçant suffit pour continuer. Les noms et les données API sont fictifs.
+La recette utilise le portail construit depuis la base `bb96ec4` avec
+l’évolution E85 du seuil. Le scénario `merchant-network` produit le cadrage
+`network-guide-1280.png` repris dans le guide.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/minimum-commercants-20261130/recette-build'
+$env:ANIMATION_BROWSER_ARTIFACTS = 'tmp/minimum-commercants-20261130/captures-creation'
+node scripts/build-generation-tests.mjs
+node tests/browser/po-creation-continuite.mjs
+```
+
 ## Vérifier le numéro de retrait d’un lot externe le 29 novembre 2026
 
 Le formulaire de confirmation montre **Numéro de retrait** avec la valeur
