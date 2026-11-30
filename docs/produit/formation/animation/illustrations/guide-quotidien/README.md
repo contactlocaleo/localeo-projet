@@ -1,5 +1,22 @@
 # Captures du guide utilisateur Animation
 
+## Saisir un lot libre pendant la création le 30 novembre 2026
+
+La [saisie du lot et l’ordre d’attribution](creation-lot-libre-1280.png)
+montrent l’étape **Dotation** d’une Tombola publique. Le scénario `confirmed`
+utilise les réponses API fictives du banc de création, avec le portail construit
+depuis la base `bb96ec4` et l’évolution locale E85 de la saisie des lots libres.
+Le cadrage `creation-lot-libre-guide-1280.png` montre les champs et l’aperçu
+après la saisie de deux exemplaires du même lot. Le banc produit aussi les vues
+complètes à 1280 et 390 pixels.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/lot-libre-guide-build'
+$env:ANIMATION_BROWSER_ARTIFACTS = 'tmp/lot-libre-guide-captures'
+node scripts/build-pwa-tests.mjs
+node tests/browser/po-creation-continuite.mjs
+```
+
 ## Suivre les emails d’invitation le 30 novembre 2026
 
 La [ligne d’invitation](invitations-email-390.png) montre sur téléphone le

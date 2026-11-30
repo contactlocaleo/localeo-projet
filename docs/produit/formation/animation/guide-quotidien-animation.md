@@ -84,21 +84,27 @@ Pour ajouter plusieurs commerces, utilisez **Import commerçants** si vous y ave
 
 ## 5 · Créer un brouillon d’animation
 
-Préparez un nom, des dates et le type de jeu que vous souhaitez organiser. Vous pourrez compléter votre projet avant de le publier.
+Préparez le nom, les dates et le type de jeu. Vous pourrez compléter le brouillon avant de le publier.
 
 1. Ouvrez **Animations**, puis **Créer** sur téléphone ou **Créer une animation** sur ordinateur. Vérifiez la commune et choisissez le modèle. Retrouvez son nom à côté de **Nouvelle animation**.
-2. Renseignez les informations demandées. L’encart **Pour continuer** indique ce qu’il reste à compléter dans l’étape. **Continuer** et **Précédent** permettent de passer d’une étape à l’autre. Pour relire le déroulement, ouvrez **Comprendre les étapes** avec le bouton **?**. Une fois la saisie commencée, revenez au catalogue si vous souhaitez choisir un autre modèle.
-3. Choisissez **Créer le brouillon**, puis confirmez. La création n’envoie aucune invitation et ne publie rien. Le brouillon s’ouvre dans **Préparation**. L’assistant montre ce qu’il reste à préparer. Pour une actualité ou un message à rédiger à l’avance, restez dans **Préparation** et ouvrez la rubrique proposée selon vos droits.
+2. L’encart **Pour continuer** indique ce qu’il reste à saisir. Naviguez avec **Continuer** et **Précédent**. Le bouton **?** ouvre **Comprendre les étapes**. Après le début de la saisie, revenez au catalogue pour changer de modèle.
+3. Choisissez **Créer le brouillon** et confirmez. Dans **Préparation**, l’assistant indique les tâches restantes. Ouvrez les rubriques d’actualité et de messages selon vos droits. L’envoi des invitations et la publication se font ensuite.
 
-![Le modèle choisi reste visible près du titre. L’encart Pour continuer indique les informations à compléter.](illustrations/guide-quotidien/aide-dotation-1280.png)
+### Saisir des lots libres pendant la création
+
+1. Dans **Dotation**, choisissez **Lots libres**, puis **Gestion hors Localeo**. Le premier lot s’ouvre avec une quantité de 1.
+2. Saisissez le **Nom du lot** et la **Quantité**. Dans **Qui remet le lot ?** et **Comment le récupérer ?**, indiquez qui contacter, où et quand venir et quoi présenter.
+3. **Ajouter un autre lot** replie les précédents. **Modifier** rouvre un lot. Vérifiez l’**Ordre d’attribution** avant de continuer, puis relisez vos lots au récapitulatif.
+
+![La saisie précise la remise au gagnant. Avec une quantité de 2, le panier apparaît deux fois dans l’ordre d’attribution.](illustrations/guide-quotidien/creation-lot-libre-1280.png)
 
 ### Reprendre plus tard
 
-Utilisez **Enregistrer la préparation** ou **Autres actions**, puis **Enregistrer et quitter**, si ces actions sont proposées. Attendez la confirmation. Pour reprendre, ouvrez **Préparations** en haut de la liste **Animations**, puis **Reprendre la préparation** en face du projet. Dans un brouillon déjà créé, ouvrez **Préparation → Configuration** et choisissez **Enregistrer** pour garder vos modifications.
+Attendez la confirmation après **Enregistrer la préparation** ou **Autres actions → Enregistrer et quitter**. Dans **Animations → Préparations**, choisissez **Reprendre la préparation**.
 
 ### Choisir un jeu
 
-Une tombola publique accepte des inscriptions à distance ou sur place selon le mode choisi. La tombola des commerces s’appuie sur les validations prévues. Le Passeport et la chasse invitent à suivre un parcours. Vitrines et Juste Prix proposent des questions chez les commerçants. Si Léo est proposé, décrivez votre projet, choisissez les commerces et relisez sa proposition avant de l’accepter.
+La Tombola publique accepte les inscriptions à distance ou sur place. La tombola des commerces s’appuie sur les validations. Le Passeport et la Chasse proposent un parcours. Vitrines et Juste Prix posent des questions chez les commerçants. Avec Léo, décrivez le projet, choisissez les commerces et relisez sa proposition avant de l’accepter.
 
 ## 6 · Choisir les commerces à solliciter
 
@@ -186,7 +192,7 @@ Après publication ou avec un accès en consultation seule, vous pouvez relire l
 
 ## 11 · Préparer les lots à gagner
 
-Décidez ce que les habitants pourront gagner et qui assurera la remise des lots.
+Dans un brouillon déjà créé, vérifiez ce que les habitants pourront gagner et qui assurera la remise des lots. Gardez vos modifications avec **Enregistrer** dans **Préparation → Configuration**.
 
 1. Dans **Configuration**, ouvrez **Dotation** sur ordinateur ou **Lots** sur téléphone. Choisissez le mode de remise, puis enregistrez.
 2. Pour des **lots libres remis hors Localeo**, choisissez **Ajouter un lot**. Dans **Lot à gagner**, indiquez le libellé et la quantité. Dans **Remise au gagnant**, indiquez qui remet le lot et comment le récupérer. Par exemple, « À retirer à l’accueil de la mairie du lundi au vendredi ».

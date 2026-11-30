@@ -51,6 +51,14 @@ Dans la création, **Comprendre les étapes** ouvre l’aide depuis le bouton «
 
 Dans la création et la configuration d’un lot libre remis hors Localeo, **Lot à gagner** regroupe le libellé et la quantité initiale de 1. **Remise au gagnant** rassemble le responsable et les consignes de retrait. L’aperçu aide à vérifier l’ordre d’attribution. Une validation refusée préserve la saisie et le retour à la liste des lots restaure le focus.
 
+#### Saisir les lots libres à la création
+
+Une fois **Lots libres** et **Gestion hors Localeo** choisis, le premier lot s’ouvre avec une quantité de 1. **Nom du lot**, **Quantité**, **Qui remet le lot ?** et **Comment le récupérer ?** décrivent les quatre informations attendues. Un exemple indique le niveau de détail attendu pour le retrait.
+
+**Ajouter un autre lot** ouvre sa saisie et place le focus sur le nom. Les autres lots se replient en lignes modifiables. L’aperçu indique les positions par exemplaire et suit les modifications de quantité et d’ordre. **Pour continuer** précise le premier lot incomplet et les champs attendus. Le retour à l’étape **Dotation** et la reprise d’une préparation enregistrée retrouvent les lots saisis.
+
+Le formulaire commun couvre les six modèles disponibles, dont la Chasse au trésor avec Léo et la réutilisation d’un parcours. Il utilise les règles de dotation et les formats de préparation existants. [Maquette validée](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/lot-libre.html) · [Recette E85-CA-16](recette.md#critères-et-preuves-à-produire) · [Guide Animation](../../produit/formation/animation/guide-quotidien-animation.md#5--créer-un-brouillon-danimation)
+
 ## Retrouver les rubriques actuelles
 
 Les regroupements ci-dessous organisent les liens et le contenu. Les tâches principales et les dossiers signalés s’ouvrent directement. Un ancien accès conserve l’édition et rejoint la destination autorisée correspondante. [Navigation](../../../../localeo-animation/src/app/components/AnimationDetailNavigation.tsx)
