@@ -1,5 +1,22 @@
 # Captures du guide utilisateur Animation
 
+## Ouvrir les suivis depuis le tableau de bord le 1er décembre 2026
+
+[Suivi de l’activité](pilotage-suivi-1024.png) montre les quatre liens et
+l’accès aux interventions du jour de la commune fictive. La capture utilise Chromium à
+1 024 px et le portail construit depuis `916a07f` avec l’évolution locale. Les
+compteurs de l’exemple valent 4, 12, 2 et 3. La recette vérifie aussi la lecture
+des liens et des chiffres à 390 px, avec une API simulée et un port local
+éphémère.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/guide-suivi-dashboard-build-20261201'
+$env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/guide-suivi-dashboard-20261201/captures'
+$env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/guide-suivi-dashboard-20261201/capture'
+node scripts/build-pwa-tests.mjs
+node tests/browser/animation-guide.mjs --only=pilotage-suivi --captures-only
+```
+
 ## Repérer les compteurs du menu le 1er décembre 2026
 
 [Les extraits du menu](compteurs-menu-1280.png) proviennent du portail

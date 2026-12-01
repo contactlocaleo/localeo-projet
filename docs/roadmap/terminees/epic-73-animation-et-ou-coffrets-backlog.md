@@ -1,5 +1,11 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## Évolution du 1er décembre 2026 — suivi de l’activité depuis le tableau de bord
+
+**E73-EVO-SUIVI-TABLEAU-DE-BORD** présente les quatre compteurs courants
+dans **Pilotage des animations** et donne accès aux files préfiltrées.
+[Critères STB-01 à STB-03](../../specifications/epic-73-animation-et-ou-coffrets/ux-productivite-organisateur.md#évolution-du-1er-décembre-2026--suivi-de-lactivité-depuis-le-tableau-de-bord).
+
 ## Évolution du 1er décembre 2026 — compteurs du menu Animation
 
 **E73-EVO-COMPTEURS-MENU** ajoute quatre pastilles au menu latéral et au

@@ -870,3 +870,39 @@ backend avant le portail pour rendre les compteurs disponibles à son ouverture.
   lots et conversations. Les 25 lectures de service par jeu ont donné des p95
   de 1,41 s et 4,94 s sur le poste de recette pendant d’autres contrôles.
   La qualification du budget interactif et du débit sur la cible reste ouverte.
+
+## Évolution du 1er décembre 2026 — suivi de l’activité depuis le tableau de bord
+
+**E73-EVO-SUIVI-TABLEAU-DE-BORD.** Le bloc **Suivi de l’activité** précède
+**À traiter aujourd’hui** dans **Pilotage des animations**. Il donne accès aux
+quatre files de travail de la commune depuis les compteurs CM-01 à CM-04.
+
+| Indicateur | Ouverture depuis le tableau de bord |
+| --- | --- |
+| Messages à traiter | **Messages habitants**, état **À traiter**, une valeur par conversation. |
+| Lots à remettre | **Lots et remises**, file **Lots externes à retirer**. |
+| Tirages prêts à lancer | **Tirages**, groupe **Prêts à lancer**. |
+| Animations en cours | **Animations**, statut **En cours**. |
+
+| Critère | Comportement observable |
+| --- | --- |
+| STB-01 | Le menu et le bloc partagent la lecture `compteurs-navigation` de la session et de la commune affichées. Les périodes du pilotage historique agissent sur les indicateurs historiques. |
+| STB-02 | Une valeur confirmée est visible y compris à zéro. L’attente et l’indisponibilité sont annoncées. Les liens restent accessibles et l’actualisation relit uniquement les compteurs en conservant le focus. |
+| STB-03 | Chaque lien applique son filtre dès la première lecture. Un nouveau clic rouvre la file au début. Les filtres de la rubrique ouverte depuis le menu gardent leur propre contexte. Le retour depuis une fiche conserve la file ouverte et le retour au tableau de bord rend le focus à l’indicateur. |
+
+Le contrat backend et les données de démonstration utilisés sont ceux de
+la lecture du menu. Les critères relèvent du portail Animation et du guide
+Animation. Le guide Commerçant décrit son propre tableau de bord.
+
+La recette `dashboard-pilotage.mjs` passe à 1 280, 390 et 320 px,
+dont le texte à 200 %. Elle vérifie la lecture partagée, l’indépendance de la
+période, les états et le focus. À 1 280 px, elle contrôle le premier GET des
+quatre liens, le retour clavier et la conservation du filtre de la liste
+ordinaire de tirages après réouverture de la file depuis le tableau de bord.
+La recette `navigation-counts.mjs` conserve les six scénarios du menu.
+Les 37 tests ciblés de navigation et de contrat, le lint et le contrôle
+TypeScript complet réussissent sur les sources livrées.
+
+Le geste 2 du guide Animation utilise une capture du portail à 1 024 px.
+Les 33 pages ont été rendues et relues. La copie du guide est identique au PDF
+canonique et son accès via l’application a été vérifié en Chromium.

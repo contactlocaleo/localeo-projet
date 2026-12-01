@@ -20,13 +20,13 @@ Les communes et les actions disponibles dépendent de vos autorisations et des s
 
 ## 2 · Retrouver les tâches à faire aujourd’hui
 
-Sur votre tableau de bord, ouvrez les tâches qui demandent votre attention, comme la vérification d’une animation arrivée à sa date de fin.
+Vérifiez la commune affichée dans **Pilotage des animations**. Le suivi et les priorités présentent la situation actuelle, quelle que soit la période sélectionnée.
 
-1. Dans **Pilotage des animations**, commencez par **À traiter aujourd’hui**. Ce bloc présente jusqu’à trois interventions pour la commune. Il garde les mêmes tâches quand vous changez la période des chiffres.
-2. Lisez le nom de l’édition et la raison de l’intervention. Une fin prévue dépassée invite à **Vérifier la clôture**. Si des lots restent à justifier après le tirage, **Ouvrir le dossier** affiche le dossier concerné. Pour retrouver les autres interventions, choisissez **Voir toute la liste À traiter**.
+1. Dans **Suivi de l’activité**, choisissez **Messages à traiter**, **Lots à remettre**, **Tirages prêts à lancer** ou **Animations en cours**. Chaque lien ouvre la liste avec le filtre correspondant. Un compteur à zéro reste visible.
+2. Dans **À traiter aujourd’hui**, lisez le motif de chaque intervention. Choisissez **Vérifier la clôture** si la date de fin est dépassée ou **Ouvrir le dossier** si des lots restent à justifier. **Voir toute la liste À traiter** ouvre les autres interventions.
 3. Dans la fiche, repérez le statut et l’étape. Pour relire ces informations, choisissez **Actions → Actualiser l’avancement**. Revenez à la liste pour retrouver vos filtres et votre page.
 
-![Choisissez une priorité ou ouvrez la liste complète des animations à traiter.](illustrations/guide-quotidien/pilotage-priorites-1024.png)
+![Le suivi de l’activité ouvre les listes filtrées. Les interventions du jour sont juste en dessous.](illustrations/guide-quotidien/pilotage-suivi-1024.png)
 
 ### Masquer un rappel pour vous seul
 
