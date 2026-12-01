@@ -1,5 +1,9 @@
 # EPIC 85 — Simplifier la gestion de chaque modèle d’animation
 
+**Évolution du 1er décembre 2026.** La [fiche participant suit le dernier email
+d’inscription et permet son renvoi](../../specifications/epic-85-parcours-organisateur/README.md#e85-evo-email-inscription)
+selon les droits et la validité de l’accès (E85-EI-01 à E85-EI-03).
+
 **En cours · Cadrage du 25 novembre 2026 · Localeo Animation**
 
 [Roadmap commune](../README.md) · [Spécification de l’epic](../../specifications/epic-85-parcours-organisateur/README.md) · [Maquette des parcours par modèle](../../../livrables/design/animation/epic-85-parcours-organisateur/parcours.html) · [Maquette détaillée de la fiche](../../../livrables/design/animation/epic-85-parcours-organisateur/fiche.html)

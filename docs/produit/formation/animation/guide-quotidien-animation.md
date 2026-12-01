@@ -206,15 +206,17 @@ Dans **Préparation** d’une chasse, ouvrez **Parcours** sous **Configuration**
 
 Pour un passeport préparé avec Léo, relisez aussi le parcours et traitez les points à résoudre avant publication. Si un démarrage forcé est proposé, lisez ses conséquences et indiquez le motif demandé avant de confirmer. Pour le Jeu des vitrines, vérifiez aussi les activités préparées par les commerces.
 
-## 9 bis · Suivre les emails d’invitation
+## 9 bis · Suivre et renvoyer les emails d’invitation
 
 Dans la fiche du brouillon, ouvrez **Invitations et accords** sous **Préparation → Commerces et terrain**. Pour une chasse, ouvrez **Commerces** dans le même groupe.
 
 1. Avant l’envoi, vérifiez l’**Adresse prévue** dans **Email de notification**. Si la ligne indique **Adresse non renseignée**, vérifiez la fiche du commerce.
-2. Après l’envoi, lisez l’adresse utilisée et l’état affiché, par exemple **En attente d’envoi**, **Délivré** ou **Échec temporaire**. Après une relance, la ligne présente le dernier email.
-3. Choisissez **Actualiser** pour relire l’état de l’email. Consultez le **Statut** de l’invitation pour savoir si le commerce a répondu.
+2. Après l’envoi, lisez l’adresse utilisée et l’état du dernier email. Choisissez **Actualiser** pour relire cet état. La colonne **Statut** indique si le commerce a répondu.
+3. Si **Renvoyer l’email** est proposé, vérifiez l’adresse de contact affichée puis choisissez **Confirmer le renvoi**. La ligne présente **Dernier renvoi** et **En attente d’envoi** lorsque le message rejoint la file d’envoi.
 
-![Dans cet exemple, la relance est en échec temporaire. La réponse du commerce est toujours en attente.](illustrations/guide-quotidien/invitations-email-390.png)
+Le renvoi est disponible pour une invitation qui attend encore une réponse dans le délai prévu. Un échec temporaire est pris en charge automatiquement.
+
+![La Librairie du Bourg n’a pas encore répondu. Le dernier email est en échec définitif et peut être renvoyé.](illustrations/guide-quotidien/invitations-email-390.png)
 
 ## 10 · Approuver les produits du Juste Prix
 
@@ -335,6 +337,16 @@ Les envois depuis une animation et depuis la commune utilisent le même crédit,
 - Après la fin, retrouvez **Participants** et **Validations** sous **Suivi des participations**, dans **Dossier → Informations**, selon vos droits.
 
 Pour une Tombola publique avec question, consultez **Inscriptions enregistrées**. La qualification est évaluée à la clôture. Avant une correction ou une suppression autorisée, vérifiez l’identité et les effets affichés dans le dossier.
+
+## 15 bis · Suivre et renvoyer un email d’inscription
+
+1. Dans **Participation → Participants**, choisissez **Voir le participant**. Le détail affiche **Email d’inscription**, ou **Email de vérification d’adresse**, et l’état du dernier envoi.
+2. Si la personne ne retrouve pas le message et que l’action est disponible, choisissez **Renvoyer l’email**. Le lien individuel est remis en file à l’adresse de l’inscription.
+3. Choisissez **Actualiser** pour consulter le nouvel état. Fermez la fiche pour retrouver la liste avec vos filtres.
+
+Le renvoi dépend de vos droits, de la validité du lien et du délai entre deux envois. Si l’email est déjà en traitement, attendez son prochain état.
+
+![Le détail place le statut d’acheminement et le renvoi de l’email au-dessus des informations de la participation.](illustrations/guide-quotidien/participant-email-390.png)
 
 ## 16 · Rechercher dans plusieurs éditions
 

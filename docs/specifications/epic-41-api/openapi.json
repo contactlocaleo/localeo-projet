@@ -125306,6 +125306,134 @@
         ]
       }
     },
+    "/protected/animation-locale/animations/{animation_id}/demandes-participation/{demande_id}/email/renvoyer": {
+      "post": {
+        "tags": [
+          "Animation locale"
+        ],
+        "summary": "Renvoyer Email Invitation Participation Animation",
+        "description": "Remet l’email d’une invitation courante en file à l’adresse de contact confirmée.",
+        "operationId": "renvoyer_email_invitation_participation_animation",
+        "parameters": [
+          {
+            "name": "animation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Animation Id"
+            }
+          },
+          {
+            "name": "demande_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Demande Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 128,
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Session Animation au format `Bearer <token>`.",
+              "title": "Authorization"
+            },
+            "description": "Session Animation au format `Bearer <token>`."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenvoiEmailInvitationInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailAnimationMisEnFilePayload"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Droit de gestion des participations commerçantes requis.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Demande hors du périmètre autorisé.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Invitation indisponible au renvoi, adresse ou email différent de celui confirmé.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CommercantSessionBearer": []
+          }
+        ]
+      }
+    },
     "/protected/animation-locale/animations/{animation_id}/demandes-participation/{demande_id}/retrait/apercu": {
       "get": {
         "tags": [
@@ -132535,6 +132663,144 @@
                 "schema": {
                   "type": "string",
                   "format": "binary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CommercantSessionBearer": []
+          }
+        ]
+      }
+    },
+    "/protected/animation-locale/animations/{animation_id}/participants/{participant_id}/email-inscription/renvoyer": {
+      "post": {
+        "tags": [
+          "Animation locale"
+        ],
+        "summary": "Renvoyer Email Inscription Participant Animation",
+        "description": "Remet en file un lien individuel à l’adresse de l’inscription.",
+        "operationId": "renvoyer_email_inscription_participant_animation",
+        "parameters": [
+          {
+            "name": "animation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Animation Id"
+            }
+          },
+          {
+            "name": "participant_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Participant Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 128,
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Session Animation au format `Bearer <token>`.",
+              "title": "Authorization"
+            },
+            "description": "Session Animation au format `Bearer <token>`."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenvoiEmailInscriptionInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmailAnimationMisEnFilePayload"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Droits de lecture et modification Animation requis.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Participation hors du périmètre autorisé.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Renvoi indisponible ou dernier email différent de celui confirmé.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "La preuve d’accès requise par l’inscription n’est plus disponible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -173332,6 +173598,17 @@
               }
             ],
             "description": "Dernier email lié à cette demande. Null en l’absence de diffusion enregistrée."
+          },
+          "renvoi_notification_email": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RenvoiEmailInvitationInput"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Dernier envoi et adresse de contact actuelle, lorsque la demande peut recevoir un nouvel email."
           }
         },
         "additionalProperties": true,
@@ -176742,6 +177019,20 @@
         ],
         "title": "EligibleAnimationPayload"
       },
+      "EmailAnimationMisEnFilePayload": {
+        "properties": {
+          "statut": {
+            "type": "string",
+            "const": "A_ENVOYER",
+            "title": "Statut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "statut"
+        ],
+        "title": "EmailAnimationMisEnFilePayload"
+      },
       "EmailBeneficiaireRequest": {
         "properties": {
           "email_beneficiaire": {
@@ -176806,6 +177097,33 @@
           "envoye_le"
         ],
         "title": "EmailInitialisationAnimationDTO"
+      },
+      "EmailInscriptionEnvoiPayload": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "type_email": {
+            "type": "string",
+            "enum": [
+              "ANIMATION_INSCRIPTION_V2",
+              "ANIMATION_VERIFICATION_EMAIL"
+            ],
+            "title": "Type Email"
+          },
+          "statut": {
+            "$ref": "#/components/schemas/StatutEmailSortant"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "type_email",
+          "statut"
+        ],
+        "title": "EmailInscriptionEnvoiPayload"
       },
       "EmettreFactureAssisteeRequest": {
         "properties": {
@@ -196395,6 +196713,12 @@
             "minimum": 0.0,
             "title": "Numero Relance",
             "description": "0 pour l’invitation initiale, 1 à 3 pour une relance."
+          },
+          "renvoi_manuel": {
+            "type": "boolean",
+            "title": "Renvoi Manuel",
+            "description": "Le dernier email est un renvoi de la diffusion.",
+            "default": false
           }
         },
         "type": "object",
@@ -204348,6 +204672,16 @@
               }
             ],
             "title": "Verification Email"
+          },
+          "email_inscription": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SuiviEmailInscriptionPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -216738,6 +217072,52 @@
         ],
         "title": "RendezVousPayload"
       },
+      "RenvoiEmailInscriptionInput": {
+        "properties": {
+          "dernier_email_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dernier Email Id",
+            "description": "Identifiant affiché dans le suivi ou null lorsque l’historique est indisponible."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dernier_email_id"
+        ],
+        "title": "RenvoiEmailInscriptionInput"
+      },
+      "RenvoiEmailInvitationInput": {
+        "properties": {
+          "dernier_email_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Dernier Email Id"
+          },
+          "destinataire": {
+            "type": "string",
+            "maxLength": 320,
+            "minLength": 3,
+            "title": "Destinataire",
+            "description": "Adresse de contact confirmée avant le renvoi."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dernier_email_id",
+          "destinataire"
+        ],
+        "title": "RenvoiEmailInvitationInput"
+      },
       "RenvoyerLienInscriptionAnimationRequest": {
         "properties": {
           "email": {
@@ -221534,6 +221914,20 @@
         ],
         "title": "StatutDemandeSupport"
       },
+      "StatutEmailSortant": {
+        "type": "string",
+        "enum": [
+          "A_ENVOYER",
+          "EN_COURS_ENVOI",
+          "ENVOYE",
+          "DELIVRE",
+          "OUVERT",
+          "ECHEC_TEMPORAIRE",
+          "ECHEC_DEFINITIF",
+          "ANNULE"
+        ],
+        "title": "StatutEmailSortant"
+      },
       "StatutQualificationQuestion": {
         "properties": {
           "statut": {
@@ -221929,6 +222323,30 @@
           "links"
         ],
         "title": "SuiviCommerce"
+      },
+      "SuiviEmailInscriptionPayload": {
+        "properties": {
+          "dernier_envoi": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EmailInscriptionEnvoiPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "peut_renvoyer": {
+            "type": "boolean",
+            "title": "Peut Renvoyer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dernier_envoi",
+          "peut_renvoyer"
+        ],
+        "title": "SuiviEmailInscriptionPayload"
       },
       "SuiviLiveRequest": {
         "properties": {
@@ -222905,7 +223323,8 @@
           },
           "diffusions_email_en_erreur": {
             "type": "integer",
-            "title": "Diffusions Email En Erreur"
+            "title": "Diffusions Email En Erreur",
+            "description": "Nombre de demandes dont le dernier email est en échec."
           },
           "diffusions_webpush_en_erreur": {
             "type": "integer",

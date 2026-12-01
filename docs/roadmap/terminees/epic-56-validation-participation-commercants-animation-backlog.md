@@ -4,6 +4,11 @@
 
 ## Synthese
 
+### Évolution du 1er décembre 2026 — E56-EVO-RENVOI-EMAIL-INVITATION
+
+L’organisateur peut remettre l’email d’une invitation valide en file et suivre
+son nouvel état dans Animation. [Critères E56-RE-01 à E56-RE-03](../../specifications/epic-56-validation-participation-commercants-animation/README.md#e56-evo-renvoi-email-invitation).
+
 ### Évolution du 30 novembre 2026 — E56-EVO-SUIVI-EMAIL-INVITATION
 
 Dans **Invitations des commerçants**, chaque ligne présente l’adresse utilisée

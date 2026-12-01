@@ -14,6 +14,46 @@ Cette Epic remplace l'inclusion implicite des commercants dans une animation par
 - [Conception technique](conception-technique.md)
 - [Registre des arbitrages](registre-arbitrages.md)
 
+<a id="e56-evo-renvoi-email-invitation"></a>
+
+## Évolution du 1er décembre 2026 — Renvoyer l’email d’invitation
+
+L’organisateur peut remettre l’email d’une invitation en file tant que la
+demande est courante, attend une réponse et reste valable. L’écran confirme
+l’adresse de contact actuelle avant la mise en file. Le renvoi passe par
+l’outbox et le lien invite le commerce à ouvrir son espace Pro.
+
+| Critère | Résultat observable | Preuve attendue |
+| --- | --- | --- |
+| E56-RE-01 | **Invitations des commerçants** et **Missions proposées aux commerces** affichent l’adresse et l’état du dernier email du cycle. Après un renvoi, l’organisateur peut suivre le nouvel envoi en conservant ses filtres. | Projection des cycles, étendue aux renvois, et recette Animation. |
+| E56-RE-02 | **Renvoyer l’email** remet exactement un email en file pour la demande et l’adresse d’envoi confirmées. La réponse, l’échéance, le compteur de relance et les notifications Pro restent identiques. | Vérifications de l’outbox, de la demande et des autres canaux. |
+| E56-RE-03 | L’API vérifie les droits territoriaux, le cycle, le statut, l’échéance et l’état du dernier email. Elle refuse une vue obsolète ou un envoi déjà en traitement. Le rejeu de la même commande retourne son reçu. | Refus significatifs, concurrence et rejeu. |
+
+Le domaine de la demande garde la validité de l’invitation. L’outbox rattache
+chaque renvoi à la diffusion existante via `email_initial_id`. La lecture
+enrichit la page en une requête avec les index existants. La liste organisateur
+et la commande sont documentées dans le [contrat E41](../epic-41-api/openapi.json)
+et sa copie Animation. Le guide Animation évolue. Les gestes de réception et
+de réponse du guide Commerçant, le schéma de base, la démonstration et la
+procédure de traitement des emails conservent leurs données et conventions.
+
+### Vérifications locales du 2 décembre 2026
+
+Sur la base Backend `e4e340ab` avec l’évolution locale, la recette PostgreSQL
+sur deux clés concurrentes vérifie une seule mise en file, le rejeu du reçu,
+les refus, l’adresse confirmée et l’actualisation du compteur d’erreurs.
+Les plans de lecture des pages de 25 et 100 demandes gardent une requête
+d’enrichissement, avec des cohortes de 100 et 1 000 invitations.
+[Renvoi](../../../../localeo-backend/tests/security/test_renvois_email_animation_postgres.py) ·
+[Lectures paginées](../../../../localeo-backend/tests/security/test_suivi_animation_lectures_postgres.py).
+
+Sur la base Animation `a3e9ed5` avec l’évolution locale, Chromium a vérifié
+le statut, la confirmation et la remise en file à 390, 1 024 et 1 280 px.
+Le parcours Chasse a réussi à 320 et 1 280 px, avec un contrôle du rendu à
+200 %. Le guide et les copies du contrat sont synchronisés.
+[Recette du guide](../../produit/formation/animation/illustrations/guide-quotidien/README.md#suivi-et-renvoi-des-emails-le-1er-décembre-2026) ·
+[Recette Chasse](../../../../localeo-animation/tests/browser/e55-invitations.mjs).
+
 <a id="e56-evo-suivi-email-invitation"></a>
 
 ## Évolution du 30 novembre 2026 — Suivre les emails d’invitation

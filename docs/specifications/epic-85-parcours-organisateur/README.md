@@ -92,7 +92,7 @@ Les destinations historiques `onglet` et `tab` atteignent la vue autorisée avec
 | `publication`, `workflow` | Contrôles, aperçu public, confirmation et reçu. La destination générique `workflow` tient compte de l’état et de la recommandation relus. | **Publication → Revue de publication ou État de publication**, puis **Dossier → Historique et documents → Publication et reçu**. Le lien générique peut aussi mener à la revue de clôture, au bilan ou au résumé d’annulation. |
 | `visuel`, `flyer`, `diffusion` | Illustration courante, choix ou import autorisés, aperçu et téléchargement du flyer (version disponible), création, copie et suivi des liens par canal, téléchargement des QR. | **Publication → Visuel et supports**, puis **Dossier → Historique et documents → Visuel, flyer et liens QR**, à la vue demandée. [Visuel de l’animation](visuel-animation.md) |
 | `exploitation`, ancien paramètre d’exploitation de `live`, `contact-public`, `annonce-tirage` | Périodes, inscriptions et capacité, contact d’aide dans Live, date de tirage communiquée aux qualifiés. Les actions suivent la phase et les droits. | **Dossier → Informations** ouvre **Dates, inscriptions et capacité**, **Contact public** ou **Date annoncée du tirage**. La clôture anticipée autorisée s’ouvre depuis Dates. Après clôture, **Date annoncée du tirage** a sa propre entrée sous **Tirage**. |
-| `live`, `participants` | Recherche et filtres de qualification et de parcours, dossiers, progression, preuves, suppression selon capacité. | **Publication → État de publication → Consulter les inscriptions** lorsque disponible. Ensuite **Participation → Participants**, **Vue d’ensemble → Suivi de l’édition** pendant la clôture ou **Bilan → Résultats** après la fin. **Dossier → Informations → Suivi des participations** rend ces lectures joignables. |
+| `live`, `participants` | Recherche et filtres de qualification et de parcours, dossiers, progression, preuves, [suivi de l’email d’inscription](#e85-evo-email-inscription), suppression selon capacité. | **Publication → État de publication → Consulter les inscriptions** lorsque disponible. Ensuite **Participation → Participants**, **Vue d’ensemble → Suivi de l’édition** pendant la clôture ou **Bilan → Résultats** après la fin. **Dossier → Informations → Suivi des participations** rend ces lectures joignables. |
 | `validations`, `evenements` | Preuves et résultats filtrables, correction autorisée ou signalement après gel selon le jeu, export dans **Détail des validations**, événements récents avec date, type, libellé et résultat. | **Participation → Suivi du jeu** puis **Vue d’ensemble → Suivi de l’édition** pendant la clôture, selon le modèle. Après la fin, **Bilan → Résultats → Validations** ouvre la lecture autorisée. Le journal d’audit reste une vue distincte. |
 | `communication`, `messages-habitants`, `actualites` | Campagnes avec crédits, ciblage, brouillons, envoi ou programmation et rapport de diffusion. Fils habitants avec détail et réponse autorisée. Actualités avec brouillon, programmation, publication ou historique selon la phase et les droits. | **Dossier → Communication** ouvre directement le flux demandé. Les fils d’assistance restent accessibles après fin et archivage selon les droits et la conservation. [Messages habitants](../epic-73-animation-et-ou-coffrets/messages-habitants.md) |
 | `cloture`, `tirage` | Revue de fermeture, gel et reçu. Population figée, date annoncée, dotation, traitement du tirage, possibilité de reprise et résultat. | **Clôture → Participations** ou **Tirage**. Avant clôture effective, un ancien lien Tirage explique le prérequis et propose la revue selon les capacités. Après la fin, **Bilan → Dossiers de gains** ouvre le résultat consultable. |
@@ -101,6 +101,44 @@ Les destinations historiques `onglet` et `tab` atteignent la vue autorisée avec
 | `audit`, `annulation` | Historique des actions avec filtre par type, graphe horaire, acteur, heure, détail et pagination. Pour une annulation, motif et date selon les faits disponibles. | **Dossier → Historique et documents → Historique des actions** et résumé de l’annulation. Les pièces mènent aux vues qui les produisent. |
 
 Les horaires s’affichent en heure de Paris. Une fin fixée à minuit fait de la veille le dernier jour de l’animation. Les supports se préparent en brouillon selon les droits. L’accès public par un lien ou un QR de diffusion suit la visibilité de l’édition publiée. Les QR de terrain restent auprès des préparatifs du jeu. Après l’ajout ou le retrait confirmé du visuel, la revue relit le contrôle facultatif. [Choisir le visuel](visuel-animation.md)
+
+<a id="e85-evo-email-inscription"></a>
+
+### Évolution du 1er décembre 2026 — Suivre et renvoyer l’email d’inscription
+
+Depuis **Voir le participant**, l’organisateur consulte l’état du dernier
+email d’inscription ou de vérification d’adresse. Quand aucun email n’est
+retrouvé, la fiche indique que l’historique est indisponible.
+
+| Critère | Résultat observable | Preuve attendue |
+| --- | --- | --- |
+| E85-EI-01 | Avec le droit de lecture, la fiche affiche le statut et la nature du dernier email. La qualification et la vérification d’adresse gardent leurs propres états. | Lecture du détail, contrôles d’accès, rendu sur téléphone et ordinateur. |
+| E85-EI-02 | Avec le droit de modification, **Renvoyer l’email** remet en file un nouveau lien individuel vers l’inscription ou le lien de vérification encore requis. Les bornes de validité et de fréquence existantes s’appliquent. Un email en file, en cours ou en échec temporaire reste pris en charge automatiquement. Les éditions terminées et archivées restent en lecture seule. | Tests PostgreSQL de l’outbox et des liens, cas de refus et résultat affiché. |
+| E85-EI-03 | Un clic répété, une requête rejouée ou une vue obsolète ne crée pas de doublon. Le résultat confirme la mise en file. La fiche peut être relue avec le contexte de la liste préservé. | Rejeu, conflit et relecture dans le parcours de gestion. |
+
+Le backend étend le détail protégé et ajoute sa commande de renvoi dans le
+[contrat E41](../epic-41-api/openapi.json), synchronisé avec Animation.
+Le participant porte l’éligibilité au lien. Le domaine de la tombola porte
+la vérification. La lecture cible un participant via les index existants de
+l’outbox. Le lien reçu ouvre la participation, y compris pour le Jeu des
+vitrines. Le [guide Animation](../../produit/formation/animation/guide-quotidien-animation.md)
+décrit le parcours. La réception dans Live et les gestes du guide Commerçant
+gardent leur parcours. Aucune migration ni donnée de démonstration nouvelle
+n’est requise. L’exploitation utilise le suivi et les traitements de l’outbox
+existants.
+
+#### Vérifications locales du 2 décembre 2026
+
+Sur la base Backend `e4e340ab` avec l’évolution locale, PostgreSQL 18 et le
+lanceur isolé ont vérifié le détail, les permissions, le rejeu, la fiche en
+lecture seule et la création du bon lien pour une tombola en attente.
+[Scénarios backend](../../../../localeo-backend/tests/security/test_renvois_email_animation_postgres.py).
+
+Sur la base Animation `a3e9ed5` avec l’évolution locale, Chromium a vérifié
+le renvoi et le retour du focus à 390, 1 024 et 1 280 px. Le PDF de 34 pages
+a été rendu et relu, ses 33 destinations du sommaire contrôlées et sa copie
+servie depuis le build PWA vérifiée à 390 et 1 024 px.
+[Recette et captures](../../produit/formation/animation/illustrations/guide-quotidien/README.md#suivi-et-renvoi-des-emails-le-1er-décembre-2026).
 
 ### Passer d’une vue à l’autre dans une rubrique
 

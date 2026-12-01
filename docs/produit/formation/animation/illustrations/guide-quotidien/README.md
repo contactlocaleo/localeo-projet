@@ -1,5 +1,24 @@
 # Captures du guide utilisateur Animation
 
+## Suivi et renvoi des emails le 1er décembre 2026
+
+Les captures ont été réalisées dans Localeo Animation sur la base
+`a3e9ed5` avec l’évolution locale, un build PWA synthétique et des adresses
+fictives. [Détail du participant](participant-email-390.png) montre le statut
+et l’action pour l’email d’inscription.
+[Invitations](invitations-email-390.png) présente l’adresse utilisée, l’échec
+du dernier envoi et le renvoi disponible pour une demande en attente.
+
+Depuis `localeo-animation` :
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/email-inscription-invitation-guide-dist'
+$env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/email-inscription-invitation-captures'
+$env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/email-inscription-invitation-browser'
+node scripts/build-pwa-tests.mjs
+node tests/browser/animation-guide.mjs --only=invitations-email,participant-email --captures-only
+```
+
 ## Ouvrir les suivis depuis le tableau de bord le 1er décembre 2026
 
 [Suivi de l’activité](pilotage-suivi-1024.png) montre les quatre liens et
