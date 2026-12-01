@@ -186,6 +186,28 @@ pour un exercice distinct qui prévoit explicitement une nouvelle demande.
    invitation ne suffit pas à ouvrir les droits. Depuis une souscription
    activée, **Gérer les modules** permet de retrouver ses droits complémentaires.
 
+### Inviter un collaborateur dans une équipe Animation
+
+Avec un compte administrateur Localeo, ouvre la fiche dans **Équipes et
+contrats → Souscriptions**, puis choisis **Inviter un collaborateur**. Tu peux
+aussi partir d’**Accès partenaires → Inviter un collaborateur** et rechercher
+le partenaire. Ce parcours s’applique aux organisations qui ont déjà un
+responsable identifié.
+
+1. Vérifie le nom de l’organisation. Si la commune de la souscription est
+   validée pour ce partenaire, elle est proposée dans le formulaire.
+2. Saisis l’email du destinataire, choisis **Lecteur** ou **Gestionnaire** et
+   coche chaque commune à ouvrir. Accorde les autorisations complémentaires
+   utiles à l’intervention.
+3. Renseigne le motif, vérifie le destinataire et la portée de l’accès, puis
+   confirme. **Invitation préparée** signifie que l’email est pris en charge.
+   L’accès s’ouvre quand la personne accepte le lien. Si elle possède déjà un
+   compte Animation, elle accepte avec son compte existant.
+
+Pour une organisation encore gérée commune par commune, utilise **Accès
+partenaires → Créer un nouvel accès**. Dans une équipe validée, le responsable
+retrouve les invitations dans **Compte et équipe** sur Localeo Animation.
+
 ### Gérer les habilitations d’un utilisateur Animation
 
 Dans la liste **Souscriptions**, la colonne **Responsable identifié** permet

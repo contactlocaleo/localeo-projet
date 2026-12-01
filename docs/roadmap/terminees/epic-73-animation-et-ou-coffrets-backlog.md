@@ -1,5 +1,13 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## Évolution du 1er décembre 2026 — invitation ERP d’un collaborateur
+
+**E73-EVO-INVITATION-ERP** étend E73-CA-52. Un administrateur Localeo peut
+inviter un Lecteur ou Gestionnaire dans une équipe Animation déjà validée,
+avec les communes et autorisations choisies, une décision motivée et une
+acceptation par le destinataire. Les critères IE-01 à IE-04 figurent dans
+la [spécification](../../specifications/epic-73-animation-et-ou-coffrets/perimetres-parcours-saas.md#évolution-du-1er-décembre-2026--invitation-erp-dun-collaborateur).
+
 ## Évolution du 29 novembre 2026 — accès de la fiche animation
 
 **E73-EVO-LIVE-ACCES-FICHE.** La maquette validée allège la fiche publique
