@@ -6,6 +6,8 @@ Guides PDF, prompts, visuels et prototypes produits. Les versions historiques re
 
 - [Parcours de gestion par modèle](design/animation/epic-85-parcours-organisateur/creation-cloture/index.html), [déroulement, clôture et tirage](design/animation/epic-85-parcours-organisateur/creation-cloture/exploitation.html), [synthèse jusqu’au bilan](design/animation/epic-85-parcours-organisateur/parcours.html) et [fiche détaillée](design/animation/epic-85-parcours-organisateur/fiche.html). Les captures du tirage et les critères de recette figurent dans l’[EPIC 85](../docs/roadmap/en-cours/epic-85-parcours-organisateur-backlog.md).
 
+- La maquette de référence présente la fiche en six étapes. [Parcours, rubriques et actions](design/animation/epic-85-parcours-organisateur/parcours-six-etapes/README.md) · [Maquettes interactives](design/animation/epic-85-parcours-organisateur/parcours-six-etapes/index.html)
+
 - [Plaquette commerciale unique Localeo](communication/plaquette-commerciale-localeo.pdf) : deux pages A4 recto verso, édition du 10 novembre 2026 ; écosystème, animations au premier plan, coffrets et marketplace en complément, bénéfices pour les quatre acteurs. [Aperçus et sources](communication/README.md).
 - [Plaquette commerciale Localeo Animation, version historique](communication/plaquette-commerciale-localeo-animation.pdf) : une page A4 du 6 novembre 2026 pour les communes et associations de commerçants ; [aperçu, contenu éditorial et sources](communication/README.md).
 - [Présentation commerciale Localeo Animation](communication/presentation-localeo-animation.pptx) : 12 diapositives modifiables avec notes orateur, pour les rendez-vous avec les collectivités et associations de commerçants.

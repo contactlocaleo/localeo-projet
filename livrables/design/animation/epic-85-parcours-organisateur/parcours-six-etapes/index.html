@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les six étapes d’une animation · Maquettes Localeo</title>
+  <link rel="stylesheet" href="maquette.css">
+  <script src="situations.js" defer></script>
+  <script src="maquette.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#fiche">Aller à la fiche</a>
+  <header class="preview">
+    <div class="frame preview-inner">
+      <div class="preview-label">
+        <strong>Maquettes interactives</strong>
+        <span>Données fictives</span>
+      </div>
+      <div class="preview-fields">
+        <div class="preview-field"><label for="model">Modèle</label><select id="model"></select></div>
+        <div class="preview-field"><label for="phase">Étape</label><select id="phase"></select></div>
+        <div class="preview-field" id="scenario-field" hidden><label for="scenario">Situation</label><select id="scenario"></select></div>
+        <div class="preview-field"><label for="role">Accès</label><select id="role"><option value="manager">Gestionnaire</option><option value="reader">Lecture seule</option></select></div>
+      </div>
+    </div>
+  </header>
+  <div class="masthead">
+    <div class="frame masthead-inner">
+      <img src="../../../../../../localeo-animation/assets/localeo-app-icons/favicons/localeo-animation-favicon-64.png" width="32" height="32" alt="">
+      <span class="brand">Localeo <strong>Animation</strong></span>
+    </div>
+  </div>
+  <main class="frame sheet" id="fiche" tabindex="-1">
+    <noscript>Activez JavaScript dans votre navigateur pour parcourir les maquettes.</noscript>
+    <div id="record"></div>
+    <div id="work"></div>
+    <p id="feedback" aria-live="polite" class="sr-only"></p>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form method="dialog" id="dialog-content"></form>
+  </dialog>
+</body>
+</html>

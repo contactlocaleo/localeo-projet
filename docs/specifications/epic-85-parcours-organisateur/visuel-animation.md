@@ -1,6 +1,6 @@
 # E85-EVO-VISUEL · Choisir le visuel de l’animation
 
-Le visuel de l’édition était réglé depuis **Flyer**, qui le fournissait aussi à Localeo Live. L’organisateur le choisit désormais dans **Publication → Visuel de l’animation** pour les cartes et la fiche Marketplace et Live, la fiche Localeo Pro et le prochain flyer généré. [Contexte du flyer](../epic-73-animation-et-ou-coffrets/flyers-contextualises.md)
+Le visuel de l’édition alimente les cartes et la fiche Marketplace et Live, la fiche Localeo Pro et le prochain flyer généré. Le gestionnaire ouvre **Visuel de l’animation** depuis **Publication → Visuel et supports** ou **Dossier → Historique et documents** selon l’étape. [Navigation de la fiche](README.md#retrouver-les-rubriques-actuelles) · [Contexte du flyer](../epic-73-animation-et-ou-coffrets/flyers-contextualises.md)
 
 ## Choisir et diffuser
 

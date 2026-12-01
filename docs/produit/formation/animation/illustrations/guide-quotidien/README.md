@@ -1,5 +1,56 @@
 # Captures du guide utilisateur Animation
 
+## Ouvrir les vues du panneau latéral le 1er décembre 2026
+
+Les captures ont été prises dans Localeo Animation sous Chromium à 1 024 et
+390 px sur la base `a1fca4f` avec la navigation latérale de la fiche. La vue
+des participants est cadrée à 1 280 px avec le panneau replié.
+Les noms, inscriptions et réponses API sont fictifs. Le banc ouvre un
+serveur local sur un port éphémère.
+
+- [La revue](navigation-edition-1024.png) montre les trois rubriques et la
+  frise. [Le reçu](recu-publication-1024.png) montre une édition publiée
+  avant son démarrage et le lien **Consulter les inscriptions**.
+- [Les liens de diffusion](supports-diffusion-1024.png) montrent la
+  préparation des supports. [Les participants](suivi-1280.png) montrent
+  le suivi et le bilan provisoire pendant le jeu.
+- [La gestion des dates](exploitation-1024.png) s’ouvre au premier passage
+  dans **Dossier** si le gestionnaire dispose de l’accès. Le panneau donne
+  directement accès aux autres vues. [Replié](dossier-replie-1024.png), il
+  présente les icônes de groupe. [Sur téléphone](exploitation-390.png),
+  **Rubriques du dossier** ouvre les entrées disponibles.
+- [La confirmation](cloture-390.png) expose les conséquences de la clôture.
+  Dans [Suivi de l’édition](suivi-apres-cloture-1024.png), les raccourcis
+  donnent accès aux participants, aux validations, aux événements et au
+  [bilan provisoire](bilan-1024.png) de l’édition déjà clôturée.
+
+Depuis `localeo-animation`, reconstruire le portail et produire les captures
+dans un dossier distinct. La recette vérifie les accès avant démarrage,
+depuis Dossier et après clôture. Elle suit notamment l’accès direct à
+**Messages habitants** et la reprise de cette vue après un retour à Dossier.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/e85-guide-panneau-dist'
+$env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/e85-guide-panneau/captures'
+$env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/e85-guide-panneau/recette-captures'
+node scripts/build-pwa-tests.mjs
+node tests/browser/animation-guide.mjs --only=publication,recu-publication,supports-diffusion,suivi,exploitation,cloture,bilan,remise,lot-libre --captures-only
+```
+
+Après vérification des cadrages, reprendre les images dans ce dossier.
+Générer le PDF, rendre ses pages et synchroniser sa copie embarquée.
+Reconstruire le portail pour vérifier le fichier réellement servi et ses
+deux accès dans l’application.
+
+```powershell
+py -3.14 scripts/generate-animation-guide.py --preview-dir tmp/e85-guide-panneau/apercu
+npm run guide:sync
+npm run guide:check
+node scripts/build-pwa-tests.mjs
+$env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/e85-guide-panneau/recette-acces'
+node tests/browser/animation-guide.mjs --access-only
+```
+
 ## Ajouter une question à une tombola publique le 1er décembre 2026
 
 La [capture du formulaire](question-qualification-1280.png) montre les

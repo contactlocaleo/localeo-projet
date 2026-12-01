@@ -24,6 +24,14 @@ d'une ancienne version comme s'ils provenaient d'un passage final unique.
 
 À chaque évolution, vérifier les guides utilisateur **Commerçant** et **Animation**. Mettre à jour ceux qui sont affectés dans la même livraison : source, captures, PDF rendu et relu, copie embarquée et lien applicatif. Appliquer la [maintenance des guides](../../../docs/organisation/maintenance-guides-utilisateurs.md) ; justifier l’absence d’impact pour les autres.
 
+Lorsqu’un modèle est ajouté ou que son parcours dans Localeo Animation change,
+rattacher ses vues et ses actions aux étapes et destinations du
+[parcours commun E85](../../../docs/specifications/epic-85-parcours-organisateur/README.md#retrouver-les-rubriques-actuelles).
+S’appuyer sur l’inventaire canonique pour vérifier l’accès aux contenus et aux
+commandes applicables, y compris par lien direct et en lecture seule. Prouver
+le retour au contexte de travail et les cas propres au modèle dans les étapes
+touchées, avec les capacités renvoyées par le serveur.
+
 Pour une évolution UI significative, le profil `localeo-ux-reviewer` peut relire
 les parcours et leurs captures. Lorsqu'un libellé accessible change, rechercher
 ses consommateurs de test, vérifier le nom réellement exposé et rejouer les
