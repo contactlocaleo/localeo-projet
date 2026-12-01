@@ -73,6 +73,17 @@ L’interface choisit cette suite à partir de la dotation enregistrée et des c
 
 **Recette.** Avec une mission acceptée et des contrôles de publication satisfaits, laisser un support public facultatif à imprimer et accéder à la publication. Puis, sur une chasse jouée jusqu’au bout, annuler une preuve encore requise avant clôture. Retrouver le récit achevé et la régularisation à effectuer. Un nouveau passage valide rétablit la chance unique avant le gel. [Préparation accompagnée et terrain E55](../epic-55-moteur-animation/exploitation-moteur.md) · [Règles de progression et de correction](../epic-55-moteur-animation/localeo_animation_engine_spec.md) · [Maquette Chasse](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/chasse.html)
 
+### Choisir le public et la difficulté
+
+**E85-CA-33.** Dans **Mission & règles**, l’organisateur choisit une valeur dans chacune des deux listes. Le même formulaire sert à réviser une demande de préparation.
+
+| Champ | Choix proposés | Valeur initiale |
+| --- | --- | --- |
+| Public visé | Tout public, Familles, Enfants, Adolescents, Adultes | Familles |
+| Difficulté souhaitée | Très facile, Facile, Intermédiaire, Difficile | Facile |
+
+Les listes reprennent la valeur enregistrée, y compris si elle provient de l’ancienne saisie libre. Le récapitulatif et la demande de préparation utilisent les libellés choisis. Le [brief E55](../epic-55-moteur-animation/localeo_animation_engine_spec.md#81-atelier-de-conception-et-contrat-provider) reçoit ces indications sous forme de texte.
+
 ## Juste Prix Local
 
 | Moment | Travail du gestionnaire et résultat attendu |

@@ -1,5 +1,20 @@
 # Captures du guide utilisateur Animation
 
+## Choisir le public et la difficulté le 30 novembre 2026
+
+La [capture du brief](chasse-public-difficulte-1280.png) montre les listes de
+l’étape **Mission & règles** après la sélection du public et de la difficulté.
+Le banc utilise des données fictives et le portail construit depuis `2dc262b`
+avec les modifications locales. Il produit les captures `hunt-brief-choices`
+à 1 280 et 390 px.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/hunt-brief-choices-20261130/generation-build-final'
+$env:ANIMATION_BROWSER_ARTIFACTS = 'tmp/hunt-brief-choices-20261130/generation-report-final'
+node scripts/build-generation-tests.mjs
+node tests/browser/generation-preparation.mjs
+```
+
 ## Saisir un lot libre pendant la création le 30 novembre 2026
 
 La [saisie du lot et l’ordre d’attribution](creation-lot-libre-1280.png)

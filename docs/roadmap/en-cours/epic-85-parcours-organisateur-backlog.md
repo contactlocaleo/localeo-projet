@@ -182,6 +182,10 @@ Les maquettes remplacent la page de réglages empilés par **Dates**, **Contacts
 
 **E85-CA-32.** Lorsqu’un modèle fait appel à des commerçants, l’organisateur peut passer l’étape de sélection avec un seul commerce. À zéro, l’étape invite à sélectionner un commerce. Le Passeport utilisait auparavant un minimum de deux dans l’assistant. Le contrôle des commerces effectivement participants à la publication et les seuils choisis pour l’édition restent applicables. La Tombola publique reste ouverte aux organisations sans commerce. [Règle par modèle](../../specifications/epic-85-parcours-organisateur/modeles.md#minimum-de-commerçants-par-modèle) · [Vérifications locales](../../specifications/epic-85-parcours-organisateur/verification-livraison.md#e85-evo-minimum-commercants--30-novembre-2026)
 
+### E85-EVO-CHOIX-CHASSE · 30 novembre 2026
+
+**E85-CA-33.** À l’étape **Mission & règles** de la chasse au trésor, les champs en texte libre **Public visé** et **Difficulté souhaitée** deviennent deux listes à choix unique. Les préparations enregistrées retrouvent leurs valeurs. [Choix et reprise](../../specifications/epic-85-parcours-organisateur/modeles.md#choisir-le-public-et-la-difficulté) · [Recette](../../specifications/epic-85-parcours-organisateur/recette.md) · [Vérifications locales](../../specifications/epic-85-parcours-organisateur/verification-livraison.md#e85-evo-choix-chasse--30-novembre-2026)
+
 ## Impacts et passage à la spécification
 
 | Sujet | Impact initial |

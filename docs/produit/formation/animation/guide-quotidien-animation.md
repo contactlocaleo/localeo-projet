@@ -119,7 +119,9 @@ Pour une animation avec des commerçants, ouvrez **Commerçants à solliciter** 
 
 Cochez **Uniquement les commerces de Bouliac** si Bouliac est votre commune. Le compteur indique combien de commerces sélectionnés sont hors commune. Décochez le filtre pour les retrouver avec leur case toujours cochée.
 
-## 7 · Fixer le nombre de visites et choisir si un achat est requis
+## 7 · Choisir les règles de votre jeu
+
+### Fixer le nombre de visites et choisir si un achat est requis
 
 Pour un Passeport commerçant, un Jeu des vitrines ou un Juste Prix, fixez le nombre de passages à réussir pour pouvoir prétendre aux lots.
 
@@ -135,6 +137,12 @@ Pour un Passeport commerçant, un Jeu des vitrines ou un Juste Prix, fixez le no
 ### Si vous changez la liste des commerces ou la règle d’achat
 
 Un seuil trop élevé est marqué **à ajuster** si vous retirez des commerces. Corrigez-le ou ajoutez des commerces. Si vous changez la règle d’achat, renvoyez les invitations pour que les commerces reçoivent la consigne à jour. Le choix est fixé à la publication. Avant de publier, vérifiez que suffisamment de commerces ont accepté de participer.
+
+### Adapter une chasse au trésor à son public
+
+Après la sélection des commerces, choisissez **Continuer** pour ouvrir **Mission & règles**. Choisissez le **Public visé** et la **Difficulté souhaitée** dans les listes. Retrouvez vos choix au **Récapitulatif** avant de demander la préparation à Léo.
+
+![La chasse de cet exemple s’adresse aux adultes et sa difficulté est intermédiaire.](illustrations/guide-quotidien/chasse-public-difficulte-1280.png)
 
 ## 8 · Régler les essais au Jeu des vitrines ou au Juste Prix
 
