@@ -174,6 +174,8 @@ Pour E85-CA-27, les cartes **Découvrir → Animations** et **Mon carnet** utili
 
 Dans **Animations**, **À traiter** et **Mes archives**, le visuel enregistré apparaît à gauche du titre. Une image barrée et le libellé **Aucun visuel** repèrent une édition sans image. [Rendu et contrat](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#miniatures-dans-les-listes-de-localeo-animation)
 
+Le critère **E85-CA-30** associe une illustration de repli non photographique à chaque modèle. Les fichiers couvrent les six modèles existants. À l’ajout d’un modèle, livrer son repli avec les trois exemples sélectionnables. [Règle et fichiers](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#visuels-de-repli-du-catalogue) · [Affichage proposé](../../specifications/epic-85-parcours-organisateur/visuel-animation.md#affichage-proposé-des-visuels-de-repli)
+
 ### E85-EVO-EXPLOITATION · Fiche d’exploitation du 30 novembre 2026
 
 Les maquettes remplacent la page de réglages empilés par **Dates**, **Contacts** et **Tirage**, et donnent aux **Événements** leur propre vue dans **Participation**. Elles précisent les critères **E85-CA-18 et 19** et ajoutent **E85-CA-31**. La fiche garde les lectures et les commandes autorisées par le serveur, ainsi que les liens historiques. [Parcours cible](../../specifications/epic-85-parcours-organisateur/README.md#retrouver-les-rubriques-actuelles) · [Recette](../../specifications/epic-85-parcours-organisateur/recette.md) · [Preuves](../../specifications/epic-85-parcours-organisateur/verification-livraison.md#e85-evo-exploitation--30-novembre-2026)

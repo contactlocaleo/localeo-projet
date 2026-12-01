@@ -26,6 +26,12 @@ Les exemples sont conçus comme des couvertures Live lumineuses, lisibles en vig
 - L’agrégat Animation protège l’état et la version. L’application prépare le PNG et les WebP hors transaction SQL et rattache la sélection et ses dérivés ensemble. Le retrait archive le choix courant. L’identité du visuel participe à l’empreinte du PDF. Les anciens contrats du flyer continuent à exercer la même règle.
 - La projection publique fournit `visuel_url`, `visuel_vignette_url` et `visuel_vignette_compacte_url`. La route historique `illustration-flyer` sert le PNG en l’absence de paramètre et propose `variante=fiche`, `vignette` ou `compacte`. Les PNG historiques restent la source de leurs WebP, calculés à la demande avec un cache interne borné par révision. Chaque lecture vérifie la visibilité et le choix courant. Pro reçoit `visuel_url` uniquement quand la même édition est visible publiquement. Les tables documentaires existantes portent la reprise et la conservation.
 
+## Visuels de repli du catalogue
+
+Chaque modèle dispose d’une **illustration de repli sobre, contemporaine et non photographique**. Un motif centré évoque le type d’animation et se reconnaît à 44 × 44 px. Les six modèles déjà implémentés disposent chacun d’un fichier WebP carré de 216 × 216 px sous 15 Kio. [Visuels et consignes de génération](../../../livrables/design/animation/epic-85-parcours-organisateur/visuels-de-repli/README.md)
+
+Lors de l’ajout d’un modèle au catalogue, générer et livrer son illustration de repli en plus des **trois exemples sélectionnables**. Référencer le visuel de repli par le code du modèle. Il est destiné aux miniatures de Localeo Animation pour les éditions sans visuel enregistré.
+
 ## Couverture des cartes Découvrir dans Live
 
 **Décision du 28 novembre 2026.** À partir de 601 px, dans **Découvrir →
@@ -105,6 +111,14 @@ Le stockage et le jeu de démonstration fournissent déjà les sources et les
 deux états à vérifier. Livrer le contrat backend avant le portail et mettre à
 jour le guide Animation. Le guide Commerçant décrit le visuel dans la fiche Pro.
 
+### Affichage proposé des visuels de repli
+
+Dans **Animations**, **À traiter** et **Mes archives**, la miniature utiliserait en priorité le visuel enregistré. Quand l’absence de visuel est confirmée (`visuel_vignette_compacte_url: null`), elle afficherait en carré le repli associé à `modele_code`, avec le repère **Visuel du modèle** sous le titre. Un modèle sans image de repli afficherait **Aucun visuel**. Une référence omise ou un échec de chargement afficherait **Visuel indisponible**.
+
+Le portail peut utiliser des ressources statiques avec le code du modèle déjà fourni. La revue de publication et les visuels personnalisés des supports se fondent sur le choix enregistré pour l’édition.
+
+Pour la recette, réutiliser les éditions de démonstration avec et sans visuel. Vérifier le cadrage à 44 px, la priorité du visuel enregistré, le retrait et l’indisponibilité sur téléphone et ordinateur. À l’intégration, actualiser la section 3 et sa capture dans le guide Animation. Le guide Commerçant décrit le visuel choisi sur la fiche Pro, hors de ce périmètre. [Guide Animation](../../produit/formation/animation/guide-quotidien-animation.md)
+
 ## Critères de livraison
 
 | ID | Résultat observable | Preuve |
@@ -114,5 +128,6 @@ jour le guide Animation. Le guide Commerçant décrit le visuel dans la fiche Pr
 | E85-CA-27 | Le même visuel apparaît sur les supports autorisés, aux dimensions et budgets attendus. | Tests de conversion et des lectures Animation, Live, Marketplace et Pro. Vérifier le rendu, les octets transférés, un ancien PNG et une édition sans visuel. [Listes Animation](#miniatures-dans-les-listes-de-localeo-animation) · [Carte Découvrir](#couverture-des-cartes-découvrir-dans-live) · [Carte Mon carnet](#couverture-des-cartes-de-mon-carnet) |
 | E85-CA-28 | Remplacement, retrait ou refus laissent un seul choix courant. Un reçu rejoué retrouve la version confirmée. | Commandes et concurrence PostgreSQL isolées, empreinte du PDF, ancienne URL après retrait et refus inter-tenant. |
 | E85-CA-29 | Une édition de recette est illustrée et une autre conserve son repli. Les guides indiquent le geste au bon endroit. | Génération locale, contrats embarqués, guides Animation et Commerçant rendus et accessibles. |
+| E85-CA-30 | Chaque modèle a un visuel de repli non photographique. L’ajout d’un modèle livre son repli avec les trois exemples sélectionnables. | Vérifier la couverture du catalogue par code, les quatre ressources des nouveaux modèles et la lisibilité à 44 × 44 px. |
 
 Exporter les contrats EPIC 41 et 42, synchroniser les lecteurs Animation et Pro, et livrer le backend avant les interfaces. La démo s’appuie sur les commandes ordinaires du produit. La recette web compare notamment une vignette Live, une carte Marketplace et une fiche Pro après publication.
