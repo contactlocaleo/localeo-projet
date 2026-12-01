@@ -120689,6 +120689,121 @@
         ]
       }
     },
+    "/protected/animation-locale/compteurs-navigation": {
+      "get": {
+        "tags": [
+          "Animation locale"
+        ],
+        "summary": "Consulter Compteurs Navigation",
+        "description": "Lit les compteurs du menu pour les éditions non archivées de la commune active.",
+        "operationId": "consulter_compteurs_navigation_animation",
+        "parameters": [
+          {
+            "name": "partenaire_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Organisation affichée dans le portail.",
+              "title": "Partenaire Id"
+            },
+            "description": "Organisation affichée dans le portail."
+          },
+          {
+            "name": "commune_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "description": "Commune affichée dans le portail.",
+              "title": "Commune Id"
+            },
+            "description": "Commune affichée dans le portail."
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Session Animation au format `Bearer <token>`.",
+              "title": "Authorization"
+            },
+            "description": "Session Animation au format `Bearer <token>`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompteursNavigationAnimationPayload"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session Animation invalide ou expirée",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Accès refusé",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "L’organisation ou la commune affichée diffère de la session active",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AnimationSessionBearer": []
+          },
+          {
+            "AnimationSessionCookie": [],
+            "AnimationSessionTransport": []
+          }
+        ]
+      }
+    },
     "/protected/animation-locale/lectures-globales/animations": {
       "get": {
         "tags": [
@@ -165230,6 +165345,41 @@
           "unites_sans_gagnant"
         ],
         "title": "CompteursLots"
+      },
+      "CompteursNavigationAnimationPayload": {
+        "properties": {
+          "animations_en_cours": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Animations En Cours"
+          },
+          "tirages_prets": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Tirages Prets",
+            "description": "Tirages prêts à lancer avec les droits de la session."
+          },
+          "lots_a_remettre": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Lots A Remettre",
+            "description": "Lots externes dans la file Lots externes à retirer."
+          },
+          "conversations_a_traiter": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Conversations A Traiter",
+            "description": "Conversations habitants dans la file À traiter."
+          }
+        },
+        "type": "object",
+        "required": [
+          "animations_en_cours",
+          "tirages_prets",
+          "lots_a_remettre",
+          "conversations_a_traiter"
+        ],
+        "title": "CompteursNavigationAnimationPayload"
       },
       "CompteursParticipantsEmailPayload": {
         "properties": {

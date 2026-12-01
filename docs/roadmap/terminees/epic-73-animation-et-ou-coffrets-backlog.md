@@ -1,5 +1,12 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## Évolution du 1er décembre 2026 — compteurs du menu Animation
+
+**E73-EVO-COMPTEURS-MENU** ajoute quatre pastilles au menu latéral et au
+tiroir mobile après validation de la maquette. Les critères CM-01 à CM-05
+décrivent les files comptées, leur périmètre et leur actualisation.
+[Spécification](../../specifications/epic-73-animation-et-ou-coffrets/ux-productivite-organisateur.md#évolution-du-1er-décembre-2026--compteurs-du-menu-animation).
+
 ## Évolution du 1er décembre 2026 — invitation ERP d’un collaborateur
 
 **E73-EVO-INVITATION-ERP** étend E73-CA-52. Un administrateur Localeo peut

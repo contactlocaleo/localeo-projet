@@ -1,5 +1,25 @@
 # Captures du guide utilisateur Animation
 
+## Repérer les compteurs du menu le 1er décembre 2026
+
+[Les extraits du menu](compteurs-menu-1280.png) proviennent du portail
+construit depuis `e3b5c72` avec l’évolution locale. La capture sous Chromium
+à 1 280 px montre la ligne **Animations** et les trois lignes de **Suivre
+l’activité** qui portent une pastille. Les chiffres et la commune sont
+fictifs. Le banc vérifie aussi les pastilles dans le tiroir **Plus** sur
+téléphone et leur disparition à zéro. Il utilise un port local éphémère.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/guide-compteurs-navigation-build-capture-20261201'
+node scripts/build-pwa-tests.mjs
+node tests/browser/navigation-counts.mjs
+```
+
+Les coordonnées de `rapport.json` repèrent les lignes dans `menu-bureau.png`.
+Le montage place les trois lignes autour d’**Animations** à gauche et les
+lignes de **Tirages** à **Messages habitants** à droite. Les marges blanches
+encadrent les extraits dans la page du guide.
+
 ## Ouvrir les vues du panneau latéral le 1er décembre 2026
 
 Les captures ont été prises dans Localeo Animation sous Chromium à 1 024 et

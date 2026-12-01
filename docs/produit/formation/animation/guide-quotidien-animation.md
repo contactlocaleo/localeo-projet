@@ -32,6 +32,12 @@ Sur votre tableau de bord, ouvrez les tâches qui demandent votre attention, com
 
 Dans **Rappels et autres alertes**, choisissez **Supprimer de mon tableau de bord**. La tâche reste dans **À traiter** et vos collègues gardent leur rappel. Pour l’afficher de nouveau, utilisez **Annuler** ou ouvrez **Alertes masquées** et choisissez **Réafficher**. Une nouvelle échéance dépassée peut déclencher un nouveau rappel.
 
+### Repérer les compteurs du menu
+
+Vérifiez la commune affichée. Sur téléphone, ouvrez **Plus**. Les pastilles indiquent les **animations en cours**, les **tirages prêts à lancer**, les **lots externes à retirer** et les **conversations à traiter**. Choisissez la rubrique pour ouvrir sa liste. Sa pastille disparaît lorsque le compteur revient à zéro.
+
+![Deux extraits du menu montrent les pastilles à droite des rubriques.](illustrations/guide-quotidien/compteurs-menu-1280.png)
+
 ## 3 · Retrouver une animation et réutiliser ses filtres
 
 Dans **Animations**, recherchez le nom d’une édition. La miniature à gauche du titre affiche le visuel enregistré. Une image barrée et **Aucun visuel** signalent une édition sans image. Vous retrouvez ces repères dans **À traiter** et **Mes archives**.

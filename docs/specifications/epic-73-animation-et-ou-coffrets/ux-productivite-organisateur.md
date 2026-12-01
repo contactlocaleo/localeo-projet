@@ -799,3 +799,74 @@ existantes sans migration, configuration ni nouveau scénario de génération
 de démonstration. Les fixtures locales mêlent plusieurs états d’animation.
 Livrer le backend qui accepte le filtre avant le portail qui l’envoie.
 [Preuves de l’évolution](verification-livraison.md#filtre-des-animations-dans-suivre-lactivité--26-novembre-2026).
+
+## Évolution du 1er décembre 2026 — compteurs du menu Animation
+
+**E73-EVO-COMPTEURS-MENU.** Le menu latéral affichait uniquement les libellés
+de navigation. La maquette validée ajoute des pastilles orange clair alignées
+à droite. Le tiroir **Plus** présente les mêmes entrées sur téléphone.
+
+| Critère | Entrée | Valeur pour l’organisation et la commune actives |
+| --- | --- | --- |
+| CM-01 | **Animations** | Éditions au statut `EN_COURS`. |
+| CM-02 | **Tirages** | Tirages du groupe **Prêts à lancer** dans le périmètre **Actives**, selon les droits courants et la recommandation serveur `TIRER`. |
+| CM-03 | **Lots et remises** | Lots externes de la file **Lots externes à retirer** dans le périmètre **Actives**, selon le classement `LOT_A_RETIRER`. |
+| CM-04 | **Messages habitants** | Conversations **À traiter** du périmètre **Actives**. La file exclut les participants anonymisés. |
+| CM-05 | **Affichage et actualisation** | Pastille pour une valeur positive relue avec succès. Les noms des boutons, les destinations, les filtres et le focus sont conservés. Une description accessible indique ce que le nombre représente. Les compteurs suivent la commune courante et les confirmations de traitement. |
+
+Le backend fournit `GET /protected/animation-locale/compteurs-navigation`.
+Le portail transmet les identifiants `partenaire_id` et `commune_id` affichés.
+Le service de productivité revalide la session, `animation:lire` et la
+correspondance avec le périmètre demandé, puis lit quatre agrégats SQL dans
+un même instantané. Le filtre **Actives** exclut les
+archives. Les agrégats réutilisent les prédicats des listes et portent sur
+toutes les pages autorisées, indépendamment des filtres de l’écran ouvert.
+La réponse contient quatre entiers positifs ou nuls et utilise
+`Cache-Control: private, no-store`.
+[Contrat canonique EPIC 41](../epic-41-api/openapi.json).
+
+Une lecture du menu hydrate quatre nombres et aucun dossier. Son coût SQL
+varie avec la population du périmètre autorisé. Le portail relit sur les
+événements de consultation et les confirmations pertinentes. Une réponse
+obsolète est écartée. Un changement de commune dans un autre onglet peut
+rendre le périmètre affiché obsolète. La lecture est alors refusée avec `404`.
+Une indisponibilité, y compris avec un backend antérieur, masque les
+pastilles jusqu’à la prochaine lecture réussie.
+
+| Critères | Preuves attendues | Impacts |
+| --- | --- | --- |
+| CM-01 à CM-04 | Contrat HTTP et tests PostgreSQL avec éditions actives et archivées, pagination, communes et organisations étrangères, droits modifiés et traitement confirmé. Bornes SQL et comparaison N/10N en base isolée. | Projection additive backend et contrat EPIC 41 recopié dans son consommateur Animation. |
+| CM-05 | Navigateur bureau et tiroir mobile, chiffres positifs, zéro, changement de commune avec lecture retardée et relecture après commande. | Guide Animation, capture du menu réel et PDF synchronisé. Le guide Commerçant décrit son propre menu et ses propres notifications. |
+
+La lecture utilise les statuts, habilitations et données existants, sans
+migration, secret ni adaptation du générateur de démonstration. Livrer le
+backend avant le portail pour rendre les compteurs disponibles à son ouverture.
+
+### Vérifications locales des compteurs
+
+- Le rapport `focused-final.xml` du lanceur backend isolé compte 24 tests réussis.
+  Les cas PostgreSQL vérifient les files au-delà d’une page, les archives, les
+  traitements, les autres communes et organisations, les droits et la session
+  expirée. La suite d’architecture a réussi ses 809 contrôles.
+- La recette `tests/browser/navigation-counts.mjs` passe en bureau et dans le
+  tiroir à 390 px ainsi qu’à 320 px avec texte à 200 %. Elle vérifie les noms
+  accessibles, l’alignement, le zéro, l’indisponibilité, la confirmation différée
+  d’une réponse habitant et les changements de commune dans l’onglet et entre onglets.
+  Les 10 scénarios de navigation et les 8 scénarios ciblés Lots et remises
+  passent sur le build final. La recette complémentaire d’actualisation de
+  fiche échoue aussi avec le menu de HEAD pendant les travaux locaux E85.
+  Le passage complet Session, PWA et Pilotage reste ouvert.
+- Le schéma généré hors ligne concorde pour cette lecture avec les deux contrats
+  EPIC 41 et Animation. Le build synthétique, `pnpm typecheck`, `pnpm lint`, la
+  recette des compteurs et l’accès au guide passent sur la copie préparée pour
+  les commits.
+- Le guide Animation contient une capture du menu réel. Les 33 pages ont été
+  rendues et relues. La copie embarquée est identique au PDF canonique. La recette
+  d’accès à 1 024 et 390 px vérifie le lien clavier, le type et le contenu du PDF
+  et son accès pendant une indisponibilité de l’assistance.
+- Sur PostgreSQL 18 jetable, les mesures `capacite-1.json` et `capacite-10.json`
+  dans `localeo-backend/tmp/nav-counts-20261201` donnent six requêtes, dont quatre
+  agrégats d’une ligne, à 10 puis 100 éditions par statut et à 100 puis 1 000
+  lots et conversations. Les 25 lectures de service par jeu ont donné des p95
+  de 1,41 s et 4,94 s sur le poste de recette pendant d’autres contrôles.
+  La qualification du budget interactif et du débit sur la cible reste ouverte.
