@@ -242,6 +242,38 @@ explicite du gestionnaire après sa remise effective.
   réussite du déploiement automatique.
 
 
+### Complément du 2 décembre 2026 — uniformiser l’actualisation
+
+Sur Animation `56ee12d` avec les changements locaux, `pnpm typecheck`
+reproduisait 29 erreurs `TS2322`. Des écrans transmettaient encore
+`iconOnly` ou `retainFocusWhileLoading` après leur retrait du composant
+commun. Les appels utilisent désormais le même bouton à icône, avec un nom
+accessible et le focus maintenu pendant la lecture.
+
+L’actualisation de Configuration relit le détail de l’édition. L’action
+**Actualiser l’avancement** et les retours des commandes relisent aussi le
+cycle. Dans Finance, les filtres et les dossiers ouverts restent accessibles
+pendant une relecture et après un incident temporaire. Un refus d’accès
+retire les demandes affichées. Bilans et activité communale ont chacun leur
+bouton.
+
+Sur cet arbre, `pnpm typecheck`, `pnpm lint`, les 450 tests Node et le build
+PWA synthétique réussissent. `section-refresh.mjs` vérifie le focus, le
+pictogramme unique, le blocage des activations répétées et les GET distincts
+de Configuration et de l’avancement à 320, 390 et 1 280 px, avec un cas à
+200 %. `finance-workspace-ux.mjs` vérifie la recherche et le dossier ouvert
+après un délai ou un 503, puis la purge après un 403.
+`activity-profile.mjs` vérifie les lectures indépendantes de Bilans et de
+l’activité communale. Les recettes utilisent des données synthétiques.
+
+Le guide Animation explique le repère visuel et utilise
+[des captures actualisées](../../produit/formation/animation/illustrations/guide-quotidien/README.md#repérer-le-bouton-dactualisation-le-2-décembre-2026).
+Les 34 pages ont été rendues et relues. La copie servie par le build PWA
+correspond au PDF canonique, avec accès vérifié à 390 et 1 024 px.
+Le parcours Pro conserve ses propres commandes et son guide décrit toujours
+les gestes disponibles. Le correctif utilise les contrats et lectures
+existants, sans évolution des données, du générateur ou de l’exploitation.
+
 ## Correction du 14 novembre 2026 — confirmation de saisie transparente
 
 - **Attendu / observé** : la confirmation « Des modifications ne sont pas

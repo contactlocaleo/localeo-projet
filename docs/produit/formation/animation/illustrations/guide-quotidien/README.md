@@ -1,5 +1,31 @@
 # Captures du guide utilisateur Animation
 
+## Repérer le bouton d’actualisation le 2 décembre 2026
+
+Sur la base Animation `56ee12d` avec le correctif local, les captures
+montrent l’icône d’actualisation dans
+[les propositions du Juste Prix](juste-prix-produits-1024.png),
+[le visuel de l’animation](visuel-animation-1280.png),
+[les tirages à venir](tirages-a-venir-1280.png) et
+[le panneau de période du pilotage](pilotage-indicateurs-1024.png).
+Les recettes utilisent Chromium et une API synthétique sur port local.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/actualisation-gestion-guide-build'
+$env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/actualisation-gestion-guide-captures'
+New-Item -ItemType Directory -Force -Path $env:ANIMATION_GUIDE_CAPTURE_ROOT | Out-Null
+node scripts/build-pwa-tests.mjs
+node tests/browser/juste-prix-products.mjs --guide-captures
+$env:ANIMATION_VISUAL_GUIDE_ONLY = '1'
+$env:ANIMATION_VISUAL_MANIFEST = '../localeo-backend/app/infrastructure/animation_locale/assets/visuels_modeles/manifest.json'
+node tests/browser/flyer-navigation.mjs
+node tests/browser/tirages-global.mjs
+node tests/browser/dashboard-pilotage-guide.mjs
+```
+
+Les scripts Visuel et Tirages indiquent leurs propres dossiers de capture.
+Les autres images sont produites dans le dossier spécifié ci-dessus.
+
 ## Suivi et renvoi des emails le 1er décembre 2026
 
 Les captures ont été réalisées dans Localeo Animation sur la base

@@ -1,6 +1,6 @@
 # Localeo Animation - Votre guide au quotidien
 
-<!-- Source canonique du PDF. Générateur dans localeo-animation/scripts/generate-animation-guide.py. Édition du 1er décembre 2026. Les captures montrent l’application réelle avec les pictogrammes communs et des données fictives. -->
+<!-- Source canonique du PDF. Générateur dans localeo-animation/scripts/generate-animation-guide.py. Édition du 2 décembre 2026. Les captures montrent l’application réelle avec les pictogrammes communs et des données fictives. -->
 
 <!-- Sommaire : Prendre en main votre espace -->
 
@@ -211,7 +211,7 @@ Pour un passeport préparé avec Léo, relisez aussi le parcours et traitez les 
 Dans la fiche du brouillon, ouvrez **Invitations et accords** sous **Préparation → Commerces et terrain**. Pour une chasse, ouvrez **Commerces** dans le même groupe.
 
 1. Avant l’envoi, vérifiez l’**Adresse prévue** dans **Email de notification**. Si la ligne indique **Adresse non renseignée**, vérifiez la fiche du commerce.
-2. Après l’envoi, lisez l’adresse utilisée et l’état du dernier email. Choisissez **Actualiser** pour relire cet état. La colonne **Statut** indique si le commerce a répondu.
+2. Après l’envoi, lisez l’adresse utilisée et l’état du dernier email. Utilisez l’icône **Actualiser** près du titre. La colonne **Statut** indique si le commerce a répondu.
 3. Si **Renvoyer l’email** est proposé, vérifiez l’adresse de contact affichée puis choisissez **Confirmer le renvoi**. La ligne présente **Dernier renvoi** et **En attente d’envoi** lorsque le message rejoint la file d’envoi.
 
 Le renvoi est disponible pour une invitation qui attend encore une réponse dans le délai prévu. Un échec temporaire est pris en charge automatiquement.
@@ -325,9 +325,9 @@ Les envois depuis une animation et depuis la commune utilisent le même crédit,
 
 1. Ouvrez **Participation → Participants**. Lisez les indicateurs et recherchez la personne par nom ou référence. Vérifiez son identité, puis choisissez **Voir le participant**.
 2. Pour un passage ou un événement, choisissez **Validations** ou **Événements récents** sous **Suivi du jeu** dans **Participation**, selon votre édition.
-3. **Actualiser** garde vos filtres. Pour obtenir le CSV, choisissez **Détail des validations → Exporter les validations** si l’action est disponible.
+3. Utilisez l’icône **Actualiser** près du titre pour relire la liste avec vos filtres. Pour obtenir le CSV, choisissez **Détail des validations → Exporter les validations** si l’action est disponible.
 
-![Dans Participants, le panneau replié laisse plus de place aux indicateurs, aux filtres et au tableau.](illustrations/guide-quotidien/suivi-1280.png)
+![Dans Participants, la flèche circulaire à droite du titre actualise la liste.](illustrations/guide-quotidien/suivi-1280.png)
 
 ### Retrouver le suivi à chaque étape
 
@@ -342,7 +342,7 @@ Pour une Tombola publique avec question, consultez **Inscriptions enregistrées*
 
 1. Dans **Participation → Participants**, choisissez **Voir le participant**. Le détail affiche **Email d’inscription**, ou **Email de vérification d’adresse**, et l’état du dernier envoi.
 2. Si la personne ne retrouve pas le message et que l’action est disponible, choisissez **Renvoyer l’email**. Le lien individuel est remis en file à l’adresse de l’inscription.
-3. Choisissez **Actualiser** pour consulter le nouvel état. Fermez la fiche pour retrouver la liste avec vos filtres.
+3. Utilisez l’icône **Actualiser** dans le bloc email pour consulter le nouvel état. Fermez la fiche pour retrouver la liste avec vos filtres.
 
 Le renvoi dépend de vos droits, de la validité du lien et du délai entre deux envois. Si l’email est déjà en traitement, attendez son prochain état.
 
@@ -398,7 +398,7 @@ Sur **Pilotage des animations**, suivez l’activité de la commune sélectionn�
 
 ### Choisir d’autres dates
 
-Dans **Personnalisée**, saisissez le début et la fin, sur 366 jours au plus et avec une fin au plus tard aujourd’hui. Les jours suivent l’heure de Paris. **Actualiser** relit la période choisie et revient à la première page de résultats. Le chiffre des coffrets compte chaque coffret une seule fois. Le détail des prestations montre ses utilisations.
+Dans **Personnalisée**, saisissez le début et la fin, sur 366 jours au plus et avec une fin au plus tard aujourd’hui. Les jours suivent l’heure de Paris. L’icône **Actualiser** près du titre relit cette période et revient à la première page de résultats. Le chiffre des coffrets compte chaque coffret une seule fois. Le détail des prestations montre ses utilisations.
 
 ## 19 · Télécharger les résultats des animations
 
@@ -414,7 +414,7 @@ Depuis **Pilotage des animations**, vérifiez la période avant de partager les 
 
 Elle indique combien de personnes remplissent aujourd’hui les conditions parmi les inscrits ou confirmés de la période. Elle tient compte de leur progression depuis cette période. Pour connaître la situation de l’animation dans son ensemble, ouvrez son suivi. Si la colonne indique **indisponible**, commencez par actualiser.
 
-Au-delà de 10 000 animations, raccourcissez la période pour pouvoir exporter. Si la lecture préparée a expiré après 30 minutes, choisissez **Actualiser** puis demandez de nouveau le fichier.
+Au-delà de 10 000 animations, raccourcissez la période pour pouvoir exporter. Si la lecture préparée a expiré après 30 minutes, utilisez l’icône **Actualiser** du panneau de période puis demandez de nouveau le fichier.
 
 <!-- Sommaire : Terminer l’animation et remettre les lots -->
 
