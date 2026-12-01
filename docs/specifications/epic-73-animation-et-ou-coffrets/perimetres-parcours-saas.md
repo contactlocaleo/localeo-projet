@@ -8,6 +8,94 @@ OA-01/02 et DEC-54/99 restent historiques pour ce périmètre ; Coffrets conserv
 ses prérequis. Les contrôles de produits s'appliquent immédiatement à ces fiches,
 même dans une commune non encore basculée depuis le mode historique.
 
+## Évolution du 1er décembre 2026 — invitation ERP d’un collaborateur
+
+**E73-EVO-INVITATION-ERP** complète E73-CA-52 pour permettre à un administrateur
+Localeo d’ouvrir un accès nominatif à une organisation Animation existante,
+y compris pour accompagner une association. L’ERP sait déjà éditer les
+appartenances existantes. L’invitation d’un collaborateur est émise depuis le
+portail par le responsable et la création historique refuse une équipe validée.
+
+Depuis **Équipes et contrats → Accès partenaires** ou la fiche d’une
+souscription, **Inviter un collaborateur** ouvre le même formulaire. L’ERP
+identifie l’organisation avant la saisie et indique ses communes validées. La
+commune de la souscription est proposée si elle figure parmi ces communes.
+L’administrateur choisit le destinataire, le profil Lecteur ou Gestionnaire,
+les communes nécessaires et les éventuelles autorisations complémentaires. Il
+renseigne le motif et confirme. La décision prépare l’email d’invitation. Le
+message de résultat rappelle que le destinataire doit accepter le lien.
+
+`EquipeOrganisation` valide le rôle, les communes et les autorisations
+délégables. Le formulaire et la commande exigent une organisation active,
+ouverte et dotée d’un responsable identifié. L’auteur ERP provient de la
+session authentifiée et figure sur l’invitation. L’audit associe cet auteur au
+motif de la décision.
+L’acceptation reprend le lien à usage unique de sept jours, vérifie le compte
+destinataire et les communes toujours validées, puis crée l’appartenance et
+ses habilitations. Un compte Animation existant est réutilisé après connexion
+et acceptation. Le rôle du responsable, les autres organisations du destinataire
+et les droits commerciaux de la souscription sont conservés. Le responsable
+peut suivre, renvoyer ou révoquer l’invitation dans **Compte et équipe**.
+
+L’ERP appelle `GET /internal/identite-acces/animation/organisations/{organisation_id}/invitations/contexte`
+pour charger l’identité, la version et les choix du formulaire, puis `POST`
+sur la collection `…/invitations` avec destinataire, rôle, communes,
+autorisations, motif, version attendue et clé d’idempotence. L’API vérifie la
+session administrateur et le CSRF de la commande. Invitation, outbox, décision
+d’audit et reçu sont validés dans la même transaction. Une reprise avec la
+même clé et les mêmes choix restitue le reçu. La migration additive étend
+la provenance de l’invitation en préservant les invitations de responsables
+et celles émises depuis le portail. Déployer la migration avec le backend qui
+porte aussi l’ERP. Le contrat OpenAPI E41 documente les deux routes internes.
+
+| Critère | Comportement observable | Preuve prévue |
+| --- | --- | --- |
+| IE-01 | L’administrateur ouvre l’invitation depuis la souscription ou les accès. L’organisation et les communes validées sont identifiées avant confirmation. La création historique reste disponible. | Navigateur, ERP-UX-01/02/03/05/06/08/09/10/11/12 |
+| IE-02 | Une décision acceptée prépare une invitation auditée et son email. Seule l’acceptation du destinataire crée le compte ou rattache le compte existant, avec les droits choisis. | API, PostgreSQL, ERP-UX-07 |
+| IE-03 | Un profil ERP sans accès administrateur, un CSRF absent, une équipe sans responsable, une commune étrangère ou une promotion en Responsable sont refusés. Une commune retirée ou une fermeture engagée bloque l’acceptation. | Domaine, autorisation HTTP, PostgreSQL |
+| IE-04 | Une appartenance ou une invitation active existante bloque le doublon. Un même envoi rejoué conserve son reçu, et une erreur d’audit annule les écritures. | PostgreSQL, reprise navigateur |
+
+Le [mode opératoire ERP](../../exploitation/exploitation/menu-animation-erp.md)
+décrit le nouveau geste. Dans les guides Animation et Commerçant, les gestes
+et écrans restent les mêmes. Le destinataire Animation reçoit le lien et suit
+la procédure d’acceptation déjà documentée. Le générateur et le restaurateur
+n’ont pas besoin de préparer une décision ERP pour les équipes qu’ils créent.
+
+### Vérification locale de l’invitation ERP
+
+Les contrôles portent sur le backend `8f1bdfe6` et le projet `8127855` avec
+les modifications locales de cette évolution. La revue indépendante a vérifié
+la séparation des auteurs et des périmètres, le contrôle du dernier responsable
+et les limites de retour à une ancienne version. Le refus dès le chargement du
+formulaire pour une organisation en fermeture a été ajouté après cette revue.
+
+- **IE-01**. `node tests/browser/invitation-animation-erp.cjs` valide six
+  scénarios Chromium à 1280, 390 et 320 px et à texte 200 %. La recette vérifie
+  les deux entrées, la présélection, le clavier, le retour filtré, les erreurs
+  locales, la reprise avec la même demande et l’expiration de session. Les
+  captures ont été relues. `animation-navigation-erp.cjs` et
+  `gestionnaire-souscription-ux.cjs` passent aussi (28 et 66 contrôles).
+- **IE-02 à IE-04**. Les tests `test_equipes_animation_api.py`,
+  `test_habilitations_animation_erp_access.py` et `test_equipes_animation_postgres.py`
+  couvrent le profil administrateur, la validation HTTP, l’audit, la réutilisation
+  du compte, les droits après acceptation, les refus et le rejeu concurrent.
+  Le test PostgreSQL de fermeture couvre le chargement, l’émission et l’acceptation.
+  La suite isolée finale regroupe ces tests, les contrôles d’architecture et
+  les non-régressions des accès Animation. Elle totalise 911 tests réussis.
+- **Migration et restauration**. `test_v345_conserve_les_invitations_emises_avant_la_migration`
+  passe sur PostgreSQL 18 jetable. Les deux provenances historiques restent
+  lisibles et le snapshot de la table des invitations conserve aussi l’auteur
+  ERP après restauration. Les tests `test_data015_migrations.py` passent. La
+  recette globale de démonstration de la même suite s’arrête sur `passkeys_pro`
+  à la lecture du registre. La migration `v334` et l’absence de ces tables
+  dans le registre sont présentes dans le backend de base.
+
+L’ERP consomme les deux nouvelles routes internes. Le contrat E41 reprend
+leurs définitions générées. Les contrats utilisés par Animation, Commerçant
+et Marketplace conservent leurs routes et schémas. La recette locale emploie
+une API simulée pour le navigateur, une base jetable pour la persistance et
+une outbox de test pour contrôler la préparation des emails.
+
 ## Évolution du 11 novembre 2026 — E73-EVO-HABILITATIONS-ERP
 
 Demande : permettre à Localeo de comprendre, ajouter et retirer les habilitations

@@ -62539,6 +62539,123 @@
         ]
       }
     },
+    "/internal/identite-acces/animation/organisations/{organisation_id}/invitations/contexte": {
+      "get": {
+        "tags": [
+          "Identite acces"
+        ],
+        "summary": "Contexte Invitation Erp",
+        "operationId": "contexte_invitation_erp_internal_identite_acces_animation_organisations__organisation_id__invitations_contexte_get",
+        "parameters": [
+          {
+            "name": "organisation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Organisation Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContexteInvitationInternePayload"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": []
+          }
+        ]
+      }
+    },
+    "/internal/identite-acces/animation/organisations/{organisation_id}/invitations": {
+      "post": {
+        "tags": [
+          "Identite acces"
+        ],
+        "summary": "Inviter Collaborateur Erp",
+        "operationId": "inviter_collaborateur_erp_internal_identite_acces_animation_organisations__organisation_id__invitations_post",
+        "parameters": [
+          {
+            "name": "organisation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Organisation Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 128,
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvitationCollaborateurInterneCommande"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitationCollaborateurInterneRecu"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": []
+          }
+        ]
+      }
+    },
     "/internal/identite-acces/animation/organisations/{organisation_id}/invitations/{invitation_id}/renvoyer": {
       "post": {
         "tags": [
@@ -167359,6 +167476,57 @@
         ],
         "title": "ContexteCommunicationDTO"
       },
+      "ContexteInvitationInternePayload": {
+        "properties": {
+          "nomOrganisation": {
+            "type": "string",
+            "title": "Nomorganisation"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "communesValidees": {
+            "items": {
+              "$ref": "#/components/schemas/CommuneEquipePayload"
+            },
+            "type": "array",
+            "title": "Communesvalidees"
+          },
+          "rolesDelegables": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "GESTIONNAIRE",
+                "LECTEUR"
+              ]
+            },
+            "type": "array",
+            "title": "Rolesdelegables"
+          },
+          "autorisationsDelegables": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "ACHAT",
+                "IMPORT",
+                "COMMUNICATION"
+              ]
+            },
+            "type": "array",
+            "title": "Autorisationsdelegables"
+          }
+        },
+        "type": "object",
+        "required": [
+          "nomOrganisation",
+          "version",
+          "communesValidees",
+          "rolesDelegables",
+          "autorisationsDelegables"
+        ],
+        "title": "ContexteInvitationInternePayload"
+      },
       "ContextePortailAnimationPayload": {
         "properties": {
           "gestionnaire": {
@@ -187944,6 +188112,87 @@
           "statut_session"
         ],
         "title": "InvalidationSessionCommercantPayload"
+      },
+      "InvitationCollaborateurInterneCommande": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Version"
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+            "title": "Email"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "GESTIONNAIRE",
+              "LECTEUR"
+            ],
+            "title": "Role"
+          },
+          "communeIds": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "minItems": 1,
+            "title": "Communeids"
+          },
+          "autorisations": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "ACHAT",
+                "IMPORT",
+                "COMMUNICATION"
+              ]
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Autorisations"
+          },
+          "motif": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 5,
+            "title": "Motif"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "email",
+          "role",
+          "communeIds",
+          "motif"
+        ],
+        "title": "InvitationCollaborateurInterneCommande"
+      },
+      "InvitationCollaborateurInterneRecu": {
+        "properties": {
+          "invitationId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Invitationid"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "invitationId",
+          "version"
+        ],
+        "title": "InvitationCollaborateurInterneRecu"
       },
       "InvitationDetachementCommande": {
         "properties": {
