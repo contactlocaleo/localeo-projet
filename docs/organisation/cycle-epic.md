@@ -88,17 +88,21 @@ Utiliser [localeo-cloturer-epic](../../.agents/skills/localeo-cloturer-epic/SKIL
 pour vérifier la documentation, la couverture des critères par le code et les
 tests réellement exécutés, puis clôturer lorsque la demande le prévoit. Le bilan
 existant rassemble les preuves, les écarts et les configurations nécessaires à
-la livraison ; il ne devient pas un registre parallèle.
+la livraison.
 
-Tous les critères du périmètre doivent être vérifiés et les contrôles requis
-réussis avant la clôture. Un critère partiel ou non vérifiable maintient l'epic
-dans son état actuel. Une dette prouvée sans impact reste explicite. Une recette
-déployée exigée par les critères ne peut pas être remplacée par des tests locaux.
-Ne pas réduire le périmètre ni affaiblir les exigences pour obtenir ce résultat.
+La clôture ordinaire exige la vérification de tous les critères et la réussite
+des contrôles requis. Un critère partiel ou non vérifiable maintient l'epic
+dans son état actuel. Une dette prouvée sans impact reste explicite. Réaliser la
+recette sur la cible si un critère l'exige. Conserver le périmètre et les exigences.
 
-La demande de clôture autorise, si ces conditions sont satisfaites, le statut
-« Terminée », le déplacement de l'unique backlog vers `docs/roadmap/terminees/`
-et la mise à jour des liens, index et compteurs, sans confirmation supplémentaire.
+Sur demande explicite de forcer la clôture, appliquer la transition même si
+la livraison est partielle ou si un critère, un contrôle ou une recette reste en
+écart ou sans preuve. Inscrire dans le bilan la décision datée, la demande, les
+résultats réels et les actions restantes. Conserver les critères de l'epic.
+
+La demande de clôture suffit à autoriser, selon les conditions du parcours,
+le statut « Terminée », le déplacement de l'unique backlog vers
+`docs/roadmap/terminees/` et la mise à jour des liens, index et compteurs.
 Un simple audit conserve le statut. Préparer ensuite les fichiers et le message
 de commit par dépôt, ainsi que les actions de configuration, migrations et
 contrôles de livraison. La préparation ne modifie pas l'index Git ; commit, push

@@ -39,9 +39,11 @@ Pour demander explicitement la vérification du jeu généré :
 
 > Utilise $localeo-cloturer-epic sur [numéro ou chemin de l'epic]. Vérifie la documentation utilisateur, backoffice, ops et les spécifications, la couverture par le code et les tests réellement exécutés. Si les critères sont satisfaits, passe l'epic en Terminée et déplace son backlog. Prépare le commit par dépôt et donne les actions de configuration nécessaires au déploiement.
 
-Résultat attendu : bilan par critère avec preuves et limites, documentation corrigée, statut et liens cohérents. Si une preuve requise manque ou un critère échoue, l'epic reste dans son état actuel et le bilan explique ce qui empêche sa clôture. Une demande limitée à « vérifier si on peut clôturer » produit ce bilan sans changer l'état.
+Le bilan détaille les preuves et les limites par critère. En clôture ordinaire, une preuve requise manquante ou un critère en échec maintient l'epic dans son état actuel. Une demande limitée à « vérifier si on peut clôturer » produit un bilan d'audit et conserve le statut.
 
-Le lot de commit contient les fichiers et un message proposé ; la préparation seule ne modifie pas l'index Git et ne crée pas de commit. La synthèse de déploiement précise variables, valeurs non sensibles ou valeurs à renseigner, migrations, ordre des opérations et contrôles. Une epic terminée n'est pas nécessairement déployée ; une recette cible exigée par ses critères doit être prouvée avant clôture.
+Pour appliquer la clôture malgré les écarts, demander « Force la clôture de [epic] ». Le skill passe l'epic en « Terminée », déplace son backlog et consigne dans le bilan la décision et les actions restantes.
+
+Le lot de commit contient les fichiers et un message proposé. La mise à jour de l'index Git et la création du commit suivent la demande de l'utilisateur. La synthèse de déploiement précise variables, valeurs non sensibles ou valeurs à renseigner, migrations, ordre des opérations et contrôles. Le bilan indique séparément l'état de déploiement et les résultats des recettes sur la cible.
 
 ### 5. Préparer la livraison
 

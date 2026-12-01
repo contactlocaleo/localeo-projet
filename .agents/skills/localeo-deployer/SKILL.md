@@ -15,6 +15,8 @@ Seul `plan` est disponible. Il autorise la lecture des sources et des métadonn�
 
 ## Construire le plan
 
+Pour un nouveau dossier DEMO ou PROD, suivre l'[examen des epics ouvertes](../localeo-preparer-deploiement/SKILL.md#examiner-les-epics-avant-de-générer-le-dossier) avant `init`. Traiter selon ce parcours les clôtures locales confirmées, y compris les demandes explicites de clôture forcée, puis reprendre la préparation du dossier.
+
 Pour un dossier DEMO ou PROD avec accès Render, après `init` et avant `plan`,
 exécuter `scripts/render_configuration_review.py --request <request.json>
 --evidence <evidence.template.json> --output-dir <nouveau dossier ignoré> --live`.
