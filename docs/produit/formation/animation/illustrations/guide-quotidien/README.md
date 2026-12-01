@@ -1,5 +1,20 @@
 # Captures du guide utilisateur Animation
 
+## Ajouter une question à une tombola publique le 1er décembre 2026
+
+La [capture du formulaire](question-qualification-1280.png) montre les
+réglages et la plage de réponses acceptées dans **Informations**. Le banc
+utilise les API fictives de la recette E74 et le portail construit depuis
+`6d88089` avec l’évolution locale. La capture est cadrée sur le bloc
+**Question de qualification**.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/e74-question-agent-dist-final'
+$env:ANIMATION_BROWSER_ARTIFACTS = 'tmp/e74-question-agent-report-final'
+node scripts/build-pwa-tests.mjs
+node tests/browser/public-tombola.mjs
+```
+
 ## Choisir le public et la difficulté le 30 novembre 2026
 
 La [capture du brief](chasse-public-difficulte-1280.png) montre les listes de
@@ -13,23 +28,6 @@ $env:ANIMATION_TEST_DIST = 'tmp/hunt-brief-choices-20261130/generation-build-fin
 $env:ANIMATION_BROWSER_ARTIFACTS = 'tmp/hunt-brief-choices-20261130/generation-report-final'
 node scripts/build-generation-tests.mjs
 node tests/browser/generation-preparation.mjs
-```
-
-## Saisir un lot libre pendant la création le 30 novembre 2026
-
-La [saisie du lot et l’ordre d’attribution](creation-lot-libre-1280.png)
-montrent l’étape **Dotation** d’une Tombola publique. Le scénario `confirmed`
-utilise les réponses API fictives du banc de création, avec le portail construit
-depuis la base `bb96ec4` et l’évolution locale E85 de la saisie des lots libres.
-Le cadrage `creation-lot-libre-guide-1280.png` montre les champs et l’aperçu
-après la saisie de deux exemplaires du même lot. Le banc produit aussi les vues
-complètes à 1280 et 390 pixels.
-
-```powershell
-$env:ANIMATION_TEST_DIST = 'tmp/lot-libre-guide-build'
-$env:ANIMATION_BROWSER_ARTIFACTS = 'tmp/lot-libre-guide-captures'
-node scripts/build-pwa-tests.mjs
-node tests/browser/po-creation-continuite.mjs
 ```
 
 ## Suivre les emails d’invitation le 30 novembre 2026
@@ -47,6 +45,23 @@ $env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/suivi-email-invitations-20261130/captur
 $env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/suivi-email-invitations-20261130/recette-finale'
 node scripts/build-pwa-tests.mjs
 node tests/browser/animation-guide.mjs --only=invitations-email --captures-only
+```
+
+## Saisir un lot libre pendant la création le 30 novembre 2026
+
+La [saisie du lot et l’ordre d’attribution](creation-lot-libre-1280.png)
+montrent l’étape **Dotation** d’une Tombola publique. Le scénario `confirmed`
+utilise les réponses API fictives du banc de création, avec le portail construit
+depuis la base `bb96ec4` et l’évolution locale E85 de la saisie des lots libres.
+Le cadrage `creation-lot-libre-guide-1280.png` montre les champs et l’aperçu
+après la saisie de deux exemplaires du même lot. Le banc produit aussi les vues
+complètes à 1280 et 390 pixels.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/lot-libre-guide-build'
+$env:ANIMATION_BROWSER_ARTIFACTS = 'tmp/lot-libre-guide-captures'
+node scripts/build-pwa-tests.mjs
+node tests/browser/po-creation-continuite.mjs
 ```
 
 ## Sélectionner au moins un commerçant le 30 novembre 2026
@@ -1035,3 +1050,17 @@ Dans `tmp/e85-exploitation-guide-report/livraison`, le passage final vérifie
 les sept parcours, l’ouverture du PDF au clavier, son contenu identique au
 canonique et l’accès depuis **Aide et support** quand l’assistance est
 indisponible à 390 et 1 024 pixels.
+
+## Sélection des commerces et quota de préparation du 30 novembre 2026
+
+La [sélection du réseau](selection-reseau-creation.png) et la [jauge de la Chasse](quota-generation-1280.png) proviennent de l’application Animation sur la base `b2192f1` avec les changements de préparation communs. Les commerces de Bouliac et de Latresne ainsi que le quota sont fictifs. L’exercice à 390 et 1 280 px vérifie les filtres, la sauvegarde et la reprise avant génération.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/preparation-commune-guide-build'
+$env:ANIMATION_BROWSER_ARTIFACTS = 'tmp/preparation-commune-guide-captures'
+node scripts/build-pwa-tests.mjs
+node tests/browser/po-creation-continuite.mjs
+node tests/browser/generation-preparation.mjs
+```
+
+Copier `network-guide-1280.png` vers `selection-reseau-creation.png` et `quota-generation-1280.png` vers le dossier des illustrations. `commercants-generation-390.png` montre la jauge et les commandes de sauvegarde sur téléphone.

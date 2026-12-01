@@ -17,7 +17,7 @@
 - Périmètre distinct : une nouvelle mécanique de jeu et une nouvelle offre
   commerciale, avec création de grilles, réponses croisées et expérience joueur
   spécifiques. E75 ne remplace ni la chasse ni la
-  [tombola publique E74](../en-cours/epic-74-tombola-publique-backlog.md).
+  [tombola publique E74](../terminees/epic-74-tombola-publique-backlog.md).
 - [Spécification V1 du 4 novembre 2026](../../specifications/epic-75-mots-croises-assistes-ia/README.md) : neuf arbitrages résolus, architecture et matrice des 18 critères ; aucune implémentation à ce stade.
 
 ## Problème et résultat attendu

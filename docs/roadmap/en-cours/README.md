@@ -31,8 +31,6 @@ L’[EPIC 70 — Validation PIN sur téléphone client](../terminees/epic-70-val
 
 L’[EPIC 72 — Accès salariés Localeo Pro](../terminees/epic-72-acces-salaries-validation-localeo-pro-backlog.md) est terminée sur tests le 1er novembre 2026 ; les actions de mise en service restent dans son bilan.
 
-- [EPIC 74 — Tombola publique](epic-74-tombola-publique-backlog.md) : implémentation locale et vérification en cours ; activation séparée.
-
 - [EPIC 71 — Localeo CRM PWA](epic-71-crm-prospection-animation-coffrets-pro-backlog.md) : socle, qualification et évolutions E71-EVOL-05 à 10 implémentés localement sous les réserves du [bilan](../../specifications/epic-71-crm-prospection/verification-livraison.md) ; activation distincte. [Cadrage des suites de l’audit du 18 novembre](epic-71-crm-prospection-animation-coffrets-pro-backlog.md#audit-crm-20261118) : défaut `null`, recette des exigences existantes et cinq P1 spécifiées et réalisées localement, seuils UX02 confirmés à 30/60 jours ; [preuves](../../specifications/epic-71-crm-prospection/verification-livraison.md#workshop-crm-20261118).
 
 - [EPIC 77 — Le Juste Prix Local](epic-77-juste-prix-local-backlog.md) : proposition Pro, approbation, jeu Live et clôture reprenable implémentés localement ; [preuves et réserves](../../specifications/epic-77-juste-prix-local/bilan-realisation.md), activation séparée.

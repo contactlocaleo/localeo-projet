@@ -11329,64 +11329,6 @@
   },
   "components": {
     "schemas": {
-      "LotLiaisonsPayload": {
-        "properties": {
-          "resultats": {
-            "items": {
-              "$ref": "#/components/schemas/ResultatLiaisonPayload"
-            },
-            "type": "array",
-            "maxItems": 50,
-            "minItems": 1,
-            "title": "Resultats"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "resultats"
-        ],
-        "title": "LotLiaisonsPayload"
-      },
-      "LotLiaisonsRequest": {
-        "properties": {
-          "participations": {
-            "items": {
-              "$ref": "#/components/schemas/PreuveLiaisonRequest"
-            },
-            "type": "array",
-            "maxItems": 50,
-            "minItems": 1,
-            "title": "Participations"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "participations"
-        ],
-        "title": "LotLiaisonsRequest"
-      },
-      "PasseportCoffretLivePayload": {
-        "properties": {
-          "gain_animation_id": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Gain Animation Id",
-            "description": "Identifiant du lot d’animation associé à cette instance de coffret, si elle a été gagnée."
-          }
-        },
-        "additionalProperties": true,
-        "type": "object",
-        "title": "PasseportCoffretLivePayload"
-      },
       "Abandon": {
         "properties": {
           "expected_version": {
@@ -15680,6 +15622,16 @@
               }
             ],
             "title": "Mode Inscription"
+          },
+          "question_qualification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuestionQualificationPublique"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "visuel_url": {
             "anyOf": [
@@ -26044,6 +25996,28 @@
             "type": "integer",
             "title": "Gagnants"
           },
+          "inscrits_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inscrits Total"
+          },
+          "qualification_question_en_attente": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Qualification Question En Attente"
+          },
           "observe_le": {
             "type": "string",
             "title": "Observe Le"
@@ -26291,6 +26265,16 @@
             ],
             "title": "Mode Inscription"
           },
+          "question_qualification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuestionQualificationPrivee"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "commercant_ids": {
             "items": {
               "type": "string",
@@ -26432,6 +26416,16 @@
               }
             ],
             "title": "Mode Inscription"
+          },
+          "question_qualification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuestionQualificationPrivee"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "commercant_ids": {
             "items": {
@@ -28768,6 +28762,58 @@
           "motif"
         ],
         "title": "CorrectionProduitInput"
+      },
+      "CorrectionQuestionTombola": {
+        "properties": {
+          "reponse_attendue": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Reponse Attendue"
+          },
+          "marge_erreur": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 12
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Marge Erreur"
+          },
+          "borne_inferieure": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 18
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Borne Inferieure"
+          },
+          "borne_superieure": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 18
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Borne Superieure"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reponse_attendue"
+        ],
+        "title": "CorrectionQuestionTombola"
       },
       "CorrectionVitrineInput": {
         "properties": {
@@ -47012,7 +47058,10 @@
         "properties": {
           "statut": {
             "type": "string",
-            "const": "INSCRIPTION_ENREGISTREE",
+            "enum": [
+              "INSCRIPTION_ENREGISTREE",
+              "DEJA_INSCRIT"
+            ],
             "title": "Statut"
           },
           "renvoi_apres_secondes": {
@@ -47048,10 +47097,40 @@
             "title": "Email"
           },
           "telephone": {
-            "type": "string",
-            "maxLength": 40,
-            "minLength": 6,
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40,
+                "minLength": 6
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Telephone"
+          },
+          "reponse_question": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reponse Question"
+          },
+          "retour_deja_inscrit": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retour Deja Inscrit"
           },
           "reglement_accepte": {
             "type": "boolean",
@@ -47107,7 +47186,6 @@
           "nom",
           "prenom",
           "email",
-          "telephone",
           "reglement_accepte",
           "reglement_version"
         ],
@@ -49497,6 +49575,44 @@
           "actions_disponibles"
         ],
         "title": "LotDTO"
+      },
+      "LotLiaisonsPayload": {
+        "properties": {
+          "resultats": {
+            "items": {
+              "$ref": "#/components/schemas/ResultatLiaisonPayload"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Resultats"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "resultats"
+        ],
+        "title": "LotLiaisonsPayload"
+      },
+      "LotLiaisonsRequest": {
+        "properties": {
+          "participations": {
+            "items": {
+              "$ref": "#/components/schemas/PreuveLiaisonRequest"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Participations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "participations"
+        ],
+        "title": "LotLiaisonsRequest"
       },
       "LotPayload": {
         "properties": {
@@ -52644,6 +52760,16 @@
             ],
             "title": "Mode Inscription"
           },
+          "question_qualification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuestionQualificationPrivee"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "commercant_ids": {
             "anyOf": [
               {
@@ -55071,6 +55197,22 @@
           "active"
         ],
         "title": "NouvelleOffre"
+      },
+      "NumeroRetraitLotLivePayload": {
+        "properties": {
+          "numero_retrait": {
+            "type": "string",
+            "pattern": "^[0-9]{8}$",
+            "title": "Numero Retrait",
+            "description": "Numéro à huit chiffres à présenter lors du retrait du lot externe."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "numero_retrait"
+        ],
+        "title": "NumeroRetraitLotLivePayload"
       },
       "ObjectifsDTO": {
         "properties": {
@@ -62530,6 +62672,22 @@
             "type": "boolean",
             "title": "Qualifie"
           },
+          "qualification_question": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "EN_ATTENTE",
+                  "QUALIFIE",
+                  "NON_QUALIFIE"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Qualification Question"
+          },
           "statut": {
             "type": "string",
             "title": "Statut"
@@ -62891,6 +63049,16 @@
               }
             ]
           },
+          "qualification_question": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QualificationQuestionPersonnelle"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "gain": {
             "anyOf": [
               {
@@ -63097,6 +63265,16 @@
               }
             ]
           },
+          "qualification_question": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StatutQualificationQuestion"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "apercu_dotation": {
             "anyOf": [
               {
@@ -63143,6 +63321,26 @@
           "deeplink"
         ],
         "title": "ParticipationTableauLivePayload"
+      },
+      "PasseportCoffretLivePayload": {
+        "properties": {
+          "gain_animation_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gain Animation Id",
+            "description": "Identifiant du lot d’animation associé à cette instance de coffret, si elle a été gagnée."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "PasseportCoffretLivePayload"
       },
       "PayloadEtape": {
         "properties": {
@@ -70811,6 +71009,146 @@
         },
         "type": "object",
         "title": "QualificationProjetPayload"
+      },
+      "QualificationQuestionPersonnelle": {
+        "properties": {
+          "statut": {
+            "type": "string",
+            "enum": [
+              "EN_ATTENTE",
+              "QUALIFIE",
+              "NON_QUALIFIE"
+            ],
+            "title": "Statut"
+          },
+          "reponse": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reponse"
+          },
+          "correction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CorrectionQuestionTombola"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "statut"
+        ],
+        "title": "QualificationQuestionPersonnelle"
+      },
+      "QuestionQualificationPrivee": {
+        "properties": {
+          "libelle": {
+            "type": "string",
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Libelle"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "NOMBRE",
+              "TEXTE"
+            ],
+            "title": "Type"
+          },
+          "unite": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unite"
+          },
+          "reponse_attendue": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Reponse Attendue"
+          },
+          "marge_erreur": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 12
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Marge Erreur"
+          },
+          "afficher_reponse_apres_cloture": {
+            "type": "boolean",
+            "title": "Afficher Reponse Apres Cloture",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "libelle",
+          "type",
+          "reponse_attendue"
+        ],
+        "title": "QuestionQualificationPrivee"
+      },
+      "QuestionQualificationPublique": {
+        "properties": {
+          "libelle": {
+            "type": "string",
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Libelle"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "NOMBRE",
+              "TEXTE"
+            ],
+            "title": "Type"
+          },
+          "unite": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unite"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "libelle",
+          "type"
+        ],
+        "title": "QuestionQualificationPublique"
       },
       "QuotaCommunicationDTO": {
         "properties": {
@@ -79357,6 +79695,25 @@
         ],
         "title": "StatutDemandeSupport"
       },
+      "StatutQualificationQuestion": {
+        "properties": {
+          "statut": {
+            "type": "string",
+            "enum": [
+              "EN_ATTENTE",
+              "QUALIFIE",
+              "NON_QUALIFIE"
+            ],
+            "title": "Statut"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "statut"
+        ],
+        "title": "StatutQualificationQuestion"
+      },
       "StatutResultat": {
         "properties": {
           "statut": {
@@ -85816,22 +86173,6 @@
           "preparation"
         ],
         "title": "PreparationPayload"
-      },
-      "NumeroRetraitLotLivePayload": {
-        "properties": {
-          "numero_retrait": {
-            "type": "string",
-            "pattern": "^[0-9]{8}$",
-            "title": "Numero Retrait",
-            "description": "Numéro à huit chiffres à présenter lors du retrait du lot externe."
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "numero_retrait"
-        ],
-        "title": "NumeroRetraitLotLivePayload"
       }
     },
     "securitySchemes": {

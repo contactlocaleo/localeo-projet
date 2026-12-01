@@ -2,7 +2,7 @@
 
 ## Références et état
 
-- **État produit : En cours**, cadrage initial du **22 octobre 2026**.
+- **État produit · Terminée.** [Clôture forcée du 30 novembre 2026](../../specifications/epic-74-tombola-publique/verification.md#clôture-forcée-du-30-novembre-2026). Cadrage initial du **22 octobre 2026**.
 - Besoin : proposer dans le forfait standard une tombola accessible par QR public,
   utilisable notamment sur un stand de marché, sans commerçant nécessaire ;
   constituer un public susceptible de participer à de futures animations.
@@ -20,6 +20,15 @@
 - [Spécification détaillée V1](../../specifications/epic-74-tombola-publique/README.md)
   du **3 novembre 2026** : six arbitrages résolus, architecture et preuves prévues.
   Implémentation locale engagée le 3 novembre : backend, Animation et Live ; migration v288 désactivée par défaut. Le [bilan des tests](../../specifications/epic-74-tombola-publique/verification.md) distingue les preuves exécutées et les contrôles restants.
+
+## Évolution E74-EVOL-QUESTION-QUALIFICATION — 1er décembre 2026
+
+Une tombola publique peut inclure une question facultative pour l’organisateur.
+Les habitants répondent à l’inscription, puis consultent leur qualification
+à la clôture. Le téléphone devient facultatif et Live signale une inscription
+déjà enregistrée sur cette tombola et cette adresse. Les critères **E74-Q-01 à
+E74-Q-06** complètent E74-CA-07, 08, 09, 10, 12 et 15.
+[Spécification de l’évolution](../../specifications/epic-74-tombola-publique/README.md#évolution-e74-evol-question-qualification--1er-décembre-2026).
 
 ## Revue de clôture du 13 novembre 2026
 

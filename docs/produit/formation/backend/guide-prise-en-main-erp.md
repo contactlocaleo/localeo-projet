@@ -406,4 +406,4 @@ et transmets une question avec le message affiché si nécessaire.
 
 ## Tombola publique : assister les organisateurs et habitants
 
-Le [guide E74](../../../specifications/epic-74-tombola-publique/guide-utilisation.md) décrit le parcours sans commerçant, la vérification d’e-mail, les listes paginées et la remise des lots. Son ouverture dépend de l’activation du modèle sur l’environnement.
+Le [guide E74](../../../specifications/epic-74-tombola-publique/guide-utilisation.md) décrit la question de qualification, les inscriptions et la remise des lots. Pour aider un habitant, retrouvez la bonne tombola et ouvrez sa participation. Les coordonnées enregistrées peuvent comprendre un téléphone. Si la tombola comporte une question, le verdict apparaît à la clôture. La récupération du ticket passe par l’adresse utilisée à l’inscription. L’ouverture du parcours dépend de l’activation du modèle sur l’environnement.

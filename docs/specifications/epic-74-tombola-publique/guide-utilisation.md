@@ -5,25 +5,33 @@ Ce parcours est disponible après activation du modèle sur l’environnement. I
 ## Préparer une tombola
 
 1. Dans **Animations → Créer**, choisir **Tombola publique**, la commune et un titre explicite.
-2. Renseigner la présentation et les dates. Choisir l’accès à l’inscription : **Localeo Live et QR code** (défaut) ou **Sur place par QR code et code du jour**. Préparer la dotation : lots libres remis par l’organisateur, bons numériques ou Coffrets. Aucun commerce n’est nécessaire pour des lots libres. Un commerce de remise de bon ne devient pas une étape du jeu.
-3. Vérifier les modalités de remise, le règlement et le flyer. Utiliser une image fournie si souhaité ; aucune image illustrative n’est ajoutée automatiquement.
-4. Suivre les actions de l’assistant, puis **Publier**. La publication consomme une unité du quota standard existant. Les prérequis commerciaux des Coffrets restent applicables.
-5. Télécharger le flyer ou partager le lien public en mode standard. Le flyer imprimé montre uniquement le QR, sans l'URL en clair. En mode sur place, afficher le QR du flyer ou un QR créé dans **Liens et QR de diffusion** et, à côté, le **code du jour** visible dans la configuration de l’animation ainsi que dans l’écran Flyer/QR du portail organisateur ; l’actualiser chaque jour après minuit, heure de Paris. Le lien de diffusion partageable montre uniquement la fiche : c’est le QR de diffusion qui ouvre le formulaire. Le code n’est pas imprimé dans le flyer, car il change chaque jour. Scanner le QR seul ne donne aucune chance. Un QR et un code photographiés peuvent être partagés : ce contrôle n’atteste pas physiquement la présence.
+2. Renseigner la présentation et les dates. Choisir **Localeo Live et QR code** ou **Sur place par QR code et code du jour**.
+3. Pour réserver le tirage aux bonnes réponses, activer **Question de qualification** dans **Informations**. Saisir la question publique, choisir **Nombre** ou **Texte court** et indiquer la réponse attendue. Pour un nombre, régler l’unité et la marge si utile. Une valeur attendue de 75 € avec une marge de 5 € accepte 70 € à 80 € inclus. Cocher l’affichage de la correction si les habitants doivent la retrouver dans Live.
+4. Préparer la dotation parmi les lots libres remis par l’organisateur, les bons numériques et les Coffrets. Relire le règlement, la question et les modalités de remise dans le récapitulatif privé.
+5. Suivre les actions de l’assistant, puis **Publier**. La publication fixe la règle et consomme une unité du quota standard. Les prérequis des Coffrets s’appliquent à cette dotation.
+6. Télécharger le flyer ou partager le lien public en mode standard. En mode sur place, afficher le QR du flyer ou un QR de **Liens et QR de diffusion** près du **code du jour**. Mettre à jour le code affiché après minuit, heure de Paris. Le QR ouvre le formulaire et le code complète l’accès.
 
 ## Participer dans Live
 
 1. **Ouvrir la tombola** : scanner son QR, ou choisir **S’inscrire** sur sa fiche dans Live en mode standard. En mode sur place, la fiche reste visible dans l’Agenda sans bouton d’inscription ; scanner le QR du flyer ou un QR de diffusion ouvre le formulaire. Aucun compte n’est nécessaire.
-2. **Saisir son nom, prénom, e-mail et téléphone**, et, en mode sur place, le code du jour affiché près du QR. Relire les coordonnées, consulter puis accepter le règlement. Ces quatre champs sont obligatoires, comme pour les autres animations. Valider une seule fois. Aucun mail intermédiaire n’est demandé.
-3. **Voir la confirmation d’inscription** : une chance au tirage est enregistrée dès cette validation. La page indique qu’un mail de confirmation est préparé ; cela ne prouve pas encore sa livraison.
-4. **Retrouver la demande** : ouvrez **Mon carnet** sur le même appareil pour retrouver l’animation et la demande. Le lien personnel reçu par e-mail permet ensuite d’accéder à votre participation, aux résultats et aux lots. Une demande conservée dans le carnet n’est pas une preuve d’accès personnel.
+2. **Compléter le formulaire**. Saisir la réponse si une question est affichée, le nom, le prénom et l’e-mail. Le téléphone est facultatif. En mode sur place, saisir le code du jour affiché près du QR. Consulter et accepter le règlement, puis choisir **Valider mon inscription**. Les astérisques repèrent les champs obligatoires.
+3. **Voir la confirmation d’inscription**. Avec une question, le verdict est consultable après clôture. L’e-mail de confirmation contient le lien personnel.
+4. **Retrouver la participation**. Ouvrir le lien personnel reçu par e-mail pour ajouter le ticket à **Mon carnet**. À la clôture, le ticket indique la qualification au tirage. L’organisateur peut y faire afficher la correction.
 
-Une seule chance par adresse et par tombola : répéter la saisie ne donne pas de chance supplémentaire. Le navigateur ayant simplement saisi une adresse ne reçoit jamais l’accès personnel associé ; le lien est envoyé à cette adresse. Une erreur d’adresse n’est pas une demande de transfert d’une participation existante.
+Si Live affiche **Déjà inscrit**, la première réponse est enregistrée pour cette
+tombola. Choisir **Retrouver ma participation** pour demander le lien par e-mail,
+ou **Modifier l’adresse e-mail** pour corriger la saisie. L’unicité porte sur
+cette tombola et cette adresse.
 
 Le suivi de la commune est facultatif et mémorisé sur l’appareil. Il ne change pas les chances et n’autorise pas automatiquement des notifications ou campagnes futures.
 
 ## Suivre, clôturer et remettre
 
-Dans **Participants**, distinguer **En attente**, **Qualifiés** et **Gagnants**. Les gagnants sont inclus dans le total des qualifiés : ne pas additionner ces deux nombres. Changer de filtre ou actualiser reprend la première page ; les nouveaux inscrits apparaissent au rafraîchissement. Les compteurs publics incluent les nouvelles inscriptions qualifiées immédiatement et les anciennes confirmations. Les anciennes demandes encore **En attente** ne sont pas qualifiées ; « e-mail déclaré » ne signifie pas « adresse vérifiée ».
+Dans **Participants**, distinguer les inscrits, les qualifiés et les gagnants.
+Les gagnants sont compris dans le total des qualifiés. Avec une question, les
+qualifiés sont déterminés à la clôture. Le compteur public dénombre les
+inscriptions enregistrées. Les anciennes demandes **En attente** restent
+distinctes des inscriptions confirmées.
 
 À la clôture, le serveur fige les preuves valides. Lancer puis confirmer le tirage par le parcours existant. Les lots libres et numériques utilisent leur traitement durable et reprenable. Un tirage Coffrets refuse une population insuffisante ; ne pas annoncer de résultat avant confirmation serveur.
 

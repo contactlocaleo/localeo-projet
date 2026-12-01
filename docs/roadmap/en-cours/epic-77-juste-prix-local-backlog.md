@@ -17,7 +17,7 @@
 - Périmètre distinct : une estimation monétaire par commerce, un prix de
   référence, une tolérance et une réponse définitive constituent une mécanique
   différente de la chasse, des [mots croisés E75](../a-faire/epic-75-mots-croises-assistes-ia-backlog.md)
-  et de la [tombola publique E74](../en-cours/epic-74-tombola-publique-backlog.md).
+  et de la [tombola publique E74](../terminees/epic-74-tombola-publique-backlog.md).
   Leurs règles et états produit sont conservés.
 - Ce backlog reste le cadrage et la référence des critères. La
   [spécification V1 du 13 novembre 2026](../../specifications/epic-77-juste-prix-local/README.md)

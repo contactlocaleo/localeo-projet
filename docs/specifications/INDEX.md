@@ -74,7 +74,7 @@ Les dossiers dédiés portent l’identifiant complet de leur epic en préfixe. 
 
 - **À faire : EPIC 75**, [Mots croisés assistés par l’IA](epic-75-mots-croises-assistes-ia/README.md) : spécification V1 du 4 novembre, 8 US, 18 critères et neuf arbitrages résolus ; module 190 € HT/12 mois/5 publications, IA externe puis import contrôlé, fiches chez les commerçants, grille correcte et tous les passages requis ; architecture et tests prévus, sans implémentation.
 
-- **En cours : EPIC 74**, [Tombola publique sans commerçant](epic-74-tombola-publique/README.md) : 8 US et 16 critères ; QR partageable, inscription immédiate avec nom, prénom, e-mail et téléphone, trois modes de lots, quota standard et suivi facultatif de commune. [Bilan de clôture du 13 novembre](epic-74-tombola-publique/verification.md#revue-de-clôture--13-novembre-2026) : clôture bloquée par le stockage navigateur indisponible et les preuves de capacité restantes ; aucune nouvelle activation.
+- **Terminée · EPIC 74 — Tombola publique sans commerçant.** QR partageable, inscription immédiate, trois modes de lots et suivi de commune. Les réserves de navigateur, capacité et restauration figurent au bilan. [Spécification](epic-74-tombola-publique/README.md) · [Clôture forcée](epic-74-tombola-publique/verification.md#clôture-forcée-du-30-novembre-2026).
 
 - **Terminée : EPIC 73**, [Animation et/ou Coffrets](epic-73-animation-et-ou-coffrets/README.md), spécification détaillée V1 du 17 octobre : 38 US, 63 critères, 147 décisions ; lots libres/QR/PIN, périmètres commerçants, modules/import/communication, parcours SaaS, migrations et reprise. Clôture technique le 1er novembre 2026 selon E73-DEC-CLOTURE-TESTS ; activation suivie séparément dans le bilan. Évolution du 15 novembre [Messages habitants](epic-73-animation-et-ou-coffrets/messages-habitants.md), MH-01 à MH-15 : fils Live–organisateur et boîte globale/contextuelle, réalisés et vérifiés localement ; migration v322 avant les interfaces.
 
@@ -133,7 +133,7 @@ Les dossiers dédiés portent l’identifiant complet de leur epic en préfixe. 
 | 71 | [Localeo CRM PWA](epic-71-crm-prospection/README.md) | En cours | Backend / PWA CRM / profils ERP ; carte, import et rappels ; liens OnBoard, Animation et Achats |
 | 72 | [Accès salariés Localeo Pro](epic-72-acces-salaries/README.md) | Terminée sur tests le 1er novembre 2026 | Backend/ERP, Commerçant ; attribution des validations partagées |
 | 73 | [Animation et/ou Coffrets](epic-73-animation-et-ou-coffrets/README.md) | Terminée | Backend/ERP et satellites, Animation, Commerçant, Marketplace/Live |
-| 74 | [Tombola publique sans commerçant](epic-74-tombola-publique/README.md) | En cours | Backend/ERP, Animation, Marketplace/Live ; Pro pour remise et non-régression |
+| 74 | [Tombola publique sans commerçant](epic-74-tombola-publique/README.md) | Terminée | Backend/ERP, Animation, Marketplace/Live ; Pro pour remise et non-régression |
 | 75 | [Mots croisés assistés par l’IA](epic-75-mots-croises-assistes-ia/README.md) | À faire | Backend/ERP, Animation, Marketplace/Live, Pro ; préparation OnBoard et exploitation partagées |
 | 77 | [Le Juste Prix Local](epic-77-juste-prix-local/README.md) | En cours | Backend/ERP, Animation, Commerçant, Marketplace/Live ; démonstration et exploitation |
 | 78 | [Le jeu des vitrines](epic-78-jeu-des-vitrines/README.md) | En cours | Backend/ERP, Animation, Commerçant, Marketplace/Live ; démonstration et exploitation |

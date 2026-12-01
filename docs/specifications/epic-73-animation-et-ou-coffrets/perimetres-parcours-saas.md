@@ -1378,12 +1378,12 @@ Adapter les fixtures du générateur : commerce Animation seul/mixte/retiré ave
 
 ## 11. WA B1 — préparation manuelle durable (WA-02 / WA-03)
 
-Spécification du 18 novembre 2026, avant réalisation. La préparation manuelle est
+La préparation manuelle est
 un objet du domaine Animation distinct d'une animation : minimum commune active,
-modèle actif et nom non vide (160 caractères). Les dates, commerces, dotation et
-consignes peuvent manquer. Le JSON est versionné et fermé, limité à 64 Kio et aux
-champs du formulaire manuel. Il ne contient aucun token, invitation, accord ni
-statut d'animation. Sauvegarder ne publie, n'invite, ne réserve et ne débite rien.
+modèle actif et nom non vide (160 caractères pour une création directe, 200 pour
+la Chasse). Les dates, commerces, dotation et consignes peuvent manquer. Le JSON
+est versionné et fermé, limité à 64 Kio et aux champs du formulaire. Invitations,
+publication et réservation d’une génération passent par leurs propres commandes.
 
 Le propriétaire `PreparationManuelle` contrôle version optimiste, contenu fermé,
 modèle stable après création et conversion unique. L'application orchestre les
@@ -1405,21 +1405,37 @@ Contrat portail sous `/protected/animation-locale/preparations-manuelles` :
 Les habilitations et la session sont revérifiées dans la transaction et sous
 verrou partagé d'identité : lecture `animation:lire`, écriture `animation:creer`
 et `animation:modifier`. Tenant et commune sont issus du contexte authentifié.
-Écriture : contrôle du module/type et de réversibilité avant mutation ; conversion
-rejoue tous les contrôles de création actuels, abonnement, éligibilité et dotation.
-Modèle fermé aux formulaires manuels tombola/passeport, sans modifier les parcours
-Chasse ou génération. Les préparations restent lisibles lors d'un retrait de
-module pour retrouver les saisies, tant que l'accès à la commune reste autorisé.
+L’écriture contrôle le module, le modèle et la réversibilité avant mutation. La
+conversion rejoue les contrôles de création, d'abonnement, d'éligibilité et de
+dotation. Les modèles couverts sont le Passeport commerçant, la Tombola locale,
+la Tombola publique, le Jeu des vitrines, le Juste Prix Local et la Chasse au
+trésor commerçante, selon les disponibilités du catalogue. Les préparations
+restent lisibles lors d'un retrait de module tant que l'accès à la commune reste
+autorisé.
 
-Conversion sous une même UoW et verrou de préparation :
+La Tombola publique conserve `mode_inscription`. Les jeux Vitrines et Juste Prix
+conservent leurs champs partiels dans `saisie` et leurs règles complètes dans
+`regles`. La Chasse conserve la sélection des commerces, la dotation, les
+références des points d’intérêt et la saisie du brief dans `brief_generation`.
+Elle peut aussi y conserver la version du parcours choisi dans la bibliothèque.
+
+Pour une création directe, la conversion utilise une même UoW et le verrou de préparation :
 `GestionAnimations.creer(..., uow=uow, synchroniser_participations=True)` puis
 association de l'animation, empreinte de la clé et commit unique. Un rejeu de la
 même clé retrouve le même brouillon, une autre clé refuse une seconde conversion.
 La conversion prépare les demandes `A_ENVOYER` via le pipeline canonique ; aucun email, notification ni accord n'est créé implicitement. La sauvegarde partielle ne crée aucune demande. Un échec de validation ou
 transaction laisse la préparation disponible ; jamais de double animation.
 
-Migration additive `v324_preparations_manuelles.sql`, sans reprise artificielle
-de saisies navigateur. L'UI conserve uniquement la saisie et les IDs en mémoire,
+Pour la Chasse, la demande de génération ou la réutilisation d’un parcours
+reçoit `preparation_manuelle` avec `id` et `expected_revision` lorsque la saisie a
+été sauvegardée. L’accès, le modèle et la révision sont vérifiés sous le verrou
+de la préparation. L’association au brouillon et le reçu idempotent sont
+confirmés dans la même transaction. En cas d’échec, la préparation reste à
+reprendre. La réservation du quota intervient à la demande de génération, et la
+réutilisation suit son parcours sans réservation de génération.
+
+Le stockage dédié est créé par `v324_preparations_manuelles.sql` et étendu par
+`v344_modeles_preparations_manuelles.sql`. L'UI conserve la saisie et les IDs en mémoire,
 pas de stockage local ni cache API. La liste permet une reprise après reconnexion.
 Le changement commune/session invalide requêtes et saisie selon garde existant.
 L'identifiant choisi avant sauvegarde autorise la lecture de rapprochement même

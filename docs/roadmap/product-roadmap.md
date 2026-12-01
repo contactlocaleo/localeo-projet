@@ -101,12 +101,12 @@ Derniere evolution suivie :
   décisions du 23 octobre : indices chez les commerçants, préparation Localeo
   validée par l’organisateur, grille correcte obligatoire pour le tirage.
   Offre et modalités restantes à arbitrer. État À faire, sans implémentation.
-- [EPIC 74 — Tombola publique sans commerçant](en-cours/epic-74-tombola-publique-backlog.md) :
+- [EPIC 74 — Tombola publique sans commerçant](terminees/epic-74-tombola-publique-backlog.md) :
   cadrage du 22 octobre, 8 US et 16 critères cibles ; animation standard accessible
   par QR public, notamment sur un stand, sans achat ni validation commerçante.
   Tirage et dotation réutilisent les socles existants ; inscription aux prochaines
-  communications distincte de la participation. Six groupes d'arbitrages ouverts,
-  sans spécification détaillée ni implémentation ; E53 conserve son comportement.
+  communications distincte de la participation. Six groupes d'arbitrages étaient
+  ouverts lors du cadrage initial. La [clôture forcée du 30 novembre](../specifications/epic-74-tombola-publique/verification.md#clôture-forcée-du-30-novembre-2026) consigne les preuves ultérieures et les recettes restantes.
 
 - [EPIC 73 — Localeo Animation et/ou Coffrets](terminees/epic-73-animation-et-ou-coffrets-backlog.md) :
   cadrage des 14–15 octobre, 38 US et 63 critères ; vente séparée/combinée, lots libres avec

@@ -1,6 +1,42 @@
 # E74 — Preuves attendues et recette
 
-Revue actualisée le 13 novembre 2026. [Périmètre](README.md), [contrats et invariants](architecture-contrats.md), [critères canoniques](../../roadmap/en-cours/epic-74-tombola-publique-backlog.md).
+Revue actualisée le 13 novembre 2026. [Périmètre](README.md), [contrats et invariants](architecture-contrats.md), [critères canoniques](../../roadmap/terminees/epic-74-tombola-publique-backlog.md).
+
+## Question de qualification et inscription — 1er décembre 2026
+
+| Critère | Preuve attendue |
+| --- | --- |
+| E74-Q-01 | Préparation et récapitulatif Animation pour les deux types. Modification en brouillon, gel à la publication et règle d’une tombola simple. |
+| E74-Q-02 | Comparaison exacte, deux bornes incluses, premier écart hors marge, marge absente et texte normalisé. |
+| E74-Q-03 | Inscription valide sans téléphone, refus d’un téléphone fourni invalide et des champs requis absents. Formulaire mobile avec astérisques, QR et code du jour. |
+| E74-Q-04 | Même adresse normalisée sur une tombola, puis sur deux. Rejeu du premier reçu, commandes concurrentes, récupération et première réponse conservée. |
+| E74-Q-05 | Fiche publique, reçu, e-mail, carnet et résultats avant clôture. Récupération du ticket d’un inscrit hors marge. |
+| E74-Q-06 | Clôture et population persistée, tirage et consultation des deux verdicts, correction visible selon le choix publié. |
+
+Le scénario de démonstration utilise la création, la publication et l’inscription
+ordinaires sur PostgreSQL jetable. Dans le guide Animation, mettre à jour le geste
+de configuration et le suivi. Pour le guide Commerçant, cette règle intervient
+avant le tirage et la remise utilise le ticket de lot décrit dans le guide.
+
+### Résultats locaux
+
+| Portée | Résultat et preuve |
+| --- | --- |
+| Domaine, contrats et démonstration unitaire | 51 tests réussis dans `localeo-backend/tmp/e74-question-backend-contrats.xml`. Les contrôles d’architecture comptent 809 succès dans `e74-question-backend-architecture.xml`. |
+| Inscription, fermeture et lots sur PostgreSQL 18 | 47 tests réussis dans `e74-question-backend-postgres-final.xml`. Les preuves incluent deux soumissions concurrentes, la conservation de la réponse initiale, le gel de la population et la remise du lot. |
+| Démonstration E74 sur le schéma migré | Un scénario réussi dans `e74-question-demo-e74-live-reprise.xml`. Publication ordinaire, même adresse sur deux tombolas, réponse sur la borne et réponse hors marge, absence de téléphone, mail capturé, lectures personnelles avant et après clôture, correction et verdict. |
+| Animation | Typage, lint, build et 446 tests réussis. Quatre parcours avec API synthétique dans `localeo-animation/tmp/e74-question-agent-report-final`, dont une tombola simple et la création, édition et lecture d’une question à 320, 390 et 1 280 px. |
+| Localeo Live | Cinq scénarios navigateur ciblés réussis dans `localeo-marketplace/test-results/visual-runs/2026-12-01T12-27-24-764Z-JohYZb/results.json`. Ils couvrent le QR sur place, les champs requis, le téléphone facultatif, la reprise technique, le doublon et la lecture du verdict. Le lint ciblé et les contrats de transport passent. |
+| ERP et Support | Recette `tests/browser/epic74-participants-erp.cjs` réussie, avec recherche, rafraîchissement, filtres, pagination, clavier et lecture des compteurs à 320 et 1 280 px. |
+| Contrats embarqués et guide Animation | Les composants OpenAPI E74 et les schémas moteur concernés correspondent à l’export hors ligne. Les 37 tests de contrat Commerçant passent. Les 33 pages du guide Animation ont été rendues et relues. La copie embarquée est identique et son lien ouvre le PDF dans le build. |
+
+La campagne générale du générateur compte **13 succès et un échec**.
+Le test de restauration s’arrête sur les trois tables Passkeys Pro de v334,
+absentes du registre sur la révision backend de référence. Deux assertions
+visuelles historiques sur la hauteur d’une vignette du carnet à 320 et 390 px,
+ainsi que des erreurs de harnais de sauvegarde et d’installation Live, ont été
+reproduites sur Marketplace `129be5e`. La recette navigateur de cette évolution
+utilise les API synthétiques. Les preuves PostgreSQL couvrent les services réels.
 
 ## Revue de clôture — 13 novembre 2026
 
@@ -482,3 +518,16 @@ qualification, droit, donnée, migration, configuration ou génération de démo
 ne change ; aucune réparation de participation n’est nécessaire pour ce défaut.
 La livraison nécessite le backend corrigé et le bundle Live pour la pagination des
 lots. Aucun commit, push, déploiement ou rejeu sur TEST effectué à ce stade.
+
+## Clôture forcée du 30 novembre 2026
+
+E74 passe en **Terminée** sur demande explicite de clôture forcée lors de la préparation DEMO et PROD. Le candidat Marketplace `129be5e` inclut les ajustements d’inscription et de fiche Live `79fc602` et `394cb0f`. Le candidat Animation `bb96ec4` actualise le suivi des participants. Le correctif du garde d’inscription partagé `2c1be6c` est déjà présent sur les deux cibles.
+
+| Critères | Preuves disponibles et actions restantes |
+| --- | --- |
+| E74-CA-01 à CA-16 | Les campagnes métier, PostgreSQL, contrats et navigateur de la revue du 13 novembre restent les preuves historiques. La v289 apparaît dans les registres des deux cibles. |
+| CA-06 | Compléter la preuve de rendu des flyers pour les trois modes de lots. |
+| CA-07/11 | Le garde partagé permet le formulaire de secours après un refus du stockage local. La preuve à froid couvre la Chasse. Rejouer le cas exact de la Tombola avec IndexedDB indisponible dès l’ouverture. |
+| CA-14 à CA-16 | Confirmer la frontière Coffrets, la cohérence du contrat Animation, la charge mixte et l’endurance avec mesure mémoire, puis effectuer une restauration incluant les gains. |
+
+Déployer le backend compatible avant Animation et Live, puis vérifier l’URL publique, le mode de catalogue et l’envoi du ticket. Les guides Animation et Commerçant ont été examinés. Les ajustements candidats portent sur le suivi Animation et l’interface publique Live. La recette intégrée et l’activation suivent les contrôles d’exploitation de chaque cible.

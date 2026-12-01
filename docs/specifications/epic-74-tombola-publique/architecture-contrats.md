@@ -1,5 +1,29 @@
 # E74 — Architecture et contrats cibles
 
+## Question de qualification et inscription — 1er décembre 2026
+
+Cette section porte les contrats de [l’évolution E74](README.md#évolution-e74-evol-question-qualification--1er-décembre-2026).
+Les sections historiques décrivent la qualification immédiate des tombolas
+simples et les clients qui utilisent le premier contrat d’inscription.
+
+| Surface | Règle et données |
+| --- | --- |
+| Animation et ERP, avec droits de modification | Le brouillon porte `question_qualification` facultative. La configuration privée comprend `libelle`, `type` (`NOMBRE` ou `TEXTE`), `reponse_attendue`, `marge_erreur`, `unite` et `afficher_reponse_apres_cloture`. La publication compile la question dans la définition privée. |
+| Fiche publique et accès QR | La projection de `question_qualification` contient le libellé, le type et l’unité. Le formulaire transmet la réponse sous `reponse_question`. `telephone` est facultatif pour E74 et validé s’il est renseigné. |
+| Inscription publique | Le verrou et l’unicité existants couvrent l’animation et l’e-mail normalisé. La migration additive ajoute `reponse_question` à la preuve d’inscription. La première commande valide crée la preuve et prépare le courriel dans la même transaction. |
+| Retour d’inscription | Un client qui demande `retour_deja_inscrit` peut recevoir `DEJA_INSCRIT` après validation des conditions d’accès. Un autre client reçoit l’accusé historique. Le reçu idempotent restitue le résultat propre à la commande. L’accès personnel passe par le courriel. |
+| Lectures de qualification | Avant clôture effective, les lectures et messages publics ou personnels décrivent l’inscription. L’éligibilité est calculée selon la règle du domaine et figée dans la population du tirage. La projection personnelle `qualification_question` affiche ensuite le statut, la réponse saisie et, si prévue à la publication, la correction. |
+
+Le domaine définit la comparaison et la qualification. L’application orchestre
+la publication et l’inscription atomique, puis la clôture et la lecture du gel.
+Les chemins d’inscription historiques respectent la condition publiée. Les
+preuves historiques et les tombolas simples sont compatibles avec une réponse
+absente. Les accès personnels des inscrits hors marge restent récupérables.
+
+L’ordre de livraison est la migration, le backend et les consommateurs
+compatibles. Une PWA précédente conserve l’accusé connu. Le backend exige
+une réponse sur toute inscription à une édition publiée avec question.
+
 Version du 3 novembre 2026. [Périmètre et décisions](README.md), [preuves prévues](verification.md), [état produit](../../roadmap/README.md). Les contrats sont implémentés localement ; la couverture exécutée et les limites figurent dans le [bilan de vérification](verification.md).
 
 ## État initial examiné avant implémentation

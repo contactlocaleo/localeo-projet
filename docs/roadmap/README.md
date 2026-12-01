@@ -284,9 +284,9 @@ les 88 identifiants du tronc commun et trois identifiants applicatifs distincts.
 
 | Etat | Epics | Dossier |
 | --- | ---: | --- |
-| Terminees | 65 | [terminees/](terminees/README.md) |
+| Terminees | 66 | [terminees/](terminees/README.md) |
 | A faire | 11 | [a-faire/](a-faire/README.md) |
-| En cours | 12 | [en-cours/](en-cours/README.md) |
+| En cours | 11 | [en-cours/](en-cours/README.md) |
 | Abandonnees | 2 | [abandonnees/](abandonnees/README.md) |
 | Fusionnee | 1 | Epic 61 reprise dans l'[Epic 60](terminees/epic-60-vision-360-commercialisation-backlog.md) |
 
@@ -426,7 +426,7 @@ conserve huit US et dix-huit critères, avec neuf arbitrages résolus : module
 grille correcte et tous les passages commerçants requis pour le tirage.
 Architecture, contrats et preuves attendues documentés. État **À faire**, sans implémentation.
 
-Le 22 octobre, l'[EPIC 74 — Tombola publique](en-cours/epic-74-tombola-publique-backlog.md)
+Le 22 octobre, l'[EPIC 74 — Tombola publique](terminees/epic-74-tombola-publique-backlog.md)
 ajoute un cadrage distinct de la tombola commerçante E53 : modèle standard sans
 commerce ni achat requis, participation depuis un QR public et support de stand.
 La [spécification du 3 novembre](../specifications/epic-74-tombola-publique/README.md)
@@ -476,7 +476,7 @@ précise la provenance et les divergences historiques conservées.
 | 71 | En cours | [Localeo CRM PWA](en-cours/epic-71-crm-prospection-animation-coffrets-pro-backlog.md) : [spécification V1.6](../specifications/epic-71-crm-prospection/README.md) du 12 novembre ; socle et E71-EVOL-04 de qualification structurée/CSV 2 implémentés ; v294 appliquée sur TEST le 6 novembre. [E71-EVOL-05](../specifications/epic-71-crm-prospection/actualisation-qualification.md) : actualisation à la demande ; [E71-EVOL-06](../specifications/epic-71-crm-prospection/niveau-qualification.md) : niveau commercial potentiel/maturité/fiabilité, calcul sur recherche et carte colorée/filtrable ; [E71-EVOL-07](../specifications/epic-71-crm-prospection/parcours-regles.md#e71-evol-07--dates-des-actions-plus-explicites) : dates des actions plus explicites. EVOL-05/06/07 implémentées et vérifiées localement sous les réserves du bilan ; six blocs et seuils commune 5/10, EPCI 20/50 confirmés ; sources réelles, conservation et budgets de capacité restant à préparer avant activation. [E71-EVOL-08](../specifications/epic-71-crm-prospection/rendez-vous.md) et [09](../specifications/epic-71-crm-prospection/import-carte.md#e71-evol-09--deux-axes-de-lecture-12-novembre-2026) : agenda et axes de carte implémentés, v311/v312 appliquées sur TEST. [E71-EVOL-10](../specifications/epic-71-crm-prospection/ux-productivite.md) : audit UX quotidien, six lots implémentés et vérifiés localement ; réserves TEST et capacité dans le bilan. 83 critères actifs et 1 reporté ; preuves et réserves historiques conservées. |
 | 72 | Terminée | [Accès salariés Localeo Pro](terminees/epic-72-acces-salaries-validation-localeo-pro-backlog.md) : implémentation locale vérifiée, 22 critères ; option ERP, invitations, scanner et historique limités, conservation. |
 | 73 | Terminée | [Animation et/ou Coffrets](terminees/epic-73-animation-et-ou-coffrets-backlog.md) : 38 US, 63 critères et extensions vérifiés techniquement le 1er novembre 2026 selon E73-DEC-CLOTURE-TESTS ; preuves et activation séparées dans le bilan. |
-| 74 | En cours | [Tombola publique](en-cours/epic-74-tombola-publique-backlog.md) : inscription immédiate avec quatre coordonnées obligatoires, trois modes de lots, quota standard et suivi commune Live ; 8 US, 16 critères ; [revue de clôture du 13 novembre](../specifications/epic-74-tombola-publique/verification.md#revue-de-clôture--13-novembre-2026), stockage navigateur indisponible et capacité restant à traiter ; v289 appliquée à TEST le 3 novembre |
+| 74 | Terminée | [Tombola publique](terminees/epic-74-tombola-publique-backlog.md). Inscription immédiate, trois modes de lots et suivi dans Live. [Clôture forcée du 30 novembre](../specifications/epic-74-tombola-publique/verification.md#clôture-forcée-du-30-novembre-2026) avec recette navigateur, capacité et restauration à compléter. |
 | 75 | A faire | [Mots croisés assistés par l’IA](a-faire/epic-75-mots-croises-assistes-ia-backlog.md) : [spécification V1](../specifications/epic-75-mots-croises-assistes-ia/README.md) du 4 novembre ; 8 US, 18 critères, neuf arbitrages résolus ; module indépendant, IA externe/import, grille validée et passages commerçants obligatoires ; tests prévus, sans implémentation |
 | 76 | En cours | [Impersonification support Pro et Animation](en-cours/epic-76-impersonification-support-pro-animation-backlog.md), [spécification](../specifications/epic-76-impersonification-support-pro-animation/README.md) : accès ERP et Localeo Support, import de commerçants comme recette transverse, double attribution et historique client. 19 critères, dont la suppression des imports en intervention ; réalisation et recette locales en cours. |
 | 77 | En cours | [Le Juste Prix Local](en-cours/epic-77-juste-prix-local-backlog.md) : [spécification V1 du 13 novembre](../specifications/epic-77-juste-prix-local/README.md), 8 US et 20 critères cibles ; proposition Pro et approbation, estimation unique, tolérance commune, seuil pour le tirage et passages paramétrables ; quatre arbitrages résolus, forfait standard ; implémentation locale et preuves au bilan, capacité complète et recette intégrée restant à qualifier |

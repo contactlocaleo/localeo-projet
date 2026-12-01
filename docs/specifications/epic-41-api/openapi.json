@@ -149908,243 +149908,6 @@
   },
   "components": {
     "schemas": {
-      "AnimationListeProductivitePayload": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
-          "reference": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Reference"
-          },
-          "nom": {
-            "type": "string",
-            "title": "Nom"
-          },
-          "commune": {
-            "$ref": "#/components/schemas/CommuneAnimationPayload"
-          },
-          "modele_code": {
-            "type": "string",
-            "title": "Modele Code"
-          },
-          "statut": {
-            "type": "string",
-            "title": "Statut"
-          },
-          "date_debut": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Date Debut"
-          },
-          "date_fin": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Date Fin"
-          },
-          "participants": {
-            "type": "integer",
-            "title": "Participants",
-            "default": 0
-          },
-          "validations": {
-            "type": "integer",
-            "title": "Validations",
-            "default": 0
-          },
-          "alertes": {
-            "type": "integer",
-            "title": "Alertes",
-            "default": 0
-          },
-          "workflow": {
-            "anyOf": [
-              {
-                "additionalProperties": true,
-                "type": "object"
-              },
-              {
-                "type": "string"
-              }
-            ],
-            "title": "Workflow"
-          },
-          "next_action": {
-            "anyOf": [
-              {
-                "additionalProperties": true,
-                "type": "object"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Next Action"
-          },
-          "recommandation": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/RecommandationAnimationPayload"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "reemploi": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ReemploiAnimationPayload"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "visuel_vignette_compacte_url": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Visuel Vignette Compacte Url",
-            "description": "URL privée du visuel courant au format compact, ou null en l’absence de visuel enregistré."
-          }
-        },
-        "additionalProperties": true,
-        "type": "object",
-        "required": [
-          "id",
-          "nom",
-          "commune",
-          "modele_code",
-          "statut",
-          "workflow"
-        ],
-        "title": "AnimationListeProductivitePayload"
-      },
-      "LotLiaisonsPayload": {
-        "properties": {
-          "resultats": {
-            "items": {
-              "$ref": "#/components/schemas/ResultatLiaisonPayload"
-            },
-            "type": "array",
-            "maxItems": 50,
-            "minItems": 1,
-            "title": "Resultats"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "resultats"
-        ],
-        "title": "LotLiaisonsPayload"
-      },
-      "LotLiaisonsRequest": {
-        "properties": {
-          "participations": {
-            "items": {
-              "$ref": "#/components/schemas/PreuveLiaisonRequest"
-            },
-            "type": "array",
-            "maxItems": 50,
-            "minItems": 1,
-            "title": "Participations"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "participations"
-        ],
-        "title": "LotLiaisonsRequest"
-      },
-      "PageAnimationsAvecVisuelsPayload": {
-        "properties": {
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/AnimationListeProductivitePayload"
-            },
-            "type": "array",
-            "maxItems": 100,
-            "title": "Items"
-          },
-          "nextCursor": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Nextcursor"
-          },
-          "hasMore": {
-            "type": "boolean",
-            "title": "Hasmore"
-          },
-          "observedAt": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Observedat"
-          }
-        },
-        "type": "object",
-        "required": [
-          "items",
-          "nextCursor",
-          "hasMore",
-          "observedAt"
-        ],
-        "title": "PageAnimationsAvecVisuelsPayload"
-      },
-      "PasseportCoffretLivePayload": {
-        "properties": {
-          "gain_animation_id": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Gain Animation Id",
-            "description": "Identifiant du lot d’animation associé à cette instance de coffret, si elle a été gagnée."
-          }
-        },
-        "additionalProperties": true,
-        "type": "object",
-        "title": "PasseportCoffretLivePayload"
-      },
       "Abandon": {
         "properties": {
           "expected_version": {
@@ -153925,6 +153688,145 @@
         ],
         "title": "AnimationDetailSummaryPayload"
       },
+      "AnimationListeProductivitePayload": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "nom": {
+            "type": "string",
+            "title": "Nom"
+          },
+          "commune": {
+            "$ref": "#/components/schemas/CommuneAnimationPayload"
+          },
+          "modele_code": {
+            "type": "string",
+            "title": "Modele Code"
+          },
+          "statut": {
+            "type": "string",
+            "title": "Statut"
+          },
+          "date_debut": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Debut"
+          },
+          "date_fin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Fin"
+          },
+          "participants": {
+            "type": "integer",
+            "title": "Participants",
+            "default": 0
+          },
+          "validations": {
+            "type": "integer",
+            "title": "Validations",
+            "default": 0
+          },
+          "alertes": {
+            "type": "integer",
+            "title": "Alertes",
+            "default": 0
+          },
+          "workflow": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Workflow"
+          },
+          "next_action": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Action"
+          },
+          "recommandation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RecommandationAnimationPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reemploi": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReemploiAnimationPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "visuel_vignette_compacte_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visuel Vignette Compacte Url",
+            "description": "URL privée du visuel courant au format compact, ou null en l’absence de visuel enregistré."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "nom",
+          "commune",
+          "modele_code",
+          "statut",
+          "workflow"
+        ],
+        "title": "AnimationListeProductivitePayload"
+      },
       "AnimationParticipationLive": {
         "properties": {
           "id": {
@@ -154472,6 +154374,16 @@
               }
             ],
             "title": "Mode Inscription"
+          },
+          "question_qualification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuestionQualificationPublique"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "visuel_url": {
             "anyOf": [
@@ -160006,6 +159918,27 @@
         ],
         "title": "ChecklistChassePayload"
       },
+      "ChoisirExempleVisuelInput": {
+        "properties": {
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expectedversion"
+          },
+          "exemple_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
+            "title": "Exemple Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expectedVersion",
+          "exemple_id"
+        ],
+        "title": "ChoisirExempleVisuelInput"
+      },
       "ChoixChamp": {
         "properties": {
           "ligne_id": {
@@ -165312,6 +165245,28 @@
             "type": "integer",
             "title": "Gagnants"
           },
+          "inscrits_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inscrits Total"
+          },
+          "qualification_question_en_attente": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Qualification Question En Attente"
+          },
           "observe_le": {
             "type": "string",
             "title": "Observe Le"
@@ -165570,6 +165525,16 @@
             ],
             "title": "Mode Inscription"
           },
+          "question_qualification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuestionQualificationPrivee"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "commercant_ids": {
             "items": {
               "type": "string",
@@ -165711,6 +165676,16 @@
               }
             ],
             "title": "Mode Inscription"
+          },
+          "question_qualification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuestionQualificationPrivee"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "commercant_ids": {
             "items": {
@@ -168260,6 +168235,58 @@
           "motif"
         ],
         "title": "CorrectionProduitInput"
+      },
+      "CorrectionQuestionTombola": {
+        "properties": {
+          "reponse_attendue": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Reponse Attendue"
+          },
+          "marge_erreur": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 12
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Marge Erreur"
+          },
+          "borne_inferieure": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 18
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Borne Inferieure"
+          },
+          "borne_superieure": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 18
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Borne Superieure"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reponse_attendue"
+        ],
+        "title": "CorrectionQuestionTombola"
       },
       "CorrectionVitrineInput": {
         "properties": {
@@ -172141,6 +172168,16 @@
           },
           "brief": {
             "$ref": "#/components/schemas/BriefGenerationChasse"
+          },
+          "preparation_manuelle": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReferencePreparationManuelle"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -180525,6 +180562,29 @@
         ],
         "title": "ExemplaireLot"
       },
+      "ExempleVisuelPayload": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "libelle": {
+            "type": "string",
+            "title": "Libelle"
+          },
+          "apercu_url": {
+            "type": "string",
+            "title": "Apercu Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "libelle",
+          "apercu_url"
+        ],
+        "title": "ExempleVisuelPayload"
+      },
       "ExploitationAnimationPayload": {
         "properties": {
           "animationId": {
@@ -186473,189 +186533,6 @@
         ],
         "title": "IllustrationFlyerPayload"
       },
-      "ChoisirExempleVisuelInput": {
-        "properties": {
-          "expectedVersion": {
-            "type": "integer",
-            "minimum": 1.0,
-            "title": "Expectedversion"
-          },
-          "exemple_id": {
-            "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$",
-            "title": "Exemple Id"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "expectedVersion",
-          "exemple_id"
-        ],
-        "title": "ChoisirExempleVisuelInput"
-      },
-      "ExempleVisuelPayload": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "Id"
-          },
-          "libelle": {
-            "type": "string",
-            "title": "Libelle"
-          },
-          "apercu_url": {
-            "type": "string",
-            "title": "Apercu Url"
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "libelle",
-          "apercu_url"
-        ],
-        "title": "ExempleVisuelPayload"
-      },
-      "PreuveLiaisonRequest": {
-        "properties": {
-          "participant_id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Participant Id"
-          },
-          "token": {
-            "type": "string",
-            "maxLength": 256,
-            "minLength": 1,
-            "format": "password",
-            "title": "Token",
-            "writeOnly": true
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "participant_id",
-          "token"
-        ],
-        "title": "PreuveLiaisonRequest"
-      },
-      "RecompensesAvecTiragesLivePayload": {
-        "properties": {
-          "generated_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Generated At"
-          },
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/RecompenseLive"
-            },
-            "type": "array",
-            "title": "Items"
-          },
-          "next_cursor": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Next Cursor"
-          },
-          "incomplet": {
-            "type": "boolean",
-            "title": "Incomplet"
-          },
-          "tirages_a_venir": {
-            "$ref": "#/components/schemas/TiragesAVenirLivePayload"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "generated_at",
-          "items",
-          "next_cursor",
-          "incomplet",
-          "tirages_a_venir"
-        ],
-        "title": "RecompensesAvecTiragesLivePayload"
-      },
-      "ResultatLiaisonPayload": {
-        "properties": {
-          "participant_id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Participant Id"
-          },
-          "statut": {
-            "type": "string",
-            "enum": [
-              "LIE",
-              "REFUSE",
-              "INDISPONIBLE"
-            ],
-            "title": "Statut"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "participant_id",
-          "statut"
-        ],
-        "title": "ResultatLiaisonPayload"
-      },
-      "VisuelAnimationPayload": {
-        "properties": {
-          "animation_version": {
-            "type": "integer",
-            "title": "Animation Version"
-          },
-          "visuel_url": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Visuel Url"
-          },
-          "exemple_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Exemple Id"
-          },
-          "exemples": {
-            "items": {
-              "$ref": "#/components/schemas/ExempleVisuelPayload"
-            },
-            "type": "array",
-            "maxItems": 3,
-            "title": "Exemples"
-          }
-        },
-        "type": "object",
-        "required": [
-          "animation_version",
-          "visuel_url",
-          "exemple_id",
-          "exemples"
-        ],
-        "title": "VisuelAnimationPayload"
-      },
       "IllustrationPublique": {
         "properties": {
           "id": {
@@ -187851,7 +187728,10 @@
         "properties": {
           "statut": {
             "type": "string",
-            "const": "INSCRIPTION_ENREGISTREE",
+            "enum": [
+              "INSCRIPTION_ENREGISTREE",
+              "DEJA_INSCRIT"
+            ],
             "title": "Statut"
           },
           "renvoi_apres_secondes": {
@@ -187887,10 +187767,40 @@
             "title": "Email"
           },
           "telephone": {
-            "type": "string",
-            "maxLength": 40,
-            "minLength": 6,
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40,
+                "minLength": 6
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Telephone"
+          },
+          "reponse_question": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reponse Question"
+          },
+          "retour_deja_inscrit": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retour Deja Inscrit"
           },
           "reglement_accepte": {
             "type": "boolean",
@@ -187946,7 +187856,6 @@
           "nom",
           "prenom",
           "email",
-          "telephone",
           "reglement_accepte",
           "reglement_version"
         ],
@@ -190649,6 +190558,44 @@
           "compteurs"
         ],
         "title": "LotIntervention"
+      },
+      "LotLiaisonsPayload": {
+        "properties": {
+          "resultats": {
+            "items": {
+              "$ref": "#/components/schemas/ResultatLiaisonPayload"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Resultats"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "resultats"
+        ],
+        "title": "LotLiaisonsPayload"
+      },
+      "LotLiaisonsRequest": {
+        "properties": {
+          "participations": {
+            "items": {
+              "$ref": "#/components/schemas/PreuveLiaisonRequest"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Participations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "participations"
+        ],
+        "title": "LotLiaisonsRequest"
       },
       "LotPayload": {
         "properties": {
@@ -193835,6 +193782,16 @@
             ],
             "title": "Mode Inscription"
           },
+          "question_qualification": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuestionQualificationPrivee"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "commercant_ids": {
             "anyOf": [
               {
@@ -196436,6 +196393,22 @@
         ],
         "title": "NouvelleOffre"
       },
+      "NumeroRetraitLotLivePayload": {
+        "properties": {
+          "numero_retrait": {
+            "type": "string",
+            "pattern": "^[0-9]{8}$",
+            "title": "Numero Retrait",
+            "description": "Numéro à huit chiffres à présenter lors du retrait du lot externe."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "numero_retrait"
+        ],
+        "title": "NumeroRetraitLotLivePayload"
+      },
       "ObjectifsDTO": {
         "properties": {
           "animationId": {
@@ -198336,6 +198309,46 @@
           "pagination"
         ],
         "title": "PageAnimationPayload[ValidationAnimationPayload]"
+      },
+      "PageAnimationsAvecVisuelsPayload": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AnimationListeProductivitePayload"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Items"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          },
+          "hasMore": {
+            "type": "boolean",
+            "title": "Hasmore"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observedat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "nextCursor",
+          "hasMore",
+          "observedAt"
+        ],
+        "title": "PageAnimationsAvecVisuelsPayload"
       },
       "PageAnimationsConsolePayload": {
         "properties": {
@@ -204251,6 +204264,22 @@
             "type": "boolean",
             "title": "Qualifie"
           },
+          "qualification_question": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "EN_ATTENTE",
+                  "QUALIFIE",
+                  "NON_QUALIFIE"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Qualification Question"
+          },
           "statut": {
             "type": "string",
             "title": "Statut"
@@ -204612,6 +204641,16 @@
               }
             ]
           },
+          "qualification_question": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QualificationQuestionPersonnelle"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "gain": {
             "anyOf": [
               {
@@ -204818,6 +204857,16 @@
               }
             ]
           },
+          "qualification_question": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StatutQualificationQuestion"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "apercu_dotation": {
             "anyOf": [
               {
@@ -204864,6 +204913,26 @@
           "deeplink"
         ],
         "title": "ParticipationTableauLivePayload"
+      },
+      "PasseportCoffretLivePayload": {
+        "properties": {
+          "gain_animation_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gain Animation Id",
+            "description": "Identifiant du lot d’animation associé à cette instance de coffret, si elle a été gagnée."
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "PasseportCoffretLivePayload"
       },
       "PayloadEtape": {
         "properties": {
@@ -206871,7 +206940,11 @@
             "type": "string",
             "enum": [
               "PASSEPORT_COMMERCANT",
-              "TOMBOLA_LOCALE"
+              "TOMBOLA_LOCALE",
+              "TOMBOLA_PUBLIQUE",
+              "JEU_VITRINES",
+              "JUSTE_PRIX_LOCAL",
+              "CHASSE_TRESOR_COMMERCANTE"
             ],
             "title": "Modele Code"
           },
@@ -207651,6 +207724,30 @@
           "statut"
         ],
         "title": "PreuveConsolePayload"
+      },
+      "PreuveLiaisonRequest": {
+        "properties": {
+          "participant_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Participant Id"
+          },
+          "token": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "format": "password",
+            "title": "Token",
+            "writeOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "participant_id",
+          "token"
+        ],
+        "title": "PreuveLiaisonRequest"
       },
       "PreuvePrioritePayload": {
         "properties": {
@@ -212509,6 +212606,146 @@
         "type": "object",
         "title": "QualificationProjetPayload"
       },
+      "QualificationQuestionPersonnelle": {
+        "properties": {
+          "statut": {
+            "type": "string",
+            "enum": [
+              "EN_ATTENTE",
+              "QUALIFIE",
+              "NON_QUALIFIE"
+            ],
+            "title": "Statut"
+          },
+          "reponse": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reponse"
+          },
+          "correction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CorrectionQuestionTombola"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "statut"
+        ],
+        "title": "QualificationQuestionPersonnelle"
+      },
+      "QuestionQualificationPrivee": {
+        "properties": {
+          "libelle": {
+            "type": "string",
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Libelle"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "NOMBRE",
+              "TEXTE"
+            ],
+            "title": "Type"
+          },
+          "unite": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unite"
+          },
+          "reponse_attendue": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Reponse Attendue"
+          },
+          "marge_erreur": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 12
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Marge Erreur"
+          },
+          "afficher_reponse_apres_cloture": {
+            "type": "boolean",
+            "title": "Afficher Reponse Apres Cloture",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "libelle",
+          "type",
+          "reponse_attendue"
+        ],
+        "title": "QuestionQualificationPrivee"
+      },
+      "QuestionQualificationPublique": {
+        "properties": {
+          "libelle": {
+            "type": "string",
+            "maxLength": 240,
+            "minLength": 1,
+            "title": "Libelle"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "NOMBRE",
+              "TEXTE"
+            ],
+            "title": "Type"
+          },
+          "unite": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unite"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "libelle",
+          "type"
+        ],
+        "title": "QuestionQualificationPublique"
+      },
       "QuotaCommunicationDTO": {
         "properties": {
           "unite": {
@@ -213951,6 +214188,50 @@
         "type": "object",
         "title": "RecompensesAnimation"
       },
+      "RecompensesAvecTiragesLivePayload": {
+        "properties": {
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RecompenseLive"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "incomplet": {
+            "type": "boolean",
+            "title": "Incomplet"
+          },
+          "tirages_a_venir": {
+            "$ref": "#/components/schemas/TiragesAVenirLivePayload"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "generated_at",
+          "items",
+          "next_cursor",
+          "incomplet",
+          "tirages_a_venir"
+        ],
+        "title": "RecompensesAvecTiragesLivePayload"
+      },
       "RecompensesLivePayload": {
         "properties": {
           "generated_at": {
@@ -215323,6 +215604,28 @@
           "libelle"
         ],
         "title": "ReferencePin"
+      },
+      "ReferencePreparationManuelle": {
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "maximum": 2147483646.0,
+            "minimum": 1.0,
+            "title": "Expected Revision"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_revision",
+          "id"
+        ],
+        "title": "ReferencePreparationManuelle"
       },
       "ReferencesPayload": {
         "properties": {
@@ -217896,6 +218199,31 @@
         ],
         "title": "ResultatGenerationPasseport"
       },
+      "ResultatLiaisonPayload": {
+        "properties": {
+          "participant_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Participant Id"
+          },
+          "statut": {
+            "type": "string",
+            "enum": [
+              "LIE",
+              "REFUSE",
+              "INDISPONIBLE"
+            ],
+            "title": "Statut"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "participant_id",
+          "statut"
+        ],
+        "title": "ResultatLiaisonPayload"
+      },
       "ResultatLigneDTO": {
         "properties": {
           "commerce_id": {
@@ -218821,6 +219149,16 @@
               }
             ],
             "title": "Expectedversion"
+          },
+          "preparation_manuelle": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReferencePreparationManuelle"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -221045,6 +221383,25 @@
           "statut"
         ],
         "title": "StatutDemandeSupport"
+      },
+      "StatutQualificationQuestion": {
+        "properties": {
+          "statut": {
+            "type": "string",
+            "enum": [
+              "EN_ATTENTE",
+              "QUALIFIE",
+              "NON_QUALIFIE"
+            ],
+            "title": "Statut"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "statut"
+        ],
+        "title": "StatutQualificationQuestion"
       },
       "StatutResultat": {
         "properties": {
@@ -226645,6 +227002,52 @@
         ],
         "title": "VirementReversementSuivi"
       },
+      "VisuelAnimationPayload": {
+        "properties": {
+          "animation_version": {
+            "type": "integer",
+            "title": "Animation Version"
+          },
+          "visuel_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visuel Url"
+          },
+          "exemple_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exemple Id"
+          },
+          "exemples": {
+            "items": {
+              "$ref": "#/components/schemas/ExempleVisuelPayload"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Exemples"
+          }
+        },
+        "type": "object",
+        "required": [
+          "animation_version",
+          "visuel_url",
+          "exemple_id",
+          "exemples"
+        ],
+        "title": "VisuelAnimationPayload"
+      },
       "VitrineParticipant": {
         "properties": {
           "stepId": {
@@ -227739,22 +228142,6 @@
           "preparation"
         ],
         "title": "PreparationPayload"
-      },
-      "NumeroRetraitLotLivePayload": {
-        "properties": {
-          "numero_retrait": {
-            "type": "string",
-            "pattern": "^[0-9]{8}$",
-            "title": "Numero Retrait",
-            "description": "Numéro à huit chiffres à présenter lors du retrait du lot externe."
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "numero_retrait"
-        ],
-        "title": "NumeroRetraitLotLivePayload"
       }
     },
     "securitySchemes": {

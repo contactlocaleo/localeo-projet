@@ -1,6 +1,6 @@
 # Localeo Animation - Votre guide au quotidien
 
-<!-- Source canonique du PDF. Générateur dans localeo-animation/scripts/generate-animation-guide.py. Édition du 30 novembre 2026. Les captures montrent l’application réelle avec les pictogrammes communs et des données fictives. -->
+<!-- Source canonique du PDF. Générateur dans localeo-animation/scripts/generate-animation-guide.py. Édition du 1er décembre 2026. Les captures montrent l’application réelle avec les pictogrammes communs et des données fictives. -->
 
 <!-- Sommaire : Prendre en main votre espace -->
 
@@ -100,7 +100,7 @@ Préparez le nom, les dates et le type de jeu. Vous pourrez compléter le brouil
 
 ### Reprendre plus tard
 
-Attendez la confirmation après **Enregistrer la préparation** ou **Autres actions → Enregistrer et quitter**. Dans **Animations → Préparations**, choisissez **Reprendre la préparation**.
+Renseignez le nom, puis choisissez **Enregistrer la préparation** ou **Autres actions → Enregistrer et quitter**. Dans **Animations → Préparations**, choisissez **Reprendre la préparation**.
 
 ### Choisir un jeu
 
@@ -118,6 +118,12 @@ Pour une animation avec des commerçants, ouvrez **Commerçants à solliciter** 
 ### Afficher seulement les commerces de votre commune
 
 Cochez **Uniquement les commerces de Bouliac** si Bouliac est votre commune. Le compteur indique combien de commerces sélectionnés sont hors commune. Décochez le filtre pour les retrouver avec leur case toujours cochée.
+
+### Vérifier le quota d’une Chasse au trésor
+
+La jauge **Générations disponibles** indique votre solde du mois, les générations utilisées et celles en attente. Vérifiez aussi l’adresse de chaque commerce choisi. Vous pouvez enregistrer la préparation même si le solde est à zéro.
+
+![La jauge affiche sept générations disponibles sur un plafond mensuel de dix.](illustrations/guide-quotidien/quota-generation-1280.png)
 
 ## 7 · Choisir les règles de votre jeu
 
@@ -143,6 +149,18 @@ Un seuil trop élevé est marqué **à ajuster** si vous retirez des commerces. 
 Après la sélection des commerces, choisissez **Continuer** pour ouvrir **Mission & règles**. Choisissez le **Public visé** et la **Difficulté souhaitée** dans les listes. Retrouvez vos choix au **Récapitulatif** avant de demander la préparation à Léo.
 
 ![La chasse de cet exemple s’adresse aux adultes et sa difficulté est intermédiaire.](illustrations/guide-quotidien/chasse-public-difficulte-1280.png)
+
+## 7 bis · Ajouter une question à une tombola publique
+
+1. Dans **Informations**, ouvrez **Question de qualification** et cochez **Exiger une bonne réponse pour accéder au tirage**.
+2. Saisissez la question que les habitants verront, choisissez **Nombre** ou **Texte court**, puis saisissez la réponse attendue. Pour un nombre, indiquez une unité et une marge si besoin. Avec 75 € et 5 € de marge, **Accès au tirage** affiche 70 € à 80 € inclus. Une marge vide exige la valeur exacte.
+3. Cochez **Afficher la réponse attendue dans le carnet après la clôture** si vous souhaitez publier la correction aux inscrits. Relisez la question et la plage dans **Récapitulatif avant création**. À la publication, la règle est fixée.
+
+![Les estimations de 70 € à 80 € donnent accès au tirage. La correction apparaîtra dans le carnet à la clôture.](illustrations/guide-quotidien/question-qualification-1280.png)
+
+Dans un brouillon, ouvrez **Configuration → Informations générales**, choisissez **Modifier**, puis retrouvez **Question de qualification** et enregistrez.
+
+Pour retrouver leur ticket, les habitants utilisent l’e-mail de confirmation ou **Retrouver ma participation**. Le téléphone est facultatif. Le résultat de leur réponse est consultable après la clôture dans **Mon carnet**.
 
 ## 8 · Régler les essais au Jeu des vitrines ou au Juste Prix
 
@@ -294,6 +312,8 @@ Ouvrez l’édition dans la bonne commune avec le nom ou la référence du parti
 ![Lisez les indicateurs dans Participants ou ouvrez Événements pour retrouver une inscription ou un passage.](illustrations/guide-quotidien/suivi-1024.png)
 
 **Actualiser** relit la liste avec vos filtres. Pour télécharger le CSV si l’action est proposée, choisissez **Détail des validations → Exporter les validations**.
+
+Pour une Tombola publique avec question, consultez **Inscriptions enregistrées**. La qualification est évaluée à la clôture.
 
 ### Consulter les événements et le bilan
 
