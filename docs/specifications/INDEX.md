@@ -34,9 +34,9 @@ Les dossiers dédiés portent l’identifiant complet de leur epic en préfixe. 
 
 ## Priorités en cours et à cadrer
 
-- **En cours · EPIC 88 — Localeo Tâches.** PWA interne, accès direct et depuis l’ERP et le CRM, échéances partagées, texte riche, pièces jointes privées et alertes. [Spécification et recette](epic-88-localeo-taches/README.md) · [Cadrage et critères](../roadmap/en-cours/epic-88-localeo-taches-backlog.md)
+- **Terminée · EPIC 88 — Localeo Tâches.** PWA interne, accès direct et depuis l’ERP et le CRM, échéances, pièces jointes et alertes. [Spécification](epic-88-localeo-taches/README.md) · [Clôture forcée et recette restante](epic-88-localeo-taches/recette-livraison.md#clôture-forcée-du-30-novembre-2026).
 
-- **EPIC 81 — Clarté des parcours publics Marketplace**, [spécification](epic-81-parcours-ux-marketplace/README.md) : cinq orientations de présentation P1 et deux portes conditionnelles de contenu/recette Stripe, issues du workshop du 18 novembre 2026 ; critères E81-CA-01 à E81-CA-10, preuves d'implémentation et recette encore à produire.
+- **Terminée · EPIC 81 — Clarté des parcours publics Marketplace.** Les orientations du workshop et la refonte du 29 novembre couvrent les critères E81-CA-01 à CA-15. Les réserves de catalogue, Stripe et essais utilisateurs figurent au bilan. [Spécification](epic-81-parcours-ux-marketplace/README.md) · [Clôture forcée](epic-81-parcours-ux-marketplace/bilan-realisation.md#clôture-forcée-du-30-novembre-2026).
 
 - **Extension E73 — 17 novembre 2026 : parcours organisateur**, [E73-EVO-PARCOURS-ORGANISATEUR](epic-73-animation-et-ou-coffrets/parcours-organisateur.md) : six améliorations réalisées localement après audit et contre-expertise ; PO-01 à PO-30 et CU existants, contrats synchronisés et preuves synthétiques consignées. Qualification humaine/physique et mesures restant ouvertes, clôture historique conservée.
 
@@ -87,7 +87,7 @@ Les dossiers dédiés portent l’identifiant complet de leur epic en préfixe. 
 - **Terminée : EPIC 65**, [vues ERP audit, paiements et reversements](epic-65-vues-erp/README.md), V1.4 clôturée le 2 octobre 2026 ; dix critères vérifiés, droits E69 intégrés ; bilan des tests et configuration de livraison.
 - **Terminée : EPIC 69**, [accès ERP et satellites](epic-69-acces-internes/README.md), V1.4 clôturée le 2 octobre après correction CA-18 : scopes globaux, invitation/récupération, Finance et exceptions Backoffice. Les 27 critères sont conservés ; preuves, migration v253 et configuration de livraison dans le bilan, sans déploiement implicite.
 - **En cours : EPIC 55**, [moteur commun et chasse au trésor](epic-55-moteur-animation/README.md) ; [évolution après audit Animation/ERP/Live du 13 novembre 2026](epic-55-moteur-animation/suivi-implementation.md#e55-audit-20261113-implementation) implémentée localement, avec preuves et limites de capacité/pilote au bilan.
-- **En cours : EPIC 68**, [processus d'onboarding commerçant](epic-68-preparation-onboarding/README.md), V1.2 implémentée localement : sept étapes du référencement à la finalisation ; espace sans dépôt, contrat imprimable avant J, signature jour J et dépôt interne ; confirmation avant chaque séquence mail/SMS. Paramètres validés, guide ERP et supports ; preuves et livraison test suivies dans le bilan.
+- **Terminée · EPIC 68 — Processus d’onboarding commerçant.** V1.2 en sept étapes, du référencement à la finalisation, avec préparation, envois confirmés et signature le jour J. Les supports et les recettes restantes sont suivis au bilan. [Spécification](epic-68-preparation-onboarding/README.md) · [Clôture forcée](epic-68-preparation-onboarding/verification-livraison.md#clôture-forcée-du-30-novembre-2026).
 - **À faire :** [EPIC 54 — Calendrier de l'Avent](epic-54-calendrier-avent-local/README.md) et [EPIC 58 — Filtre annuel](epic-58-filtre-annuel-global/README.md).
 - Cadrage encore porté par la roadmap : [EPIC 62 — Validation des modifications de prestations](../roadmap/a-faire/epic-62-validation-modifications-prestations-backlog.md), [EPIC 64 — Rétractation](../roadmap/a-faire/epic-64-parcours-retractation-en-ligne-backlog.md) et [EPIC-MARKETPLACE-54 — Identité visuelle](../roadmap/a-faire/epic-marketplace-54-harmonisation-identite-visuelle-marketplace-backlog.md). Aucun dossier de spécification détaillée supplémentaire n'est créé sans contenu.
 
@@ -127,7 +127,7 @@ Les dossiers dédiés portent l’identifiant complet de leur epic en préfixe. 
 | 63 | [Démonstrations communes](epic-63-demonstrations-communes/README.md) | Terminée | Backend et trois interfaces |
 | 65 | [Vues ERP audit, paiements et reversements](epic-65-vues-erp/README.md) | Terminée | Backend ERP |
 | 66 | [Localeo Atelier — Coffrets assistés par IA](epic-66-localeo-atelier/README.md) | Terminée | Backend ERP/PWA/DAM, Marketplace et contrats partagés |
-| 68 | [Préparation et finalisation de l'onboarding](epic-68-preparation-onboarding/README.md) | En cours | Backend ERP/OnBoard, communications, documents, Commerçant |
+| 68 | [Préparation et finalisation de l'onboarding](epic-68-preparation-onboarding/README.md) | Terminée | Backend ERP/OnBoard, communications, documents, Commerçant |
 | 69 | [Profils et accès ERP/satellites](epic-69-acces-internes/README.md) | Terminée | Backend ERP, Support, Atelier, OnBoard, documents et sessions |
 | 70 | [Validation par PIN sur téléphone client](epic-70-validation-pin/README.md) | Terminée sur tests le 2 novembre 2026 | Backend/ERP, Commerçant, Marketplace/Live ; contrats Animation partagés |
 | 71 | [Localeo CRM PWA](epic-71-crm-prospection/README.md) | En cours | Backend / PWA CRM / profils ERP ; carte, import et rappels ; liens OnBoard, Animation et Achats |
@@ -137,13 +137,13 @@ Les dossiers dédiés portent l’identifiant complet de leur epic en préfixe. 
 | 75 | [Mots croisés assistés par l’IA](epic-75-mots-croises-assistes-ia/README.md) | À faire | Backend/ERP, Animation, Marketplace/Live, Pro ; préparation OnBoard et exploitation partagées |
 | 77 | [Le Juste Prix Local](epic-77-juste-prix-local/README.md) | En cours | Backend/ERP, Animation, Commerçant, Marketplace/Live ; démonstration et exploitation |
 | 78 | [Le jeu des vitrines](epic-78-jeu-des-vitrines/README.md) | En cours | Backend/ERP, Animation, Commerçant, Marketplace/Live ; démonstration et exploitation |
-| 81 | [Clarté des parcours publics Marketplace](epic-81-parcours-ux-marketplace/README.md) | À faire | Marketplace/Live ; backend pour contrats et recette achat, contenu éditorial conditionnel |
+| 81 | [Clarté des parcours publics Marketplace](epic-81-parcours-ux-marketplace/README.md) | Terminée | Marketplace/Live ; backend pour contrats et recette achat, contenu éditorial conditionnel |
 | 82 | [Scan QR depuis l’appareil photo avec Localeo Pro](epic-82-scan-qr-externe-localeo-pro/README.md) | Terminée sur TEST le 24 novembre 2026 | Backend, Commerçant, Marketplace et Live pour les supports QR |
 | 83 | [Clés d’accès dans Localeo Pro](epic-83-cles-acces-localeo-pro/README.md) | En cours | Backend Identité et accès, Localeo Pro, Localeo Ops |
-| 84 | [Adhérents hors commune dans Localeo Animation](epic-84-adherents-hors-commune-animation/README.md) | En cours | Backend, Animation, Commerçant et Marketplace/Live |
+| 84 | [Adhérents hors commune dans Localeo Animation](epic-84-adherents-hors-commune-animation/README.md) | Terminée | Backend, Animation, Commerçant et Marketplace/Live |
 | 85 | [Parcours organisateur dans Localeo Animation](epic-85-parcours-organisateur/README.md) | En cours | Animation et backend ERP |
 | 87 | [Ordonnancement PostgreSQL et supervision dans Localeo Ops](epic-87-ordonnancement-postgresql-supervision-batchs/README.md) | À faire | Backend, ERP et Localeo Ops |
-| 88 | [Localeo Tâches](epic-88-localeo-taches/README.md) | En cours | Backend, PWA Tâches, navigation CRM et accès ERP |
+| 88 | [Localeo Tâches](epic-88-localeo-taches/README.md) | Terminée | Backend, PWA Tâches, navigation CRM et accès ERP |
 
 ## Contrats et historique
 

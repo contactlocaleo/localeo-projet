@@ -1,6 +1,6 @@
 # Roadmap produit
 
-**29 novembre 2026 — EPIC 88, En cours.** Répartir les tâches du quotidien entre collègues, joindre les documents utiles et retrouver ses échéances à la connexion. L’application installable s’ouvre aussi depuis l’ERP et le CRM. [Cadrage et critères](en-cours/epic-88-localeo-taches-backlog.md) · [Spécification V1](../specifications/epic-88-localeo-taches/README.md)
+**29 novembre 2026 — EPIC 88, En cours.** Répartir les tâches du quotidien entre collègues, joindre les documents utiles et retrouver ses échéances à la connexion. L’application installable s’ouvre aussi depuis l’ERP et le CRM. [Cadrage et critères](terminees/epic-88-localeo-taches-backlog.md) · [Spécification V1](../specifications/epic-88-localeo-taches/README.md)
 
 **27 novembre 2026 — EPIC 87, À faire.** Une opération confirmée reprend après une panne applicative. Localeo Ops permet d’en suivre la progression et d’intervenir sur l’élément concerné. [Cadrage et critères](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md)
 
@@ -8,7 +8,7 @@
 
 **25 novembre 2026 — EPIC 85, En cours.** Guider le gestionnaire depuis la préparation jusqu’au bilan, avec un accès direct au tirage et des contenus homogènes pour chaque modèle. [Cadrage et maquettes](en-cours/epic-85-parcours-organisateur-backlog.md)
 
-**24 novembre 2026 — EPIC 84, En cours.** [Adhérents hors commune dans Localeo Animation](en-cours/epic-84-adherents-hors-commune-animation-backlog.md). Une association invite ses adhérents extérieurs depuis sa souscription et les habitants retrouvent l’animation dans les agendas des communes participantes.
+**24 novembre 2026 — EPIC 84, En cours.** [Adhérents hors commune dans Localeo Animation](terminees/epic-84-adherents-hors-commune-animation-backlog.md). Une association invite ses adhérents extérieurs depuis sa souscription et les habitants retrouvent l’animation dans les agendas des communes participantes.
 
 **24 novembre 2026 — [EPIC 83, clés d’accès dans Localeo Pro](en-cours/epic-83-cles-acces-localeo-pro-backlog.md).** Connexion sans saisie d’identifiant pour les titulaires et les salariés, avec pilotage par environnement dans Ops. Implémentation locale et preuves dans la [spécification](../specifications/epic-83-cles-acces-localeo-pro/README.md), recette physique et activation à mener.
 
@@ -32,17 +32,17 @@ Clôture E70 du **2 novembre 2026** : **Terminée**, 34 critères vérifiés sur
 
 E72 — accès salariés est terminée le 1er novembre 2026 selon E72-DEC-CLOTURE-TESTS : tests unitaires, d'intégration et fonctionnels des 22 critères vérifiés. Le [bilan E72](../specifications/epic-72-acces-salaries/verification-livraison.md) distingue la clôture technique des actions de mise en service. Aucun déploiement effectué.
 
-## État global consolidé au 29 novembre 2026
+## État global consolidé au 30 novembre 2026
 
-Le tronc commun comprend 88 identifiants, dont 63 epics terminees, 9 a faire,
-13 en cours, 2 abandonnees et 1 fusionnee. L'Epic 61 est absorbee par l'Epic 60.
+Le tronc commun comprend 88 identifiants, dont 68 epics terminees, 9 a faire,
+8 en cours, 2 abandonnees et 1 fusionnee. L'Epic 61 est absorbee par l'Epic 60.
 Les documents sont ranges par etat dans l'[index de la roadmap](README.md).
 
 | Etat | Epics |
 | --- | --- |
 | A faire | `EPIC-54`, `EPIC-58`, `EPIC-62`, `EPIC-64`, `EPIC-67`, `EPIC-75`, `EPIC-79`, `EPIC-86`, `EPIC-87` |
-| En cours | `EPIC-55`, `EPIC-68`, `EPIC-71`, `EPIC-74`, `EPIC-76`, `EPIC-77`, `EPIC-78`, `EPIC-80`, `EPIC-81`, `EPIC-83`, `EPIC-84`, `EPIC-85`, `EPIC-88` |
-| Termine | 63 epics : toutes les autres epics de `EPIC-01` a `EPIC-60`, et `EPIC-63`/`EPIC-65`/`EPIC-66`/`EPIC-69`/`EPIC-70`/`EPIC-72`/`EPIC-73`/`EPIC-82`, hors `EPIC-05` et `EPIC-12` |
+| En cours | `EPIC-55`, `EPIC-71`, `EPIC-76`, `EPIC-77`, `EPIC-78`, `EPIC-80`, `EPIC-83`, `EPIC-85` |
+| Termine | 68 epics, dont `EPIC-68`, `EPIC-74`, `EPIC-81`, `EPIC-84` et `EPIC-88` clôturées sur décision du 30 novembre. [Liste et bilans](terminees/README.md). |
 | Abandonne | `EPIC-05` : QR commercant remplace par l'Epic 10 ; `EPIC-12` : flux manuel decommissionne par l'Epic 39 |
 | Fusionnee | `EPIC-61` dans `EPIC-60` ; non comptee comme terminee |
 
@@ -55,7 +55,7 @@ un seul fichier par sujet. Trois identifiants applicatifs complètent ce tronc :
 | [EPIC-MARKETPLACE-54](a-faire/epic-marketplace-54-harmonisation-identite-visuelle-marketplace-backlog.md) | Identité visuelle ; distinct du calendrier de l'Avent 54 | À faire (classement courant ; implémentation locale documentée, revue et recette attendues) |
 | [EPIC-PRES-CONTENU-001](terminees/epic-animation-edition-prestations.md) | Édition directe des prestations ; le futur sas reste dans l'EPIC 62 | Terminée (parcours existant) |
 
-Le total consolidé est de **91 identifiants, dont 65 terminés, 11 à faire, 12 en cours,
+Le total consolidé est de **91 identifiants, dont 70 terminés, 10 à faire, 8 en cours,
 2 abandonnés et 1 fusionné**. L'ancien numéro local Marketplace 53 (pagination)
 est rattaché à l'EPIC 57, sans ajouter d'identifiant ni le confondre avec la tombola.
 
@@ -145,7 +145,7 @@ Derniere evolution suivie :
   sans prétendre empêcher la capture du PIN ; paramètres spécifiés et implémentation locale du 7 octobre.
   L'ancien QR commerçant reste abandonné ; PIN automatique valable 7 jours par défaut, configurable jusqu’à 30 jours, notification Localeo Pro à chaque succès.
 
-- [Epic 68 — Mettre en place le processus d'onboarding commerçant](en-cours/epic-68-parcours-commercant-preparation-onboarding-backlog.md) :
+- [Epic 68 — Mettre en place le processus d'onboarding commerçant](terminees/epic-68-parcours-commercant-preparation-onboarding-backlog.md) :
   périmètre V1.2 du 3 octobre limité au processus complet de référencement,
   planification, communications confirmées, préparation, rendez-vous et finalisation,
   avec réutilisation des socles existants. Les éléments suivants servent ce seul parcours ;

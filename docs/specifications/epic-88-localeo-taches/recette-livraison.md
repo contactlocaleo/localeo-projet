@@ -1,6 +1,6 @@
 # EPIC 88 — Recette, capacité et livraison
 
-[Spécification](README.md) · [Critères du backlog](../../roadmap/en-cours/epic-88-localeo-taches-backlog.md#critères-dacceptation)
+[Spécification](README.md) · [Critères du backlog](../../roadmap/terminees/epic-88-localeo-taches-backlog.md#critères-dacceptation)
 
 Cette matrice fixe les preuves attendues. La vérification datée précise les résultats effectivement obtenus et les essais restant à mener sur la cible. [Matrice du cycle d’epic](../../organisation/cycle-epic.md#matrice-de-traçabilité)
 
@@ -124,3 +124,15 @@ Le processus mesure aussi les clients ASGI. Le pic de deux PNG représente envir
 - Trois parcours Chromium pour Localeo Tâches à 320, 390 et 1 280 px. Quarante-cinq scénarios de l’accueil ERP couvrent profils, absence des champs dans un ancien contexte, clavier et mobile. Le pilote ERP existant a réussi ses six scénarios. Les tests PostgreSQL et navigateur E88 sont raccordés aux workflows du backend.
 - Les contrôles des sources et des liens passent. Le bundle documentaire exporte 157 documents et vérifie leurs empreintes.
 - La suite globale du dépôt documentaire compte 167 réussites, trois échecs et un test ignoré. Les échecs concernent la version de `confidentialite-live` et le gabarit des procédures Déploiement et Localeo Support. Le catalogue, les procédures et leurs tests sont identiques à leur version de départ `18f9c1a`.
+
+## Clôture forcée du 30 novembre 2026
+
+E88 passe en **Terminée** sur demande explicite de clôture forcée lors de la préparation DEMO et PROD. Le candidat backend `d959056c` porte la V1 et les migrations v340 à v343. La vérification locale du 29 novembre, dont 1 152 tests isolés, 20 scénarios PostgreSQL E69/E88 et la restauration du jeu ciblé, conserve ses résultats. La campagne globale de démonstration conserve son échec Passkeys. La suite documentaire conserve ses trois échecs et son test ignoré.
+
+| Critères et contrôles | Actions restantes |
+| --- | --- |
+| E88-CA-01 | Recetter installation, mise à jour et accès direct, ERP et CRM sur les appareils de la cible. |
+| Pièces jointes | Vérifier stockage privé, analyse antivirus, limite de 10 Mio et marge mémoire sur les instances réelles. |
+| E88-CA-10/11 | Vérifier réception e-mail, WebPush et cadence réelle. La charge mixte, la latence p95 au niveau 10N et le délai des rappels restent à qualifier. |
+
+Appliquer v340 à v343 puis déployer les lecteurs compatibles. Garder les réglages Tâches et notifications désactivés pour cette livraison de code. Recetter l’origine CRM et le préfixe documentaire, puis activer la PWA et attribuer `taches.gerer`. Vérifier les transports et la source unique des passages avant d’activer séparément les notifications. Le parcours de l’équipe interne est documenté dans l’aide Tâches. Les guides Animation et Commerçant sont sans impact.

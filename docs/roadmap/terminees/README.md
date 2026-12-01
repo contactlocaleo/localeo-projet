@@ -7,13 +7,19 @@
 six orientations, 18 critères ; [spécification et réalisation locales](../../specifications/epic-73-animation-et-ou-coffrets/workshop-live-20261118.md),
 recette humaine ouverte, sans réouverture de l'EPIC 73.
 
-66 EPIC terminées, dont 64 du tronc commun et deux identifiants applicatifs
+70 EPIC terminées, dont 68 du tronc commun et deux identifiants applicatifs
 (EPIC-MARKETPLACE-18 et EPIC-PRES-CONTENU-001). Les EPIC 3 et 4 restent décrites
-dans la roadmap produit. Les 64 autres disposent chacune d'un fichier ci-dessous.
+dans la roadmap produit. Les 68 autres disposent chacune d'un fichier ci-dessous.
 Les compléments de conception, de tests et d'interface sont réunis dans leur backlog.
 Les recettes d'environnement restantes ne modifient pas ce classement.
 
+Les clôtures forcées du 30 novembre 2026 conservent les réserves datées dans les bilans.
+
+- [EPIC 68 — Onboarding commerçant](epic-68-parcours-commercant-preparation-onboarding-backlog.md) · [Bilan](../../specifications/epic-68-preparation-onboarding/verification-livraison.md#clôture-forcée-du-30-novembre-2026).
 - [EPIC 74 — Tombola publique](epic-74-tombola-publique-backlog.md) · [Bilan](../../specifications/epic-74-tombola-publique/verification.md#clôture-forcée-du-30-novembre-2026).
+- [EPIC 81 — Parcours publics Marketplace](epic-81-parcours-ux-marketplace-20261118-backlog.md) · [Bilan](../../specifications/epic-81-parcours-ux-marketplace/bilan-realisation.md#clôture-forcée-du-30-novembre-2026).
+- [EPIC 84 — Adhérents hors commune](epic-84-adherents-hors-commune-animation-backlog.md) · [Bilan](../../specifications/epic-84-adherents-hors-commune-animation/README.md#clôture-forcée-du-30-novembre-2026).
+- [EPIC 88 — Localeo Tâches](epic-88-localeo-taches-backlog.md) · [Bilan](../../specifications/epic-88-localeo-taches/recette-livraison.md#clôture-forcée-du-30-novembre-2026).
 
 - [EPIC 82 — Scanner un QR client depuis l’appareil photo avec Localeo Pro](epic-82-scan-qr-externe-localeo-pro-backlog.md) · Terminée le 24 novembre 2026 après validation sur TEST. Le bilan couvre les sept critères, dont le maintien du scanner historique. [Bilan E82](../../specifications/epic-82-scan-qr-externe-localeo-pro/README.md#clôture-sur-test-le-24-novembre-2026)
 

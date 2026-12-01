@@ -4,7 +4,7 @@
 
 **E73-EVO-ADHERENTS-HORS-COMMUNE** étend la saisie manuelle et l’import au réseau d’une association. Une souscription garde sa commune de pilotage. Le CEJ de Martignas peut référencer ses adhérents de Saint-Jean-d’Illac avec leur véritable adresse, puis les inviter à son animation. L’association valide elle-même le rattachement. Localeo traite les rapprochements ambigus et les corrections d’identité.
 
-La [nouvelle epic 84](../../roadmap/en-cours/epic-84-adherents-hors-commune-animation-backlog.md) reprend ces critères et porte la cible HC-01 à HC-09. Pour HC-04, elle prévoit de rendre une fiche complète sélectionnable dès la confirmation de l’import lorsque les conditions d’activation Animation sont satisfaites. Le tableau ci-dessous conserve la règle de préparation initiale.
+La [nouvelle epic 84](../../roadmap/terminees/epic-84-adherents-hors-commune-animation-backlog.md) reprend ces critères et porte la cible HC-01 à HC-09. Pour HC-04, elle prévoit de rendre une fiche complète sélectionnable dès la confirmation de l’import lorsque les conditions d’activation Animation sont satisfaites. Le tableau ci-dessous conserve la règle de préparation initiale.
 
 | Critère | Comportement attendu |
 | --- | --- |

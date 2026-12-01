@@ -9,7 +9,7 @@
 - [EPIC 70 — PIN sur le téléphone client](../terminees/epic-70-validation-prestation-telephone-client-backlog.md) : parcours complémentaire, distinct de l'identité individuelle du salarié. Son extension Animation est demandée le même jour.
 - [Scanner Coffret/Animation](../../specifications/epic-41-api/application-commercant.md), [validation des prestations](../../specifications/validation-prestations/README.md), [espace commerçant](../../specifications/espace-commercant/README.md).
 - [EPIC 69](../terminees/epic-69-profils-acces-erp-satellites-backlog.md) : référence pour les invitations, sans réutiliser implicitement les rôles internes ERP ni rouvrir cette epic terminée.
-- [EPIC 68](../en-cours/epic-68-parcours-commercant-preparation-onboarding-backlog.md) : expliquer ces possibilités pendant l'onboarding, sans en faire une obligation d'activation.
+- [EPIC 68](../terminees/epic-68-parcours-commercant-preparation-onboarding-backlog.md) : expliquer ces possibilités pendant l'onboarding, sans en faire une obligation d'activation.
 
 - [Spécification V1 du 5 octobre 2026](../../specifications/epic-72-acces-salaries/README.md), [architecture et contrats](../../specifications/epic-72-acces-salaries/architecture-contrats.md), [matrice des 22 critères](../../specifications/epic-72-acces-salaries/verification-livraison.md). Aucun code livré par cette spécification.
 

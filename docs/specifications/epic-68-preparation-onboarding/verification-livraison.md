@@ -1,7 +1,7 @@
 # E68 — Vérification et préparation de livraison
 
-V1.2 du 3 octobre 2026. État : **En cours** dans le
-[backlog](../../roadmap/en-cours/epic-68-parcours-commercant-preparation-onboarding-backlog.md).
+V1.2 du 3 octobre 2026. **Terminée** sur décision de clôture forcée du 30 novembre 2026, selon le
+[backlog](../../roadmap/terminees/epic-68-parcours-commercant-preparation-onboarding-backlog.md).
 L'implémentation et ses vérifications locales sont décrites ci-dessous. Aucun
 déploiement ni envoi réel n'est réalisé par cette livraison locale.
 
@@ -312,7 +312,7 @@ Contrôles exécutés le 3 octobre 2026 sur la consolidation préalable au code 
 - `git diff --check` : succès. Aucun code applicatif modifié.
 
 Les anciens résultats documentaires sont archivés dans l'historique du
-[backlog](../../roadmap/en-cours/epic-68-parcours-commercant-preparation-onboarding-backlog.md) ;
+[backlog](../../roadmap/terminees/epic-68-parcours-commercant-preparation-onboarding-backlog.md) ;
 ils ne constituent pas une preuve de l'état courant.
 
 Cette ancienne consolidation documentaire ne constituait pas une validation métier.
@@ -534,3 +534,17 @@ Contrôles complémentaires : `node tests/frontend/test_onboard_pagination.mjs`
 réussi (**2 tests**, filtres/pages et réponses obsolètes), `check_guidance.py`
 réussi (94 guides, 1 054 liens), `check_guidance.py --changed --all-markdown`
 réussi (8 documents, 110 liens) et `git diff --check` sans erreur.
+
+## Clôture forcée du 30 novembre 2026
+
+E68 passe en **Terminée** sur demande explicite de clôture forcée lors de la préparation DEMO et PROD. Le candidat backend `d959056c` inclut les corrections OnBoard `311de835` et `d4e26d90` sur la complétion courante et les fonctions Coffrets du formulaire. Le guide ERP correspondant figure dans la révision Projet publiée `aebcfe9`.
+
+| Critères | Preuves disponibles et actions restantes |
+| --- | --- |
+| E68-CA-01 à CA-32 | La matrice et les campagnes historiques ci-dessus conservent leurs résultats locaux, dont les tests PostgreSQL, communications et navigateur. Le lot OnBoard → Administration dispose de six scénarios navigateur ciblés. |
+| CA-03/25, ARB-07 | Obtenir l’approbation des deux supports puis figer leurs versions dans la politique. |
+| CA-14/15/17 | Jouer et chronométrer le rendez-vous accompagné, puis mesurer le pilote. |
+| CA-09/23–25/30 | Recetter la réception effective des e-mails et SMS avec les transports autorisés. Le reçu TEST d’octobre documente une politique inactive sur les versions alors déployées. |
+| CA-31 | Vérifier le guide depuis l’ERP et OnBoard sur le bundle effectivement servi. Le 503 du reçu TEST d’octobre reste un constat historique. |
+
+Valider la politique `politique_preparation_onboarding`, le paramètre `LOCALEO_FEATURE_MERCHANT_ONBOARDING_ENABLED`, l’URL `<origine Pro cible>/preparation` et les passages du batch `onboarding.preparation`. Les guides Animation et Commerçant ont été vérifiés sur les versions candidates. La préparation n’a rejoué ni les scénarios métier ni les envois.

@@ -45,6 +45,11 @@ du parcours coffret sont validées.
 | **E73-HNC-07** | Le QR personnel apparaît sur action volontaire après lecture autorisée. Le détail d’une prestation disponible propose **Autre moyen de validation**, replié, lorsque le droit de présenter la demande PIN est disponible. L’ouverture du QR et la préparation du PIN ne valident aucune prestation. La confirmation du serveur fournit le reçu et la relecture détermine la progression. **Utilisé** et **Expiré** restent consultatifs. |
 | **E73-HNC-08** | Un lien personnel vérifié permet **Ajouter à mon carnet**, puis l’habitant ouvre le coffret enregistré. Un accès manquant permet la récupération volontaire. La fiche de découverte montre la présentation, le prix et la durée connus avant de poursuivre l’achat sur la Marketplace. Les droits de consultation, d’achat et d’utilisation suivent les contrats en vigueur. |
 
+Dans les trois rubriques de **Découvrir**, le sélecteur de commune s’affiche
+entre le titre et **Actualiser**. La liste ouverte occupe la largeur du
+contenu sous ces commandes. À forte taille de texte, le titre peut prendre
+sa propre ligne et les deux commandes restent côte à côte.
+
 Dans **Mon carnet**, une pastille bleue numérotée à la suite du titre indique
 les notifications non lues de l’animation. Elle suit le dernier mot du titre,
 même lorsqu’il occupe plusieurs lignes. Son activation ouvre **Notifications**
@@ -217,7 +222,12 @@ les entrées lues ou non lues dont il n’a plus besoin.
 | **E73-LCN-04** | Dans **Notifications**, **Supprimer** est une action distincte de lire et d’ouvrir. Après confirmation, l’entrée est absente de la liste, y compris avec filtre, et des compteurs du centre, de la cloche et des vignettes. Supprimer un avis de réponse conserve la réponse et le repère de lecture dans son fil personnel. Une réponse ultérieure garde son propre avis. La liste d’une autre installation conserve ses entrées. |
 | **E73-LCN-05** | Le retrait est autorisé pour une installation et une entrée précises. Il est confirmé une seule fois, même si la demande est répétée. Les lectures ultérieures et les réponses tardives respectent ce retrait. Avec un backend antérieur, Marketplace présente la boîte avec les actions disponibles. Les erreurs de stockage et de commande restent visibles et permettent une reprise. |
 
-**Carnet.** La préférence d’affichage appartient au navigateur et à son
+**Carnet.** **Masquer** est accessible depuis la vignette d’animation sur
+mobile et ordinateur, y compris après qualification ou clôture. La fiche
+personnelle jouable présente aussi la commande en bas de page. Après
+qualification ou clôture, la fiche reste en consultation.
+
+La préférence d’affichage appartient au navigateur et à son
 origine. IndexedDB conserve les clés typées, la correspondance du gain avec sa
 ressource exacte et le libellé utile au réaffichage. Les contrôles d’accès
 continuent à lire la bibliothèque. Le passeport personnel du coffret expose

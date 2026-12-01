@@ -1,6 +1,6 @@
 # EPIC 68 — Mettre en place le processus d'onboarding commerçant
 
-**État courant : En cours — implémentation V1.2 engagée le 3 octobre 2026.**
+**État courant · Terminée.** [Clôture forcée du 30 novembre 2026](../../specifications/epic-68-preparation-onboarding/verification-livraison.md#clôture-forcée-du-30-novembre-2026). L’implémentation V1.2 a été engagée le 3 octobre 2026.
 Les paramètres ARB-01/04/06/08/10 sont approuvés par l'utilisateur : Europe/Paris,
 10 h dans la fenêtre 9–18 h, revue J−2, contact humain après 48 h, rappel SMS J−1,
 reprise des anciens dossiers sur décision explicite et grille de revue Backoffice.

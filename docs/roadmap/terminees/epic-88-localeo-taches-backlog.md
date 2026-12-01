@@ -2,7 +2,7 @@
 
 ## Références et état
 
-- **En cours** depuis le **29 novembre 2026**. Cadrage du 27 novembre. [Roadmap commune](../README.md)
+- **Terminée.** [Clôture forcée du 30 novembre 2026](../../specifications/epic-88-localeo-taches/recette-livraison.md#clôture-forcée-du-30-novembre-2026). Cadrage du 27 novembre et passage en cours le 29 novembre. [Roadmap commune](../README.md)
 - Spécification V1 du 27 novembre 2026. [Parcours, contrats et recette](../../specifications/epic-88-localeo-taches/README.md)
 - Le CRM gère les actions rattachées à une fiche prospect. Localeo Tâches couvre les tâches internes du quotidien, qui peuvent être créées sans fiche prospect. [Parcours CRM de l’EPIC 71](../../specifications/epic-71-crm-prospection/parcours-regles.md)
 - Localeo Backend héberge la PWA et porte le cycle de vie des tâches. L’habilitation Tâches est gérée dans l’ERP sur les comptes internes nominatifs. [Identité et accès de l’EPIC 69](../../specifications/epic-69-acces-internes/README.md)

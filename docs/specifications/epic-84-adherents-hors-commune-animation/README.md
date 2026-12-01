@@ -1,6 +1,6 @@
 # EPIC 84 — Adhérents hors commune dans Localeo Animation
 
-Le CEJ pilote une animation à Martignas-sur-Jalle. Un adhérent de Saint-Jean-d’Illac reçoit une invitation individuelle et choisit de participer à cette même animation. Son établissement conserve sa commune réelle. [Backlog et critères HC-01 à HC-09](../../roadmap/en-cours/epic-84-adherents-hors-commune-animation-backlog.md)
+Le CEJ pilote une animation à Martignas-sur-Jalle. Un adhérent de Saint-Jean-d’Illac reçoit une invitation individuelle et choisit de participer à cette même animation. Son établissement conserve sa commune réelle. [Backlog et critères HC-01 à HC-09](../../roadmap/terminees/epic-84-adherents-hors-commune-animation-backlog.md)
 
 ## Établissement, réseau et accès
 
@@ -93,3 +93,11 @@ Les recettes navigateur couvrent 42 scénarios d’import et 10 scénarios de ge
 La campagne PostgreSQL de compatibilité compte 12 scénarios réussis et 2 échecs. Le test du jeu de données complet, y compris sa restauration PostgreSQL et ses lecteurs métier, a réussi sur la version finale. Une recette indépendante du Jeu des vitrines échoue lorsqu’elle tente d’attester un passage après une réponse définitivement erronée. Le moteur refuse cette attestation conformément à sa règle sur les étapes en échec. Ce cas a été reproduit séparément. [Scénario Vitrines](../../../../localeo-backend/tests/integration/test_demonstration_vitrines.py)
 
 Sur le schéma de travail qui comprend aussi l’EPIC 83, le contrôle préalable du générateur signale trois tables de clés d’accès absentes de son registre (`passkeys_pro`, `passkeys_pro_challenges`, `passkeys_pro_etat`). Ce contrôle bloque une opération de démonstration sur ce schéma. La table de rattachement de l’EPIC 84 figure dans le registre. [Registre de démonstration](../../../../localeo-backend/scripts/demonstration/table_registry.json)
+
+## Clôture forcée du 30 novembre 2026
+
+E84 passe en **Terminée** sur demande explicite de clôture forcée lors de la préparation DEMO et PROD. Les candidats backend `d959056c` et Animation `bb96ec4` incluent `a476db6f` et `3769797`, qui corrigent la reconnaissance des communes dans les imports ordinaires et délégués. Les deux bases sont sous PostgreSQL 18 et disposent de v336.
+
+Les preuves locales de HC-01 à HC-09 sont détaillées dans la section précédente. Le jeu de démonstration et sa restauration ont réussi pour ce parcours. La campagne plus large conserve ses deux échecs sur le scénario Vitrines et l’inventaire Passkeys. Les guides Animation et Commerçant couvrent les gestes concernés. Les copies embarquées des versions candidates correspondent aux PDF canoniques de `aebcfe9`.
+
+Après le backend, livrer les interfaces compatibles. Sur chaque cible, vérifier l’import mixte, le réimport sans e-mail, l’exclusion du tiers, l’invitation volontaire, la réponse Pro, la déduplication et le retrait dans les agendas Live, puis le renouvellement. Ce rejeu intégré reste à effectuer.

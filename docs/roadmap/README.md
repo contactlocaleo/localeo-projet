@@ -1,5 +1,7 @@
 # Roadmap par etat
 
+**30 novembre 2026 — Clôture forcée de E68, E74, E81, E84 et E88.** Les cinq epics figurent parmi les [epics terminées](terminees/README.md). Leurs bilans indiquent les recettes, activations et contrôles restant à effectuer.
+
 **29 novembre 2026 — E73-EVO-NUMERO-RETRAIT.** Le gagnant d’un lot externe
 présente le numéro affiché dans Live pour confirmer la remise dans Animation.
 L’évolution inclut les lots en cours et le retrait exceptionnel motivé d’un
@@ -15,7 +17,7 @@ passent en consultation après qualification ou clôture confirmée. Le Juste
 Prix et le Jeu des vitrines montrent la réponse à vérifier avant son envoi.
 [Critères et recette](../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-lecture-et-reponses)
 
-**29 novembre 2026 — EPIC 88, En cours.** Localeo Tâches donne à l’équipe une PWA accessible directement, depuis l’ERP et depuis le CRM. Le bilan suit la réalisation, les échéances, les pièces jointes et les alertes. [Cadrage](en-cours/epic-88-localeo-taches-backlog.md) · [Recette et livraison](../specifications/epic-88-localeo-taches/recette-livraison.md)
+**29 novembre 2026 — EPIC 88, En cours.** Localeo Tâches donne à l’équipe une PWA accessible directement, depuis l’ERP et depuis le CRM. Le bilan suit la réalisation, les échéances, les pièces jointes et les alertes. [Cadrage](terminees/epic-88-localeo-taches-backlog.md) · [Recette et livraison](../specifications/epic-88-localeo-taches/recette-livraison.md)
 
 **27 novembre 2026 — EPIC 87, À faire.** Migrer les batchs vers trois modes de déclenchement PostgreSQL. Dans Localeo Ops, un administrateur pourra retrouver tous les éléments d’un batch dans la journée, distinguer ceux traités, en erreur ou en retard et demander une reprise ciblée. [Cadrage](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) · [Spécification et matrice de migration](../specifications/epic-87-ordonnancement-postgresql-supervision-batchs/README.md)
 
@@ -35,7 +37,7 @@ et les lots. [Décision et critères](../specifications/epic-73-animation-et-ou-
 
 **25 novembre 2026 — EPIC 85, En cours.** Refonte du parcours organisateur, de la création à la publication, au suivi quotidien, à la clôture et au tirage au sort. Des repères communs aux six modèles implémentés aident le gestionnaire à retrouver l’animation qui demande son intervention et à agir directement. Trois modèles en projet illustrent les extensions possibles. [Spécification et recette](../specifications/epic-85-parcours-organisateur/README.md) · [Cadrage et maquettes](en-cours/epic-85-parcours-organisateur-backlog.md)
 
-**24 novembre 2026 — EPIC 84, En cours.** [Adhérents hors commune dans Localeo Animation](en-cours/epic-84-adherents-hors-commune-animation-backlog.md). L’epic reprend l’évolution E73-EVO-ADHERENTS-HORS-COMMUNE et porte les neuf critères HC-01 à HC-09.
+**24 novembre 2026 — EPIC 84, En cours.** [Adhérents hors commune dans Localeo Animation](terminees/epic-84-adherents-hors-commune-animation-backlog.md). L’epic reprend l’évolution E73-EVO-ADHERENTS-HORS-COMMUNE et porte les neuf critères HC-01 à HC-09.
 
 **24 novembre 2026 — EPIC 83, En cours.** [Clés d’accès dans Localeo Pro](en-cours/epic-83-cles-acces-localeo-pro-backlog.md). Connexion WebAuthn réalisée localement pour les titulaires et les salariés. La recette sur appareils physiques et l’activation par environnement restent à mener.
 
@@ -95,7 +97,7 @@ Critères AUD complémentaires sans modification des compteurs historiques ;
 aucun déploiement effectué.
 
 **18 novembre 2026 — EPIC 81, En cours** :
-[clarté des parcours publics Marketplace](en-cours/epic-81-parcours-ux-marketplace-20261118-backlog.md),
+[clarté des parcours publics Marketplace](terminees/epic-81-parcours-ux-marketplace-20261118-backlog.md),
 cadrée à partir des sept orientations P0/P1 [validées par le propriétaire](../../ateliers/ux-workshops/marketplace/2026-11-18/validation/decisions.md).
 Accueil mobile, promesse du coffret, cadeau, conditions avant achat et transition
 vers Live sont spécifiés et réalisés localement ; contenu de lancement et recette humaine restent à vérifier.
@@ -284,9 +286,9 @@ les 88 identifiants du tronc commun et trois identifiants applicatifs distincts.
 
 | Etat | Epics | Dossier |
 | --- | ---: | --- |
-| Terminees | 66 | [terminees/](terminees/README.md) |
-| A faire | 11 | [a-faire/](a-faire/README.md) |
-| En cours | 11 | [en-cours/](en-cours/README.md) |
+| Terminees | 70 | [terminees/](terminees/README.md) |
+| A faire | 10 | [a-faire/](a-faire/README.md) |
+| En cours | 8 | [en-cours/](en-cours/README.md) |
 | Abandonnees | 2 | [abandonnees/](abandonnees/README.md) |
 | Fusionnee | 1 | Epic 61 reprise dans l'[Epic 60](terminees/epic-60-vision-360-commercialisation-backlog.md) |
 
@@ -294,9 +296,9 @@ Les 64 identifiants historiques et leurs états sont conservés ; l’EPIC 65 aj
 les vues ERP d’audit, paiements et reversements, et l’EPIC 66 ajoute Localeo Atelier
 pour composer des coffrets avec l’aide de l’IA. L’EPIC 67 ajoute les communautés
 de communes et les coffrets intercommunaux. L'EPIC 68 ajoute le parcours commerçant
-de préparation et finalisation de l'onboarding. L'EPIC 67 est à faire et l'EPIC 68 est en cours ; l'EPIC 65 est terminée depuis le 2 octobre après validation locale des dix critères ;
+de préparation et finalisation de l'onboarding. L'EPIC 67 est à faire. L'EPIC 68 est terminée depuis sa clôture forcée du 30 novembre. L'EPIC 65 est terminée depuis le 2 octobre après validation locale des dix critères et
 l'EPIC 66 est terminée depuis le 1er octobre, après confirmation de recette par l'utilisateur.
-Le cadrage de l'[EPIC 68](en-cours/epic-68-parcours-commercant-preparation-onboarding-backlog.md)
+Le cadrage de l'[EPIC 68](terminees/epic-68-parcours-commercant-preparation-onboarding-backlog.md)
 intègre les neuf recommandations acceptées le 1er octobre : suivi sans double saisie,
 confirmation immédiate, pack J−7 et secours SMS, préparation commerçant accessible
 avant activation, rendez-vous en quatre phases et guide ERP. La
@@ -468,7 +470,7 @@ précise la provenance et les divergences historiques conservées.
 | 65 | Terminee | Trois vues ERP et projections partagées, dix critères vérifiés le 2 octobre ; scopes E69 intégrés, 691 tests et parcours navigateur réussis. Configuration et recette cible dans le bilan, aucun déploiement implicite. |
 | 66 | Terminee | [Localeo Atelier](terminees/epic-66-localeo-atelier-coffrets-assistes-ia-backlog.md) : [V1.2](../specifications/epic-66-localeo-atelier/README.md) implémentée et testée ; clôture produit le 1er octobre après confirmation utilisateur du parcours et de la PWA, réserves de livraison conservées dans le bilan. |
 | 67 | A faire | [Communautés de communes](a-faire/epic-67-communautes-communes-coffrets-intercommunaux-backlog.md) : référentiel, coffrets intercommunaux, commercialisation et extension de Localeo Atelier ; droits et achats existants préservés. |
-| 68 | En cours | [Processus d'onboarding commerçant](en-cours/epic-68-parcours-commercant-preparation-onboarding-backlog.md) : V1.2 implémentée localement, sept étapes du référencement à la finalisation ; envois confirmés, espace sans dépôt, signature jour J puis dépôt interne. Paramètres validés ; livraison test, approbation des supports et recette cible suivies dans le bilan. |
+| 68 | Terminée | [Processus d'onboarding commerçant](terminees/epic-68-parcours-commercant-preparation-onboarding-backlog.md). V1.2 en sept étapes du référencement à la finalisation. La [clôture forcée du 30 novembre](../specifications/epic-68-preparation-onboarding/verification-livraison.md#clôture-forcée-du-30-novembre-2026) consigne les recettes et l’approbation des supports restantes. |
 | 61 | Fusionnee | Contenu repris dans l'Epic 60 ; une fusion n'est pas un abandon. |
 | 35 | Terminee (historique) | Clôture conservée ; le cadrage non livré des nouveaux rôles est transféré à l'EPIC 69 sur demande explicite du 1er octobre. |
 | 69 | Terminee | [Profils et accès ERP/satellites](terminees/epic-69-profils-acces-erp-satellites-backlog.md) : clôture le 2 octobre après validation CA-18, 27 critères conservés ; recette cible et configuration dans le bilan. |
@@ -482,14 +484,14 @@ précise la provenance et les divergences historiques conservées.
 | 77 | En cours | [Le Juste Prix Local](en-cours/epic-77-juste-prix-local-backlog.md) : [spécification V1 du 13 novembre](../specifications/epic-77-juste-prix-local/README.md), 8 US et 20 critères cibles ; proposition Pro et approbation, estimation unique, tolérance commune, seuil pour le tirage et passages paramétrables ; quatre arbitrages résolus, forfait standard ; implémentation locale et preuves au bilan, capacité complète et recette intégrée restant à qualifier |
 | 78 | En cours | [Le jeu des vitrines](../specifications/epic-78-jeu-des-vitrines/README.md) : spécification du 15 novembre, 6 US et 16 critères ; QCM unique, préparation Pro/contrôle terrain, qualification E77 avec/sans passages, offre standard ; sept arbitrages résolus ; parcours et démo vérifiés, charge soutenue non qualifiée ([bilan](../specifications/epic-78-jeu-des-vitrines/bilan-realisation.md)), modèle inactif |
 | 79 | A faire | [Escape Game assisté par l’IA](a-faire/epic-79-escape-game-assiste-ia-backlog.md) : 7 US et 18 critères cibles ; préparation IA selon le processus de la chasse E55, validation avant publication, terrain commune/commerces et progression sur un téléphone confirmés ; quatre arbitrages résolus, quatre ouverts, sans implémentation |
-| 81 | En cours | [Clarté des parcours publics Marketplace](en-cours/epic-81-parcours-ux-marketplace-20261118-backlog.md) : sept orientations UX P0/P1 validées, cinq améliorations de présentation réalisées localement ; contrôle du catalogue d'ouverture, recette Stripe TEST et tests humains ouverts. |
+| 81 | Terminée | [Clarté des parcours publics Marketplace](terminees/epic-81-parcours-ux-marketplace-20261118-backlog.md). [Clôture forcée du 30 novembre](../specifications/epic-81-parcours-ux-marketplace/bilan-realisation.md#clôture-forcée-du-30-novembre-2026) avec contrôle du catalogue d’ouverture, recette Stripe TEST et tests utilisateurs à compléter. |
 | 82 | Terminée | [Scan QR depuis l’appareil photo avec Localeo Pro](terminees/epic-82-scan-qr-externe-localeo-pro-backlog.md) · Validation sur TEST confirmée le 24 novembre 2026. |
 | 83 | En cours | [Clés d’accès dans Localeo Pro](en-cours/epic-83-cles-acces-localeo-pro-backlog.md) : connexion sans saisie du mot de passe, gestion des clés et bascule Ops réalisées localement, recette et activation par cible à mener. |
-| 84 | En cours | [Adhérents hors commune dans Localeo Animation](en-cours/epic-84-adherents-hors-commune-animation-backlog.md). Saisie, import, participation en magasin, agendas Live et renouvellement du réseau. |
+| 84 | Terminée | [Adhérents hors commune dans Localeo Animation](terminees/epic-84-adherents-hors-commune-animation-backlog.md). [Clôture forcée du 30 novembre](../specifications/epic-84-adherents-hors-commune-animation/README.md#clôture-forcée-du-30-novembre-2026) avec rejeu intégré à effectuer sur DEMO et PROD. |
 | 85 | En cours | [Parcours organisateur et maquettes](en-cours/epic-85-parcours-organisateur-backlog.md). Refonte des onglets et du contenu des fiches d’animation. |
 | 86 | A faire | [Support autonome en lecture seule dans Animation et Pro](a-faire/epic-86-support-autonome-lecture-seule-backlog.md) · Compte nominatif, passkey, menu client complet, audit des lectures et budgets de charge. |
 | 87 | A faire | [Ordonnancement PostgreSQL et supervision des batchs dans Localeo Ops](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) |
-| 88 | En cours | [Localeo Tâches](en-cours/epic-88-localeo-taches-backlog.md) · PWA interne, collaboration, échéances, pièces jointes et alertes. |
+| 88 | Terminée | [Localeo Tâches](terminees/epic-88-localeo-taches-backlog.md). [Clôture forcée du 30 novembre](../specifications/epic-88-localeo-taches/recette-livraison.md#clôture-forcée-du-30-novembre-2026) avec activation et recette de la PWA, du stockage et des alertes à mener sur cible. |
 | Autres identifiants du tronc commun | Terminees | Statut produit consolide conserve ; les anciennes mentions de stories a faire ne rouvrent pas ces epics. |
 
 Les changements des Epics 5, 12 et 47 corrigent des incoherences entre les

@@ -1,7 +1,7 @@
 # EPIC 68 — Processus d'onboarding commerçant en sept étapes
 
-Spécification **V1.2 — 3 octobre 2026**. État produit : **En cours**, selon le
-[backlog canonique](../../roadmap/en-cours/epic-68-parcours-commercant-preparation-onboarding-backlog.md).
+Spécification **V1.2 — 3 octobre 2026**. État produit **Terminée** sur décision de clôture forcée du 30 novembre 2026, selon le
+[backlog canonique](../../roadmap/terminees/epic-68-parcours-commercant-preparation-onboarding-backlog.md).
 Ce dossier décrit la V1.2 implémentée localement ; les preuves et limites figurent
 dans la [vérification de livraison](verification-livraison.md). Aucun envoi réel
 ni recette déployée n'est attesté. L'historique des décisions reste dans le backlog.

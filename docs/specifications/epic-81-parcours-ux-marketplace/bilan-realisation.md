@@ -1,6 +1,6 @@
 # EPIC 81 — Bilan de réalisation locale
 
-18 novembre 2026. **État produit : En cours.** Ce bilan concerne la réalisation locale des orientations de présentation O-01/O-02/O-03/O-06/O-07. Il ne vaut ni recette de lancement, ni validation juridique, ni clôture de l'epic. L'[epic](../../roadmap/en-cours/epic-81-parcours-ux-marketplace-20261118-backlog.md) et la [spécification](README.md) restent les sources de périmètre.
+18 novembre 2026. **État produit à cette date · En cours.** Ce bilan concerne la réalisation locale des orientations de présentation O-01/O-02/O-03/O-06/O-07. La [clôture forcée du 30 novembre 2026](#clôture-forcée-du-30-novembre-2026) consigne les recettes d’ouverture et les vérifications juridiques restantes. L'[epic](../../roadmap/terminees/epic-81-parcours-ux-marketplace-20261118-backlog.md) et la [spécification](README.md) portent le périmètre.
 
 ## Comportements réalisés
 
@@ -83,3 +83,16 @@ La reprise `2026-11-29T15-15-48-876Z-UAn33U` vérifie le retour pendant
 l’envoi, la reprise de la même demande et la redirection après relance.
 Le contrôle mobile `2026-11-29T15-16-36-776Z-OC9M3f` vérifie le retour au
 bouton d’achat flottant avec sa position et son focus.
+
+## Clôture forcée du 30 novembre 2026
+
+E81 passe en **Terminée** sur demande explicite de clôture forcée lors de la préparation DEMO et PROD. Le candidat Marketplace `129be5e` inclut la refonte `8244339` et les ajustements d’achat du 29 novembre.
+
+| Critères | Preuves disponibles et actions restantes |
+| --- | --- |
+| E81-CA-01 à CA-05 et CA-11 à CA-15 | Les campagnes Playwright locales documentent la présentation et la navigation. Les réponses de paiement étaient simulées. ESLint a réussi sur le périmètre ciblé. Le lint global a rencontré un `EPERM` et les échecs `MARKET-007/008` sont reproduits sur `d5b4636`. |
+| CA-06/07 | Vérifier le catalogue d’ouverture, les contenus, les droits visuels et les promesses sur la cible. |
+| CA-08/09 | Vérifier l’isolement de la recette Stripe TEST puis effectuer ses essais et contrôler l’issue du paiement. |
+| CA-10 | Exécuter les six scénarios auprès d’utilisateurs réels. |
+
+Configurer le retour Live vers `https://demo-coffrets.localeo.city` sur DEMO via `LOCALEO_MARKETPLACE_PUBLIC_ORIGIN`. L’origine PROD correspond au domaine attendu. Vérifier les liens interdomaines après la promotion, avec les textes et CGV de la cible. Le périmètre de présentation publique est sans impact sur les parcours des guides Animation et Commerçant.

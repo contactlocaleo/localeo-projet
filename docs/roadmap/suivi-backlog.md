@@ -1,6 +1,8 @@
 # Suivi backlog
 
-**29 novembre 2026 — EPIC 88, En cours.** Douze critères couvrent les accès, la collaboration, les pièces jointes et les notifications WebPush et e-mail. [Backlog](en-cours/epic-88-localeo-taches-backlog.md) · [Recette et livraison](../specifications/epic-88-localeo-taches/recette-livraison.md)
+**30 novembre 2026 — Clôture forcée de E68, E74, E81, E84 et E88.** Les réserves de livraison figurent dans les [bilans des epics terminées](terminees/README.md).
+
+**29 novembre 2026 — EPIC 88, En cours.** Douze critères couvrent les accès, la collaboration, les pièces jointes et les notifications WebPush et e-mail. [Backlog](terminees/epic-88-localeo-taches-backlog.md) · [Recette et livraison](../specifications/epic-88-localeo-taches/recette-livraison.md)
 
 **27 novembre 2026 — EPIC 87, À faire.** Les treize critères couvrent les trois modes de déclenchement, les pannes, la supervision quotidienne de tous les éléments par batch, type et état dans Ops, et la bascule par environnement. [Backlog](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md)
 
@@ -8,7 +10,7 @@
 
 **25 novembre 2026 — EPIC 85, En cours.** Douze critères couvrent le parcours organisateur et sa recette sur les modèles implémentés. [Backlog et maquettes](en-cours/epic-85-parcours-organisateur-backlog.md)
 
-**24 novembre 2026 — EPIC 84, En cours.** [Adhérents hors commune dans Localeo Animation](en-cours/epic-84-adherents-hors-commune-animation-backlog.md). Le backlog porte les critères HC-01 à HC-09 et la recette du CEJ.
+**24 novembre 2026 — EPIC 84, En cours.** [Adhérents hors commune dans Localeo Animation](terminees/epic-84-adherents-hors-commune-animation-backlog.md). Le backlog porte les critères HC-01 à HC-09 et la recette du CEJ.
 
 **24 novembre 2026 — [EPIC 83, clés d’accès dans Localeo Pro](en-cours/epic-83-cles-acces-localeo-pro-backlog.md).** Critères CL-01 à CL-06. Parcours Pro et bascule Ops réalisés localement, recette sur appareils physiques et mise en service encore ouvertes.
 
@@ -40,9 +42,9 @@ Le classement courant est dans la [roadmap commune](README.md). Le suivi des EPI
 Évolution transverse du 29 septembre 2026 : [PWA-20260929 — installation et mise à jour](../specifications/installation-mise-a-jour-pwa.md), appliquée aux sept PWA existantes. Les états et clôtures historiques des EPIC restent inchangés ; preuves locales et recette appareil sont distinguées dans la spécification.
 
 - 91 identifiants EPIC suivis, dont 88 du tronc commun et 3 identifiants applicatifs distincts.
-- 11 EPIC à faire et 12 en cours.
+- 10 EPIC à faire et 8 en cours.
 - EPICs fusionnees : 1 (EPIC-61 vers EPIC-60).
-- EPICs terminees : 65 (63 du tronc commun et 2 applicatives) ; EPICs abandonnees : 2.
+- 70 EPIC terminées, dont 68 du tronc commun et 2 applicatives. Deux EPIC abandonnées.
 - US / PRD detaillees dans le tableau historique : 415, jusqu'a `EPIC-45`.
 - Source prioritaire : fichier backlog dedie quand disponible, sinon `product-roadmap.md`.
 - Référence de pilotage · [EPIC à faire](a-faire/README.md), [EPIC en cours](en-cours/README.md) et [EPIC terminées](terminees/README.md).
@@ -55,11 +57,11 @@ Le classement courant est dans la [roadmap commune](README.md). Le suivi des EPI
 
 | Etat | Nombre |
 | --- | ---: |
-| A faire | 11 |
-| En cours | 12 |
+| A faire | 10 |
+| En cours | 8 |
 | Abandonne | 2 |
 | Fusionnee | 1 |
-| Termine | 65 |
+| Termine | 70 |
 
 ### Identifiants applicatifs complémentaires
 
@@ -682,7 +684,7 @@ anciennes US restent historiques.
 | EPIC-65 | Termine | [backlog](terminees/epic-65-vues-erp-audit-paiements-reversements-backlog.md), [spécification V1.4](../specifications/epic-65-vues-erp/README.md) ; clôture le 2 octobre 2026 |
 | EPIC-66 | Termine | [backlog](terminees/epic-66-localeo-atelier-coffrets-assistes-ia-backlog.md), [spécification V1](../specifications/epic-66-localeo-atelier/README.md) ; clôture produit confirmée le 1er octobre 2026, bilan de livraison avec réserves |
 | EPIC-67 | A faire | [backlog](a-faire/epic-67-communautes-communes-coffrets-intercommunaux-backlog.md) |
-| EPIC-68 | En cours | [backlog](en-cours/epic-68-parcours-commercant-preparation-onboarding-backlog.md) — V1.2 : mise en place du seul processus d'onboarding, du référencement à la finalisation ; envois confirmés, signature jour J et dépôt interne, socles réutilisés |
+| EPIC-68 | Terminée | [Backlog](terminees/epic-68-parcours-commercant-preparation-onboarding-backlog.md) · [Clôture forcée du 30 novembre](../specifications/epic-68-preparation-onboarding/verification-livraison.md#clôture-forcée-du-30-novembre-2026) |
 | EPIC-69 | Termine | [backlog](terminees/epic-69-profils-acces-erp-satellites-backlog.md) ; clôture du 2 octobre 2026 après validation CA-18 |
 | EPIC-70 | Terminée | [backlog](terminees/epic-70-validation-prestation-telephone-client-backlog.md) |
 | EPIC-71 | En cours | [backlog](en-cours/epic-71-crm-prospection-animation-coffrets-pro-backlog.md) |
@@ -695,11 +697,11 @@ anciennes US restent historiques.
 | EPIC-78 | En cours | [backlog](en-cours/epic-78-jeu-des-vitrines-backlog.md) ; Le jeu des vitrines, 6 US et 16 critères cibles ; intrus dans les vitrines, Noël/Pâques et autres thèmes, préparation et Live mobile ; sept arbitrages résolus ; implémentation locale, modèle inactif |
 | EPIC-79 | A faire | [backlog](a-faire/epic-79-escape-game-assiste-ia-backlog.md) ; Escape Game assisté par l’IA, 7 US et 18 critères cibles ; préparation IA et validation selon la chasse E55, terrain avec Live et un téléphone confirmés ; quatre arbitrages résolus et quatre ouverts |
 | EPIC-80 | En cours | [Fiabilité des parcours Animation dans Localeo Pro](en-cours/epic-80-fiabilite-parcours-localeo-pro-backlog.md) |
-| EPIC-81 | En cours | [Clarté des parcours publics Marketplace](en-cours/epic-81-parcours-ux-marketplace-20261118-backlog.md) |
+| EPIC-81 | Terminée | [Clarté des parcours publics Marketplace](terminees/epic-81-parcours-ux-marketplace-20261118-backlog.md) · [Clôture forcée du 30 novembre](../specifications/epic-81-parcours-ux-marketplace/bilan-realisation.md#clôture-forcée-du-30-novembre-2026) |
 | EPIC-82 | Terminée | [Scan QR depuis l’appareil photo avec Localeo Pro](terminees/epic-82-scan-qr-externe-localeo-pro-backlog.md) · Validation sur TEST confirmée le 24 novembre 2026. |
 | EPIC-83 | En cours | [Clés d’accès dans Localeo Pro](en-cours/epic-83-cles-acces-localeo-pro-backlog.md), critères CL-01 à CL-06. |
-| EPIC-84 | En cours | [Adhérents hors commune dans Localeo Animation](en-cours/epic-84-adherents-hors-commune-animation-backlog.md), critères HC-01 à HC-09. |
+| EPIC-84 | Terminée | [Adhérents hors commune dans Localeo Animation](terminees/epic-84-adherents-hors-commune-animation-backlog.md) · [Clôture forcée du 30 novembre](../specifications/epic-84-adherents-hors-commune-animation/README.md#clôture-forcée-du-30-novembre-2026) |
 | EPIC-85 | En cours | [Parcours organisateur et maquettes](en-cours/epic-85-parcours-organisateur-backlog.md), critères E85-CA-01 à E85-CA-12. |
 | EPIC-86 | A faire | [Support autonome en lecture seule dans Animation et Pro](a-faire/epic-86-support-autonome-lecture-seule-backlog.md), critères E86-CA-01 à E86-CA-09. |
 | EPIC-87 | A faire | Ordonnancement PostgreSQL et supervision dans Localeo Ops, critères E87-CA-01 à E87-CA-13. [Backlog](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) |
-| EPIC-88 | En cours | [Localeo Tâches](en-cours/epic-88-localeo-taches-backlog.md), critères E88-CA-01 à E88-CA-12. [Spécification et recette](../specifications/epic-88-localeo-taches/README.md) |
+| EPIC-88 | Terminée | [Localeo Tâches](terminees/epic-88-localeo-taches-backlog.md) · [Clôture forcée du 30 novembre](../specifications/epic-88-localeo-taches/recette-livraison.md#clôture-forcée-du-30-novembre-2026) |
