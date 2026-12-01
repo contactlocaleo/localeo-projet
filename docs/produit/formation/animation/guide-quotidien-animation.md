@@ -164,9 +164,17 @@ Après la sélection des commerces, choisissez **Continuer** pour ouvrir **Missi
 
 ![Les estimations de 70 € à 80 € donnent accès au tirage. La correction apparaîtra dans le carnet à la clôture.](illustrations/guide-quotidien/question-qualification-1280.png)
 
-Dans un brouillon, ouvrez **Préparation → Configuration → Informations générales**, choisissez **Modifier**, puis retrouvez **Question de qualification** et enregistrez.
+Dans un brouillon, ouvrez **Préparation → Configuration → Informations et période**, choisissez **Modifier**, puis retrouvez **Question de qualification** et enregistrez.
 
 Pour retrouver leur ticket, les habitants utilisent l’e-mail de confirmation ou **Retrouver ma participation**. Le téléphone est facultatif. Le résultat de leur réponse est consultable après la clôture dans **Mon carnet**.
+
+### Afficher le code du jour pour les inscriptions sur place
+
+Pendant une tombola publique sur place, ouvrez **Vue d’ensemble**. Dans **Code du jour à afficher près du QR**, vérifiez la date puis affichez les six chiffres.
+
+Le code change à minuit, heure de Paris. Choisissez **Actualiser le code** pour relire celui à afficher.
+
+![La date accompagne le code fictif de cet exemple.](illustrations/guide-quotidien/code-du-jour-1024.png)
 
 ## 8 · Régler les essais au Jeu des vitrines ou au Juste Prix
 
@@ -186,19 +194,21 @@ Localeo Live affiche les réponses restantes. Une bonne réponse termine les ess
 
 Dans le brouillon de l’animation, préparez les consignes que chaque commerce devra suivre avant le lancement.
 
-1. Dans **Préparation**, choisissez **Invitations et accords** sous **Commerces et terrain**. Sélectionnez les commerces de la commune ou les adhérents extérieurs de votre réseau, puis envoyez les invitations.
+1. Dans **Préparation → Commerces et terrain**, ouvrez **Invitations et accords**. Pour une chasse, ouvrez **Commerces**. Sélectionnez les commerces de la commune ou les adhérents extérieurs de votre réseau, puis envoyez les invitations.
 2. Expliquez la mission de chacun. Par exemple, accueillir les joueurs et valider leur passage, présenter une vitrine, afficher un support ou remettre un lot.
 3. Revenez aux invitations pour vérifier les réponses. Si le suivi de préparation est activé, actualisez-le et repérez les commerces indiqués comme **prêts**. Relancez ceux dont vous attendez encore les préparatifs. Après publication, choisissez **Accords des commerces** ou **Suivi terrain** sous **Informations** dans **Dossier**.
 
-![Sur téléphone, ouvrez l’étape Terrain pour parcourir les vérifications de la chasse.](illustrations/guide-quotidien/preparation-mobile-detail-390.png)
+![Sur téléphone, ouvrez les rubriques de Préparation et repérez Terrain sous Commerces et terrain.](illustrations/guide-quotidien/preparation-mobile-detail-390.png)
 
 ### Pour une chasse ou un passeport préparé avec Léo
 
-Dans **Étape de préparation**, relisez les lieux, le parcours et les contenus proposés. Ouvrez les **points à résoudre avant publication** et traitez-les. Si l’application propose un démarrage forcé, lisez ses conséquences et indiquez le motif demandé avant de confirmer. Pour le Jeu des vitrines, vérifiez aussi les activités préparées par les commerces.
+Dans **Préparation** d’une chasse, ouvrez **Parcours** sous **Configuration** pour relire les lieux et les contenus proposés. Retrouvez les vérifications dans **Commerces et terrain → Terrain**, puis traitez les points signalés dans **Configuration → Contrôle de publication**. Après publication, retrouvez **Parcours publié**, **Accords des commerces** et **Contrôles terrain** sous **Dossier → Informations → Chasse au trésor**.
+
+Pour un passeport préparé avec Léo, relisez aussi le parcours et traitez les points à résoudre avant publication. Si un démarrage forcé est proposé, lisez ses conséquences et indiquez le motif demandé avant de confirmer. Pour le Jeu des vitrines, vérifiez aussi les activités préparées par les commerces.
 
 ## 9 bis · Suivre les emails d’invitation
 
-Dans la fiche du brouillon, choisissez **Invitations et accords** sous **Commerces et terrain** dans **Préparation**.
+Dans la fiche du brouillon, ouvrez **Invitations et accords** sous **Préparation → Commerces et terrain**. Pour une chasse, ouvrez **Commerces** dans le même groupe.
 
 1. Avant l’envoi, vérifiez l’**Adresse prévue** dans **Email de notification**. Si la ligne indique **Adresse non renseignée**, vérifiez la fiche du commerce.
 2. Après l’envoi, lisez l’adresse utilisée et l’état affiché, par exemple **En attente d’envoi**, **Délivré** ou **Échec temporaire**. Après une relance, la ligne présente le dernier email.
@@ -210,7 +220,7 @@ Dans la fiche du brouillon, choisissez **Invitations et accords** sous **Commerc
 
 Attendez que les commerces aient proposé leurs produits, puis vérifiez-les dans le brouillon.
 
-1. Dans **Préparation → Configuration**, ouvrez **Produits et prix proposés**. Le total des commerces sans proposition soumise inclut les commerces qui ont accepté l’invitation et doivent encore envoyer leur produit. Repérez ensuite les propositions **À examiner**.
+1. Dans **Préparation → Configuration → Produits et prix**, consultez les propositions **À examiner**. Le total des commerces sans proposition soumise inclut les commerces qui ont accepté l’invitation et doivent encore envoyer leur produit.
 2. Vérifiez le commerce, le produit, sa description, son format ou son unité et le prix toutes taxes comprises (**prix TTC**).
 3. Choisissez **Accepter la proposition** si elle est correcte. Attendez la confirmation et le repère **Approuvé** avant de passer à la suivante.
 
@@ -250,9 +260,9 @@ Une **Dotation figée** indique qu’un engagement ou une publication a déjà �
 
 ### Se repérer dans la fiche
 
-**Vue d’ensemble** indique le prochain geste. L’onglet du milieu suit l’étape. Dans cet onglet et dans **Dossier**, le panneau ouvre chaque vue directement. Au retour, l’onglet retrouve la dernière vue disponible.
+**Vue d’ensemble** indique le prochain geste. L’onglet du milieu suit l’étape. Dans cet onglet et dans **Dossier**, choisissez une vue ou une sous-vue dans le panneau. Son nom apparaît au-dessus du contenu. En revenant à un onglet, vous retrouvez la dernière vue disponible.
 
-Sur ordinateur, **Replier le panneau** affiche les icônes. Sur téléphone, ouvrez **Rubriques du dossier** ou le bouton équivalent de l’onglet. **Voir les étapes** déplie la frise.
+Sur ordinateur, **Replier le panneau** affiche les icônes des groupes. Sélectionnez une icône pour retrouver ses entrées. Sur téléphone, ouvrez **Rubriques du dossier** ou le bouton équivalent de l’onglet. **Voir les étapes** déplie la frise.
 
 Après le début du jeu, retrouvez **Publication et reçu** dans **Dossier**.
 
@@ -276,20 +286,20 @@ Ouvrez **Publication → Visuel et supports → Visuel de l’animation**. Dans 
 
 ## 13 · Faire connaître votre animation et écrire aux inscrits
 
-Une fois la présentation prête, vérifiez les supports à diffuser. Si votre organisation dispose de **Communication**, vous pouvez aussi écrire aux participants dans Localeo Live.
+Préparez vos supports. Si votre organisation dispose de **Communication**, vous pouvez aussi écrire aux participants dans Live.
 
-1. Dans **Publication**, choisissez **Flyer** sous **Visuel et supports**. Après le début du jeu, retrouvez les supports sous **Historique et documents** dans **Dossier**. Générez ou ouvrez le PDF selon les actions proposées. Vérifiez le contenu, le lien d’inscription et le QR avant de le diffuser. Régénérez le flyer après une modification si l’action est proposée.
-2. Dans **Liens et QR de diffusion**, donnez un nom au support, par exemple « Affiche mairie », puis choisissez **Créer le lien de diffusion**. Vous pouvez copier le lien ou télécharger son QR. Préparez vos supports en brouillon et partagez-les lorsque l’édition est accessible au public. Vous retrouverez les inscriptions attribuées à ce support dans le bilan.
-3. Ouvrez **Dossier** et choisissez **Messages aux participants** sous **Communication**. Vérifiez les **Crédits disponibles** puis choisissez **Nouveau message**. Choisissez les destinataires, rédigez le texte et relisez l’aperçu dans Live.
-4. Choisissez **Enregistrer le brouillon**, puis **Calculer l’aperçu des destinataires**. Vérifiez l’audience avant de confirmer l’envoi ou la programmation. Pour en suivre le résultat, ouvrez le message dans l’historique.
+1. Ouvrez **Publication → Visuel et supports → Flyer**. Après le début du jeu, retrouvez-le dans **Dossier → Historique et documents**. Générez ou ouvrez le PDF selon les actions proposées et vérifiez le contenu, le lien d’inscription et le QR. Après une modification, régénérez le flyer si possible.
+2. Dans **Liens et QR de diffusion**, nommez le support, par exemple « Affiche mairie », puis choisissez **Créer le lien de diffusion**. Vous pouvez préparer les supports en brouillon. Copiez le lien ou téléchargez le QR et diffusez-le quand l’édition est accessible au public. Le bilan indique les inscriptions attribuées au support.
+3. Ouvrez **Dossier → Communication → Messages aux participants**. Vérifiez les **Crédits disponibles**, choisissez **Nouveau message**, sélectionnez les destinataires, rédigez et relisez l’aperçu dans Live.
+4. Choisissez **Enregistrer le brouillon**, puis **Calculer l’aperçu des destinataires**. Vérifiez l’audience avant de confirmer l’envoi ou la programmation. Retrouvez le résultat dans l’historique.
 
 ![Ouvrez le flyer ou préparez les liens et QR par canal.](illustrations/guide-quotidien/supports-diffusion-1024.png)
 
 ### Selon la situation
 
-Pour une tombola publique sur place, affichez aussi le code du jour. Il change à minuit, heure de Paris. La programmation utilise la même heure. Les destinataires reçoivent le message dans Live. L’alerte sur leur appareil dépend de leurs préférences et de leurs accès.
+Pendant une tombola publique avec inscription sur place, retrouvez le code du jour dans **Vue d’ensemble**. La programmation suit l’heure de Paris. Les destinataires reçoivent le message dans Live. L’alerte dépend de leurs préférences et de leurs accès.
 
-Pour retrouver une actualité ou traiter une question individuelle, choisissez **Actualités** ou **Messages habitants** sous **Communication** dans **Dossier**, si ces vues vous sont proposées.
+Dans **Dossier → Communication**, ouvrez **Actualités** pour relire une actualité ou **Messages habitants** pour traiter une question individuelle, selon vos droits.
 
 ## 14 · Envoyer un message aux abonnés de votre commune
 
@@ -320,9 +330,9 @@ Les envois depuis une animation et depuis la commune utilisent le même crédit,
 ### Retrouver le suivi à chaque étape
 
 - Avant le début, utilisez **Consulter les inscriptions** depuis **État de publication** ou **Vue d’ensemble**.
-- Pendant le jeu, consultez les objectifs dans **Bilan provisoire**. Vérifiez la date d’observation avant de partager les chiffres.
+- Pendant le jeu, ouvrez **Participation → Bilan provisoire → Objectifs**. Vérifiez la date d’observation avant de partager les chiffres.
 - À la clôture, **Vue d’ensemble → Suivi de l’édition** donne accès aux participants, validations, événements et au bilan provisoire selon votre édition.
-- Après la fin, retrouvez les participants et validations autorisés dans **Bilan → Résultats**.
+- Après la fin, retrouvez **Participants** et **Validations** sous **Suivi des participations**, dans **Dossier → Informations**, selon vos droits.
 
 Pour une Tombola publique avec question, consultez **Inscriptions enregistrées**. La qualification est évaluée à la clôture. Avant une correction ou une suppression autorisée, vérifiez l’identité et les effets affichés dans le dossier.
 
@@ -346,11 +356,11 @@ Dans **Suivre l’activité → Tirages**, choisissez **À venir**. Ce filtre af
 
 Ouvrez l’édition dans la bonne commune. Les réglages disponibles dépendent du jeu, de vos droits et de l’état de l’animation.
 
-1. Ouvrez **Dossier**. **Gestion des dates** s’affiche à la première ouverture lorsque votre accès le permet. Si vous avez consulté une autre vue, choisissez **Dates, inscriptions et capacité** sous **Informations**. Vérifiez la période, la fermeture des inscriptions et la capacité d’accueil avant de modifier un champ autorisé.
+1. Ouvrez **Dossier**. Le réglage des dates s’affiche à la première ouverture lorsque votre accès le permet. Si vous avez consulté une autre vue, choisissez **Dates, inscriptions et capacité** sous **Informations**. Vérifiez la période, la fermeture des inscriptions et la capacité d’accueil avant de modifier un champ autorisé.
 2. Vérifiez l’heure de Paris. Si vous choisissez une fin à minuit, le dernier jour de l’animation est la veille de la date saisie.
 3. Indiquez le motif demandé et lisez les effets affichés. Après **Enregistrer les paramètres**, vérifiez les valeurs enregistrées et les supports de diffusion à régénérer.
 
-![Dans Dossier, les entrées restent accessibles à gauche pendant que vous vérifiez les dates et les inscriptions à droite.](illustrations/guide-quotidien/exploitation-1024.png)
+![À gauche, Information, Règles et Lots sont regroupés sous Configuration publiée. À droite, le titre confirme la vue ouverte.](illustrations/guide-quotidien/exploitation-1024.png)
 
 ### Retrouver les autres réglages
 
@@ -358,11 +368,11 @@ Dans le panneau, choisissez une autre entrée sous **Informations**.
 
 - **Contact public** permet de mettre à jour les coordonnées d’aide. Pour les afficher, cochez **Visible par les habitants dans Live**, vérifiez l’aperçu et choisissez **Enregistrer et publier ce contact**.
 - **Date annoncée du tirage** permet de fixer un rendez-vous aux participants qualifiés. Indiquez la date en heure de Paris, choisissez **Annoncer cette date** et vérifiez le rendez-vous affiché.
-- **Configuration publiée** permet de relire les informations de l’édition.
+- Dans **Configuration publiée**, choisissez **Information** pour relire la fiche, **Règles** pour vérifier le fonctionnement du jeu ou **Lots** pour consulter la dotation.
 
 ### Après la clôture
 
-Pour un jeu avec tirage, retrouvez l’annonce de sa date dans **Clôture → Tirage au sort**. Si le retrait des coordonnées est autorisé, choisissez **Contact public** sous **Informations** dans **Dossier**.
+Pour un jeu avec tirage, retrouvez l’annonce de sa date dans **Clôture → Tirage → Date annoncée du tirage**. Si le retrait des coordonnées est autorisé, choisissez **Contact public** sous **Informations** dans **Dossier**.
 
 ## 18 · Consulter l’activité de votre commune sur une période
 
@@ -452,7 +462,7 @@ Si vous avez remis le lot externe alors que son dossier était déjà clôturé,
 
 ![Vérifiez les repères de l’édition avant de télécharger le PDF.](illustrations/guide-quotidien/bilan-1024.png)
 
-Choisissez **Comparaison** pour rapprocher deux éditions. Les objectifs, les origines d’inscription et les commentaires des participants sont aussi accessibles depuis les résultats.
+Sous **Bilan → Résultats**, retrouvez **Objectifs**, **Origine des inscriptions** et **Commentaires**. Choisissez **Comparaison** pour rapprocher deux éditions.
 
 ### Terminer puis archiver
 

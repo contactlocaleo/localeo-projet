@@ -189,6 +189,14 @@ Dans la fiche TEST, le parcours **Dossier → Informations → détail** faisait
 
 Les vues métier, transitions confirmées et droits viennent des mêmes producteurs. Le panneau relie les destinations déjà disponibles dans Animation. Les contrats, migrations et jeux produits par le générateur de démonstration suivent le périmètre existant. Le guide Animation illustre le nouveau geste. Le guide Commerçant décrit les tâches de Pro. [Vérifications](../../specifications/epic-85-parcours-organisateur/verification-livraison.md)
 
+### E85-EVO-CODE-DU-JOUR · 1er décembre 2026
+
+Pendant une tombola publique en mode sur place, le gestionnaire consultait le code du jour dans **Configuration** ou avec l’aperçu du flyer. Avec le droit de lecture, il le retrouve dès **Vue d’ensemble** lorsque le statut est **En cours**. Le bloc reprend la lecture utilisée par le flyer et se renouvelle à minuit, heure de Paris. Cette évolution complète **E85-CA-09 et 13**. [Affichage par modèle](../../specifications/epic-85-parcours-organisateur/modeles.md#tombola-publique) · [Recette](../../specifications/epic-85-parcours-organisateur/recette.md#jeux-de-recette)
+
+### E85-EVO-ARBORESCENCE · 1er décembre 2026
+
+La fiche affiche les sous-vues dans le panneau latéral de chaque onglet de premier niveau. **Configuration publiée** donne accès à **Information**, **Règles** et **Lots**. Le bilan et la Chasse au trésor suivent la même navigation. Le contenu ouvre avec le nom de la vue active dans un en-tête commun. **Résultats** présente les mesures et la navigation donne accès aux dossiers associés. Cette évolution complète **E85-CA-18, 19 et 31**. [Parcours](../../specifications/epic-85-parcours-organisateur/README.md#passer-dune-vue-à-lautre-dans-une-rubrique) · [Recette](../../specifications/epic-85-parcours-organisateur/recette.md)
+
 ## Impacts et passage à la spécification
 
 | Sujet | Impact initial |

@@ -20,6 +20,58 @@ Le montage place les trois lignes autour d’**Animations** à gauche et les
 lignes de **Tirages** à **Messages habitants** à droite. Les marges blanches
 encadrent les extraits dans la page du guide.
 
+## Afficher le code du jour sur place le 1er décembre 2026
+
+[Le code du jour](code-du-jour-1024.png) apparaît dans **Vue d’ensemble**
+d’une tombola publique en cours configurée pour une inscription sur place.
+La capture provient du portail construit depuis `e3b5c72` avec l’évolution
+locale. Elle montre un code fictif, sa date en heure de Paris et l’action
+**Actualiser le code**. Le banc utilise une API simulée et ouvre un port
+local éphémère. Il vérifie l’accès à 1 024 et 390 px.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/e85-code-guide-dist'
+$env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/e85-code-guide/captures-guide'
+$env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/e85-code-guide/recette-capture-guide'
+node scripts/build-pwa-tests.mjs
+node tests/browser/animation-guide.mjs --only=code-du-jour --captures-only
+```
+
+## Ouvrir les sous-vues de la fiche le 1er décembre 2026
+
+Les captures proviennent de Chromium sur le portail construit depuis
+`e3b5c72` avec l’évolution locale. Les données sont fictives et chaque banc
+ouvre un serveur local sur un port éphémère.
+
+- [Dates, inscriptions et capacité](exploitation-1024.png) montre les trois
+  sous-vues de **Configuration publiée** dans **Dossier → Informations**.
+  [La vue Règles](configuration-publiee-1024.png) montre le titre et le fil
+  d’accès. [Sur téléphone](configuration-publiee-390.png), **Rubriques du dossier**
+  montre la sélection. [Le panneau replié](dossier-replie-1024.png) donne
+  accès aux conversations depuis l’icône **Communication**.
+- [Les liens et QR](supports-diffusion-1024.png), [les participants](suivi-1280.png)
+  et [le bilan provisoire](bilan-1024.png) montrent les titres des vues dans
+  leur contexte. Le tableau des participants est cadré à 1 280 px avec le
+  panneau replié.
+- [Terrain sur téléphone](preparation-mobile-detail-390.png) se trouve sous
+  **Commerces et terrain** dans la préparation d’une chasse au trésor.
+
+Depuis `localeo-animation`, reproduire les écrans à 1 024 et 390 px, puis
+reprendre les captures relues dans ce dossier. Le banc de la chasse produit
+`guide-preparation-mobile-detail-390.png`.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/e85-tree-guide-dist'
+$env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/e85-tree-guide/captures-finales'
+$env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/e85-tree-guide/recette-navigation-finale-2'
+node scripts/build-pwa-tests.mjs
+node tests/browser/animation-guide.mjs --only=suivi,bilan,supports-diffusion,exploitation,configuration-publiee --captures-only
+$env:ANIMATION_BROWSER_ARTIFACTS = 'tmp/e85-tree-guide/chasse-finale'
+$env:HUNT_GUIDE_CAPTURE_ONLY = '1'
+node tests/browser/hunt-guided-workflow.mjs
+Remove-Item Env:HUNT_GUIDE_CAPTURE_ONLY
+```
+
 ## Ouvrir les vues du panneau latéral le 1er décembre 2026
 
 Les captures ont été prises dans Localeo Animation sous Chromium à 1 024 et

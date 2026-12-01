@@ -27,6 +27,8 @@ Le suivi de la commune est facultatif et mémorisé sur l’appareil. Il ne chan
 
 ## Suivre, clôturer et remettre
 
+Quand la tombola est en cours en mode sur place, ouvrez **Vue d’ensemble** pour relever le code à afficher près du QR. Vérifiez la date, puis reportez les six chiffres sur le support. [Affichage du code dans le parcours organisateur](../epic-85-parcours-organisateur/modeles.md#tombola-publique)
+
 Dans **Participants**, distinguer les inscrits, les qualifiés et les gagnants.
 Les gagnants sont compris dans le total des qualifiés. Avec une question, les
 qualifiés sont déterminés à la clôture. Le compteur public dénombre les
