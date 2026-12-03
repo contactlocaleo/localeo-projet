@@ -6,12 +6,25 @@ Spécification V1 du **3 novembre 2026**, fondée sur les choix explicites du po
 - [Architecture, contrats et livraison](architecture-contrats.md).
 - [Matrice des preuves et recette](verification.md).
 
+## Évolution E74-EVOL-CORRIGER-REPONSE — 3 décembre 2026
+
+Dans Localeo Animation, le gestionnaire ouvre **Dossier → Informations → Configuration publiée → Information** et choisit **Modifier la réponse attendue**. Cette action est disponible pour une tombola publique avec question après publication, jusqu’à l’heure de fin effective du jeu ou à la clôture si elle intervient avant. La fermeture des inscriptions seule laisse la correction possible.
+
+| Critère | Comportement attendu |
+| --- | --- |
+| E74-Q-07 | Le gestionnaire habilité peut enregistrer une nouvelle réponse du type publié, avec un motif. Le récapitulatif privé affiche la nouvelle réponse et la plage recalculée selon la marge publiée. Le libellé, le type, l’unité, la marge et le choix d’affichage restent ceux de la publication. |
+| E74-Q-08 | La même réponse attendue, celle en vigueur à la clôture, sert à évaluer toutes les inscriptions. Le serveur conserve la première réponse de chaque inscrit. Le gel du tirage et la correction éventuelle dans le carnet utilisent cette réponse attendue. La confidentialité avant clôture reste celle de E74-Q-05. |
+| E74-Q-09 | Le serveur refuse la correction sans question publiée, sans droit de modification sur cette édition, à la fin de la période ou dès le gel. Il journalise le changement, contrôle la révision relue et conserve le résultat d’un rejeu de la même commande. |
+
+Cette évolution remplace le gel de la réponse attendue prévu le 1er décembre. Elle concerne la question qui décide de la qualification de la Tombola publique. La progression d’une Chasse, les réponses par étape du Juste Prix et des Vitrines et les codes d’accès suivent leurs propres règles. Voir [le contrat et les impacts](architecture-contrats.md#corriger-la-réponse-publiée--3-décembre-2026).
+
 ## Évolution E74-EVOL-QUESTION-QUALIFICATION — 1er décembre 2026
 
 L’organisateur peut demander une bonne réponse pour accéder au tirage d’une
 **Tombola publique**, par exemple pour estimer la valeur d’un panier exposé
 sur un stand. Le réglage est facultatif. La publication fixe la question,
-la correction, la marge et le choix d’affichage dans Localeo Live.
+la marge et le choix d’affichage dans Localeo Live. La réponse attendue suit
+les conditions de modification décrites dans l’évolution du 3 décembre.
 
 | Critère | Comportement attendu |
 | --- | --- |
@@ -73,7 +86,7 @@ Sont exclus : achat ou billet payant, preuve Pro/PIN pour qualifier, chances mul
 ## Parcours organisateur
 
 1. **Choisir** « Tombola publique » dans le catalogue Animation. Afficher « Incluse dans votre forfait » et le quota réellement disponible. Les droits d'organisation, de commune et de publication restent requis.
-2. **Préparer** en étapes : Commune → Présentation et dates → Lots → Règlement et support → Vérifier et publier. Le modèle est choisi auparavant. Choisir `LIVE_ET_QR` ou `QR_SUR_PLACE` et, si utile, configurer la question dans **Informations**. La publication fixe ces choix. Pour une tombola publique, l’organisateur pilote l’inscription et le tirage.
+2. **Préparer** en étapes : Commune → Présentation et dates → Lots → Règlement et support → Vérifier et publier. Le modèle est choisi auparavant. Choisir `LIVE_ET_QR` ou `QR_SUR_PLACE` et, si utile, configurer la question dans **Informations**. Après publication, la réponse attendue reste modifiable dans les conditions de E74-Q-07 à E74-Q-09. Pour une tombola publique, l’organisateur pilote l’inscription et le tirage.
 3. **Vérifier** dans l'assistant : montrer d'abord le prochain blocage réel et son action. Distinguer acquis, manquant et non applicable à partir du serveur. Les actions secondaires restent accessibles sans encombrer le guide. Dates, règlement, droits et disponibilité de la dotation restent contrôlés ; l'absence de commerce n'est pas une alerte.
 4. **Publier** avec les contrôles et la consommation de quota E73. Une organisation sans commerce peut publier une dotation externe. Coffrets conserve ses prérequis de dotation/paiement ; un bon numérique conserve ses prérequis de remise par un commerce. Ce commerce de remise ne devient pas une condition de qualification.
 5. **Diffuser** le QR public et le lien équivalent en mode standard. En mode sur place, le flyer porte un lien QR spécifique et le portail organisateur affiche le code du jour à placer à côté du QR ; le code change à minuit, heure de Paris. Le flyer présente commune, dates, lots et conditions d’inscription. Avec une question, le formulaire annonce la condition d’accès au tirage.

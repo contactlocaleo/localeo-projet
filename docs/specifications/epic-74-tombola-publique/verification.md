@@ -2,6 +2,20 @@
 
 Revue actualisée le 13 novembre 2026. [Périmètre](README.md), [contrats et invariants](architecture-contrats.md), [critères canoniques](../../roadmap/terminees/epic-74-tombola-publique-backlog.md).
 
+## Correction de la réponse publiée — 3 décembre 2026
+
+Recette locale de [E74-Q-07 à E74-Q-09](README.md#évolution-e74-evol-corriger-reponse--3-décembre-2026), sur Backend `3b18b556` et Animation `e7f759f` avec les modifications locales de cette évolution.
+
+| Critère | Preuve et résultat |
+| --- | --- |
+| E74-Q-07 | `test_parametres_exploitation_dedicated.py` couvre le texte, le format numérique et la conservation des données publiées. `test_parametres_exploitation_api_t6.py` couvre le corps versionné. Avec les contrôles d’architecture et les tests ciblés de la tombola, 901 tests isolés réussis. |
+| E74-Q-08 | `test_tombola_publique_parcours_postgres.py` vérifie la population après correction, les réponses historiques, le verdict et la correction dans le carnet avant et après clôture, ainsi que l’effet d’une modification ultérieure des dates. |
+| E74-Q-09 | Le même fichier vérifie la concurrence avec la clôture, l’heure de fin, les droits, le rejeu, la stabilité de la définition et l’audit. Avec `test_parametres_exploitation_postgres.py`, 14 tests réussis sur PostgreSQL 18 jetable. |
+| Parcours Animation | `tests/browser/public-tombola.mjs` passe à 320, 390 et 1 280 px, avec un cas sans question à 390 px. Sont vérifiés la navigation, la saisie au clavier, le zoom texte à 200 %, la lecture seule, le conflit de versions, le reçu confirmé et la perte d’accès pendant la vérification d’un reçu. Captures dans `tmp/e74-correction-reponse-navigateur-04`. `tests/browser/parametres-exploitation.mjs` passe à 390 et 1 280 px après raccord de son sélecteur au bouton effectivement affiché. Typage, lint, build et 450 tests Node réussis. |
+| Contrats et guides | Les deux schémas concernés et les empreintes des copies ont été comparés aux exports du backend. Tests des registres Live et Pro réussis. Guide Animation rendu et relu sur 35 pages, copie embarquée identique et vérifiée depuis l’aide avec `tests/browser/animation-guide.mjs --access-only`. Le geste relève de l’organisateur et ne figure pas dans le guide Commerçant. |
+
+La recette utilise des inscriptions et une outbox de test ainsi que des API synthétiques dans le navigateur. Les contrôles de mise en service relèvent de la [procédure d’exploitation](exploitation.md#correction-dune-réponse-publiée--3-décembre-2026).
+
 ## Question de qualification et inscription — 1er décembre 2026
 
 | Critère | Preuve attendue |

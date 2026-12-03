@@ -195201,6 +195201,20 @@
             ],
             "title": "Maxparticipants"
           },
+          "reponseAttendue": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reponseattendue",
+            "description": "Nouvelle réponse de qualification, du type publié. Omettre pour conserver la réponse. Une valeur nulle est refusée."
+          },
           "rouvrirInscriptions": {
             "type": "boolean",
             "title": "Rouvririnscriptions",
@@ -204497,6 +204511,20 @@
               }
             ],
             "title": "Maxparticipants"
+          },
+          "reponseAttendue": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reponseattendue",
+            "description": "Réponse de qualification en vigueur, fournie uniquement si sa modification est autorisée."
           },
           "allowedActions": {
             "items": {

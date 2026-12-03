@@ -1,6 +1,6 @@
 # Localeo Animation - Votre guide au quotidien
 
-<!-- Source canonique du PDF. Générateur dans localeo-animation/scripts/generate-animation-guide.py. Édition du 2 décembre 2026. Les captures montrent l’application réelle avec les pictogrammes communs et des données fictives. -->
+<!-- Source canonique du PDF. Générateur dans localeo-animation/scripts/generate-animation-guide.py. Édition du 3 décembre 2026. Les captures montrent l’application réelle avec les pictogrammes communs et des données fictives. -->
 
 <!-- Sommaire : Prendre en main votre espace -->
 
@@ -160,7 +160,7 @@ Après la sélection des commerces, choisissez **Continuer** pour ouvrir **Missi
 
 1. Dans **Informations**, ouvrez **Question de qualification** et cochez **Exiger une bonne réponse pour accéder au tirage**.
 2. Saisissez la question que les habitants verront, choisissez **Nombre** ou **Texte court**, puis saisissez la réponse attendue. Pour un nombre, indiquez une unité et une marge si besoin. Avec 75 € et 5 € de marge, **Accès au tirage** affiche 70 € à 80 € inclus. Une marge vide exige la valeur exacte.
-3. Cochez **Afficher la réponse attendue dans le carnet après la clôture** si vous souhaitez publier la correction aux inscrits. Relisez la question et la plage dans **Récapitulatif avant création**. À la publication, la règle est fixée.
+3. Cochez **Afficher la réponse attendue dans le carnet après la clôture** si vous souhaitez publier la correction aux inscrits. Relisez la question et la plage dans **Récapitulatif avant création**.
 
 ![Les estimations de 70 € à 80 € donnent accès au tirage. La correction apparaîtra dans le carnet à la clôture.](illustrations/guide-quotidien/question-qualification-1280.png)
 
@@ -385,6 +385,18 @@ Dans le panneau, choisissez une autre entrée sous **Informations**.
 ### Après la clôture
 
 Pour un jeu avec tirage, retrouvez l’annonce de sa date dans **Clôture → Tirage → Date annoncée du tirage**. Si le retrait des coordonnées est autorisé, choisissez **Contact public** sous **Informations** dans **Dossier**.
+
+## 17 bis · Corriger la réponse d’une tombola publique
+
+Vous pouvez corriger la réponse attendue d’une tombola publique avec question jusqu’à la fin du jeu ou à sa clôture si elle intervient avant. Utilisez un accès qui permet de modifier l’animation.
+
+1. Dans l’édition publiée, ouvrez **Dossier → Informations → Configuration publiée → Information**.
+2. Sous **Question de qualification**, choisissez **Modifier la réponse attendue**. Saisissez la nouvelle réponse et le motif de la correction. Pour un nombre, vérifiez la plage de réponses acceptées.
+3. Choisissez **Enregistrer la réponse**. Vérifiez la réponse affichée et le message **Modification confirmée**.
+
+![La marge publiée de 5 € donne une plage de 80 € à 90 € pour la nouvelle réponse attendue de 85 €.](illustrations/guide-quotidien/modifier-reponse-publiee-1280.png)
+
+À la clôture, cette réponse sert à évaluer toutes les inscriptions, y compris celles déjà enregistrées.
 
 ## 18 · Consulter l’activité de votre commune sur une période
 

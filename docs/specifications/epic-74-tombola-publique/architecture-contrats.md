@@ -1,5 +1,16 @@
 # E74 — Architecture et contrats cibles
 
+## Corriger la réponse publiée — 3 décembre 2026
+
+Le domaine des paramètres d’exploitation autorise la correction uniquement sur une édition publiée avec question et dont le jeu est encore ouvert à la modification. Le domaine de la question valide le format publié. L’application utilise la commande versionnée et idempotente `POST /protected/animation-locale/animations/{animation_id}/exploitation/parametres` avec `reponseAttendue` et un motif. La lecture protégée présente la réponse en vigueur et sa capacité de modification au gestionnaire habilité. La révision des paramètres d’exploitation identifie la décision pour cette définition publiée.
+
+La surcharge privée utilise le JSON des révisions existantes, sous le même verrou que la clôture. La définition originale reste disponible pour l’audit. Les lectures effectives et le gel résolvent la réponse corrigée. Dans les paramètres d’exploitation, la présence de `reponseAttendue` au `GET` autorise l’édition. Le `POST` et son reçu confirment les versions enregistrées. Les lectures publiques utilisent le libellé, le type et l’unité, et les lectures personnelles conservent leur condition de divulgation. Une correction seule n’exige aucune relecture des inscrits et n’envoie aucun message.
+
+| Critères | Preuves prévues | Impacts |
+| --- | --- | --- |
+| E74-Q-07, E74-Q-09 | Domaine et API pour la validation, les états, l’accès et le rejeu. Navigateur sur **Information** pour la saisie, le récapitulatif et la lecture seule. | OpenAPI et contrats d’exploitation générés depuis le backend. Animation utilise la capacité et la commande. L’ERP conserve ses droits et son formulaire de dates. Guide et copie PDF d’Animation à actualiser. Aucun geste du guide Commerçant ne concerne cette réponse. |
+| E74-Q-08 | PostgreSQL sur les preuves d’inscription existantes, la révision, le gel et le verdict personnel. | Même schéma de preuves et mêmes projections consommées dans Live. Les démonstrations déjà générées conservent la réponse de publication jusqu’à une correction explicite. Pas de nouvelle migration, configuration ou adaptation du générateur. |
+
 ## Question de qualification et inscription — 1er décembre 2026
 
 Cette section porte les contrats de [l’évolution E74](README.md#évolution-e74-evol-question-qualification--1er-décembre-2026).

@@ -185,17 +185,19 @@ $env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/e85-guide-panneau/recette-acces'
 node tests/browser/animation-guide.mjs --access-only
 ```
 
-## Ajouter une question à une tombola publique le 1er décembre 2026
+## Ajouter une question et corriger la réponse publiée le 3 décembre 2026
 
-La [capture du formulaire](question-qualification-1280.png) montre les
-réglages et la plage de réponses acceptées dans **Informations**. Le banc
-utilise les API fictives de la recette E74 et le portail construit depuis
-`6d88089` avec l’évolution locale. La capture est cadrée sur le bloc
-**Question de qualification**.
+La [capture du formulaire de création](question-qualification-1280.png)
+montre les réglages et la plage de réponses acceptées dans **Informations**.
+La [capture de correction](modifier-reponse-publiee-1280.png) montre la
+réponse en vigueur, la nouvelle valeur et le motif dans **Configuration
+publiée → Information**. Le banc utilise les API fictives de la recette E74
+et le portail construit depuis `e7f759f` avec l’évolution locale. Les captures
+sont cadrées sur le bloc **Question de qualification**.
 
 ```powershell
-$env:ANIMATION_TEST_DIST = 'tmp/e74-question-agent-dist-final'
-$env:ANIMATION_BROWSER_ARTIFACTS = 'tmp/e74-question-agent-report-final'
+$env:ANIMATION_TEST_DIST = 'tmp/e74-correction-reponse-build-03'
+$env:ANIMATION_BROWSER_ARTIFACTS = 'tmp/e74-correction-reponse-navigateur-04'
 node scripts/build-pwa-tests.mjs
 node tests/browser/public-tombola.mjs
 ```
