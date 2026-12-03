@@ -39,7 +39,7 @@ Regles obligatoires :
 
 La commune active est portee par une session Animation serveur distincte et modifiee par la commande dediee. Le token opaque reference cette session, expire apres 8 heures et ne porte aucune permission faisant autorite. Une ressource adressee par identifiant est toujours reverifiee depuis les habilitations persistantes. Aucun fournisseur OIDC externe n'est introduit au MVP.
 
-La suppression d'un participant est une operation sensible distincte de la modification d'une animation. Elle exige la permission explicite `animation:supprimer_participant`, portee par l'habilitation persistante du gestionnaire pour la commune active. Les habilitations existantes ne recoivent pas automatiquement cette permission.
+La suppression d'un participant est une operation sensible distincte de la modification d'une animation. Elle exige la permission explicite `animation:supprimer_participant`, portee par l'habilitation persistante du gestionnaire pour la commune active. Les habilitations existantes ne recoivent pas automatiquement cette permission. Le détail protégé du participant expose `peut_supprimer` selon les droits et l'état lus. La commande contrôle à nouveau le périmètre et les protections au moment de la suppression.
 
 ## 3. Pagination, filtres et tri
 
@@ -193,7 +193,7 @@ La projection partenaire masque les evenements de securite, corrections internes
 - Par decision `ARB-46`, les PII participant ne sont pas chiffrees au niveau applicatif au MVP. Elles restent protegees par controle d'acces, masquage, audit, securite de l'infrastructure et politique de conservation ; ce choix doit etre reevalue avant production.
 - Aucun token ni QR brut n'apparait dans les logs.
 - Les endpoints de renvoi de QR appliquent rate limiting et reponse non enumerante.
-- La suppression manuelle efface le participant, ses tokens, ses validations et son execution moteur, y compris les tentatives, effets et etapes de chasse. Le nettoyage reste atomique avec les messages personnels et leurs compteurs ; les recus conservent leur cycle de conservation distinct. Elle est refusee en `409` si le participant appartient a une population eligible figee ou si un gain le reference ; les preuves de tirage ne sont jamais reecrites.
+- La suppression manuelle efface le participant, ses tokens, ses validations et son execution moteur, y compris les tentatives, effets et etapes de chasse. Le nettoyage reste atomique avec les messages personnels et leurs compteurs. Les recus conservent leur cycle de conservation distinct. La commande retourne `409` dès l’engagement du gel, pour tout participant protégé par une preuve gelée ou un gain, ou sur une édition annulée, terminée ou archivée.
 
 ## 9. Versionnement
 

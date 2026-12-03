@@ -131660,6 +131660,46 @@
           "204": {
             "description": "Successful Response"
           },
+          "401": {
+            "description": "Session organisateur Animation requise.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Droit animation:supprimer_participant requis dans la commune active.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Animation ou participation absente du périmètre autorisé.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Édition en lecture seule, gel engagé ou participation associée à un tirage ou un gain.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -204890,6 +204930,12 @@
                 "type": "null"
               }
             ]
+          },
+          "peut_supprimer": {
+            "type": "boolean",
+            "title": "Peut Supprimer",
+            "description": "Suppression autorisée pour cette participation sous les droits et l’état courants.",
+            "default": false
           }
         },
         "additionalProperties": false,

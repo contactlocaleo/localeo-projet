@@ -338,7 +338,7 @@ Les envois depuis une animation et depuis la commune utilisent le même crédit,
 - À la clôture, **Vue d’ensemble → Suivi de l’édition** donne accès aux participants, validations, événements et au bilan provisoire selon votre édition.
 - Après la fin, retrouvez **Participants** et **Validations** sous **Suivi des participations**, dans **Dossier → Informations**, selon vos droits.
 
-Pour une Tombola publique avec question, consultez **Inscriptions enregistrées**. La qualification est évaluée à la clôture. Avant une correction ou une suppression autorisée, vérifiez l’identité et les effets affichés dans le dossier.
+Pour une Tombola publique avec question, consultez **Inscriptions enregistrées**. La qualification est évaluée à la clôture.
 
 ## 15 bis · Suivre et renvoyer un email d’inscription
 
@@ -349,6 +349,16 @@ Pour une Tombola publique avec question, consultez **Inscriptions enregistrées*
 Le renvoi dépend de vos droits, de la validité du lien et du délai entre deux envois. Avec **En cours d’envoi** ou **Envoi à vérifier**, actualisez le bloc email pour consulter le prochain état.
 
 ![Dans le bloc email, la flèche circulaire à droite d’Envoi à vérifier relit l’état du dernier envoi.](illustrations/guide-quotidien/participant-email-390.png)
+
+## 15 ter · Supprimer une inscription
+
+1. Dans la fiche de l’animation, ouvrez **Dossier → Informations → Suivi des participations → Participants**. Recherchez la personne, puis choisissez **Voir le participant**.
+2. Vérifiez le nom ou la référence, puis choisissez **Supprimer le participant** si cette action s’affiche. L’inscription et ses validations sont supprimées définitivement, et les accès à cette participation cessent de fonctionner.
+3. Choisissez **Confirmer la suppression**. Le message **Participation supprimée** apparaît dans la liste actualisée. Vos filtres restent appliqués.
+
+![Vérifiez la référence avant de confirmer ou choisissez Conserver le participant.](illustrations/guide-quotidien/participant-suppression-390.png)
+
+La suppression exige un droit dédié. Dès que la clôture engage le gel de la population, les inscriptions sont protégées.
 
 ## 16 · Rechercher dans plusieurs éditions
 
@@ -374,7 +384,7 @@ Ouvrez l’édition dans la bonne commune. Les réglages disponibles dépendent 
 2. Vérifiez l’heure de Paris. Si vous choisissez une fin à minuit, le dernier jour de l’animation est la veille de la date saisie.
 3. Indiquez le motif demandé et lisez les effets affichés. Après **Enregistrer les paramètres**, vérifiez les valeurs enregistrées et les supports de diffusion à régénérer.
 
-![À gauche, Information, Règles et Lots sont regroupés sous Configuration publiée. À droite, le titre confirme la vue ouverte.](illustrations/guide-quotidien/exploitation-1024.png)
+![Dans les rubriques du dossier, Dates, inscriptions et capacité ouvre les champs de l’édition.](illustrations/guide-quotidien/dates-dossier-1024.png)
 
 ### Retrouver les autres réglages
 
@@ -434,19 +444,18 @@ Au-delà de 10 000 animations, raccourcissez la période pour pouvoir exporter. 
 
 ## 20 · Clôturer une animation
 
-1. Ouvrez **Vérifier la clôture** depuis **Vue d’ensemble** ou **À traiter aujourd’hui** lorsque l’action est proposée. Si la clôture anticipée est autorisée, retrouvez-la dans **Dossier → Dates, inscriptions et capacité**.
-2. Relisez le nombre de qualifiés et les effets de la fermeture. Choisissez **Confirmer la clôture** et attendez la fin du gel si nécessaire.
-3. L’état **Clôturée** confirme la fermeture. Sous **Gains et fin**, ouvrez **Dossiers de fin et archivage**. Depuis **Vue d’ensemble**, **Suivi de l’édition** permet de relire l’activité.
+1. Ouvrez **Dossier → Informations → Clôture des participations**. Sur téléphone, ouvrez **Rubriques du dossier** pour retrouver cette entrée.
+2. Relisez les chiffres disponibles et les effets de la fermeture. Si votre accès le permet, vous pouvez fermer l’édition avant la date prévue. La participation s’arrête dès la confirmation.
+3. Cochez la confirmation ou renseignez le motif demandé selon le modèle, puis choisissez **Confirmer la clôture**. Attendez la fin du traitement si nécessaire.
+4. L’état **Clôturée** confirme la fermeture dans le dossier. Ouvrez ensuite **Clôture → Tirage** ou **Clôture → Gains et fin**, selon les actions proposées.
 
-![Retrouvez le suivi de l’édition depuis Vue d’ensemble après avoir confirmé la clôture.](illustrations/guide-quotidien/suivi-apres-cloture-1024.png)
+![L’entrée Clôture des participations affiche directement la confirmation et les effets d’une fermeture avant terme.](illustrations/guide-quotidien/cloture-anticipee-1024.png)
 
 ### Quand la date prévue est passée
 
 À l’échéance, le rappel **Clôture attendue** apparaît et les paramètres sont figés. La participation reste possible selon les conditions d’accès jusqu’à la clôture effective.
 
-Pour Vitrines et Juste Prix, si un traitement de clôture est en cours, relisez le nombre de participants traités. Utilisez **Actualiser** pour consulter l’avancement. Choisissez **Poursuivre la clôture** si elle est encore en cours et que l’action est disponible.
-
-![Dans le Juste Prix, l’avancement relu indique le nombre de participants déjà traités.](illustrations/guide-quotidien/cloture-traitement-occupe-390.png)
+Pour Vitrines et Juste Prix, **Actualiser** relit le nombre de participants traités. Choisissez **Poursuivre la clôture** si le traitement est encore en cours et que l’action est proposée.
 
 ## 21 · Tirer au sort et suivre la remise des lots
 

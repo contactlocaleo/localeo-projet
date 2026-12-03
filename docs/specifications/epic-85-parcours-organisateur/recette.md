@@ -31,6 +31,17 @@ Chaque relevé indique l’édition, le modèle, le rôle, l’état de départ 
 | E85-CA-20 | Ouvrir **Traiter ce gain** et repérer l’action principale sans saisir de suivi. Ouvrir et annuler le suivi au clavier, puis déclarer une remise avec sa confirmation. Vérifier les droits de lecture seule, le cas du bon numérique, le refus et la réponse perdue. | Animation · [remise et suivi](../../../../localeo-animation/tests/browser/dotation.mjs), [bons numériques](../../../../localeo-animation/tests/browser/digital-prizes.mjs) et [guide](../../../../localeo-animation/tests/browser/animation-guide.mjs). |
 | E85-CA-33 | Sur bureau et téléphone, atteindre **Mission & règles**, vérifier les listes et leurs valeurs initiales. Changer les choix au clavier et les retrouver après un retour et au récapitulatif. Vérifier leur enregistrement, leur envoi à Léo et la reprise d’une valeur issue d’une ancienne saisie libre. | Animation · [préparation guidée](../../../../localeo-animation/tests/browser/generation-preparation.mjs) et [accès au guide](../../../../localeo-animation/tests/browser/animation-guide.mjs). |
 
+Pour **E85-CA-09, 19 et 31**, ouvrir **Clôture des participations** depuis
+**Dossier → Informations** avec une date de fin future. Vérifier les effets
+annoncés, l’absence d’écriture à l’ouverture, la fermeture à la
+confirmation et la consultation du reçu dans le dossier. Comparer un
+accès de lecture à un accès de clôture. Depuis **Participants** dans le
+dossier, contrôler la référence, annuler puis confirmer une suppression
+autorisée. Vérifier le refus après engagement du gel, les filtres et le
+focus. [Banc des six modèles](../../../../localeo-animation/tests/browser/e85-parcours-modeles.mjs) ·
+[Parcours organisateur et liens entrants](../../../../localeo-animation/tests/browser/po-organisateur.mjs) ·
+[Liste globale de participants](../../../../localeo-animation/tests/browser/global-read.mjs)
+
 Pour E85-EVO-01, les deux jeux de démonstration requis sont une édition illustrée et une édition sans visuel. Une illustration courante suffit au contrôle facultatif, même en l’absence de visuel de configuration. Vérifier le guide Animation depuis l’interface et le PDF servi. Dans Localeo Pro, relire les gestes du flyer joueurs et du QR de lieu, dont la destination et les droits restent gérés par les parcours existants.
 
 ## Jeux de recette

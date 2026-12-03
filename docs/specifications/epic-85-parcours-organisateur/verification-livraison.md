@@ -442,3 +442,41 @@ Le banc E55 passe 302 contrôles à 1 280 et 390 px. Il sélectionne un lieu dan
 La fiche réutilise les lectures, commandes et permissions de l’organisateur. Les six états, la configuration de déploiement et le générateur de démonstration suivent leurs sources courantes. La recette utilise des fixtures propres au portail. Le guide Commerçant décrit les gestes de Pro. [Guide Commerçant](../../produit/formation/commercant/guide-quotidien-commercant.md)
 
 Le guide Animation présente l’arborescence et les vues du panneau à partir du portail construit. Ses 33 pages ont été rendues et relues. Les signets, le sommaire cliquable et l’identité des fichiers canonique, embarqué et servi ont été contrôlés. L’aide et le menu du compte ouvrent le PDF vérifié. [Guide Animation](../../../livrables/formation/animation/guide-quotidien-localeo-animation.pdf) · [Recette du guide](../../../../localeo-animation/tests/browser/animation-guide.mjs)
+
+## Clôture et suppression d’une inscription depuis le dossier · 3 décembre 2026
+
+Sur Animation `5a897f7` et Backend `d0eebb1d`, avant les changements
+locaux, le test de navigation retrouvait la revue de clôture hors du
+dossier. Un test Chromium de la Tombola publique ne trouvait pas la
+suppression dans le détail. Le correctif réunit ces gestes dans les
+entrées du dossier et conserve la confirmation propre à chaque modèle.
+
+Le domaine protège l’inscription dès l’engagement du gel, sous le verrou
+transactionnel existant. Le détail protégé expose la capacité de
+suppression selon les droits et l’état lus. La commande contrôle le droit,
+le périmètre et les protections du participant, puis conserve l’audit
+et le nettoyage existants. Les commandes de clôture et leurs reçus sont
+réutilisés. [Règles et contrat](README.md#supprimer-une-inscription-et-clôturer-depuis-le-dossier) ·
+[OpenAPI](../epic-41-api/openapi.json)
+
+| Contrôle local | Résultat |
+| --- | --- |
+| Types, lint et tests Node Animation | TypeScript et ESLint passent. `pnpm test` réussit ses 454 tests. Les 11 tests ciblés de navigation passent après la reprise du dossier de fin depuis le reçu. |
+| Parcours par modèle | Les six modèles passent à 390 px avec `e85-parcours-modeles.mjs`, dont la confirmation dans le dossier avant échéance et la suppression d’une inscription. La Tombola locale passe à 1 280 px sur le build final. |
+| Navigation du dossier | `po-organisateur.mjs` passe 43 scénarios sur le build final. Le banc couvre l’entrée directe depuis le volet replié ou sur mobile, la consultation sans droit de modifier ou de lire les dates, les liens historiques, la reprise pendant le gel et le dossier de gain ciblé depuis le reçu. |
+| Liste globale et transport de suppression | `node tests/browser/global-read.mjs` passe 267 contrôles dans six scénarios Chromium à 320, 390 et 1 280 px. Il couvre l’annulation, le résultat incertain, les refus et l’actualisation locale confirmée. |
+| Règle et API Backend | 34 tests ciblés passent pour le gel, les droits, la lecture et la commande. Les contrôles d’architecture et de contrat passent dans la première exécution. Le test de détail ajusté à l’ajout parallèle d’un champ facultatif passe dans la reprise ciblée. |
+| Persistance PostgreSQL | Les cinq contrôles sur base jetable passent. Ils couvrent la suppression par HTTP avec audit et invalidation du jeton, le refus après engagement du gel par lots ou présence dans le gel, et les capacités de clôture selon les droits, la date et la suspension. |
+| Contrats embarqués | `py -3.14 scripts/check_consumed_contracts.py` vérifie 448 opérations Animation et 70 opérations Pro sans divergence dans leur périmètre. |
+| Guide et PDF | L’édition E85 de 36 pages a été rendue. Le sommaire et les signets mènent aux pages attendues. Le PDF canonique et la copie embarquée sont identiques. La recette du build vérifie aussi le contenu servi et l’accès au clavier à 390 et 1 024 px depuis le compte et l’aide. |
+
+Le contrôle de la première ligne du Passeport à 1 280 × 800 échoue
+avec la même position (bas à 824 px) sur le build de départ et le build
+corrigé. Ce contrôle relève de la mise en page de la liste de suivi.
+[Banc des modèles](../../../../localeo-animation/tests/browser/e85-parcours-modeles.mjs)
+
+Les données, migrations, outils d’exploitation et éditions produites par
+le générateur de démonstration suffisent pour ce parcours. Les contrôles
+de mutation utilisent des fixtures locales et une base jetable. Le guide
+Commerçant conserve ses gestes de validation et de remise dans Pro.
+[Guide Commerçant](../../produit/formation/commercant/guide-quotidien-commercant.md)

@@ -130,7 +130,7 @@ Les six modèles ci-dessous ont une stratégie implémentée. Leur ouverture dé
 | E85-CA-16 | Créer ou reprendre une préparation, ouvrir l’aide, saisir un lot libre et revenir à la liste. | Le modèle se fixe au premier changement métier ou à la reprise. L’aide et la confirmation indiquent les effets de la création. Le lot explique la remise et l’ordre, garde la saisie après refus, puis rend le focus au retour. |
 | E85-CA-17 | Ouvrir **Préparations** depuis l’en-tête de la liste, reprendre un travail et revenir avec un filtre et une recherche actifs. | Les accès à **Préparations** et **Mes archives** sont visibles. Les liens existants et le retour navigateur conservent le parcours. Le retour restaure le contexte filtré et le focus pertinent. |
 | E85-CA-18 | Ouvrir la fiche aux six étapes sur ordinateur et téléphone. Rejouer des accès de l’inventaire par navigation et lien historique, dont bilan provisoire, tirage et dossier de gain. | Vue d’ensemble, rubrique de travail et Dossier restent à leur place. Les sous-sections portent le nom de leur rubrique parente et suivent l’étape, le modèle et les droits. Le bilan provisoire complet reste accessible pendant le déroulement et la clôture. Les vues terminales conservent les lectures applicables. Un ancien lien Tirage avant clôture explique le prérequis. |
-| E85-CA-19 | Retrouver les réglages d’une édition publiée et les lectures après clôture, depuis Dossier et les anciens liens. | **Dossier → Informations** donne accès aux dates, inscriptions et capacité, au contact public, à la configuration publiée et aux données applicables. L’annonce de date rejoint Tirage après fermeture. Les permissions serveur contrôlent les champs et actions, dont la revue de clôture anticipée et le retrait du contact public après clôture. |
+| E85-CA-19 | Retrouver les réglages et la clôture d’une édition publiée depuis Dossier et les anciens liens. | **Dossier → Informations** ouvre les dates, le contact public, la configuration publiée et **Clôture des participations**. La revue, la confirmation autorisée et le résultat restent dans le dossier. L’annonce de date rejoint Tirage après fermeture. Les permissions serveur contrôlent les champs et les commandes, dont la clôture avant terme et le retrait du contact public après clôture. |
 | E85-CA-31 | Exploiter une édition publiée depuis Participants, Événements ou un réglage. Ouvrir ensuite un dossier ou une pièce depuis une vue de clôture ou d’archive. | Les vues complètes et leurs exports restent accessibles selon la phase et les droits. Les réglages, Événements récents et l’audit gardent leurs vues et relectures propres. L’export des validations reste dans leur détail. Le lien rejoint la section ou le dossier demandé, avec reprise de la saisie, des filtres, de la page et du focus selon le contexte. |
 | E85-CA-20 | Ouvrir le détail d’un gain et choisir le geste à effectuer. | **Déclarer la remise du lot** est l’action principale d’un lot externe à remettre lorsque le serveur la permet. **Ajouter un suivi** ouvre sa saisie à la demande. Les deux formulaires sont distincts et leur annulation rend le focus à leur commande. |
 
@@ -200,6 +200,15 @@ Pendant une tombola publique en mode sur place, le gestionnaire consultait le co
 ### E85-EVO-ARBORESCENCE · 1er décembre 2026
 
 La fiche affiche les sous-vues dans le panneau latéral de chaque onglet de premier niveau. **Configuration publiée** donne accès à **Information**, **Règles** et **Lots**. Le bilan et la Chasse au trésor suivent la même navigation. Le contenu ouvre avec le nom de la vue active dans un en-tête commun. **Résultats** présente les mesures et la navigation donne accès aux dossiers associés. Cette évolution complète **E85-CA-18, 19 et 31**. [Parcours](../../specifications/epic-85-parcours-organisateur/README.md#passer-dune-vue-à-lautre-dans-une-rubrique) · [Recette](../../specifications/epic-85-parcours-organisateur/recette.md)
+
+### Correctif du 3 décembre 2026 · Clôturer et supprimer une inscription depuis le dossier
+
+**Clôture des participations** ouvre la revue et la confirmation autorisée
+dans **Dossier → Informations**, y compris avant la date de fin. Le détail
+**Voir le participant** permet la suppression autorisée dans les listes
+des six modèles. Le correctif précise **E85-CA-09, 19 et 31**.
+[Gestes et droits](../../specifications/epic-85-parcours-organisateur/README.md#supprimer-une-inscription-et-clôturer-depuis-le-dossier) ·
+[Recette](../../specifications/epic-85-parcours-organisateur/recette.md)
 
 ## Impacts et passage à la spécification
 

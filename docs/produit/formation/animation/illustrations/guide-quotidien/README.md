@@ -1,5 +1,27 @@
 # Captures du guide utilisateur Animation
 
+## Fermer les participations et supprimer une inscription le 3 décembre 2026
+
+[Clôture des participations](cloture-anticipee-1024.png) montre la revue
+et la confirmation dans **Dossier → Informations**, avec l’effet d’une
+fermeture anticipée. [Dates, inscriptions et capacité](dates-dossier-1024.png)
+montre l’entrée de clôture à côté du réglage des dates.
+[La confirmation de suppression](participant-suppression-390.png) présente
+l’inscription et sa référence avant la décision. Les captures viennent du
+portail Animation `5a897f7` avec le correctif local, sous Chromium avec
+des données fictives sur un port local.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/e85-dossier-actions-build'
+$env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/e85-dossier-guide/captures'
+$env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/e85-dossier-guide/browser'
+node scripts/build-pwa-tests.mjs
+node tests/browser/animation-guide.mjs --only=cloture,cloture-anticipee,exploitation,participant-suppression --captures-only
+```
+
+Le guide reprend `exploitation-1024.png` sous le nom
+`dates-dossier-1024.png` pour identifier l’édition de cette capture.
+
 ## Repérer le bouton d’actualisation le 2 décembre 2026
 
 Sur la base Animation `56ee12d` avec le correctif local, les captures
