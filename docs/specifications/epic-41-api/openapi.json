@@ -150285,6 +150285,170 @@
           }
         }
       }
+    },
+    "/internal/erp/api/demandes-a-traiter": {
+      "get": {
+        "tags": [
+          "ERP"
+        ],
+        "summary": "Lister Demandes",
+        "description": "Demandes autorisées, par date croissante, avec un total avant pagination.",
+        "operationId": "lister_demandes_internal_erp_api_demandes_a_traiter_get",
+        "parameters": [
+          {
+            "name": "famille",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/FamilleDemande"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Famille"
+            }
+          },
+          {
+            "name": "etat",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "a-traiter",
+                "tous"
+              ],
+              "type": "string",
+              "default": "a-traiter",
+              "title": "Etat"
+            }
+          },
+          {
+            "name": "typeAnimation",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 60,
+                  "pattern": "^[A-Z][A-Z0-9_]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Typeanimation"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 150,
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1024
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageDemandesErp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": []
+          }
+        ]
+      }
+    },
+    "/internal/erp/api/demandes-a-traiter/synthese": {
+      "get": {
+        "tags": [
+          "ERP"
+        ],
+        "summary": "Synthese Demandes",
+        "description": "Total et compteurs des demandes pour lesquelles une action est ouverte.",
+        "operationId": "synthese_demandes_internal_erp_api_demandes_a_traiter_synthese_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyntheseDemandesErp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Erreur de validation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": []
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -228711,6 +228875,181 @@
           "preparation"
         ],
         "title": "PreparationPayload"
+      },
+      "CompteurFamilleDemandes": {
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/FamilleDemande"
+          },
+          "libelle": {
+            "type": "string",
+            "title": "Libelle"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "libelle",
+          "total"
+        ],
+        "title": "CompteurFamilleDemandes"
+      },
+      "DemandeErp": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "famille": {
+            "$ref": "#/components/schemas/FamilleDemande"
+          },
+          "titre": {
+            "type": "string",
+            "title": "Titre"
+          },
+          "organisation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Organisation"
+          },
+          "commune": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commune"
+          },
+          "recueLe": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Recuele"
+          },
+          "etat": {
+            "type": "string",
+            "title": "Etat"
+          },
+          "prochaineAction": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prochaineaction"
+          },
+          "typeAnimation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Typeanimation"
+          },
+          "href": {
+            "type": "string",
+            "title": "Href"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "famille",
+          "titre",
+          "organisation",
+          "commune",
+          "recueLe",
+          "etat",
+          "prochaineAction",
+          "typeAnimation",
+          "href"
+        ],
+        "title": "DemandeErp"
+      },
+      "FamilleDemande": {
+        "type": "string",
+        "enum": [
+          "creation-animation",
+          "referencement",
+          "remboursement-animation",
+          "assistance",
+          "facturation",
+          "acces-animation"
+        ],
+        "title": "FamilleDemande"
+      },
+      "PageDemandesErp": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DemandeErp"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "nextCursor"
+        ],
+        "title": "PageDemandesErp"
+      },
+      "SyntheseDemandesErp": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "familles": {
+            "items": {
+              "$ref": "#/components/schemas/CompteurFamilleDemandes"
+            },
+            "type": "array",
+            "title": "Familles"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "familles"
+        ],
+        "title": "SyntheseDemandesErp"
       }
     },
     "securitySchemes": {

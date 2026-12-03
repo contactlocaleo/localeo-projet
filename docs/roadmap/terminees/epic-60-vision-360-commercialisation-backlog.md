@@ -426,3 +426,11 @@ statut historique de la roadmap. Aucun déploiement n’est impliqué par sa rec
 - L'epic est terminee lorsque les deux definitions de termine sont satisfaites
   et que le parcours referencement -> composition -> controles -> publication
   -> suivi est recette de bout en bout.
+
+## 2 décembre 2026 — E60-EVOL-DEMANDES-20261202
+
+Les maquettes validées ajoutent un total cliquable à **Accueil et activité**,
+une file des demandes à traiter et une rubrique de créations d’animation dans
+Localeo Support. Les critères D01 à D04 détaillent les périmètres visibles,
+les destinations de traitement et la continuité de la file. [Spécification et
+preuves](../../specifications/epic-60-vision-360-commercialisation/ux-productivite.md#évolution-du-2-décembre-2026--e60-evol-demandes-20261202).

@@ -1076,6 +1076,11 @@ Une proposition conserve au minimum auteur, animation et périmètre, brouillon 
 
 Le pilotage s'intègre à l'ERP/BackOffice Localeo existant ; il ne repose pas sur la manipulation directe des lignes SQL. L'accès proposé est **Animations → Demandes de création**. Le libellé et le placement exacts restent à adapter à la navigation ERP, mais la capacité de suivi des demandes de chasse est un livrable V1.
 
+Les demandes qui nécessitent une intervention figurent aussi dans **Demandes à
+traiter** de l’ERP et dans **Demandes de création d’animation** de Localeo
+Support, selon les droits de l’opérateur. Ces entrées ouvrent le dossier dans
+la console de génération. [Synthèse et file transverses](../epic-60-vision-360-commercialisation/ux-productivite.md#évolution-du-2-décembre-2026--e60-evol-demandes-20261202).
+
 **Présentation ERP retenue (TRE-ARB-74, choix 15.A du 19 septembre 2026) :** liste filtrable avec statuts et fiche détaillée. Afficher notamment partenaire, commune, ancienneté, prochaine action autorisée et erreurs ; la fiche donne accès au prompt, au dépôt du résultat, aux contrôles et à l’historique. La prochaine action dépend de l’état serveur et des droits, sans exécuter automatiquement une transition. La V1 n’exige pas une seconde vue en colonnes par statut. Le placement précis dans la navigation reste à aligner à l’ERP existant.
 
 #### Parcours guidé de traitement (T6-UX02)

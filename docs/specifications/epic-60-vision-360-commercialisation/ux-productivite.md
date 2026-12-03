@@ -553,3 +553,86 @@ La cause est démontrée localement ; la révision déployée et la session TEST
 n’ont pas été inspectées. Le contrôle après livraison consiste à ouvrir
 **Animations et lots** avec une session autorisée et vérifier le chargement des
 dépendances, puis les consoles de préparation. Aucun déploiement n’a été effectué.
+
+## Évolution du 2 décembre 2026 — E60-EVOL-DEMANDES-20261202
+
+L’accueil et la page complète **Accueil et activité** présentaient les dossiers
+commerçants et les alertes, tandis que chaque type de demande avait son propre
+écran. La proposition validée place **Demandes à traiter** avant ces blocs.
+Le total ouvre la file commune, triée de la demande la plus ancienne à la plus
+récente. Les compteurs par famille donnent accès à la même file filtrée. Le
+compteur **Créations d’animation** rejoint directement la rubrique dédiée de
+**Localeo Support** si elle est accessible. Un opérateur habilité à la
+génération seule rejoint la file ERP filtrée.
+
+Sur la file, **Ouvrir** donne accès au dossier et à ses commandes existantes.
+L’ERP indique l’action attendue et le contexte utile à l’identification.
+**Localeo Support → Demandes de création d’animation** s’ouvre sur **À traiter**
+et propose la lecture de tous les états, la recherche et le type d’animation.
+
+### Définition du total
+
+Une demande contribue une fois si une action humaine est ouverte et si son
+dossier est traitable par l’opérateur dans son périmètre actuel. Le backend
+applique les permissions de lecture et d’action ainsi que les périmètres
+communaux. Les règles et transitions restent celles de leurs domaines.
+
+| Famille | Dossiers présentés comme à traiter |
+| --- | --- |
+| Créations d’animation | Qualification accompagnée, dépôt ou correction de réponse, relecture ou reprise manuelle autorisée. Les traitements automatiques, compléments attendus de l’organisateur et dossiers clos restent dans les autres états. |
+| Référencement | Demandes des organisateurs dont le référencement reste à examiner. |
+| Remboursements Animation | Décisions à examiner et dossiers dont une reprise manuelle est ouverte. |
+| Assistance | Tickets ouverts ou en cours sur les coffrets, et demandes d’organisation ouvertes ou en cours avec une réponse attendue de Localeo. |
+| Facturation | Demandes de facturation d’achat non traitées dans l’interface historique, pour le profil autorisé. Les demandes de facture des commerçants suivent le traitement déjà disponible dans Pro. |
+| Accès Animation | Demandes d’organisation à vérifier dans le périmètre autorisé. |
+
+### Contrat et preuves
+
+Le backend sert deux lectures privées sans cache, la [synthèse et la
+file](../epic-41-api/openapi.json), à l’ERP et à Localeo Support. La synthèse
+calcule un total exact par famille. La file applique les droits, la recherche et
+les filtres en base, avec un ordre stable, un curseur signé et une page de 25
+résultats par défaut (100 maximum). Le total filtré et la page viennent du
+même instantané. Le comptage parcourt les dossiers éligibles. La liste n’hydrate
+que la page et une ligne de continuation, sans lecture par dossier.
+
+| Critère | Preuve attendue |
+| --- | --- |
+| D01 · Compteurs à l’accueil et dans Activité | Vérifier le total et sa somme par famille sur PostgreSQL, le filtrage par rôle et commune et les deux entrées ERP en navigateur. |
+| D02 · File commune et accès au bon dossier | Vérifier lien et identité du dossier dans chaque famille, égalité du total avec le filtre, tri déterministe et pagination. |
+| D03 · Rubrique dédiée dans Support | Vérifier le filtre initial **À traiter**, les autres états, le refus aux profils sans accès et l’ouverture de la console de génération. |
+| D04 · Continuité de travail | Vérifier recherche, filtres, pagination, retour, focus et états vide/erreur au clavier et sur petit écran. |
+
+Les ajouts concernent le backend et les guides internes ERP et Support. Les
+guides Commerçant et Animation décrivent les gestes des clients, dont les
+écrans et actions restent les mêmes dans cette évolution. La génération de
+démonstration et la restauration continuent d’utiliser les objets existants.
+La livraison ne requiert aucun changement de schéma, de configuration ni de
+contrat embarqué des frontends clients. Les rôles internes empruntent les
+gardes métier déjà prévus sur les dossiers Support et sur la qualification
+accompagnée.
+
+### Recette locale de l’évolution
+
+- D01 à D03 ont été vérifiés avec trois scénarios HTTP sur PostgreSQL 18 migré.
+  La recette couvre les six familles, les liens de dossier, les rôles
+  nominatifs, le périmètre Exploitation, les états automatiques et le curseur.
+  [Test PostgreSQL](../../../../localeo-backend/tests/security/test_demandes_a_traiter_erp_postgres.py)
+- D01 à D04 ont été vérifiés en Chromium à 1 280, 390 et 320 px, y compris à
+  200 % de taille de texte à 320 px. La recette couvre les compteurs vides,
+  les erreurs locales, la réponse obsolète, le maintien de la dernière page
+  confirmée et le retour depuis les dossiers Assistance et Génération. Les
+  filtres structurés et le focus reviennent quand le contexte est disponible.
+  La saisie de recherche reste dans la page et ne figure pas dans l’historique
+  ni dans l’adresse de navigation. [Test navigateur](../../../../localeo-backend/tests/browser/demandes-a-traiter.cjs)
+- Les contrôles d’architecture et de non-régression API retenus ont obtenu
+  879 succès. Les recettes navigateur de l’accueil et de la console de
+  génération existante sont également passées.
+- À 1 000 puis 10 000 opérations de génération synthétiques, avec 10 % de
+  dossiers à traiter et les autres familles représentées, chaque lecture a
+  émis un seul SELECT. Les p95 locaux à 10 000 opérations étaient de 94 ms
+  pour les compteurs, 176 ms pour la file, 159 ms pour la recherche et 133 ms
+  pour l’historique Support. Les plans PostgreSQL ont été examinés. La
+  mesure porte sur des lectures séquentielles locales, avec 50 répétitions
+  par scénario et 25 dossiers par page. La charge mixte et les volumes
+  de la cible d’exploitation restent à qualifier pour l’activation.

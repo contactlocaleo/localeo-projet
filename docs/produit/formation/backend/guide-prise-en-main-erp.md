@@ -47,11 +47,26 @@ ne limite pas à lui seul l’habilitation.
 envoie une question à ton référent. Poursuis les étapes accessibles avec ton compte.
 Une **habilitation** est simplement une autorisation associée à ton compte.
 
+### Retrouver les demandes qui attendent une action
+
+En haut d’**Accueil et activité**, repère le bloc **Demandes à traiter**.
+Sélectionne le total pour ouvrir la file de tous les types accessibles, ou un
+compteur par type pour cibler cette famille. Dans la liste, lis la **Prochaine
+action**, puis sélectionne **Ouvrir** pour accéder au dossier correspondant.
+
+Tu peux aussi ouvrir **Demandes à traiter** dans le menu **Pilotage**. La file
+affiche les demandes les plus anciennes en premier. Recherche par nom,
+organisation, commune ou référence pour retrouver un dossier précis.
+
+Si tu as accès à Localeo Support et au traitement des créations d’animation,
+le compteur **Créations d’animation** ouvre la rubrique dédiée avec le filtre
+**À traiter** déjà appliqué.
+
 ## 2. Choisir la bonne rubrique
 
 | Rubrique du menu | Pour quoi faire ? |
 | --- | --- |
-| Pilotage | **Accueil et activité** pour se repérer ; **Visions 360** pour relier les informations d’un dossier. |
+| Pilotage | **Accueil et activité** pour se repérer, **Demandes à traiter** pour ouvrir les dossiers qui attendent une action, **Visions 360** pour relier les informations d’un dossier. |
 | Animations locales | Suivre les animations, les demandes de création, les équipes, les contrats et les modules. |
 | Activité quotidienne | Retrouver opérations, paiements, facturation et disponibilité du catalogue ; rejoindre les outils opérationnels autorisés. |
 | Catalogue et commerçants | Ouvrir **Commerçants et prestations**, **Coffrets** ou **Localeo OnBoard**. |
