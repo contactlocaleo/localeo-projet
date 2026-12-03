@@ -1222,6 +1222,22 @@ node scripts/build-pwa-tests.mjs
 node tests/browser/animation-guide.mjs --only=publication,suivi,evenements,exploitation,exploitation-contacts,exploitation-tirage,cloture --captures-only
 ```
 
+## Correction de la file de traitement du 3 décembre 2026
+
+Les captures `participant-email-390.png` et `cloture-traitement-occupe-390.png`
+proviennent de Localeo Animation sur la base de `8a943df` avec le correctif E87.
+Le participant fictif affiche **Envoi à vérifier**. Le Juste Prix relit une
+progression de neuf participants après un refus temporaire de poursuite.
+Les deux parcours utilisent des réponses API simulées et vérifient le clavier.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/e87-guide-build'
+$env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/e87-guide-captures'
+node scripts/build-pwa-tests.mjs
+node tests/browser/animation-guide.mjs --only=participant-email --captures-only
+node tests/browser/section-refresh-juste-prix.mjs
+```
+
 Le banc couvre les deux largeurs de 390 et 1 024 pixels. L’image du sélecteur
 mobile provient du cadrage de la rubrique **Exploitation**
 (`capture-04/images/exploitation-390.png`). La liste des participants a été

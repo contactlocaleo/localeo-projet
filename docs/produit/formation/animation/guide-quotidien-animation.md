@@ -76,6 +76,8 @@ Préparez le nom, l’adresse, le numéro SIRET et l’email de contact du comme
 2. Renseignez sa fiche et sa catégorie, puis choisissez **Créer le commerce Animation**. Vérifiez que la fiche apparaît dans le réseau de votre commune.
 3. Sur la fiche, choisissez **Inviter dans Pro** si l’action est disponible, puis confirmez l’envoi. Suivez l’envoi de l’email et l’ouverture de l’accès. Pour connaître la réponse à une invitation à jouer, consultez le dossier de l’animation.
 
+**Envoi en cours** indique que l’email d’accès est en traitement. Avec **Envoi à vérifier**, actualisez la fiche pour suivre l’issue.
+
 Le total affiché correspond à votre recherche. Au-dessus de la liste, utilisez **Première page**, **Précédente** ou **Suivante**. « 2 / 2 » indique la deuxième page sur deux.
 
 ![La liste indique si vous pouvez sélectionner le commerce pour une animation et s’il a accès à Pro.](illustrations/guide-quotidien/commercants-1280.png)
@@ -214,7 +216,7 @@ Dans la fiche du brouillon, ouvrez **Invitations et accords** sous **Préparatio
 2. Après l’envoi, lisez l’adresse utilisée et l’état du dernier email. Utilisez l’icône **Actualiser** près du titre. La colonne **Statut** indique si le commerce a répondu.
 3. Si **Renvoyer l’email** est proposé, vérifiez l’adresse de contact affichée puis choisissez **Confirmer le renvoi**. La ligne présente **Dernier renvoi** et **En attente d’envoi** lorsque le message rejoint la file d’envoi.
 
-Le renvoi est disponible pour une invitation qui attend encore une réponse dans le délai prévu. Un échec temporaire est pris en charge automatiquement.
+Le renvoi est disponible pour une invitation qui attend encore une réponse dans le délai prévu. Un échec temporaire est pris en charge automatiquement. Avec **Envoi à vérifier**, actualisez le suivi pour consulter le résultat dès qu’il est connu.
 
 ![La Librairie du Bourg n’a pas encore répondu. Le dernier email est en échec définitif et peut être renvoyé.](illustrations/guide-quotidien/invitations-email-390.png)
 
@@ -344,9 +346,9 @@ Pour une Tombola publique avec question, consultez **Inscriptions enregistrées*
 2. Si la personne ne retrouve pas le message et que l’action est disponible, choisissez **Renvoyer l’email**. Le lien individuel est remis en file à l’adresse de l’inscription.
 3. Utilisez l’icône **Actualiser** dans le bloc email pour consulter le nouvel état. Fermez la fiche pour retrouver la liste avec vos filtres.
 
-Le renvoi dépend de vos droits, de la validité du lien et du délai entre deux envois. Si l’email est déjà en traitement, attendez son prochain état.
+Le renvoi dépend de vos droits, de la validité du lien et du délai entre deux envois. Avec **En cours d’envoi** ou **Envoi à vérifier**, actualisez le bloc email pour consulter le prochain état.
 
-![Le détail place le statut d’acheminement et le renvoi de l’email au-dessus des informations de la participation.](illustrations/guide-quotidien/participant-email-390.png)
+![Dans le bloc email, la flèche circulaire à droite d’Envoi à vérifier relit l’état du dernier envoi.](illustrations/guide-quotidien/participant-email-390.png)
 
 ## 16 · Rechercher dans plusieurs éditions
 
@@ -438,11 +440,13 @@ Au-delà de 10 000 animations, raccourcissez la période pour pouvoir exporter. 
 
 ![Retrouvez le suivi de l’édition depuis Vue d’ensemble après avoir confirmé la clôture.](illustrations/guide-quotidien/suivi-apres-cloture-1024.png)
 
-![Sur téléphone, vérifiez les conséquences de la fermeture avant de la confirmer.](illustrations/guide-quotidien/cloture-390.png)
-
 ### Quand la date prévue est passée
 
 À l’échéance, le rappel **Clôture attendue** apparaît et les paramètres sont figés. La participation reste possible selon les conditions d’accès jusqu’à la clôture effective.
+
+Pour Vitrines et Juste Prix, si un traitement de clôture est en cours, relisez le nombre de participants traités. Utilisez **Actualiser** pour consulter l’avancement. Choisissez **Poursuivre la clôture** si elle est encore en cours et que l’action est disponible.
+
+![Dans le Juste Prix, l’avancement relu indique le nombre de participants déjà traités.](illustrations/guide-quotidien/cloture-traitement-occupe-390.png)
 
 ## 21 · Tirer au sort et suivre la remise des lots
 
@@ -457,6 +461,8 @@ Attendez la clôture et vérifiez que les lots et les dossiers attendus sont pr�
 ![Saisissez le numéro et attendez la confirmation avant de remettre le lot.](illustrations/guide-quotidien/remise-1024.png)
 
 Après un tirage confirmé sans gagnant, les contrôles de fin indiquent combien de lots restent à justifier. Dans **Clôture → Dossiers de fin et archivage**, ouvrez le dossier, choisissez **Justifier les lots sans gagnant** et saisissez le motif. Vérifiez la quantité avant de confirmer. Le dossier passe à **Justifié**.
+
+Pour un lot externe, **Envoi à vérifier** signale que l’issue du message au gagnant reste à établir. Vérifiez aussi l’état de la remise dans le détail du lot.
 
 ## 21 bis · Retrouver les lots et rappeler les bénéficiaires
 
@@ -540,7 +546,7 @@ Si le support agit à votre demande, il peut aussi lancer ou poursuivre ce lot e
 
 ### Si le traitement semble arrêté
 
-Si le lot affiche encore **Traitement en cours**, choisissez **Poursuivre le traitement**, même lorsque **Restantes** affiche zéro. **Actualiser cet import** relit le résultat. Une fois l’import terminé, utilisez **Inviter dans Pro** depuis **Commerçants** si vous souhaitez envoyer l’email de première connexion d’un commerçant.
+Si le lot reste **En attente de démarrage** après la demande, le traitement peut être occupé. Utilisez **Actualiser cet import** pour relire le résultat. Si le lot affiche **Traitement en cours**, choisissez **Poursuivre le traitement** quand l’action est disponible, même lorsque **Restantes** affiche zéro. Une fois l’import terminé, utilisez **Inviter dans Pro** depuis **Commerçants** pour envoyer l’email de première connexion.
 
 ### Supprimer un import d’essai
 

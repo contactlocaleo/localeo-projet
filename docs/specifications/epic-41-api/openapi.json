@@ -41178,7 +41178,7 @@
             }
           },
           "409": {
-            "description": "Version, aperçu ou état en conflit",
+            "description": "BATCH_DEJA_EN_COURS si un traitement détient le bail. Relire l’avancement.",
             "content": {
               "application/json": {
                 "schema": {
@@ -43665,7 +43665,7 @@
             }
           },
           "409": {
-            "description": "Version, aperçu ou état en conflit",
+            "description": "BATCH_DEJA_EN_COURS si un traitement détient le bail. Relire l’avancement.",
             "content": {
               "application/json": {
                 "schema": {
@@ -135921,7 +135921,7 @@
             }
           },
           "409": {
-            "description": "Version, aperçu ou état en conflit",
+            "description": "BATCH_DEJA_EN_COURS si un traitement détient le bail. Relire l’avancement.",
             "content": {
               "application/json": {
                 "schema": {
@@ -139135,7 +139135,7 @@
             }
           },
           "409": {
-            "description": "Version, aperçu ou état en conflit",
+            "description": "BATCH_DEJA_EN_COURS si un traitement détient le bail. Relire l’avancement.",
             "content": {
               "application/json": {
                 "schema": {
@@ -142018,6 +142018,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/GenerationLot"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "BATCH_DEJA_EN_COURS si le traitement est occupé et le reçu absent.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -177227,7 +177237,8 @@
               "OUVERT",
               "ECHEC_TEMPORAIRE",
               "ECHEC_DEFINITIF",
-              "ANNULE"
+              "ANNULE",
+              "INCERTAIN"
             ],
             "title": "Statut"
           },
@@ -184460,7 +184471,8 @@
             "enum": [
               "EN_ATTENTE",
               "ENVOYE",
-              "ECHEC"
+              "ECHEC",
+              "INCERTAIN"
             ],
             "title": "Email Statut"
           },
@@ -184802,7 +184814,8 @@
             "enum": [
               "EN_ATTENTE",
               "ENVOYE",
-              "ECHEC"
+              "ECHEC",
+              "INCERTAIN"
             ],
             "title": "Email Statut"
           },
@@ -185033,7 +185046,8 @@
             "enum": [
               "EN_ATTENTE",
               "ENVOYE",
-              "ECHEC"
+              "ECHEC",
+              "INCERTAIN"
             ],
             "title": "Email Statut"
           },
@@ -185181,7 +185195,8 @@
             "enum": [
               "EN_ATTENTE",
               "ENVOYE",
-              "ECHEC"
+              "ECHEC",
+              "INCERTAIN"
             ],
             "title": "Email Statut"
           },
@@ -185451,7 +185466,8 @@
             "enum": [
               "EN_ATTENTE",
               "ENVOYE",
-              "ECHEC"
+              "ECHEC",
+              "INCERTAIN"
             ],
             "title": "Email Statut"
           },
@@ -222110,7 +222126,9 @@
         "type": "string",
         "enum": [
           "A_ENVOYER",
+          "EN_RESERVATION",
           "EN_COURS_ENVOI",
+          "INCERTAIN",
           "ENVOYE",
           "DELIVRE",
           "OUVERT",

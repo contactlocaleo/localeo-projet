@@ -36475,7 +36475,8 @@
               "OUVERT",
               "ECHEC_TEMPORAIRE",
               "ECHEC_DEFINITIF",
-              "ANNULE"
+              "ANNULE",
+              "INCERTAIN"
             ],
             "title": "Statut"
           },
@@ -43192,7 +43193,8 @@
             "enum": [
               "EN_ATTENTE",
               "ENVOYE",
-              "ECHEC"
+              "ECHEC",
+              "INCERTAIN"
             ],
             "title": "Email Statut"
           },
@@ -43534,7 +43536,8 @@
             "enum": [
               "EN_ATTENTE",
               "ENVOYE",
-              "ECHEC"
+              "ECHEC",
+              "INCERTAIN"
             ],
             "title": "Email Statut"
           },
@@ -43765,7 +43768,8 @@
             "enum": [
               "EN_ATTENTE",
               "ENVOYE",
-              "ECHEC"
+              "ECHEC",
+              "INCERTAIN"
             ],
             "title": "Email Statut"
           },
@@ -43913,7 +43917,8 @@
             "enum": [
               "EN_ATTENTE",
               "ENVOYE",
-              "ECHEC"
+              "ECHEC",
+              "INCERTAIN"
             ],
             "title": "Email Statut"
           },
@@ -44183,7 +44188,8 @@
             "enum": [
               "EN_ATTENTE",
               "ENVOYE",
-              "ECHEC"
+              "ECHEC",
+              "INCERTAIN"
             ],
             "title": "Email Statut"
           },
