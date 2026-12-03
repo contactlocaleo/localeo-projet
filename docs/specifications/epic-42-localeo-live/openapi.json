@@ -13708,6 +13708,7 @@
                 "type": "null"
               }
             ],
+            "description": "Toute nouvelle date de publication doit tomber à une heure pleine de Paris.",
             "title": "Date Publication"
           },
           "date_expiration": {
@@ -29906,6 +29907,7 @@
                 "type": "null"
               }
             ],
+            "description": "Toute nouvelle date de publication doit tomber à une heure pleine de Paris.",
             "title": "Date Publication"
           },
           "date_expiration": {
@@ -52661,6 +52663,7 @@
                 "type": "null"
               }
             ],
+            "description": "Toute nouvelle date de publication doit tomber à une heure pleine de Paris.",
             "title": "Date Publication"
           },
           "date_expiration": {

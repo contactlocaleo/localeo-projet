@@ -63,7 +63,7 @@ Actions contextuelles :
 | Description | Oui | Zone multiligne ; aucun HTML fourni par le client ne fait autorite. |
 | Visuel | Non | Selection depuis la DAM existante, apercu et texte alternatif. |
 | Publication | Non | Choix `Brouillon`, `Publier maintenant` ou `Programmer`. |
-| Date de publication | Si programmee | Date future, dans le fuseau affiche a l'utilisateur. |
+| Date de publication | Si programmee | Jour et heure pleine de Paris dans le futur. [Règles horaires](actualites.md#e41-evo-horaire--programmer-à-heure-pleine-4-décembre-2026). |
 | Date d'expiration | Non | Posterieur a la publication lorsqu'elle est renseignee. |
 
 Le nom, la commune, le statut et l'URL publique de l'animation sont en lecture seule et resolus par le backend.

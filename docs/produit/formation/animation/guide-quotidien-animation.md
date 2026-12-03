@@ -1,6 +1,6 @@
 # Localeo Animation - Votre guide au quotidien
 
-<!-- Source canonique du PDF. Générateur dans localeo-animation/scripts/generate-animation-guide.py. Édition du 3 décembre 2026. Les captures montrent l’application réelle avec les pictogrammes communs et des données fictives. -->
+<!-- Source canonique du PDF. Générateur dans localeo-animation/scripts/generate-animation-guide.py. Édition du 4 décembre 2026. Les captures montrent l’application réelle avec les pictogrammes communs et des données fictives. -->
 
 <!-- Sommaire : Prendre en main votre espace -->
 
@@ -303,7 +303,17 @@ Préparez vos supports. Si votre organisation dispose de **Communication**, vous
 
 Pendant une tombola publique avec inscription sur place, retrouvez le code du jour dans **Vue d’ensemble**. La programmation suit l’heure de Paris. Les destinataires reçoivent le message dans Live. L’alerte dépend de leurs préférences et de leurs accès.
 
-Dans **Dossier → Communication**, ouvrez **Actualités** pour relire une actualité ou **Messages habitants** pour traiter une question individuelle, selon vos droits.
+Dans **Dossier → Communication**, ouvrez **Messages habitants** pour traiter une question individuelle, selon vos droits.
+
+## 13 bis · Programmer une actualité dans Live
+
+1. Dans **Dossier → Communication → Actualités**, choisissez **Créer une actualité**. Renseignez le titre et la description, puis relisez l’aperçu.
+2. Dans **Publication (heure de Paris)**, choisissez le jour et une heure entière, par exemple **14 h**. Indiquez la date d’expiration si vous souhaitez retirer l’actualité à une heure précise.
+3. Choisissez **Programmer**, relisez la date et confirmez. L’actualité apparaît avec l’état **Programmée**. Le traitement publie les actualités à l’heure pile.
+
+![Choisissez une date et une heure de publication, puis utilisez Programmer.](illustrations/guide-quotidien/programmer-actualite-1024.png)
+
+Avec **Publier maintenant**, l’actualité apparaît aussitôt dans Live. Les notifications suivent au prochain passage à l’heure pile si l’actualité est encore active.
 
 ## 14 · Envoyer un message aux abonnés de votre commune
 

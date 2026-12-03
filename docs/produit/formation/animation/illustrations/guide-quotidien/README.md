@@ -1,5 +1,20 @@
 # Captures du guide utilisateur Animation
 
+## Programmer une actualité le 4 décembre 2026
+
+La [saisie du jour et de l’heure de publication](programmer-actualite-1024.png)
+provient de l’application Animation sur la base `659fb19` avec l’évolution
+horaire. Chromium ouvre **Dossier → Communication → Actualités** dans le
+build local, avec une animation et une actualité fictives.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/e41-horaire-guide-build'
+$env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/e41-horaire-guide-captures'
+$env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/e41-horaire-guide-browser'
+node scripts/build-pwa-tests.mjs
+node tests/browser/animation-guide.mjs --only=programmer-actualite --captures-only
+```
+
 ## Consulter les réponses d’une tombola le 3 décembre 2026
 
 Le build local d’Animation sur `5a897f7` avec l’évolution E74 utilise une

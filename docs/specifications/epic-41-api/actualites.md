@@ -128,3 +128,44 @@ Le masquage retire l'actualite du feed mais ne supprime pas retroactivement une 
 - une actualite d'une animation non publiee ne peut pas etre rendue publique ;
 - le masquage retire la publication du feed sans effacer son audit ;
 - les contrats OpenAPI exposent tous les objets de requete et de reponse sans modele ORM.
+
+## E41-EVO-HORAIRE — Programmer à heure pleine, 4 décembre 2026
+
+L’ERP et Localeo Animation permettent de choisir le jour et une heure entière
+de Paris pour les actualités éditoriales et les actualités d’animation. La
+planification passe d’un contrôle toutes les deux minutes par défaut à un
+passage au début de chaque heure.
+
+| Critère | Comportement observable | Preuve attendue |
+| --- | --- | --- |
+| E41-HOR-01 | Choisir le jour et l’heure de publication de `00 h` à `23 h`. L’heure locale absente ou répétée au changement d’heure invite à choisir un autre créneau. La date d’expiration conserve sa saisie actuelle. | Formulaires Animation et ERP, avec relecture en heure de Paris. |
+| E41-HOR-02 | Les commandes de création et de modification refusent une nouvelle date de publication hors heure pleine. Programmer ou reprogrammer exige un instant futur. Une édition de contenu peut conserver l’instant historique avec ses minutes et secondes. | Contrats d’écriture et tests de domaine et d’adaptateur. |
+| E41-HOR-03 | Le traitement publie les actualités arrivées à échéance au passage horaire, reprend les échéances manquées et expire les contenus dont la fenêtre est passée. Les reprises conservent une diffusion unique par actualité et installation. | Vérifications APScheduler et PostgreSQL, frontière de l’heure, rattrapage et répétition du traitement. |
+| E41-HOR-04 | **Publier maintenant** ouvre l’accès dans le fil à l’instant de publication. Les notifications suivent au prochain passage si l’actualité est encore active. Les limites de visibilité publique suivent toujours l’instant d’expiration. | Publication immédiate et simulation de la diffusion. |
+
+Les agrégats `ActualiteEditoriale` et `ActualiteAnimation` valident les
+commandes. Les contrats d’écriture conservent leurs types et leurs champs.
+Le fil et les lecteurs publics continuent à lire les instants existants. Une
+ancienne programmation à 14 h 30 pourra être traitée à 15 h, tant que sa
+fenêtre est ouverte. Les enregistrements existants conservent leur instant
+et leur schéma. Le générateur de démonstration produit des actualités déjà
+publiées avec des dates historiques. Le guide Animation couvre la programmation
+et la procédure éditoriale couvre l’ERP. Le parcours de programmation est réservé
+à l’ERP et à Animation.
+
+Voir la [configuration de l’ordonnanceur](../../exploitation/technique/planifier-et-superviser-batchs.md#actualités-localeo-live-à-heure-pleine).
+
+### Vérifications locales
+
+- E41-HOR-01 et 02. Recettes Chromium de la saisie ERP et Animation sur mobile
+  et bureau, dont deux fuseaux hors Paris, les changements d’heure et la
+  relecture des anciennes programmations. Les tests isolés exercent les refus
+  de date et de fenêtre ainsi que les écritures autorisées.
+- E41-HOR-03 et 04. Les profils APScheduler et PostgreSQL produisent le créneau
+  d’heure pleine autour des changements d’heure. Le test sur PostgreSQL jetable
+  vérifie la simulation, le rattrapage, l’expiration et l’unicité des notifications.
+  Les fenêtres historiques incohérentes ne bloquent pas le lot. La recette de
+  publication immédiate couvre la confirmation et la reprise après erreur.
+- Le build Animation, les contrats et les sources sont validés localement. Le
+  contrôle du prochain passage et du délai effectif reste à réaliser sur la cible
+  lors de sa livraison.

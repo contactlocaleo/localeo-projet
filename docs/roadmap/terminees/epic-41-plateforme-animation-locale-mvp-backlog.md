@@ -1229,6 +1229,10 @@ utilisateurs, animations, alertes et audit recent.
 
 ### Lot 11 - Actualites d'animation et diffusion Localeo Live
 
+**Évolution du 4 décembre 2026 — E41-EVO-HORAIRE.** Saisir une date et une
+heure entière de Paris pour programmer une actualité, puis publier et diffuser
+les échéances au passage horaire. [Règles et critères E41-HOR-01 à 04](../../specifications/epic-41-api/actualites.md#e41-evo-horaire--programmer-à-heure-pleine-4-décembre-2026).
+
 Etat : backend/backoffice implemente le 23 aout 2026 ; frontend Localeo Animation et diffusion/UX Localeo Live restant a raccorder. `ARB-65` a `ARB-69` valides.
 
 - Faire evoluer `activites_locales` avec le rattachement relationnel `animation_id`, le type `ACTUALITE_ANIMATION` et les index de lecture.

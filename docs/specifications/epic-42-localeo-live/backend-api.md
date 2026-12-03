@@ -341,6 +341,9 @@ L'ajout depuis la vue detaillee du coffret ne requiert pas de nouvelle API backe
 ## 7. OpenAPI et erreurs
 
 Une vue OpenAPI 3.1 dediee doit maintenant etre initialisee. Elle couvre les schemas, exemples, erreurs standard, regles d'idempotence et identifiants de correlation. Elle reutilise les erreurs `400`, `401`, `403`, `404`, `409`, `422`, `429` et `503`. Aucun contrat ne doit exposer directement un modele ORM.
+La programmation des actualités éditoriales et d’animation suit la
+[règle de publication à heure pleine](../epic-41-api/actualites.md#e41-evo-horaire--programmer-à-heure-pleine-4-décembre-2026).
+
 ## Programme et fin prévue — 28 novembre 2026
 
 Avec `recherche_clotures_attendues: 1` dans la configuration Live, la recherche
