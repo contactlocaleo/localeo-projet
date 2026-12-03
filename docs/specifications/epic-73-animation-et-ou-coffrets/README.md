@@ -123,8 +123,8 @@ décrivent règles, refus, contrats, concurrence, migration et trois lots.
 Spécification seule, sans implémentation ; clôture historique E73 conservée.
 
 Évolution du **11 novembre 2026 — E73-EVO-GAINS-SMS** : notification de lot
-complétée par SMS si un téléphone est renseigné, avec le même lien personnel
-que l’e-mail et les traitements d’envoi existants. Les
+complétée par SMS si un téléphone est renseigné, avec un lien court vers la
+même page personnelle que l’e-mail et les traitements d’envoi existants. Les
 [critères GS-01 à GS-06](dotation-lots.md#évolution-du-11-novembre-2026--notifications-de-gains-par-sms)
 et le bilan distinguent spécification, réalisation et recette fournisseur.
 Clôture historique conservée.

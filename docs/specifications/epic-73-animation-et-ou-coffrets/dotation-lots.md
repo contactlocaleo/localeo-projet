@@ -19,17 +19,18 @@ reste inchangée ; les preuves propres à cette évolution figurent dans le
 [bilan de vérification](verification-livraison.md).
 
 Avant : e-mail et disponibilité dans Live, sans SMS de gain. Après : ces canaux
-sont conservés et le SMS contient le nom du lot, l’animation et le **même lien
-personnel que l’e-mail**. Aucun PIN ni QR de remise n’est ajouté au SMS. Un
-téléphone absent ou blanc n’empêche ni attribution ni e-mail. Cette notification
+sont conservés et le SMS contient le nom du lot, l’animation et un **lien court
+Localeo vers la même page personnelle que l’e-mail**. Aucun PIN ni QR de remise
+n’est ajouté au SMS. Un téléphone absent ou blanc n’empêche ni attribution ni
+e-mail. Cette notification
 du droit acquis est indépendante des messages facultatifs de l’organisateur,
 du module Communication et de l’autorisation Web Push ; elle ne les active pas.
 
 | Critère ajouté | Comportement / propriétaire | Preuve prévue | Impacts |
 | --- | --- | --- | --- |
 | GS-01 | Politique pure `animation_locale` : SMS si et seulement si téléphone renseigné ; aucune recherche d’un autre destinataire | Tests domaine : présent, blanc, absent | Aucune obligation nouvelle de téléphone ni modification de formulaire |
-| GS-02 | Préparation applicative : un SMS par intention d’e-mail de gain, même source et même lien ; cas initial, remplacement et renvoi | Tests préparateurs des trois natures, identité et contenu ; tests d’orchestration | Outbox `sms_sortants` existante, aucun endpoint ou schéma nouveau |
-| GS-03 | Intention SMS et e-mail atomiques dans l’UoW ; reprise technique sans nouveau SMS, renvoi volontaire distinct | Rollback réel et rejeu sous PostgreSQL ; refus avant attribution | Identifiant SMS stable dérivé de l’e-mail, verrous métier existants et clé primaire ; pas de migration |
+| GS-02 | Préparation applicative : un SMS par intention d’e-mail de gain, même source et lien court vers la même URL personnelle lors de l’attribution, du remplacement et du renvoi | Tests des trois préparateurs, de la résolution et de la validité du lien | Outbox `sms_sortants` et service de liens courts existants |
+| GS-03 | Intention SMS, e-mail et lien court atomiques dans l’UoW. Une reprise technique réutilise le SMS et son lien. Un renvoi volontaire crée une nouvelle intention | Rollback réel et rejeu sous PostgreSQL, refus avant attribution | Identifiant SMS stable dérivé de l’e-mail, verrous métier existants et clé primaire |
 | GS-04 | Identité anonymisée : téléphone issu uniquement de l’archive encore autorisée pour le gain ; aucun retour des coordonnées dans la participation | Test identité archivée, archive absente et téléphone technique ignoré | Conservation existante inchangée ; pas de rattrapage des gains déjà notifiés |
 | GS-05 | Envoi asynchrone indépendant de l’e-mail ; état transport visible, échec repris dans le SMS existant | Batch avec fournisseur simulé : succès, erreur/reprise, absence de numéro ; tests adaptateur | Brevo existant, pas de nouveau flag ni de fournisseur ; délai « sans réponse » toujours calculé depuis le premier succès e-mail |
 | GS-06 | Documentation, générateur et exploitation cohérents ; aucune émission réelle pendant les tests | Vérifications documentaires et revue indépendante du diff ; scénario de démonstration examiné | Sources coûts existantes réutilisées ; aucune nouvelle donnée de démonstration, aucune génération distante |
@@ -41,9 +42,12 @@ SMS reçoit `type_sms=ANIMATION_GAIN` et reprend les références d’e-mail
 `GAIN_ANIMATION`, `ATTRIBUTION_LOT_EXTERNE` ou `BON_LOT` ; suivi et relance dans
 la supervision SMS existante, pas dans les campagnes organisateur.
 
-La préparation ne contacte pas Brevo. Elle ajoute au plus une lecture par clé
-primaire et une insertion SMS pour une intention de gain, sans nouveau balayage
-des participants. Les traitements de gains et SMS gardent leurs limites de lot,
+La préparation ne contacte pas Brevo. Pour une nouvelle intention SMS, elle
+vérifie l’unicité du code court et persiste le lien avec le message. Le raccourci
+expire à l’échéance de l’accès personnel. Si une relance de coffret ouvre déjà
+un accès expiré, le raccourci conserve la durée technique par défaut et la page
+continue d’afficher l’état de l’accès. Les traitements de gains et SMS gardent
+leurs limites de lot,
 réservations et reprises existantes. Un rejeu sous verrou retrouve l’identifiant
 SMS stable ; un échec avant commit n’acquiert aucun message. L’acceptation
 fournisseur n’est pas une preuve de livraison ni de lecture. La limite existante

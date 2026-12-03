@@ -208,7 +208,11 @@ public en substitution silencieuse.
 Ne pas tronquer l'adresse email ou le nom en données trompeuses pour tenir dans
 un SMS. Prévisualiser le nombre de segments et la limite réelle du fournisseur,
 avec cas accents, email long et longs noms ; refus de rendu excessif avec action
-humaine. Aucun nouveau raccourcisseur de lien ou jeton d'accès dans les SMS V1.2.
+humaine. Le service de liens courts Localeo remplace dans l’aperçu le lien Teams
+du rappel et les éventuelles URL HTTP(S) du contact. Le calcul des segments
+porte sur le SMS affiché. La confirmation, l’envoi et la reprise réutilisent
+le contenu exact de cet aperçu, avec la destination d’origine. Les liens
+d’accès à la préparation restent dans l’e-mail.
 Un numéro absent/invalide ou un SMS en issue inconnue reste visible dans le dossier.
 
 ## Étape 5 — Report et annulation
