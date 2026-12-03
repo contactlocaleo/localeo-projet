@@ -12,6 +12,7 @@ Lire le [README](README.md), puis les instructions locales des applications touc
 - Préserver les modifications utilisateur. Adapter les liens relatifs au workspace, exécuter les vérifications proportionnées, puis rendre compte des dépôts modifiés et limites constatées.
 - Les commits, push et déploiements sont des opérations distinctes ; suivre la demande en cours. Ne jamais déposer les quatre applications dans un Git parent.
 - [TEST se déploie directement dans Render](docs/exploitation/deploiement/deployer-localeo-github-actions.md#déploiement-direct-sur-test) depuis les commits poussés sur `main`. Les dossiers de déploiement sont réservés à DEMO et PROD.
+- Pour préparer les dossiers DEMO et PROD, travailler exclusivement sur `main` dans `localeo-deploiement`. Publier les manifestes autorisés sur cette même branche, sous `dossiers/`. [Procédure de publication](docs/exploitation/deploiement/installer-executeur-deploiement.md#3-fixer-le-dossier-et-la-révision-autorisés)
 
 Les guides voisins ne sont pas hérités automatiquement : leurs AGENTS.md renvoient explicitement à ce fichier. Si un dépôt voisin manque, le signaler et continuer les tâches qui n’en dépendent pas.
 

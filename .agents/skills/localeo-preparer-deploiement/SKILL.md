@@ -21,6 +21,12 @@ Pour TEST, utiliser le [déploiement direct dans Render](../../../docs/exploitat
 
 ## Générer le dossier de déploiement
 
+Dans `localeo-deploiement`, travailler exclusivement sur `main`. Pour une
+[publication autorisée](../../../docs/exploitation/deploiement/installer-executeur-deploiement.md#3-fixer-le-dossier-et-la-révision-autorisés),
+versionner le manifeste sur cette branche. Relever le commit du manifeste
+pour `dossier_ref` et le SHA courant de `main` sur GitHub après le push pour
+l’approbation de l’exécuteur.
+
 1. Revérifier les SHA des applications et du dépôt Projet après les éventuels commits autorisés. Si le périmètre de livraison change, reprendre l'examen des epics avant de générer le dossier. Une clôture encore non committée dans Projet bloque la validation de la révision documentaire dans le dossier.
 2. Générer `request.json` avec `prepare_render_release.py init`, puis le manifeste avec `prepare_render_release.py plan`. Si backend est retenu, fournir dans `--evidence` l'identité de la base et le registre réel des migrations pour calculer le plan ; ne pas inventer ces observations. Les reçus CI, DNS, Render et les rapports qualité locaux peuvent enrichir le dossier mais ne bloquent pas le parcours simple. Consigner explicitement leurs échecs ou absences.
 3. Préparer un `TARGET_*_ENV_JSON` privé par service sélectionné, complet ou partiel ; `{}` signifie aucun changement. Comparer les clés lues par les sources de configuration de chaque commit candidat à celles de la version déjà livrée, y compris les lectures directes de variables dans le code applicatif. Distinguer une clé réellement utilisée d'un exemple historique. Pour chaque clé nouvelle, consulter les fichiers privés de l'environnement de référence s'ils existent, conserver une valeur PROD déjà présente, et ne déduire une autre valeur que du code ou du domaine cible avec sa justification. Ne pas recopier automatiquement les secrets ou identifiants cryptographiques d'un environnement à l'autre. Produire une revue des valeurs non secrètes proposées, des valeurs restées inactives et des décisions nécessaires, sans exposer de secret dans Codex ou dans Git. L'exécuteur lit Render, applique TARGET et conserve les clés non mentionnées ; ne pas demander de snapshot EXPECTED ni de listes publiques `prepared_keys`/`updated_keys`.
