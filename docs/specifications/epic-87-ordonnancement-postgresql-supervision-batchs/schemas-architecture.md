@@ -12,7 +12,7 @@ Le producteur valide ensemble l’opération métier et son intention de traitem
 
 ## Trois modes de déclenchement
 
-Les 39 planifications du catalogue se répartissent entre 15 profils de file, 11 d’intervalle et 13 de calendrier. Les sources de réveil diffèrent. Toutes conduisent à une occurrence enregistrée avant la prise en charge par le runner.
+Les 41 planifications du catalogue se répartissent entre 15 profils de file, 13 d’intervalle et 13 de calendrier. Les sources de réveil diffèrent. Toutes conduisent à une occurrence enregistrée avant la prise en charge par le runner.
 
 ![Un email prêt en file, le suivi périodique des SMS et l’échéance civile d’un coffret convergent vers une occurrence persistée, puis vers le BatchRunner.](schemas/declenchements.svg)
 
@@ -48,8 +48,10 @@ Un SMS échoue à 9 h, puis le fournisseur l’accepte à 9 h 06 pour une éché
 
 ## Bascule en production
 
-La stratégie de référence bascule les profils par vagues. La bascule unique reste une variante à arbitrer après répétition sur TEST et DEMO. Dans les deux cas, le transfert porte sur un périmètre où une seule source automatique peut admettre du travail. Pour la bascule unique, les confirmations métier continuent à produire un reçu pendant la suspension des départs de lots.
+La bascule retenue concerne tous les profils actifs de l’environnement. Elle se pilote dans **Localeo Ops → File de traitement → Planifications**. Pendant la suspension des admissions, les confirmations métier continuent à produire un reçu. Le retour au cron suit la même séquence de suspension, de drainage et d’ouverture. [Parcours de bascule groupée](README.md#pilotage-dans-localeo-ops-e87-us-06)
 
-![La bascule par vagues ou la variante groupée suspend les admissions du périmètre choisi, qualifie les travaux en cours, transfère l’autorité en base, puis reprend le travail dû sous contrôle Ops.](schemas/bascule-production.svg)
+Le schéma de l’étude initiale représente les deux stratégies examinées.
+
+![Les stratégies examinées au cadrage suspendent les admissions du périmètre choisi, qualifient les travaux en cours, transfèrent l’autorité en base et reprennent le travail dû sous contrôle Ops.](schemas/bascule-production.svg)
 
 Avant la première admission PostgreSQL, l’ancien moteur compatible peut reprendre après vérification des créneaux manqués. Après une admission, le retour exige de préserver les occurrences ouvertes, les curseurs et les remises incertaines. Si l’ancien moteur ne sait pas les reprendre, les intentions restent en base pendant la correction du coordinateur. [Étude de bascule et de retour arrière](etude-bascule-unique.md) · [Ouvrir le schéma en grand](schemas/bascule-production.svg) · [Source Mermaid](schemas/bascule-production.mmd)

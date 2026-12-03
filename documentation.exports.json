@@ -438,6 +438,10 @@
       "source_path": "docs/exploitation/technique/planifier-et-superviser-batchs.md"
     },
     {
+      "path": "docs/ops/technique/ordonnancement-batchs-v2.openapi.json",
+      "source_path": "docs/specifications/epic-87-ordonnancement-postgresql-supervision-batchs/openapi.json"
+    },
+    {
       "path": "docs/ops/technique/provisionner-referentiels.md",
       "source_path": "docs/exploitation/technique/provisionner-referentiels.md"
     },

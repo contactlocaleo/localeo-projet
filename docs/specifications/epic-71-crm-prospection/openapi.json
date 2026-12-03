@@ -9233,7 +9233,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "XApiKey": []
+          }
+        ]
       }
     },
     "/internal/prospection/sources-import": {

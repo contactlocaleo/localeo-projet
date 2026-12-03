@@ -1,0 +1,777 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ordonnancement des batchs Localeo",
+    "version": "2.0"
+  },
+  "paths": {
+    "/protected/exploitation/maintenance/v2/batchs": {
+      "get": {
+        "tags": [
+          "Exploitation"
+        ],
+        "summary": "Obtenir Inventaire Batchs V2",
+        "operationId": "obtenir_inventaire_batchs_v2_protected_exploitation_maintenance_v2_batchs_get",
+        "parameters": [
+          {
+            "name": "X-API-KEY",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Cle API interne avec le scope `internal:batch`.",
+              "title": "X-Api-Key"
+            },
+            "description": "Cle API interne avec le scope `internal:batch`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventaireBatchV2"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "XApiKey": []
+          }
+        ]
+      }
+    },
+    "/protected/exploitation/maintenance/v2/batchs/executions": {
+      "get": {
+        "tags": [
+          "Exploitation"
+        ],
+        "summary": "Obtenir Executions Batchs V2",
+        "operationId": "obtenir_executions_batchs_v2_protected_exploitation_maintenance_v2_batchs_executions_get",
+        "parameters": [
+          {
+            "name": "schedule_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Schedule Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "curseur",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Curseur"
+            }
+          },
+          {
+            "name": "X-API-KEY",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Cle API interne avec le scope `internal:batch`.",
+              "title": "X-Api-Key"
+            },
+            "description": "Cle API interne avec le scope `internal:batch`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecutionsBatchV2"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "XApiKey": []
+          }
+        ]
+      }
+    },
+    "/protected/exploitation/maintenance/v2/batchs/health": {
+      "get": {
+        "tags": [
+          "Exploitation"
+        ],
+        "summary": "Obtenir Sante Batchs V2",
+        "operationId": "obtenir_sante_batchs_v2_protected_exploitation_maintenance_v2_batchs_health_get",
+        "parameters": [
+          {
+            "name": "X-API-KEY",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Cle API interne avec le scope `internal:batch`.",
+              "title": "X-Api-Key"
+            },
+            "description": "Cle API interne avec le scope `internal:batch`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InventaireBatchV2"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "XApiKey": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiErrorResponse": {
+        "properties": {
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            ],
+            "title": "Detail"
+          },
+          "correlationId": {
+            "type": "string",
+            "title": "Correlationid",
+            "description": "Reference d'erreur canonique a communiquer au support."
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id",
+            "deprecated": true,
+            "description": "Alias deprecie de correlationId."
+          },
+          "violations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "code",
+                "message"
+              ]
+            }
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Code stable optionnel pour identifier une erreur metier."
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail",
+          "correlationId",
+          "request_id"
+        ],
+        "title": "ApiErrorResponse"
+      },
+      "DeclencheurBatchV2": {
+        "properties": {
+          "periode_secondes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Periode Secondes"
+          },
+          "phase_secondes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phase Secondes"
+          },
+          "heures": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Heures"
+          },
+          "delai_verification_secondes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delai Verification Secondes"
+          }
+        },
+        "type": "object",
+        "title": "DeclencheurBatchV2"
+      },
+      "ExecutionBatchV2": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "batch_code": {
+            "type": "string",
+            "title": "Batch Code"
+          },
+          "schedule_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Schedule Id"
+          },
+          "occurrence_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Occurrence Id"
+          },
+          "tentative": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tentative"
+          },
+          "origine": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origine"
+          },
+          "statut": {
+            "type": "string",
+            "title": "Statut"
+          },
+          "date_debut": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Date Debut"
+          },
+          "date_fin": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Fin"
+          },
+          "duree_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duree Ms"
+          },
+          "erreur_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Erreur Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "batch_code",
+          "schedule_id",
+          "occurrence_id",
+          "tentative",
+          "origine",
+          "statut",
+          "date_debut",
+          "date_fin",
+          "duree_ms",
+          "erreur_type"
+        ],
+        "title": "ExecutionBatchV2"
+      },
+      "ExecutionsBatchV2": {
+        "properties": {
+          "executions": {
+            "items": {
+              "$ref": "#/components/schemas/ExecutionBatchV2"
+            },
+            "type": "array",
+            "title": "Executions"
+          },
+          "curseur_suivant": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Curseur Suivant"
+          }
+        },
+        "type": "object",
+        "required": [
+          "executions",
+          "curseur_suivant"
+        ],
+        "title": "ExecutionsBatchV2"
+      },
+      "InventaireBatchV2": {
+        "properties": {
+          "ordonnanceur": {
+            "$ref": "#/components/schemas/OrdonnanceurBatchV2"
+          },
+          "planifications": {
+            "items": {
+              "$ref": "#/components/schemas/PlanificationBatchV2"
+            },
+            "type": "array",
+            "title": "Planifications"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ordonnanceur",
+          "planifications"
+        ],
+        "title": "InventaireBatchV2"
+      },
+      "LeaderBatchV2": {
+        "properties": {
+          "owner_id": {
+            "type": "string",
+            "title": "Owner Id"
+          },
+          "heartbeat_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Heartbeat At"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          },
+          "statut": {
+            "type": "string",
+            "title": "Statut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "owner_id",
+          "heartbeat_at",
+          "expires_at",
+          "statut"
+        ],
+        "title": "LeaderBatchV2"
+      },
+      "OrdonnanceurBatchV2": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "CRON",
+              "POSTGRESQL",
+              "SUSPENDU"
+            ],
+            "title": "Mode"
+          },
+          "generation": {
+            "type": "integer",
+            "title": "Generation"
+          },
+          "depuis": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Depuis"
+          },
+          "cible": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "CRON",
+                  "POSTGRESQL",
+                  "SUSPENDU"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cible"
+          },
+          "ecoute": {
+            "type": "boolean",
+            "title": "Ecoute",
+            "default": false
+          },
+          "dernier_balayage": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dernier Balayage"
+          },
+          "leader": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LeaderBatchV2"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "configuration_concordante": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Configuration Concordante"
+          },
+          "sante": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sante"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode",
+          "generation"
+        ],
+        "title": "OrdonnanceurBatchV2"
+      },
+      "PlanificationBatchV2": {
+        "properties": {
+          "schedule_id": {
+            "type": "string",
+            "title": "Schedule Id"
+          },
+          "batch_code": {
+            "type": "string",
+            "title": "Batch Code"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "FILE",
+              "INTERVALLE",
+              "CALENDRIER"
+            ],
+            "title": "Mode"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "CRON",
+              "POSTGRESQL",
+              "SUSPENDU"
+            ],
+            "title": "Source"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active"
+          },
+          "fuseau": {
+            "type": "string",
+            "title": "Fuseau"
+          },
+          "parametres": {
+            "$ref": "#/components/schemas/DeclencheurBatchV2"
+          },
+          "cron_expression": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cron Expression"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          },
+          "dernier_controle": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dernier Controle"
+          },
+          "next_run_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Run At"
+          },
+          "dernier_succes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dernier Succes"
+          },
+          "occurrences": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Occurrences"
+          },
+          "sante": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sante"
+          },
+          "plus_ancien_du": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Plus Ancien Du"
+          }
+        },
+        "type": "object",
+        "required": [
+          "schedule_id",
+          "batch_code",
+          "label",
+          "mode",
+          "source",
+          "active",
+          "fuseau",
+          "parametres"
+        ],
+        "title": "PlanificationBatchV2"
+      }
+    },
+    "securitySchemes": {
+      "XApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-KEY",
+        "description": "Cle API interne. La cle est verifiee par hash et scope en base `api_keys`."
+      }
+    }
+  }
+}
