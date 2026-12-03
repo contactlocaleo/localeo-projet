@@ -1,5 +1,35 @@
 # E73 — Vérification, migration et livraison
 
+## Icône Masquer dans les vignettes — 3 décembre 2026
+
+[E73-LCN-06](localeo-live-entree-unique.md#e73-lcn-06--icône-masquer-sur-les-vignettes)
+complète les critères de visibilité locale LCN-01 à LCN-03.
+
+| Critère | Comportement et propriétaire | Preuves | Impacts |
+| --- | --- | --- | --- |
+| LCN-06 | Marketplace rend le bouton dans l’identité de la vignette. Le clic masque l’élément dans la liste et la carte conserve son accès à la fiche. | `live-carnet-visibility.spec.cjs` vérifie le type, les dimensions, le clic indépendant, le focus et la reprise à 320, 390 et 1 280 px. `live-participation-mobile-flow.spec.cjs` couvre les participations jouable, qualifiée et clôturée. | Présentation Live et fixtures navigateur existantes. |
+| LCN-01 à LCN-03 | La commande applique la préférence IndexedDB à la clé de l’élément. Le cas du coffret relie l’instance gagnée aux deux listes. | Les mêmes scénarios couvrent la bonne instance, le compteur, l’échec d’écriture et le réaffichage depuis **Retrouver mon carnet**. | Le geste réutilise le stockage IndexedDB et les projections déjà chargées. Ce périmètre de présentation dispense de modifications du contrat API, du schéma et du jeu de démonstration. La livraison concerne le bundle Marketplace. |
+
+Les guides Commerçant et Animation décrivent la gestion des animations, des
+échanges et de la remise des lots. La position de la commande concerne le
+carnet personnel de l’habitant dans Live.
+
+Les neuf scénarios LCN passent dans la reprise séquentielle
+`2026-12-03T13-44-39-200Z-aqp10t` de Marketplace, sur la base `954c3da`
+avec les modifications locales. Le contrôle du coffret ouvre **Détails du
+coffret** pour lire l’avis de masquage dans son emplacement actuel.
+La reprise `2026-12-03T13-50-09-451Z-LAsY6R` vérifie le dernier ajustement
+d’alignement à 320 px. Les trois scénarios sélectionnés de Mon carnet et
+les deux rendus de Mes lots à 390 et 1 280 px passent. Les rapports et
+captures se trouvent dans `test-results/visual-runs/` de Marketplace.
+
+Deux scénarios historiques échouent aussi sur la version de départ
+`954c3da`. Le refus du stockage échoue sur le même libellé attendu.
+Le scénario des deux inscriptions s’arrête avant le masquage, sur le
+sélecteur d’e-mail dans la reprise et sur l’accès au QR dans la version de
+départ. Les rapports de comparaison figurent dans
+`test-results/lcn-comparatif-954c3da/` de Marketplace.
+
 ## E73-EVO-LIVE-ACCES-FICHE
 
 | Critère | Parcours et contrôle |
@@ -306,6 +336,9 @@ vérification du déploiement sur TEST, les gestes sur téléphone et les essais
 avec outils d’assistance ont leurs propres preuves à produire.
 
 ## Carnet et notifications Live — 26 novembre 2026
+
+Pour la disposition des vignettes, voir la
+[recette du 3 décembre](#icône-masquer-dans-les-vignettes--3-décembre-2026).
 
 Évolution [E73-EVO-LIVE-CARNET-NOTIFICATIONS](localeo-live-entree-unique.md#e73-evo-live-carnet-notifications).
 

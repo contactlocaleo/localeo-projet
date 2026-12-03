@@ -271,6 +271,24 @@ restent applicables : la préférence est celle de l’habitant, et les échange
 la remise des lots et les bilans de message des gestionnaires suivent leurs
 règles courantes. [Recette et preuves du lot](verification-livraison.md#carnet-et-notifications-live--26-novembre-2026).
 
+### E73-LCN-06 — Icône Masquer sur les vignettes
+
+**3 décembre 2026.** La première ligne des vignettes de **Mon carnet** et
+de **Mes lots** présente le type suivi d’un bouton à œil barré. Cette commande
+prend la place du lien textuel de bas de vignette et devient accessible
+directement dans la liste des lots sur mobile. Le bouton affiche le
+pictogramme commun **Masquer** à 18 px dans une cible de 44 × 44 px. Son nom
+accessible identifie l’élément et son infobulle indique **Masquer**.
+
+La première rangée peut s’étendre au-dessus du visuel sur les petits écrans.
+Le type et le message d’erreur peuvent se répartir sur plusieurs lignes avec
+du texte agrandi. Le bouton exécute le masquage local de LCN-01 et LCN-02
+depuis la liste. La vignette donne accès à la fiche et **Retrouver mon carnet**
+donne accès au réaffichage de LCN-03. Les commandes textuelles des fiches
+suivent les parcours décrits ci-dessus. Appliquer LIVE-UX-05, LIVE-UX-07,
+LIVE-UX-08 et LIVE-UX-12.
+[Recette de l’icône dans les vignettes](verification-livraison.md#icône-masquer-dans-les-vignettes--3-décembre-2026).
+
 ## Évolution du 22 novembre 2026 — essais limités et étapes invalides
 
 Pour Juste Prix et Vitrines, les critères PE de suivi/parcours sont complétés par
