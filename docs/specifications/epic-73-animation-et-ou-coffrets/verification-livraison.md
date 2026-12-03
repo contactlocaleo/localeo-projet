@@ -1,5 +1,43 @@
 # E73 — Vérification, migration et livraison
 
+## E73-EVO-LIVE-AJOUT-DEPUIS-EMAIL
+
+| Critère | Preuve du parcours | Impact de livraison |
+| --- | --- | --- |
+| AM-01 | `test_service_preparation_email.py` vérifie le bouton unique en tête dans le HTML et le texte, l’échappement, le QR et la cible Vitrines. Le catalogue `preview_emails.py` contient les confirmations d’animation et de tombola. | Backend utilise le nouveau modèle lors de la préparation de chaque nouveau mail. |
+| AM-02 | `live-carnet-readd.spec.cjs` ouvre la fiche exacte depuis le lien, vérifie les lectures, le retour au clavier et la réouverture sans doublon. `e74-tombola-email.spec.cjs` vérifie le remplacement de la trace d’inscription par le ticket personnel. | Navigation de Marketplace/Live sur la route personnelle existante. Les deux accès d’une même animation restent distincts. |
+| AM-03 | `live-participation-recovery.spec.cjs` couvre les refus, la reprise après panne de lecture et d’IndexedDB, l’ouverture temporaire et ses étapes, le nouveau fragment et le départ avant réponse. | Contrôles d’accès Backend et stockage local Live réutilisés. |
+| AM-04 | Les mêmes scénarios vérifient le template `{animation_id}`, le chemin historique sans fragment et la confirmation explicite des anciens liens Tombola. | Format de lien et OpenAPI conservés. Livrer le lecteur Live avant le nouveau rendu des e-mails. |
+
+Le [guide Animation](../../produit/formation/animation/guide-quotidien-animation.md#7-bis--ajouter-une-question-à-une-tombola-publique)
+indique le bouton du mail pour retrouver le ticket. Le geste se passe côté
+habitant, hors des écrans organisateur illustrés et des gestes du guide Commerçant.
+Le PDF Animation a été rendu sur 35 pages. Le comparatif avec l’édition précédente
+a isolé la page 10, relue à taille réelle. `guide:check` confirme la copie et la
+recette `animation-guide.mjs --access-only` confirme le PDF servi depuis le build,
+sur mobile et bureau, au clavier et pendant une panne simulée du support.
+
+Le lanceur Backend isolé passe 886 tests sur la base `635ec901` avec les
+modifications locales, dont préparation et rendu des e-mails, Vitrines et
+contrôles d’architecture. Le bouton apparaît à 288–334 px du haut des deux
+aperçus de mail dans Chromium à 320, 390 et 800 px, avec un accès clavier
+et une largeur contenue dans le viewport. Les aperçus fictifs se trouvent dans
+`localeo-backend/tmp/email-lien-participation/captures`.
+
+Les neuf scénarios ciblés passent dans la recette isolée Marketplace
+`2026-12-03T14-49-18-888Z-NOvcky`, sur la base `ae9c2b8` avec les modifications
+locales. ESLint passe sur les fichiers suivis et le nouveau lecteur.
+
+La recette élargie `2026-12-03T14-41-45-892Z-XmUD0L` donne 50 succès sur 58.
+Le scénario du nouveau lien a été corrigé puis vérifié dans la recette ciblée
+ci-dessus. Les sept autres échecs se reproduisent sur la révision de référence
+`ae9c2b8` dans les recettes `2026-12-03T14-46-27-621Z-NSNbGf` et
+`2026-12-03T14-49-18-908Z-f68iye`. Ils concernent deux hauteurs de vignette
+Tombola sur mobile, un bouton QR attendu sur la fiche et quatre scénarios qui
+cherchent une ligne du Juste Prix. `test:security` donne 384 succès sur 390.
+Les six erreurs de références des bancs `library-backup.test.cjs` et
+`live-installation.test.cjs` se reproduisent sur la même révision de référence.
+
 ## Icône Masquer dans les vignettes — 3 décembre 2026
 
 [E73-LCN-06](localeo-live-entree-unique.md#e73-lcn-06--icône-masquer-sur-les-vignettes)

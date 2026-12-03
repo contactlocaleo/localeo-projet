@@ -1,5 +1,9 @@
 # Roadmap par etat
 
+**3 décembre 2026 — E73-EVO-LIVE-AJOUT-DEPUIS-EMAIL.** Le bouton principal
+du mail de confirmation ajoute la participation au carnet Live et ouvre
+directement sa fiche. [Critères et recette](../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-ajout-depuis-email).
+
 **30 novembre 2026 — Clôture forcée de E68, E74, E81, E84 et E88.** Les cinq epics figurent parmi les [epics terminées](terminees/README.md). Leurs bilans indiquent les recettes, activations et contrôles restant à effectuer.
 
 **29 novembre 2026 — E73-EVO-NUMERO-RETRAIT.** Le gagnant d’un lot externe

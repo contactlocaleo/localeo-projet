@@ -16,7 +16,7 @@ Ce parcours est disponible après activation du modèle sur l’environnement. I
 1. **Ouvrir la tombola** : scanner son QR, ou choisir **S’inscrire** sur sa fiche dans Live en mode standard. En mode sur place, la fiche reste visible dans l’Agenda sans bouton d’inscription ; scanner le QR du flyer ou un QR de diffusion ouvre le formulaire. Aucun compte n’est nécessaire.
 2. **Compléter le formulaire**. Saisir la réponse si une question est affichée, le nom, le prénom et l’e-mail. Le téléphone est facultatif. En mode sur place, saisir le code du jour affiché près du QR. Consulter et accepter le règlement, puis choisir **Valider mon inscription**. Les astérisques repèrent les champs obligatoires.
 3. **Voir la confirmation d’inscription**. Avec une question, le verdict est consultable après clôture. L’e-mail de confirmation contient le lien personnel.
-4. **Retrouver la participation**. Ouvrir le lien personnel reçu par e-mail pour ajouter le ticket à **Mon carnet**. À la clôture, le ticket indique la qualification au tirage. L’organisateur peut y faire afficher la correction.
+4. **Retrouver la participation**. Toucher **Ajouter à mon carnet Live** dans l’e-mail pour enregistrer et ouvrir directement le ticket. À la clôture, le ticket indique la qualification au tirage. L’organisateur peut y faire afficher la correction. [Parcours depuis l’e-mail](../epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-ajout-depuis-email).
 
 Si Live affiche **Déjà inscrit**, la première réponse est enregistrée pour cette
 tombola. Choisir **Retrouver ma participation** pour demander le lien par e-mail,

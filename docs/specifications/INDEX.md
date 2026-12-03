@@ -1,5 +1,7 @@
 # Spécifications
 
+- **E73 — Accès à la participation depuis l’e-mail**, [critères AM-01 à AM-04](epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-ajout-depuis-email) et [recette](epic-73-animation-et-ou-coffrets/verification-livraison.md#e73-evo-live-ajout-depuis-email). Le bouton du mail enregistre la participation et ouvre sa fiche dans Live.
+
 - **E73 — Numéro de retrait des lots externes.** Le numéro personnel est affiché dans Live et vérifié lors de la remise dans Animation. [Critères NR-01 à NR-06](epic-73-animation-et-ou-coffrets/gestion-lots-remises.md#e73-evo-numero-retrait).
 
 - **EPIC 87 — Ordonnancement PostgreSQL et supervision des batchs dans Localeo Ops**, À faire. [Architecture et recette](epic-87-ordonnancement-postgresql-supervision-batchs/README.md) · [Schémas d’architecture](epic-87-ordonnancement-postgresql-supervision-batchs/schemas-architecture.md) · [Migration par batch](epic-87-ordonnancement-postgresql-supervision-batchs/migration-par-batch.md)

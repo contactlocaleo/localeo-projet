@@ -166,7 +166,7 @@ Après la sélection des commerces, choisissez **Continuer** pour ouvrir **Missi
 
 Dans un brouillon, ouvrez **Préparation → Configuration → Informations et période**, choisissez **Modifier**, puis retrouvez **Question de qualification** et enregistrez.
 
-Pour retrouver leur ticket, les habitants utilisent l’e-mail de confirmation ou **Retrouver ma participation**. Le téléphone est facultatif. Le résultat de leur réponse est consultable après la clôture dans **Mon carnet**.
+Dans l’e-mail de confirmation, **Ajouter à mon carnet Live** enregistre le ticket dans le carnet du navigateur et l’ouvre directement. Les habitants peuvent aussi choisir **Retrouver ma participation**. Le téléphone est facultatif. Le résultat de leur réponse est consultable après la clôture dans **Mon carnet**.
 
 ### Afficher le code du jour pour les inscriptions sur place
 

@@ -1,5 +1,38 @@
 # E73 — Localeo Live, entrée unique des animations
 
+## Évolution du 3 décembre 2026 — ouvrir ma participation depuis l’e-mail
+
+### E73-EVO-LIVE-AJOUT-DEPUIS-EMAIL
+
+Le lien personnel de confirmation est actuellement présenté après les détails
+ou comme un lien de texte. L’écran d’ajout de Live attend une nouvelle action
+lorsque le lien arrive sans intention de navigation interne. Le clic sur le
+bouton d’ajout dans l’e-mail suffit désormais pour ouvrir la participation dans
+ce navigateur, suivant [LIVE-UX-02, 05, 07 et 08](../../produit/live/principes-ux.md#live-ux-02--les-objets-personnels-restent-faciles-à-retrouver).
+
+| Critère | Comportement observable |
+| --- | --- |
+| **E73-AM-01** | Chaque confirmation d’inscription, y compris Tombola publique, place **Ajouter à mon carnet Live** juste après la confirmation. Le bouton principal s’affiche avant les détails ou le QR. La version texte propose le même lien au même endroit. Les liens de consultation et de copie du QR restent utilisables. |
+| **E73-AM-02** | L’ouverture de `/live/animations/ajouter/{participation_id}#token=…` vérifie l’accès personnel, enregistre l’entrée dans le carnet de cette origine, puis ouvre sa fiche personnelle avec un retour à **Mon carnet**. Le fragment est retiré avant la lecture. Une seconde ouverture retrouve la même participation sans doublon. Une autre participation de la même animation garde son accès propre. |
+| **E73-AM-03** | Un lien incomplet, discordant ou refusé propose de retrouver l’accès. Une indisponibilité permet de relancer la vérification. Si l’enregistrement échoue après vérification, Live propose de réessayer l’enregistrement ou d’ouvrir la participation temporairement dans cet onglet. Un départ pendant la vérification annule la lecture et empêche un ajout tardif. |
+| **E73-AM-04** | Les liens personnels déjà envoyés avec le fragment `#token` utilisent ce parcours. L’ancien template avec `{animation_id}` est résolu vers la participation confirmée de cette animation. La consultation historique avec le token dans le chemin conserve son aperçu. L’ancien e-mail Tombola `/confirmation-email#secret=…` conserve son parcours de confirmation d’inscription. |
+
+La consigne de sortie d’inscription de la Tombola publique (**E73-LA-02**) et
+la voie par e-mail de **E73-CN-12** indiquent le bouton à toucher dans l’e-mail.
+Le domaine Animation vérifie les droits et l’état d’inscription. Le Backend
+prépare le bouton à partir du template configuré. Live lit la participation
+avec son accès vérifié, utilise la clé de stockage de la participation et
+reprend le rattachement facultatif à l’installation. La fiche de participation
+applique ses contrôles habituels pour l’affichage du QR et le masquage local.
+
+La route personnelle et le template de déploiement conservent leur format.
+Pour le lien par identifiant de participation, Live vérifie par en-tête
+Bearer et revalide à l’ouverture du détail. Le chemin historique par identifiant
+d’animation réutilise la résolution de token. Live peut être livré avant le
+Backend afin que le nouveau bouton mène déjà au parcours complet. La livraison
+réutilise le schéma, les exports API et les jeux de démonstration existants.
+[Recette de l’évolution](verification-livraison.md#e73-evo-live-ajout-depuis-email)
+
 ## Évolution du 29 novembre 2026 — accès de la fiche animation
 
 ### E73-EVO-LIVE-ACCES-FICHE

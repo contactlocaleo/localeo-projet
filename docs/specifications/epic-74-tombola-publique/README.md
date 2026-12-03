@@ -101,7 +101,7 @@ Les opérations ERP, API et batch passent par les mêmes politiques métier. L�
 | --- | --- | --- |
 | Découvrir | Fiche publique mobile avec commune, dates, lots et conditions. Bouton « S’inscrire » en mode standard ; en mode sur place, fiche visible dans l'Agenda sans bouton d'inscription. | Le QR du flyer ouvre le formulaire. L’inscription est créée à la validation. Le catalogue public présente les accès correspondant au mode publié. |
 | S’inscrire | Nom, prénom, e-mail et règlement obligatoires. Téléphone facultatif. Réponse obligatoire si la question est activée et code du jour obligatoire en mode sur place. | Le serveur valide les conditions publiées. Live confirme l’inscription ou signale **Déjà inscrit**. Avec une question, la qualification devient consultable à la clôture. |
-| Retrouver | Ouvrir l’accès personnel reçu par e-mail et ajouter l’animation au carnet Live | « Mes participations », « Mes lots » et tirages à venir réutilisés. Ce lien donne accès au suivi ; il ne crée pas une nouvelle chance. Aucun carnet personnel n’est inventé dans le navigateur qui n’a saisi qu’une adresse. |
+| Retrouver | Toucher **Ajouter à mon carnet Live** dans l’e-mail | Le lien ajoute le ticket au carnet et ouvre son suivi. Live réutilise « Mes participations », « Mes lots » et les tirages à venir. L’accès personnel vient du lien reçu par e-mail. La chance au tirage est celle de l’inscription enregistrée. [Parcours depuis l’e-mail](../epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-ajout-depuis-email). |
 | Installer Live | Proposition facultative dans le mail et les parcours Live existants | Installer facilite le retour au carnet ; aucune obligation pour participer ni synchronisation automatique entre appareils promise. |
 | Suivre la commune | Action secondaire « Suivre cette commune » avec portée « dans ce navigateur » | Facultatif ; aucun changement de chance, abonnement marketing ou autorisation de notifications implicite. |
 
@@ -111,7 +111,7 @@ pour demander un lien par e-mail. Le rejeu avec la même clé et le même corps
 restitue le premier reçu. **Modifier l’adresse e-mail** ramène au formulaire
 pour corriger une erreur de saisie.
 
-L’e-mail de confirmation précise que l’inscription est déjà enregistrée, annonce la suite (tirage et résultats, sans promesse de gain), propose le lien personnel vers Live et l’ajout au carnet, puis l’installation facultative. Une inscription ne constitue ni un compte ni un consentement marketing. Le prénom absent reste absent, y compris dans les messages, listes et résultats.
+L’e-mail confirme l’inscription et présente **Ajouter à mon carnet Live** avant les détails du tirage et l’installation facultative. L’ouverture du lien personnel enregistre et affiche le ticket. La confirmation annonce le tirage et les résultats sans promesse de gain. Une inscription ne constitue ni un compte ni un consentement marketing. Le prénom absent reste absent, y compris dans les messages, listes et résultats.
 
 Les anciens liens de vérification restent utilisables dans leur durée de validité et nécessitent leur confirmation explicite. Une ancienne demande en attente peut être qualifiée par une nouvelle inscription explicite pendant l’ouverture ; cette transition invalide son challenge et empêche l’envoi d’un mail intermédiaire encore en attente. Aucune migration ne qualifie les attentes abandonnées.
 

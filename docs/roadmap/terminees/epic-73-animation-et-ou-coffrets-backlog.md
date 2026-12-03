@@ -1687,3 +1687,10 @@ ordinaire. Les lots externes attribués et encore à retirer entrent dans le
 périmètre. Après clôture explicite du dossier, le gestionnaire habilité peut
 attester la remise par le retrait exceptionnel motivé.
 [Critères NR-01 à NR-06](../../specifications/epic-73-animation-et-ou-coffrets/gestion-lots-remises.md#e73-evo-numero-retrait).
+
+## Évolution du 3 décembre 2026 — accès à la participation depuis l’e-mail
+
+**E73-EVO-LIVE-AJOUT-DEPUIS-EMAIL.** L’habitant utilise le bouton en tête de
+la confirmation d’inscription pour enregistrer son accès et ouvrir sa fiche
+personnelle directement. [Critères AM-01 à AM-04](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-ajout-depuis-email) ·
+[Recette](../../specifications/epic-73-animation-et-ou-coffrets/verification-livraison.md#e73-evo-live-ajout-depuis-email).

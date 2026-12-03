@@ -241,7 +241,7 @@ La categorie canonique des preferences editoriales est `ACTUALITE_EDITORIALE`. L
 - espace `Mes participations` avec QR, etapes, progression, qualification et gains ;
 - partage par Web Share API avec repli copie de lien ;
 - les actualites rattachees a une animation peuvent aussi apparaitre dans sa fiche ou sa timeline, sans dupliquer leur contenu dans le frontend ;
-- les emails participants affichent le meme pied Localeo Live contextualise Animation ; la confirmation d'inscription utilise le lien profond contenant le token participant dans son fragment.
+- la confirmation d’inscription présente **Ajouter à mon carnet Live** avant les détails. Son lien, avec l’accès personnel dans le fragment, enregistre et ouvre la participation dans Live. [Parcours depuis l’e-mail](../epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-ajout-depuis-email).
 
 ### Protection locale des QR personnels
 
