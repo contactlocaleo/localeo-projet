@@ -69,6 +69,35 @@ ainsi que des erreurs de harnais de sauvegarde et d’installation Live, ont ét
 reproduites sur Marketplace `129be5e`. La recette navigateur de cette évolution
 utilise les API synthétiques. Les preuves PostgreSQL couvrent les services réels.
 
+## Scan sur place de Coffrets vers Live — 3 décembre 2026
+
+Le contrôle des versions servies identifie le backend Démo `5573707`, Live
+`3882d8e` et Animation `6b585bb`. L’ouverture d’une adresse d’inscription avec
+un accès QR synthétique via Coffrets fait apparaître **Accès QR manquant**.
+L’ouverture directe sur Live affiche le champ du code du jour.
+[Diagnostic de configuration](exploitation.md#qr-émis-sur-le-domaine-coffrets)
+
+Sur Marketplace/Live `954c3da` avec le correctif local, les huit tests de
+routage, les six scénarios navigateur ciblés et les 22 tests du serveur passent.
+La recette vérifie l’ouverture du formulaire sur Live, le retrait de l’accès de
+l’adresse et l’envoi de l’accès, du code du jour et de la source au serveur
+simulé. Les 18 tests backend ciblés sur `42b5cfa8` couvrent le flyer, la diffusion
+et les refus quand une des deux preuves manque.
+[Test navigateur](../../../../localeo-marketplace/tests/visual/e74-tombola-email.spec.cjs)
+
+La campagne navigateur élargie compte 39 réussites et deux écarts de hauteur
+de vignette du carnet à 320 et 390 px, reproduits sur `954c3da`. Six tests de
+stockage du carnet et d’installation Live échouent aussi sur la révision de
+base, sur des fonctions absentes de leurs montages navigateur. ESLint passe
+sur les sources, tests et scripts. L’analyse globale rencontre un dossier
+local `output` inaccessible.
+
+Le correctif relève du routage Live. Les guides relus décrivent déjà la collecte
+du code dans **Vue d’ensemble** côté Animation et les gestes de remise de lot
+côté Commerçant. L’inscription conserve les contrats, les données et le parcours
+de démonstration existants. La recette de la version corrigée sur Démo suit
+la livraison de Marketplace/Live.
+
 ## Revue de clôture — 13 novembre 2026
 
 **Clôture bloquée ; état En cours et chemin du backlog conservés.** La demande
