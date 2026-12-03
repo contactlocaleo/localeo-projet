@@ -31,11 +31,11 @@ Pour corriger la réponse attendue après publication, ouvrez **Dossier → Info
 
 Quand la tombola est en cours en mode sur place, ouvrez **Vue d’ensemble** pour relever le code à afficher près du QR. Vérifiez la date, puis reportez les six chiffres sur le support. [Affichage du code dans le parcours organisateur](../epic-85-parcours-organisateur/modeles.md#tombola-publique)
 
-Dans **Participants**, distinguer les inscrits, les qualifiés et les gagnants.
-Les gagnants sont compris dans le total des qualifiés. Avec une question, les
-qualifiés sont déterminés à la clôture. Le compteur public dénombre les
-inscriptions enregistrées. Les anciennes demandes **En attente** restent
-distinctes des inscriptions confirmées.
+Dans **Participation → Participants**, les anciennes demandes **En attente**
+restent distinctes des inscriptions confirmées. Avec une question, le compteur
+**Éligibles au tirage** est provisoire avant clôture et indique ensuite la taille
+de la population figée, gagnants inclus. **Actualiser** relit les compteurs.
+Choisissez **Voir le participant** pour lire sa réponse enregistrée.
 
 À la clôture, le serveur fige les preuves valides. Lancer puis confirmer le tirage par le parcours existant. Les lots libres et numériques utilisent leur traitement durable et reprenable. Un tirage Coffrets refuse une population insuffisante ; ne pas annoncer de résultat avant confirmation serveur.
 

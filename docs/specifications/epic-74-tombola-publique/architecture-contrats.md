@@ -1,5 +1,18 @@
 # E74 — Architecture et contrats cibles
 
+## Suivre les réponses et les éligibles — 3 décembre 2026
+
+Le moteur et la preuve d’inscription restent propriétaires de la qualification. Le compteur provisoire utilise la règle de correction du gel et la configuration effective dans le même instantané de lecture. La population figée fournit son cardinal à partir de la clôture.
+
+Au chargement du compteur et à son actualisation, la lecture SQL apparie chaque preuve avec son inscription, le règlement accepté et la période effective. Elle agrège les effectifs par réponse enregistrée et les transmet par lots de 500 au moteur de correction. Les pages de participants, les autres modèles et les lectures ERP/Support utilisent leurs compteurs habituels.
+
+| Critère | Contrat et consommateur | Preuves attendues |
+| --- | --- | --- |
+| E74-Q-10 | `GET /protected/animation-locale/animations/{animation_id}/participants-compteurs` expose le champ facultatif `eligibles_tirage` pour la tombola avec question. `qualification_question_en_attente` indique si le total est provisoire. `qualifies_total` conserve le sens utilisé par l’ERP et le Support. | PostgreSQL sur la correction en vigueur, les bornes, le zéro et le total figé. Navigateur sur les compteurs, la recette mobile et l’actualisation avec filtres. |
+| E74-Q-11 | `GET /protected/animation-locale/animations/{animation_id}/participants/{participant_id}` expose `question_tombola` dans le détail, avec le libellé, l’unité et la réponse enregistrée si disponible. Les deux routes conservent `animation:lire`, le périmètre de l’édition et `private, no-store`. Les listes, exports et projections Live conservent leur contenu. | PostgreSQL et HTTP sur la première réponse, l’absence de réponse, les refus d’accès et le carnet avant clôture. Navigateur sur l’ouverture du volet, le clavier et le retour à la liste. |
+
+Les schémas issus du backend sont synchronisés avec les exports canoniques et le contrat embarqué par Animation. Le guide Animation documente les deux gestes. Le guide Commerçant ne couvre pas ce suivi organisateur. Les révisions et preuves déjà stockées suffisent à ces lectures. Les démonstrations existantes restent représentatives et aucune migration, configuration ou adaptation du générateur n’est nécessaire.
+
 ## Corriger la réponse publiée — 3 décembre 2026
 
 Le domaine des paramètres d’exploitation autorise la correction uniquement sur une édition publiée avec question et dont le jeu est encore ouvert à la modification. Le domaine de la question valide le format publié. L’application utilise la commande versionnée et idempotente `POST /protected/animation-locale/animations/{animation_id}/exploitation/parametres` avec `reponseAttendue` et un motif. La lecture protégée présente la réponse en vigueur et sa capacité de modification au gestionnaire habilité. La révision des paramètres d’exploitation identifie la décision pour cette définition publiée.

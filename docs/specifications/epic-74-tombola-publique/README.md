@@ -6,6 +6,17 @@ Spécification V1 du **3 novembre 2026**, fondée sur les choix explicites du po
 - [Architecture, contrats et livraison](architecture-contrats.md).
 - [Matrice des preuves et recette](verification.md).
 
+## Évolution E74-EVOL-SUIVI-REPONSES — 3 décembre 2026
+
+Dans **Participation → Participants**, le gestionnaire peut déjà consulter les inscriptions d’une tombola publique avec question. Le total de la population éligible apparaît dans le tirage après clôture. Le détail individuel présente les coordonnées et le suivi de l’inscription.
+
+| Critère | Comportement attendu |
+| --- | --- |
+| E74-Q-10 | **Éligibles au tirage** affiche le total de l’édition, y compris zéro, indépendamment de la page ou de la recherche. Avant la clôture, il est provisoire et suit les inscriptions prouvées et la réponse attendue en vigueur. Après la clôture, il affiche le nombre figé pour le tirage, gagnants inclus. **Actualiser** relit le total en gardant la recherche, le filtre et la page. |
+| E74-Q-11 | **Voir le participant** ouvre le détail et affiche la réponse enregistrée lors de la première inscription valide, avec l’unité publiée lorsque la question est numérique. Une participation sans réponse disponible l’indique. Les lectures restent réservées au périmètre autorisé. La tombola simple conserve son suivi habituel et les habitants consultent toujours leur verdict à la clôture. |
+
+Voir les [contrats et impacts](architecture-contrats.md#suivre-les-réponses-et-les-éligibles--3-décembre-2026).
+
 ## Évolution E74-EVOL-CORRIGER-REPONSE — 3 décembre 2026
 
 Dans Localeo Animation, le gestionnaire ouvre **Dossier → Informations → Configuration publiée → Information** et choisit **Modifier la réponse attendue**. Cette action est disponible pour une tombola publique avec question après publication, jusqu’à l’heure de fin effective du jeu ou à la clôture si elle intervient avant. La fermeture des inscriptions seule laisse la correction possible.

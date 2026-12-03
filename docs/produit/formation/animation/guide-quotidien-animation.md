@@ -338,8 +338,6 @@ Les envois depuis une animation et depuis la commune utilisent le même crédit,
 - À la clôture, **Vue d’ensemble → Suivi de l’édition** donne accès aux participants, validations, événements et au bilan provisoire selon votre édition.
 - Après la fin, retrouvez **Participants** et **Validations** sous **Suivi des participations**, dans **Dossier → Informations**, selon vos droits.
 
-Pour une Tombola publique avec question, consultez **Inscriptions enregistrées**. La qualification est évaluée à la clôture.
-
 ## 15 bis · Suivre et renvoyer un email d’inscription
 
 1. Dans **Participation → Participants**, choisissez **Voir le participant**. Le détail affiche **Email d’inscription**, ou **Email de vérification d’adresse**, et l’état du dernier envoi.
@@ -359,6 +357,16 @@ Le renvoi dépend de vos droits, de la validité du lien et du délai entre deux
 ![Vérifiez la référence avant de confirmer ou choisissez Conserver le participant.](illustrations/guide-quotidien/participant-suppression-390.png)
 
 La suppression exige un droit dédié. Dès que la clôture engage le gel de la population, les inscriptions sont protégées.
+
+## 15 quater · Consulter les réponses d’une tombola publique
+
+1. Dans la fiche d’une tombola publique avec question, ouvrez **Participation → Participants**. Lisez **Éligibles au tirage** à côté du nombre d’inscriptions. Le total est provisoire jusqu’à la clôture. Choisissez **Actualiser** après de nouvelles inscriptions ou une correction de la réponse attendue.
+
+![Cinq des sept inscriptions donnent accès au tirage selon la réponse attendue en vigueur.](illustrations/guide-quotidien/eligibles-tombola-1280.png)
+
+2. Choisissez **Voir le participant**. Sous **Réponse à la question**, lisez la réponse enregistrée lors de son inscription.
+
+![Le détail affiche 72,50 € en réponse à la question du panier gourmand.](illustrations/guide-quotidien/reponse-tombola-390.png)
 
 ## 16 · Rechercher dans plusieurs éditions
 

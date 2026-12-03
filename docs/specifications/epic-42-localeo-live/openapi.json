@@ -26018,6 +26018,19 @@
             ],
             "title": "Qualification Question En Attente"
           },
+          "eligibles_tirage": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eligibles Tirage",
+            "description": "Population éligible de la tombola avec question, provisoire avant clôture."
+          },
           "observe_le": {
             "type": "string",
             "title": "Observe Le"
@@ -62612,6 +62625,16 @@
               }
             ],
             "title": "Verification Email"
+          },
+          "question_tombola": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReponseTombolaParticipantPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -75199,6 +75222,43 @@
           "text"
         ],
         "title": "ReponseTexte"
+      },
+      "ReponseTombolaParticipantPayload": {
+        "properties": {
+          "libelle": {
+            "type": "string",
+            "title": "Libelle"
+          },
+          "unite": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unite"
+          },
+          "reponse": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reponse"
+          }
+        },
+        "type": "object",
+        "required": [
+          "libelle",
+          "unite",
+          "reponse"
+        ],
+        "title": "ReponseTombolaParticipantPayload"
       },
       "ReporterRendezVous": {
         "properties": {

@@ -1,5 +1,19 @@
 # Captures du guide utilisateur Animation
 
+## Consulter les réponses d’une tombola le 3 décembre 2026
+
+Le build local d’Animation sur `5a897f7` avec l’évolution E74 utilise une
+tombola fictive. Les captures montrent le [total provisoire](eligibles-tombola-1280.png)
+et la [réponse dans le détail](reponse-tombola-390.png). Les deux images
+proviennent des éléments affichés dans l’application.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/e74-suivi-reponses-build-final'
+$env:ANIMATION_BROWSER_ARTIFACTS = 'tmp/e74-suivi-reponses-navigateur-final'
+node scripts/build-pwa-tests.mjs
+node tests/browser/public-tombola.mjs
+```
+
 ## Fermer les participations et supprimer une inscription le 3 décembre 2026
 
 [Clôture des participations](cloture-anticipee-1024.png) montre la revue

@@ -2,6 +2,23 @@
 
 Revue actualisée le 13 novembre 2026. [Périmètre](README.md), [contrats et invariants](architecture-contrats.md), [critères canoniques](../../roadmap/terminees/epic-74-tombola-publique-backlog.md).
 
+## Suivi des réponses et des éligibles — 3 décembre 2026
+
+Recette locale de [E74-Q-10 et E74-Q-11](README.md#évolution-e74-evol-suivi-reponses--3-décembre-2026), sur Backend `d0eebb1d` et Animation `5a897f7` avec les modifications du workspace.
+
+| Périmètre | Preuves |
+| --- | --- |
+| E74-Q-10 | Le scénario PostgreSQL `test_reponse_corrigee_evalue_les_inscrits_existants_et_reste_stable_au_gel` compare le total à zéro, les réponses acceptées, le recalcul selon la correction en vigueur et la population figée. La recette navigateur vérifie les valeurs provisoire et définitive, et conserve le filtre, la recherche et la page pendant l’actualisation. |
+| E74-Q-11 | Le même scénario lit le détail privé avant et après clôture, contrôle les refus d’accès, vérifie la première réponse après un doublon et observe l’état **En attente** dans le carnet avant la clôture. La recette navigateur ouvre le volet au clavier, affiche une réponse numérique avec son unité ou un texte, couvre l’absence de réponse et ramène le focus au bouton de la liste. |
+| Compatibilité | Le banc `public-tombola.mjs` réussit à 320, 390 et 1 280 px avec question, et à 390 px en tombola simple. Les 454 tests Node, le typage, le lint et le build Animation réussissent. Les champs des exports OpenAPI E41 et E42 et de la copie Animation correspondent à la génération backend. |
+| Guide et livraison | Le guide Animation contient le geste et ses captures en page 23. Le PDF de 37 pages est rendu et relu, sa copie embarquée est identique et son accès est vérifié depuis l’application construite. La documentation du suivi organisateur relève de ce guide. Les données de démonstration et la configuration en place couvrent le parcours. |
+
+Les 46 tests PostgreSQL des suites `test_tombola_publique_parcours_postgres.py` et `test_tombola_publique_postgres.py` passent sur PostgreSQL 18 jetable avant l’optimisation de la lecture. La projection de détail sans question conserve ses champs historiques. Le contrôle final du détail et du scénario de correction avant optimisation compte 14 succès dans `tmp/e74-suivi-reponses-http-final.xml`.
+
+Le scénario de parité réussit après optimisation dans `tmp/e74-suivi-reponses-parite-optimisee.xml`. Il vérifie aussi le refus d’une preuve associée à un autre règlement et l’exclusion d’une preuve datée exactement à la fermeture des inscriptions.
+
+La mesure du compteur optimisé utilise PostgreSQL 18 local sous Windows, avec 20 lectures HTTP successives après échauffement à chaque volume. Le p95 est de 76,5 ms à 1 000 inscrits et de 304,1 ms à 10 000, avec 10 000 inscrits étrangers et jusqu’à 5 001 réponses distinctes dans l’édition mesurée. PostgreSQL utilise les index d’édition au premier volume, puis parcourt les tables à 10 000 quand l’édition représente la moitié du jeu. L’exécution SQL mesurée atteint respectivement 7,5 et 144,6 ms. Le profil de charge simultanée reste à mesurer.
+
 ## Correction de la réponse publiée — 3 décembre 2026
 
 Recette locale de [E74-Q-07 à E74-Q-09](README.md#évolution-e74-evol-corriger-reponse--3-décembre-2026), sur Backend `3b18b556` et Animation `e7f759f` avec les modifications locales de cette évolution.

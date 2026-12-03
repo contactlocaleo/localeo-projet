@@ -30,6 +30,10 @@ déjà enregistrée sur cette tombola et cette adresse. Les critères **E74-Q-01
 E74-Q-06** complètent E74-CA-07, 08, 09, 10, 12 et 15.
 [Spécification de l’évolution](../../specifications/epic-74-tombola-publique/README.md#évolution-e74-evol-question-qualification--1er-décembre-2026).
 
+## Évolution E74-EVOL-SUIVI-REPONSES — 3 décembre 2026
+
+Dans **Participants**, l’organisateur consulte le nombre de personnes éligibles au tirage, provisoire avant clôture, et ouvre le détail de chaque participant pour lire sa réponse. [Critères E74-Q-10 et E74-Q-11](../../specifications/epic-74-tombola-publique/README.md#évolution-e74-evol-suivi-reponses--3-décembre-2026).
+
 ## Évolution E74-EVOL-CORRIGER-REPONSE — 3 décembre 2026
 
 Le gestionnaire peut corriger la réponse attendue dans **Configuration publiée → Information** avant la fin effective du jeu et avant clôture. La qualification de tous les inscrits utilise la réponse en vigueur au gel. Voir [E74-Q-07 à E74-Q-09](../../specifications/epic-74-tombola-publique/README.md#évolution-e74-evol-corriger-reponse--3-décembre-2026).

@@ -165897,6 +165897,19 @@
             ],
             "title": "Qualification Question En Attente"
           },
+          "eligibles_tirage": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eligibles Tirage",
+            "description": "Population éligible de la tombola avec question, provisoire avant clôture."
+          },
           "observe_le": {
             "type": "string",
             "title": "Observe Le"
@@ -204931,6 +204944,16 @@
               }
             ]
           },
+          "question_tombola": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReponseTombolaParticipantPayload"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "peut_supprimer": {
             "type": "boolean",
             "title": "Peut Supprimer",
@@ -217618,6 +217641,43 @@
           "text"
         ],
         "title": "ReponseTexte"
+      },
+      "ReponseTombolaParticipantPayload": {
+        "properties": {
+          "libelle": {
+            "type": "string",
+            "title": "Libelle"
+          },
+          "unite": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unite"
+          },
+          "reponse": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reponse"
+          }
+        },
+        "type": "object",
+        "required": [
+          "libelle",
+          "unite",
+          "reponse"
+        ],
+        "title": "ReponseTombolaParticipantPayload"
       },
       "ReporterRendezVous": {
         "properties": {
