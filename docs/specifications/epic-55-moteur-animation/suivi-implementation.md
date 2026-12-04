@@ -2,6 +2,41 @@
 
 Branche commune : `feat-moteur-animation`, dans les cinq dépôts indépendants. Source de vérité : [spécification](localeo_animation_engine_spec.md), [conception technique](conception-technique.md) et [documents d’entrée](contrats/README.md). Ce suivi distingue code local vérifié, fonctionnalités raccordées et recette avant ouverture.
 
+## 4 décembre 2026 — E55-A04, retrait du limiteur de lectures Live
+
+La [décision E55-A04](conception-technique.md#e55-retrait-limiteur-live-20261204)
+confie le débit des quatre lectures Live au quota d’entrée. Les lectures continuent
+de vérifier le jeton et l’accès à la participation. Le retrait comprend la route
+et les planifications de purge, le CLI historique, ses contrats et la migration
+`v355`. L’exécuteur réserve l’installation de l’ancienne politique aux révisions
+qui l’utilisent. La [procédure](exploitation-moteur.md#e55-retrait-limiteur-live-20261204)
+livre la révision et la migration dans une seule fenêtre.
+
+- Les 102 tests HTTP ciblés valident notamment le `429` avant la lecture, son délai,
+  le retour à l’expiration et les refus d’accès personnels. Les contrats E41/E42
+  et les copies utilisées par les tests Animation et Commerçant sont alignés sur
+  le producteur. [Tests du quota d’entrée](../../../../localeo-backend/tests/api/test_quota_entree_lectures_live.py)
+- La campagne ordonnanceur, migration et registre de démonstration a réussi ses
+  85 tests sur PostgreSQL jetable. Le scénario de retrait vérifie l’admission
+  d’un autre batch pendant le passage par le schéma `v354`, puis l’absence des
+  tables de quota, l’arrêt de la purge et la lecture de son historique après
+  `v355`. [Tests de transition](../../../../localeo-backend/tests/integration/test_ordonnancement_e87_postgres.py)
+- Sur une copie isolée du retrait et une base encore en `v354`, les 59 tests
+  de transition, d’ordonnancement, de registre et de contrat ciblé réussissent.
+  Les 832 contrôles d’architecture réussissent sur cette même copie.
+- La recette de démonstration a produit 11 succès lors de la campagne initiale.
+  Les trois scénarios repris sur la copie indexée avec un chemin temporaire
+  court ont réussi. Ils couvrent les relations du jeu généré et la sauvegarde,
+  la restauration et la reprise après interruption.
+- Les guides utilisateur Animation et Commerçant couvrent les gestes de gestion.
+  Les lectures modifiées appartiennent aux parcours publics Live. Les deux
+  copies embarquées ont été comparées aux PDF canoniques.
+
+Trois scénarios PostgreSQL voisins échouent aussi sur la référence `d507bfdf`.
+Ils concernent la fin d’une commande après attente, le lieu courant sans contenu
+publié et la fenêtre de recherche. La recette sur une cible Render relève de
+la procédure de livraison.
+
 <a id="e55-prompt-ancrage-20261115"></a>
 ## 15 novembre 2026 — complément : rechercher les lieux et contextualiser les énigmes
 

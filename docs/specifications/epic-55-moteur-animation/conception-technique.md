@@ -1234,7 +1234,7 @@ les extensions de contrat et études de leur propre lot.
 | --- | --- | --- |
 | A01 — inscription | Domaine `animation_locale`, protocole `reprise_inscription`, orchestration `ServiceParticipantsAnimation.inscrire` ; formulaire Live et route publique existants | Unicité animation/email normalisé, dates/capacité, déclaration adulte et règlement Chasse. Même intention incertaine : clé UUID v4 et empreinte identiques, reçu existant de 24 h ; pas de seconde place après panne du carnet. |
 | A02/A03 — commandes et saisies | Domaine du service de préparation pour décisions/versions ; client HTTP ERP et composants pour état éphémère | Pas de transition sur une simple lecture, de double effet, de sauvegarde silencieuse ni de reprise avec un autre payload. Changement d'identité/commune invalide les réponses et données privées de l'ancien contexte. |
-| A04 — limitation | Domaine/service `identite_acces` et adaptateurs HTTP/persistance | Limiter le coût avant accès personnel puis autoriser avant compteur personnel ; refus non révélateurs, compteur atomique, pas de clé persistante choisie par UUID arbitraire. |
+| A04 — limitation | Quota d’entrée dans le middleware API et autorisation dans le service de jeu | Compter les requêtes à l’entrée par politique d’hôte et IP. Le service vérifie l’accès à la participation avant de rendre ses données. |
 | A05 — qualification et gel | Moteur `execution` et services d'exploitation/clôture ; API organisateur/ERP, traitements existants | La qualification et la population figée proviennent du domaine. Une projection SQL ne réinvente ni neutralisation, ni preuve, ni chance ; gel cohérent même sous scan/correction concurrents. |
 | A07/A10/OPT-03 — lectures | Services de génération/catalogue, ports de lecture et adaptateurs ; ERP, Animation et Live | Droits avant filtre/limite, lecture sans mutation, liste bornée, métadonnées publiques issues de la définition publiée, aucune étape future privée. |
 | A06/A08/A09/A11/A13/A14 | Interfaces et clients HTTP, sans nouvelle règle métier | Chargement/erreur/vide distincts, refus serveur prioritaires, interaction accessible ; pas d'aide débloquée par une erreur de formulaire ou de progression fabriquée localement. |
@@ -1420,91 +1420,28 @@ les nouveaux champs sont déjà servis.
 
 ### A04 — protection des lectures Live
 
-Routes : `GET /public/localeo-live/participations/{id}` et
-`/{id}/lieu-courant/pratique`. Le défaut observé est une création de fenêtre
-par UUID avant autorisation, pas une fuite de données prouvée.
+<a id="e55-retrait-limiteur-live-20261204"></a>
 
-**Stockage retenu : PostgreSQL partagé**, avec transactions courtes ; aucune
-autorité en mémoire de processus ni dépendance Redis ajoutée. La politique
-pure appartient au domaine `identite_acces`, le service orchestre un nouveau
-port `LimitationLecturesLiveRepository`. Le repository d'authentification
-actuel ne porte pas atomiquement capacité/purge ; les limites LOGIN existantes
-ne changent pas. Deux tables additives, avec identifiants de migration attribués
-au moment de l'implémentation :
+La décision du 4 décembre 2026 confie la limitation du débit des lectures
+Live au [quota d’entrée des API](../../exploitation/technique/reference-configuration-environnement.md#quota-dentrée-des-api).
+Le middleware compte en mémoire par politique d’hôte et adresse IP, avant le
+routage. Il borne le nombre de fenêtres actives et renvoie `429` avec
+`Retry-After` lorsque le quota est atteint. Chaque processus porte ses fenêtres
+et les réinitialise au démarrage.
 
-- `limitation_lectures_live_controle` : une ligne, version de politique,
-  seuils/durées, capacités par catégorie, nombres alloués, fenêtre et consommation
-  globales ; compteurs positifs, capacités strictement positives.
-- `limitation_lectures_live_compteurs` : clé primaire `(categorie, cle_hash)`,
-  début/fin de fenêtre et consommation. Catégories fermées `ORIGINE`,
-  `PARTICIPATION_LECTURE`, `PARTICIPATION_PRATIQUE` ; index de purge sur
-  `(fin_fenetre, categorie, cle_hash)`. Une ligne réutilisée par clé, sans
-  historique des fenêtres ; les lignes expirées comptent dans la capacité
-  jusqu'à suppression transactionnelle.
+Les quatre lectures concernées couvrent la participation, le lieu courant en
+mode pratique, les vitrines et les produits du Juste Prix. Le service de jeu
+vérifie le jeton et l’accès à la participation avant d’exposer ses données.
+L’identité demandée intervient dans l’autorisation. Le quota d’entrée est
+partagé par les routes qui relèvent de la même politique et de la même IP.
 
-Protocole commun aux deux routes, sur tous les processus :
-
-1. Avant autorisation, ouvrir une transaction, verrouiller la ligne de contrôle
-   puis la clé d'origine, dans cet ordre. Lire l'horloge PostgreSQL après le
-   verrou ; vérifier/consommer le budget global puis celui de l'origine.
-   La clé d'origine ne dépend ni de la route, ni de l'UUID demandé, du Bearer
-   ou de l'email. Un refus d'origine consomme le budget global ; retourner
-   une décision, **committer avant de lever le refus HTTP**, sans rollback de
-   la consommation. Les compteurs saturent au seuil, sans prolonger la fenêtre.
-2. Autoriser le Bearer et la participation selon les règles actuelles. En cas
-   de refus, aucun compteur personnel n'est créé. Hors limitation, les mêmes
-   401/404/410 restent observables, sans oracle d'existence nouveau.
-3. Après autorisation seulement, une seconde transaction suit le même ordre
-   de verrous et consomme la clé `(participation autorisée, origine, route)`.
-   Conserver le plafond personnel de **60 lectures par 900 secondes et par
-   route**. Ne pas consommer deux fois le budget global dans cette phase.
-4. Exécuter la lecture métier après libération des verrous du limiteur.
-   Une indisponibilité du stockage, un verrou en timeout ou une politique
-   absente/incohérente refuse la lecture en **503** ; aucun passage sans limite.
-
-Une nouvelle clé exige une place libre dans sa catégorie. À saturation,
-purger au plus **64** lignes expirées dans la transaction avant de réessayer ;
-sinon **429**, sans éviction d'une fenêtre active. Les clés déjà allouées
-restent utilisables dans leurs budgets. Le scheduler existant reçoit le batch
-`live.lectures.purger` toutes les minutes, par transactions de **500** lignes
-maximum, même ordre de verrous et décrément des allocations atomique. Un
-redémarrage ne réinitialise pas les fenêtres. La mise à jour de politique
-ne vide pas les compteurs ; abaisser une capacité sous l'allocation existante
-est refusé. Un changement de durée s'applique aux prochaines fenêtres, sans
-prolonger ou réouvrir celles en cours.
-
-La réalisation expose une route interne POST authentifiée par `internal:batch`,
-sans session ERP, et un CLI opérateur explicite. Ce batch technique ne déclare
-pas de lancement manuel ERP ; son contrat de sécurité et son passage dans le
-middleware complet sont vérifiés. La migration `v317` écrit la conversion de
-catégorie en texte explicitement pour conserver une contrainte identique après
-dump/restauration PostgreSQL, sans changer les catégories admises.
-
-L'origine vient de `request.client.host` après traitement des seuls proxies
-explicitement approuvés par ASGI ; ne pas lire arbitrairement `X-Forwarded-For`.
-Normaliser IPv4 et IPv4 mappée IPv6, regrouper IPv6 par /64 ; origine absente/
-invalide = une clé `UNKNOWN`. Les empreintes sont des données pseudonymes,
-pas anonymes : conservation limitée aux fenêtres/purge, jamais de Bearer.
-Les refus comportent `Cache-Control: no-store` ; **429** fournit `Retry-After`
-jusqu'à la fenêtre bloquante, ou la prochaine expiration libérant une place
-si la capacité empêche l'allocation. Une panne interne 503 ne révèle aucun
-identifiant ni détail de participation.
-
-Politique **de recette synthétique, à ne pas activer telle quelle en production** :
-global 6 000/60 s, origine 600/60 s pour les deux routes ensemble, personnel
-60/900 s par route, 1 024 origines et 4 096 clés personnelles au total.
-Le registre de contrôle conserve une allocation personnelle commune aux deux
-catégories pour tenir ce dernier plafond. Tester huit processus et 50 requêtes/s,
-plusieurs origines, puis 50 familles derrière une IP effectuant chacune deux
-lectures/minute/route (200/minute) : pas de refus anonyme sous ces budgets.
-Le surcoût du garde vise p95 ≤ 30 ms, p99 ≤ 100 ms. La sérialisation courte
-du contrôle est volontaire ; sa contention et son retour à la normale font
-partie de la preuve, pas une capacité supposée.
-
-Avant activation, l'exploitant renseigne les proxies de la cible, distribution
-NAT, débit attendu, taille du pool, valeurs de politique et purge observée.
-Aucune protection WAF externe n'est présumée. Le correctif et les preuves
-locales ne dépendent pas de cette cible ; l'ouverture publique en dépend.
+La version du 13 novembre utilisait PostgreSQL pour tenir un plafond
+agrégé, un plafond par origine et un plafond par participation autorisée.
+Le [bilan daté](suivi-implementation.md#e55-audit-20261113-implementation)
+décrit ce dispositif et ses preuves. Le retrait du 4 décembre supprime ces
+plafonds dédiés, les deux tables techniques, le CLI, la route de purge et la
+planification `live.lectures.purger`. Le retrait est livré ensemble selon la
+[procédure d’exploitation](exploitation-moteur.md#e55-retrait-limiteur-live-20261204).
 
 ### A05 et OPT-03/04/05 — contrat de coût et capacité
 

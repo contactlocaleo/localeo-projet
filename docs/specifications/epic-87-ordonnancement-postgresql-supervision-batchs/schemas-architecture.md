@@ -12,7 +12,7 @@ Le producteur valide ensemble l’opération métier et son intention de traitem
 
 ## Trois modes de déclenchement
 
-Les 41 planifications du catalogue se répartissent entre 15 profils de file, 13 d’intervalle et 13 de calendrier. Les sources de réveil diffèrent. Toutes conduisent à une occurrence enregistrée avant la prise en charge par le runner.
+Les 40 planifications du catalogue se répartissent entre 15 profils de file, 12 d’intervalle et 13 de calendrier. Les sources de réveil diffèrent. Toutes conduisent à une occurrence enregistrée avant la prise en charge par le runner.
 
 ![Un email prêt en file, le suivi périodique des SMS et l’échéance civile d’un coffret convergent vers une occurrence persistée, puis vers le BatchRunner.](schemas/declenchements.svg)
 
