@@ -1161,6 +1161,13 @@ Authentifier puis matérialiser la projection avant l’UPDATE d’activité ; c
 UPDATE conditionnel intervient en toute fin de transaction, suivi immédiatement
 du commit. Aucun accès au stockage ni sérialisation HTTP sous son verrou.
 
+La purge des installations vérifie le seuil avec la minute de grâce à la
+sélection et à la suppression. Déployer cette protection avant d’activer
+l’écriture espacée sur une cible où des versions coexistent. Conserver la grâce
+au retour arrière pour les installations dont la date a déjà été agrégée.
+Les audiences communales appliquent leur seuil à la date d’activité enregistrée,
+dont la précision pour les lectures est d’une minute.
+
 Charger toutes les preuves email de la page dans une lecture dédiée de port,
 puis les transmettre aux faits du moteur, avec absence explicite. Ne pas laisser
 un `session.get` par participant ni substituer un booléen calculé par la route
@@ -1910,8 +1917,23 @@ valide **15 minutes**, limitation IP/adresse et **un renvoi au plus par cinq
 minutes**, puis confirmation explicite POST à usage unique. L’URL de réception
 emploie un fragment nettoyé immédiatement ; pas de preuve dans analytics/logs.
 Restitution de **50 participations maximum**, couverture partielle explicite,
-ajout volontaire dans le carnet par ressource. Les lots sont relus par l’accès
-participant existant ; aucun listing global de gains par e-mail.
+ajout volontaire dans le carnet par ressource. Les participations sont décochées
+à l’ouverture des résultats. L’action **Ajouter la sélection au carnet**
+enregistre localement les accès choisis, puis lance un rattachement groupé
+avec `POST /participations-personnelles/lot`. La fermeture avant validation
+laisse la sélection sans effet et la fermeture après l’enregistrement local
+laisse les accès disponibles pour la reprise du rattachement.
+
+Les résultats `LIE`, `REFUSE` et `INDISPONIBLE` restent propres à chaque
+participation. La reprise utilise les accès enregistrés et le contrôle courant
+de l’installation. Un refus d’authentification explicite autorise le renouvellement
+de l’installation une fois. Une réponse incertaine exige une reprise manuelle
+du rattachement avec la même preuve. Une liaison en cours ou déjà confirmée est partagée avec les
+lectures qui utilisent la même installation et la même preuve. Les vues des
+messages et des lots relisent une fois leur périmètre après le résultat du lot
+confirmé. Les changements d’identité et d’accès invalident immédiatement les
+projections privées. La consultation des gains repose exclusivement sur les
+accès personnels de participation.
 
 | Route publique réalisée | Entrée / sortie | Refus et compatibilité |
 | --- | --- | --- |
