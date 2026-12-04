@@ -31,12 +31,25 @@ Le journal d’événements sert de file durable. L’unicité `(tache_id, type,
 | Préparer | Relire la tâche ouverte, la révision, le responsable, le droit, l’expiration et les préférences. Créer les remises et marquer la préparation dans une même transaction courte. L’unicité protège une relance de passage. |
 | Revendiquer | Rejouer la règle d’éligibilité sur les faits courants, y compris l’adresse ou l’abonnement et leur version. L’application verrouille compte, tâche puis lignes de préférence et de remise. Si les faits ont changé, qualifier l’envoi comme caduc. Sinon enregistrer un bail de 60 secondes et confirmer avant le réseau. |
 | Remettre | Appeler le transport du canal hors transaction. Limiter l’appel à un délai inférieur au bail. Une remise engagée peut aboutir après un changement métier. Le lien de l’alerte reste contrôlé à son ouverture. |
-| Confirmer ou reprendre | La confirmation doit présenter le jeton du bail courant. Un refus temporaire certain autorise jusqu’à trois tentatives au total, espacées de cinq puis dix minutes et limitées à la fenêtre d’éligibilité. Une issue réseau incertaine ou un bail de transport expiré exige un rapprochement avant tout renvoi. |
+| Confirmer ou reprendre | La confirmation doit présenter le jeton du bail courant. Un refus temporaire certain autorise jusqu’à trois tentatives au total. Les reprises deviennent éligibles au bout de cinq puis dix minutes et sont examinées au prochain passage dans la fenêtre d’éligibilité. Une issue réseau incertaine ou un bail de transport expiré exige un rapprochement avant tout renvoi. |
 
 Réutiliser les composants de rendu et de transport du CRM. Les e-mails E88 portent une source `TACHE_INTERNE` liée à la remise. Préserver le contrôle métier propre à E88 en excluant cette source du circuit de remise e-mail générique, comme pour les rappels CRM. Le suivi peut distinguer accepté par le fournisseur, échec certain, expiré, caduc et incertain. Les preuves de remise et les logs d’exploitation utilisent les identifiants d’événement et de tentative, avec des motifs masqués. [Composition des rappels CRM](../../../../localeo-backend/app/infrastructure/communication/rappels_crm.py) · [Reprise des notifications sortantes](../../exploitation/technique/reprendre-notifications-sortantes.md)
 
 ## Passage périodique
 
-Inscrire `taches.notifications.traiter` au catalogue backend. Avec l’ordonnanceur actuel, demander un passage **chaque minute** au moyen d’un POST d’exploitation sous `/internal/exploitation/taches/notifications/traiter` avec le scope batch interne. Le cas d’usage traite au plus 100 événements et 100 remises par lot et admet de nouveaux lots pendant 50 secondes par passage. Deux exécuteurs au plus prennent des unités sans conserver de verrou métier pendant le réseau. Servir les remises déjà dues dès le début du passage et alterner préparation et remise.
+**Évolution du 4 décembre 2026 — E88-EVO-CADENCE.** Le traitement passe de
+chaque minute à **chaque heure pleine**, avec un seuil de retard de 70 minutes.
+Une affectation apparaît dans Tâches dès son enregistrement. L’alerte par
+e-mail ou WebPush attend le prochain passage, dans sa fenêtre de validité.
+Le rappel de la veille à 9 h de Paris coïncide avec un passage. La cadence
+relève de Localeo Ops et des guides d’exploitation du backend.
 
-Lors de la bascule E87, enregistrer le même traitement comme **intervalle**. Son horloge relit la file PostgreSQL après redémarrage et respecte la fenêtre de validité de chaque intention. Configurer une seule source de déclenchement par environnement et faire apparaître dans Ops l’élément d’origine, ses remises et leurs issues. L’unité est la remise E88, reliée à l’événement et à la révision de tâche. Suivre le plus ancien élément dû, la préparation, les refus, les expirations, les reprises et les issues incertaines. [Modes de déclenchement et visibilité Ops](../epic-87-ordonnancement-postgresql-supervision-batchs/migration-par-batch.md#intervalles)
+L’ordonnanceur déclenche `taches.notifications.traiter` au moyen d’un POST
+sous `/internal/exploitation/taches/notifications/traiter` avec le scope batch
+interne. Le cas d’usage traite au plus 100 événements et 100 remises par lot
+et admet de nouveaux lots pendant 50 secondes par passage. Deux exécuteurs
+au plus prennent des unités. Les transactions métier sont terminées avant
+l’appel réseau. Les remises déjà dues sont servies en début de passage, puis
+le traitement alterne préparation et remise.
+
+En mode E87, le profil est un **intervalle**. Son horloge relit la file PostgreSQL après redémarrage et respecte la fenêtre de validité de chaque intention. Configurer une seule source de déclenchement par environnement. L’unité dans Ops est la remise E88, reliée à l’événement et à la révision de tâche. Suivre le plus ancien élément dû, la préparation, les refus, les expirations, les reprises et les issues incertaines. [Configuration du passage horaire](../../exploitation/technique/planifier-et-superviser-batchs.md#notifications-de-localeo-tâches-à-heure-pleine) · [Visibilité Ops](../epic-87-ordonnancement-postgresql-supervision-batchs/migration-par-batch.md#intervalles)

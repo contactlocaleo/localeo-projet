@@ -7,6 +7,10 @@
 - Le CRM gère les actions rattachées à une fiche prospect. Localeo Tâches couvre les tâches internes du quotidien, qui peuvent être créées sans fiche prospect. [Parcours CRM de l’EPIC 71](../../specifications/epic-71-crm-prospection/parcours-regles.md)
 - Localeo Backend héberge la PWA et porte le cycle de vie des tâches. L’habilitation Tâches est gérée dans l’ERP sur les comptes internes nominatifs. [Identité et accès de l’EPIC 69](../../specifications/epic-69-acces-internes/README.md)
 
+**Évolution du 4 décembre 2026 — E88-EVO-CADENCE.** Les notifications
+passent à chaque heure pleine, avec un seuil de retard de 70 minutes.
+[Règles du passage périodique](../../specifications/epic-88-localeo-taches/notifications.md#passage-périodique).
+
 ## Problème et résultat attendu
 
 L’équipe Localeo doit pouvoir se répartir le travail courant, retrouver les documents utiles au même endroit et savoir en se connectant ce qui demande son attention.

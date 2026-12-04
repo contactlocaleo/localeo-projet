@@ -8,6 +8,10 @@ Les [preuves et actions de configuration](../../specifications/epic-68-preparati
 distinguent validation locale, approbation éditoriale des supports et recette déployée.
 Les états antérieurs conservés plus bas décrivent l'historique de conception.
 
+**Évolution du 4 décembre 2026 — E68-EVO-CADENCE.** La préparation des
+rendez-vous commerçants passe toutes les dix minutes avec un seuil de retard
+de 20 minutes. [Règles et vérifications](../../specifications/epic-68-preparation-onboarding/communications-supports.md#e68-evo-cadence--préparation-toutes-les-dix-minutes-4-décembre-2026).
+
 ## Périmètre de référence — processus de bout en bout
 
 **E68-PROCESSUS-20261003 — 3 octobre 2026, conception V1.2.** L'epic se limite

@@ -26,6 +26,21 @@ du SMS restent nécessaires après cette autorisation. La planification, l'aper�
 et le silence ne déclenchent aucun envoi. Toute modification pertinente exige
 un nouvel aperçu et une nouvelle confirmation avant remise.
 
+## E68-EVO-CADENCE — Préparation toutes les dix minutes, 4 décembre 2026
+
+Le traitement des aperçus, remises autorisées et rapprochements passe de deux
+à dix minutes, avec un seuil de retard de 20 minutes. Les créneaux par défaut
+du pack J−7 et du rappel J−1 restent à 10 h, heure de Paris. Après confirmation,
+une communication éligible est examinée au prochain passage ayant de la
+capacité pendant la plage de remise. Le traitement conserve sa limite de
+100 éléments par phase avec les paramètres par défaut.
+
+Le délai entre deux passages relève du backend et de sa supervision dans
+Localeo Ops. Les guides Commerçant et Animation décrivent les actions
+utilisateur et les communications reçues. La
+[procédure d’exploitation](../../exploitation/technique/planifier-et-superviser-batchs.md#préparation-des-rendez-vous-commerçants-toutes-les-dix-minutes)
+décrit le contrôle de la cadence effective et du stock en attente après livraison.
+
 ## Enveloppe et données
 
 Réutiliser `render_email` et la charte email Localeo : version HTML et texte,
