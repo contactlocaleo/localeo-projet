@@ -45,13 +45,13 @@ Pour appliquer la clôture malgré les écarts, demander « Force la clôture de
 
 Le lot de commit contient les fichiers et un message proposé. La mise à jour de l'index Git et la création du commit suivent la demande de l'utilisateur. La synthèse de déploiement précise variables, valeurs non sensibles ou valeurs à renseigner, migrations, ordre des opérations et contrôles. Le bilan indique séparément l'état de déploiement et les résultats des recettes sur la cible.
 
-### 5. Préparer la livraison
+### 5. Préparer une release
 
-> Utilise $localeo-preparer-deploiement pour préparer la livraison de [epic/correctif] vers [environnement]. Assemble les versions, preuves, migrations, documents et procédures. Produis le dossier de préparation avec ses blocages éventuels.
+> Utilise $localeo-preparer-deploiement pour préparer la release de [epic/correctif] vers DEMO. Donne-moi le tableau des valeurs à saisir dans GitHub Actions.
 
-Résultat attendu : dossier traçable et [manifeste de préparation](../exploitation/deploiement/preparer-livraison.md). Un rapport de tests local ne prouve ni un déploiement ni le bon fonctionnement de l'environnement cible.
+Le parcours complet fusionne les `main` applicatifs vers la branche cible, relève les écarts de configuration, rédige la note de version et prépare le dossier. Il crée et pousse les commits du lot, puis remet le tableau de lancement et les prérequis encore ouverts. Codex demande la cible si l’environnement est absent de la demande. [Contrôles et livrables](../exploitation/deploiement/preparer-livraison.md)
 
-Les demandes Git et exploitation sont distinctes. Exemples : « Commit les changements de cette epic dans chaque dépôt concerné », puis « Push ces commits ». Une demande explicite de déploiement doit identifier la cible ; les vérifications de la procédure s'appliquent alors.
+Pour une préparation sans publication, demander « Prépare un dossier local de revue pour DEMO ». L’approbation et le lancement du workflow relèvent d’une action distincte. TEST suit le parcours direct dans Render depuis `main`.
 
 ### 6. Préparer le plan Render
 
