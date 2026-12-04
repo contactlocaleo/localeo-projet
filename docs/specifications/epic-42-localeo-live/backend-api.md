@@ -72,6 +72,14 @@ Le secret ou l’installation refusés donnent un `401` pour la requête entièr
 Les accès manquants restent signalés par Live et la personne peut actualiser
 les suivants. Les jetons sont transmis dans le corps, hors URL et hors réponse.
 
+Un résultat `REFUSE` peut porter `motif: SUPPRESSION_ORGANISATEUR` si
+l'installation a précédemment lié cet identifiant et que l'audit confirme la
+suppression du participant. Le tableau de bord demandé avec
+`participation_ids` signale ces mêmes retraits par
+`participations_supprimees`. La réponse est bornée à la sélection et à
+l'installation authentifiée. Live retire alors les entrées correspondantes du
+carnet, y compris si l'appareil avait déjà confirmé leur liaison.
+
 `GET /public/localeo-live/installations/{installation_id}/recompenses?inclure_tirages=true`
 ajoute `tirages_a_venir` à la première lecture des récompenses. Cette page
 utilise le même `page_size`, le même filtre de participation et son propre

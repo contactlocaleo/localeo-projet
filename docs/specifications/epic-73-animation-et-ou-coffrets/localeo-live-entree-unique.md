@@ -1926,6 +1926,14 @@ par lots de 50 et deux requêtes concurrentes au plus. Les échecs partiels sont
 visibles. Ni nouveau token, ni inscription, ni autorisation de rappel ne sont
 créés par cette opération ; un token révoqué reste refusé.
 
+Lorsqu'une suppression par l'organisateur est confirmée, le carnet retire
+l'accès à la participation à sa prochaine actualisation en ligne. Le serveur
+confirme le retrait pour l'installation qui avait lié la participation, à partir
+du suivi et de l'audit de suppression. Les accès expirés, révoqués ou en attente
+d'une lecture conservent leur traitement habituel. Le retrait cible la
+participation concernée, y compris si plusieurs inscriptions portent sur la
+même animation.
+
 Les deux catégories sont ajoutées au contrat de préférences existant. La
 configuration publique expose `rappels_participations_disponibles: true` ; un
 ancien backend sans ce champ conserve ses réglages et son catalogue. Un tableau
@@ -1950,6 +1958,7 @@ claims de transport existants, sans nouvelle intégration fournisseur.
 | E73-HOME-04 | Secret d'installation, refus croisé, aucune donnée sensible et aucune réponse personnelle mise en cache ; ancien backend et erreurs explicites. |
 | E73-HOME-05 | Reprise exacte depuis l'accueil ou Push, accès absent sans substitution, parcours terminés/qualification/gains conservés. |
 | E73-HOME-06 | 320/390 px et bureau, clavier, cibles tactiles, texte agrandi, mouvements réduits ; aucune nouvelle permission automatique. |
+| E73-HOME-07 | Le retrait par l'organisateur fait disparaître l'accès lié du carnet à l'actualisation. Vérifier une participation déjà liée dans une vue ouverte, un suivi orphelin et une autre installation, ainsi que la conservation des autres accès et des échecs transitoires. |
 | E73-ALERTE-01 | Deux préférences opt-in indépendantes, défaut false neuf/existant, retrait effectif sans altérer les autres catégories ou communes. |
 | E73-ALERTE-02 | Une étape restante pour le Push, fin dans 72 h, fusion des deux types et regroupement de participations ; aucun rappel après terminaison. |
 | E73-ALERTE-03 | Un type/participation/installation et un rappel/jour, deux workers concurrents, rollback, purge inbox, reprise après incident sans doublon logique. |

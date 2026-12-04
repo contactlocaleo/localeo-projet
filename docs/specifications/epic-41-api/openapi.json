@@ -218910,6 +218910,19 @@
               "INDISPONIBLE"
             ],
             "title": "Statut"
+          },
+          "motif": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "SUPPRESSION_ORGANISATEUR"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Motif",
+            "description": "Retrait par l'organisateur confirmé pour une participation précédemment liée à l'installation."
           }
         },
         "additionalProperties": false,
@@ -223872,6 +223885,23 @@
           "ordre": {
             "type": "string",
             "title": "Ordre"
+          },
+          "participations_supprimees": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "type": "array",
+                "maxItems": 50
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Participations Supprimees",
+            "description": "Retraits par l'organisateur confirmés dans la sélection des participations de l'installation."
           }
         },
         "type": "object",

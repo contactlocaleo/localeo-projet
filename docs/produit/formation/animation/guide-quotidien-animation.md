@@ -364,6 +364,8 @@ Le renvoi dépend de vos droits, de la validité du lien et du délai entre deux
 2. Vérifiez le nom ou la référence, puis choisissez **Supprimer le participant** si cette action s’affiche. L’inscription et ses validations sont supprimées définitivement, et les accès à cette participation cessent de fonctionner.
 3. Choisissez **Confirmer la suppression**. Le message **Participation supprimée** apparaît dans la liste actualisée. Vos filtres restent appliqués.
 
+Si la participation était déjà liée au carnet Localeo Live du participant, elle en disparaît à la prochaine actualisation en ligne.
+
 ![Vérifiez la référence avant de confirmer ou choisissez Conserver le participant.](illustrations/guide-quotidien/participant-suppression-390.png)
 
 La suppression exige un droit dédié. Dès que la clôture engage le gel de la population, les inscriptions sont protégées.
