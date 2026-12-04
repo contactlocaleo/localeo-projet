@@ -241,16 +241,20 @@ Après publication ou avec un accès en consultation seule, vous pouvez relire l
 Dans un brouillon déjà créé, vérifiez ce que les habitants pourront gagner et qui assurera la remise des lots.
 
 1. Ouvrez **Préparation → Lots**. Dans la dotation, choisissez le mode de remise, puis enregistrez.
-2. Pour des **lots libres remis hors Localeo**, choisissez **Ajouter un lot**. Dans **Lot à gagner**, indiquez le libellé et la quantité. Dans **Remise au gagnant**, indiquez qui remet le lot et comment le récupérer. Par exemple, « À retirer à l’accueil de la mairie du lundi au vendredi ».
+2. Pour des **lots libres remis hors Localeo**, choisissez **Ajouter un lot**. Dans **Lot à gagner**, indiquez le libellé et le nombre d’exemplaires. Dans **Remise au gagnant**, les champs **Responsable de la remise** et **Consignes de contact et de remise** sont facultatifs.
 3. Vérifiez l’aperçu de l’ordre d’attribution, choisissez **Enregistrer ce lot**, puis relisez les lots et les quantités dans la liste.
 
-![Précisez ce que le gagnant recevra et comment il pourra le récupérer.](illustrations/guide-quotidien/lot-libre-1024.png)
+![Indiquez le lot que le gagnant recevra et ajoutez les informations de retrait si elles sont déjà connues.](illustrations/guide-quotidien/lot-libre-1024.png)
+
+### Ajouter des lots externes pendant le jeu
+
+Pendant le jeu, ouvrez **Dossier → Informations → Configuration publiée → Lots**. Si les actions sont proposées, choisissez **Ajouter un lot** pour une nouvelle description ou **Ajouter des exemplaires** sur un lot existant. Vérifiez le nouveau total après l’enregistrement. Les ajouts prennent les dernières places dans l’ordre du tirage.
 
 ### Si vous offrez des bons ou des coffrets
 
 Pour des **bons numériques**, préparez le modèle et le commerce de remise. Créez les bons dans le stock, sélectionnez les exemplaires disponibles dans le bon ordre et confirmez leur affectation. Vérifiez leur durée de validité. Chaque bon s’utilise en une seule fois. Pour des **coffrets**, sélectionnez-les et vérifiez leur financement avant la publication.
 
-Une **Dotation figée** indique qu’un engagement ou une publication a déjà été enregistré. Si vous changez de mode, lisez la confirmation avant d’agir. Certaines descriptions de lots peuvent être retirées.
+Le mode de dotation est figé après un engagement ou la publication. Si un changement de mode est encore proposé en préparation, lisez la confirmation avant d’agir. Certaines descriptions de lots peuvent être retirées.
 
 ## 12 · Publier une animation
 
@@ -454,7 +458,7 @@ Depuis **Pilotage des animations**, vérifiez la période avant de partager les 
 
 ![Retrouvez les résultats de chaque animation et le bouton pour télécharger la période complète.](illustrations/guide-quotidien/pilotage-resultats-1024.png)
 
-### Lire la colonne Qualification de la cohorte
+### Lire la colonne Qualification
 
 Elle indique combien de personnes remplissent aujourd’hui les conditions parmi les inscrits ou confirmés de la période. Elle tient compte de leur progression depuis cette période. Pour connaître la situation de l’animation dans son ensemble, ouvrez son suivi. Si la colonne indique **indisponible**, commencez par actualiser.
 
@@ -491,7 +495,7 @@ Attendez la clôture et vérifiez que les lots et les dossiers attendus sont pr�
 
 Après un tirage confirmé sans gagnant, les contrôles de fin indiquent combien de lots restent à justifier. Dans **Clôture → Dossiers de fin et archivage**, ouvrez le dossier, choisissez **Justifier les lots sans gagnant** et saisissez le motif. Vérifiez la quantité avant de confirmer. Le dossier passe à **Justifié**.
 
-Pour un lot externe, **Envoi à vérifier** signale que l’issue du message au gagnant reste à établir. Vérifiez aussi l’état de la remise dans le détail du lot.
+Pour un lot externe dont le dossier est déjà clôturé, retrouvez le gain dans **Lots et remises** ou **Bilan → Dossiers de gains → Dossiers de fin et archivage**. Si **Forcer le retrait du lot** est proposé, indiquez le motif et attestez la remise effective pour l’enregistrer sans numéro.
 
 ## 21 bis · Retrouver les lots et rappeler les bénéficiaires
 
@@ -499,17 +503,21 @@ Ouvrez **Suivre l’activité → Lots et remises** pour retrouver les gains de 
 
 1. Recherchez un bénéficiaire ou une référence. Ouvrez **Filtres** pour choisir les animations **Actives**, **Archivées** ou **Toutes**, sélectionner une édition ou préciser les autres critères. Le bouton indique combien de critères du volet sont actifs. Refermez le volet pour retrouver la liste avec ces critères.
 2. Choisissez un indicateur pour afficher les lots correspondants. **Détails** donne accès aux autres états et à la date des chiffres. **Tous les lots** enlève le filtre de tâche et garde les autres critères.
-3. Pour rappeler des bénéficiaires, cochez les lots souhaités puis choisissez **Rappeler la sélection**. Vérifiez les destinataires dans l’aperçu avant de confirmer l’envoi. L’email et la remise sont suivis séparément.
+3. Pour rappeler des bénéficiaires, cochez les lots souhaités puis choisissez **Rappeler la sélection**. Vérifiez les destinataires avant de confirmer. L’email et la remise sont suivis séparément. **Envoi à vérifier** signale que l’issue du message reste à établir.
 
-![La recherche et le bouton Filtres sont au-dessus de la liste. Le périmètre d’animations choisi est affiché près du titre.](illustrations/guide-quotidien/lots-remises-1024.png)
+![La recherche et le bouton Filtres sont au-dessus de la liste. Le périmètre d’animations choisi est affiché près du titre.](illustrations/guide-quotidien/lots-remises-recherche-1024.png)
 
 Un lot externe se retire au lieu indiqué. Le commerce désigné valide un bon numérique avec son QR ou son PIN. Pour un coffret, lisez les prestations utilisées et celles qui restent lorsqu’elles sont connues.
 
 Choisissez **Ajouter un suivi** lorsque l’action est proposée. Renseignez le formulaire et choisissez **Enregistrer le suivi** pour consigner un événement dans l’historique du gain.
 
-### Enregistrer une remise après la clôture du dossier
+### Modifier les consignes de retrait d’un lot externe
 
-Si vous avez remis le lot externe alors que son dossier était déjà clôturé, ouvrez **Lots et remises** ou retrouvez le dossier dans la fiche. Après la fin, choisissez **Dossiers de fin et archivage** sous **Dossiers de gains** dans **Bilan**. Choisissez **Forcer le retrait du lot** si l’action est proposée. Saisissez le motif et attestez la remise effective pour enregistrer ce retrait sans numéro.
+Après la publication, ouvrez **Dossier → Informations → Configuration publiée → Lots**. Depuis la liste des gains, **Ouvrir les lots** mène à la même rubrique quand le raccourci s’affiche. Choisissez **Modifier la remise** si l’action est proposée, y compris après le tirage et avant **Terminer l’animation**.
+
+Complétez **Responsable de la remise** ou **Consignes de contact et de remise**, puis choisissez **Enregistrer la remise**. Les gagnants qui attendent encore leur lot relisent les informations à jour dans **Mes lots → Voir les consignes**. Pour leur envoyer un message, utilisez l’action d’envoi du gain quand elle est proposée.
+
+![Relisez les consignes de retrait puis enregistrez-les pour les bénéficiaires concernés.](illustrations/guide-quotidien/modifier-remise-externe-1280.png)
 
 ## 22 · Faire le bilan et préparer une nouvelle édition
 

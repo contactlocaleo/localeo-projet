@@ -1,5 +1,33 @@
 # E73 — Vérification, migration et livraison
 
+## E73-EVO-DOTATION-EXTERNE
+
+Vérifications locales du 4 décembre 2026 pour les
+[critères DE-01 à DE-07](dotation-lots.md#critères-et-preuves-attendues).
+
+| Parcours | Contrôle exécuté |
+| --- | --- |
+| Publication et ajouts | Les tests PostgreSQL de dotation couvrent le Passeport commerçant, la Chasse au trésor, la Tombola publique, le Juste Prix et les Vitrines. Ils vérifient les quantités regroupées, l’ordre des unités, la fin de période, les droits, le rejeu, la version périmée et le verrou de clôture. |
+| Remise dans Animation | La recette navigateur couvre la création sans modalités, l’ajout de stock et le formulaire après clôture, avec retour du focus après lecture du reçu sur la deuxième page de la Chasse. Les parcours ciblés ont été vérifiés à 320 et 1280 px, avec un essai à 200 % à 320 px. |
+| Remise dans Live | Les tests PostgreSQL vérifient les informations courantes de la ligne source pour le bénéficiaire en attente, l’isolation des gains et les dossiers historiques. La recette navigateur de Mes lots à 390 px relit le responsable et les consignes après actualisation. |
+| Guide Animation | Les pages concernées du PDF régénéré ont été relues. La copie servie depuis l’aide a la même empreinte que le PDF canonique. |
+
+La [migration v356](../../../../localeo-backend/sql/v356_e73_ajouts_lots_externes.sql)
+a été appliquée sur le PostgreSQL 18 jetable de la recette. Le contrat
+[OpenAPI](../epic-41-api/openapi.json) et sa copie Animation passent le contrôle
+des opérations consommées. Le [guide Animation](../../produit/formation/animation/guide-quotidien-animation.md)
+couvre les deux gestes. Les gestes Commerçant portent sur les bons numériques
+et leurs validations.
+
+Les trois tests ciblés du générateur passent. Ils vérifient le lot dont les
+modalités restent à saisir et l’insertion de la ligne source avant ses
+exemplaires lors d’une restauration. La recette complète de démonstration a
+été interrompue au délai de 20 minutes du workflow après huit succès. Le test
+unitaire de validation d’un passage hors période échoue aussi sur le backend
+de référence `945c4c94`. Les suites élargies Live ont été interrompues après
+des délais d’amorçage de fixtures et des échecs d’affichage ou de sélection.
+Les résultats Live ci-dessus proviennent des scénarios ciblés.
+
 ## E73-EVO-LIVE-AJOUT-DEPUIS-EMAIL
 
 | Critère | Preuve du parcours | Impact de livraison |

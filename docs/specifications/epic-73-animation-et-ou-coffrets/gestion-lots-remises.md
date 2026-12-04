@@ -1,5 +1,31 @@
 # Gestion centralisée des lots et remises — E73-EVO-GESTION-LOTS
 
+## E73-EVO-DOTATION-EXTERNE
+
+Évolution du 4 décembre 2026 pour les lots libres gérés hors Localeo. La
+[spécification de dotation et les critères DE](dotation-lots.md#e73-evo-dotation-externe)
+définissent les informations de remise facultatives, leur modification après
+publication et les ajouts de lots pendant le jeu.
+
+Dans la fiche du lot externe, **Modifier les informations de remise** distingue
+la saisie du responsable et des consignes du suivi d’un gain. Une information
+absente reste signalée comme à renseigner. Le gestionnaire peut compléter la
+logistique du lot dans un état publié ou clôturé, même après tirage et avant
+fin explicite. Lorsqu’un même lot revient à plusieurs gagnants, la correction
+s’applique aux remises encore dues, y compris aux exemplaires ajoutés pendant
+le jeu. Un dossier clos, une remise déjà enregistrée ou une attribution
+remplacée gardent leurs informations d’origine. Le suivi de la remise continue
+d’appliquer ses propres droits et décisions.
+
+Dans **Mes lots** et la fiche personnelle du gain, le bénéficiaire autorisé
+voit les informations courantes à la prochaine lecture d’un lot à retirer.
+Si les deux champs sont absents, le gain reste visible avec une indication que
+les informations de remise seront communiquées. Le numéro de retrait et l’état
+du gain restent ceux de l’attribution courante. L’audit distingue la correction des informations
+d’une remise déclarée, d’un changement de gagnant ou d’un envoi. DE-04 et DE-05
+couvrent ce geste et sa lecture privée. Les preuves existantes de **Lots et
+remises** et du numéro de retrait portent leurs propres critères.
+
 ## Statut, demande et périmètre
 
 Demande du **14 novembre 2026**, spécification préparée le **15 novembre 2026**, rattachée au

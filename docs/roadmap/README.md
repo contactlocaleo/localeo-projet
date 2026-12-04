@@ -1,5 +1,11 @@
 # Roadmap par etat
 
+**4 décembre 2026 — E73-EVO-DOTATION-EXTERNE.** Dans une animation en cours,
+l’organisateur peut enrichir les lots libres externes avant le gel. Il peut
+compléter les informations de remise après le tirage. Les gagnants les
+retrouvent dans leur carnet pour les lots à retirer.
+[Spécification et preuves attendues](terminees/epic-73-animation-et-ou-coffrets-backlog.md#e73-evo-dotation-externe).
+
 **3 décembre 2026 — E73-EVO-LIVE-AJOUT-DEPUIS-EMAIL.** Le bouton principal
 du mail de confirmation ajoute la participation au carnet Live et ouvre
 directement sa fiche. [Critères et recette](../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-ajout-depuis-email).

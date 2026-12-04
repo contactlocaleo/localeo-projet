@@ -1,5 +1,35 @@
 # Captures du guide utilisateur Animation
 
+## Préparer et modifier la remise d’un lot externe le 4 décembre 2026
+
+Le build local Animation sur `c274fe9` avec l’évolution E73 utilise des lots
+fictifs. Le [formulaire de création](lot-libre-1024.png) montre les champs
+de remise facultatifs dans **Préparation → Lots**. La [liste globale](lots-remises-recherche-1024.png)
+est recadrée sur le titre, la recherche et les filtres. La [modification du retrait](modifier-remise-externe-1280.png)
+est recadrée sur les champs et leur enregistrement, dans **Dossier →
+Informations → Configuration publiée → Lots** d’une animation clôturée.
+
+Depuis `localeo-animation`, reproduisez les captures avec Chromium et les
+réponses d’API fictives.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/guide-lots-externes-20261204/build-captures'
+$env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/guide-lots-externes-20261204/captures'
+$env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/guide-lots-externes-20261204/recette-captures'
+node scripts/build-pwa-tests.mjs
+node tests/browser/animation-guide.mjs --only=lot-libre,lots-remises --captures-only
+
+$env:ANIMATION_TEST_DIST = 'tmp/e73-stock-externe-build'
+$env:DOTATION_TEST_DIST = $env:ANIMATION_TEST_DIST
+$env:ANIMATION_BROWSER_ARTIFACTS = 'tmp/e73-stock-externe-handoff'
+node scripts/build-generation-tests.mjs
+node tests/browser/dotation.mjs handoff-closed
+```
+
+Les cadrages du PDF conservent la largeur des captures. Retenez les 121
+premiers pixels verticaux de `lots-remises-1024.png` et les pixels 146 à 418
+de `remise-externe-1280.png`.
+
 ## Programmer une actualité le 4 décembre 2026
 
 La [saisie du jour et de l’heure de publication](programmer-actualite-1024.png)
@@ -1318,3 +1348,11 @@ node tests/browser/generation-preparation.mjs
 ```
 
 Copier `network-guide-1280.png` vers `selection-reseau-creation.png` et `quota-generation-1280.png` vers le dossier des illustrations. `commercants-generation-390.png` montre la jauge et les commandes de sauvegarde sur téléphone.
+
+## Colonne Qualification du 4 décembre 2026
+
+Les captures [bureau](pilotage-resultats-1024.png) et
+[mobile](pilotage-resultats-390.png) montrent l’intitulé **Qualification**.
+Elles proviennent de Localeo Animation sur la base de `c274fe9` avec le nouveau
+libellé. Le banc `node tests/browser/dashboard-pilotage-guide.mjs` utilise
+des données fictives aux largeurs de 1 024 et 390 pixels.

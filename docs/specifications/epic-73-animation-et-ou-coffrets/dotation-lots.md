@@ -122,6 +122,120 @@ avec le build pré-correctif `tmp/quality-build-qwTSUY`, sans modifier leurs
 assertions ni les règles produit. Aucun essai sur appareil physique ni
 déploiement n’est prouvé par ces recettes locales.
 
+## E73-EVO-DOTATION-EXTERNE
+
+Évolution du 4 décembre 2026, commune aux modèles d’animation qui utilisent
+les **lots libres en gestion externe**. Avant cette évolution, la publication
+fige la quantité et l’ordre, et les deux informations de remise sont requises
+dès la création. Cette évolution complète DEC-07, DEC-46, E73-CA-06 et E73-CA-08
+du [backlog E73](../../roadmap/terminees/epic-73-animation-et-ou-coffrets-backlog.md#e73-evo-dotation-externe).
+
+### Préparer et enrichir la dotation
+
+Un lot externe exige un libellé et une quantité entière positive. Responsable
+et consignes sont facultatifs dès la préparation et la publication. Le dossier
+peut avancer jusqu’au tirage avec ces informations encore à renseigner.
+
+Dans **Lots**, après publication, le gestionnaire qui possède la permission
+de modification sur l’animation peut **Ajouter un lot** ou **Ajouter des
+exemplaires** à un lot externe existant. L’ajout exige un état `PUBLIEE` ou
+`EN_COURS`, et un instant serveur compris entre le début effectif inclus et la
+fin effective exclue. Cela couvre le retard de passage à `EN_COURS` après le
+début du jeu. Le serveur vérifie la fenêtre effective et l’absence de gel après
+prise du même verrou que la clôture. Une fin atteinte, une clôture anticipée
+ou un gel ayant déjà pris effet rendent l’ajout indisponible.
+
+Le nouveau lot ou les exemplaires supplémentaires prennent les dernières
+positions de tirage, dans l’ordre effectif des ajouts. Cela vaut aussi pour
+les exemplaires d’un lot placé au début de la dotation. Chaque ajout
+d’exemplaires crée une tranche en fin d’ordre, rattachée à sa ligne source.
+Les unités et positions existantes sont conservées. Les listes de gestion et
+la dotation publique agrègent les quantités par lot source. Le tirage utilise
+exactement l’effectif et l’ordre des unités acquis au gel. La règle
+`min(nombre_lots, nombre_eligibles)` et l’unicité du gagnant s’appliquent à
+cette dotation. Les règles de qualification et la population éligible restent
+celles du modèle d’animation.
+
+### Renseigner les informations de remise
+
+La commande **Modifier la remise** agit sur le
+responsable et les consignes du lot externe. Elle est accessible au gestionnaire
+habilité, y compris dans les états `PUBLIEE`, `EN_COURS` et `CLOTUREE` avant
+ou après tirage. Elle s’applique aussi à un lot sans gagnant ou à remplacer.
+Les deux champs peuvent être renseignés séparément. La décision de fin
+d’animation reste conditionnée à la résolution de tous ses dossiers. Les états
+`TERMINEE` et `ARCHIVEE` relèvent du gel terminal et du retrait exceptionnel
+décrits dans [Fin et archives](fin-animation-archives.md#lecture-seule-accès-et-concurrence).
+
+Le responsable et les consignes courants servent à la remise. Le carnet Live
+les présente au bénéficiaire autorisé d’un gain externe encore à remettre, à
+sa prochaine lecture, y compris pour un exemplaire ajouté dont la ligne source
+porte ces informations. Les gains remis, clos ou remplacés gardent leurs
+informations d’origine. Les preuves du tirage et des attributions, les numéros
+de retrait, les notifications déjà envoyées et l’historique des remises sont
+conservés. La correction est tracée comme une modification d’information. La
+remise, le remplacement et l’envoi restent des commandes distinctes. Les
+[parcours de remise](gestion-lots-remises.md#e73-evo-dotation-externe) précisent
+les états et la visibilité habitant.
+
+### Responsabilités et contrat
+
+Dans le domaine `animation_locale`, `ConfigurationDotation` porte le mode,
+les positions et les informations de remise. Les faits d’exploitation portent
+l’état, les bornes effectives et le gel. L’application les charge sous verrou,
+puis enregistre dans la même transaction le changement, sa version, le reçu
+et la trace d’audit. Les écritures ciblées utilisent les conventions de version et
+d’idempotence ci-dessous. Un rejeu identique restitue son reçu, tandis qu’un
+nouvel ajout avec une version périmée est refusé. La lecture de dotation
+expose les capacités effectives et les motifs de refus à Animation.
+
+Les commandes organisateur sous `P/animations/{id}` utilisent
+`POST /dotation/stock-externe` avec `NOUVEAU_LOT` ou `EXEMPLAIRES` et
+`PATCH /dotation/lignes/{id_ligne}/remise`. L’aperçu du tirage lit les tranches
+dans leur ordre avec `GET /dotation/lignes?ordre_tirage=true`. La lecture de gestion
+ordinaire agrège les tranches et conserve la forme de la dotation externe.
+
+Le backend produit le total public et les informations courantes de remise.
+Animation utilise le contrat de dotation, et Marketplace/Live lit les
+projections publiques et privées existantes. La projection publique se limite
+aux informations à annoncer, en particulier le nombre d’unités. La lecture
+privée réutilise le contrôle d’accès au gain personnel et renseigne les champs
+de remise déjà prévus par le contrat. Les lecteurs existants et les anciennes
+attributions restent lisibles. Les nouvelles commandes et capacités relèvent
+du [contrat canonique](../epic-41-api/openapi.json) et des contrats embarqués
+des consommateurs concernés. La migration additive `v356_e73_ajouts_lots_externes.sql`
+relie les tranches supplémentaires à leur lot dans la même animation. Appliquer
+cette migration avec le backend qui porte les nouvelles capacités, puis publier
+les lecteurs.
+
+### Critères et preuves attendues
+
+| Critère | Comportement observable | Preuve prévue |
+| --- | --- | --- |
+| DE-01 | L’organisateur prépare, publie et tire un lot externe avec zéro, une ou deux informations de remise. Le libellé et la quantité positive demeurent exigés. | Domaine, publication et tirage API, formulaire Animation et gain dans Live pour les trois cas. |
+| DE-02 | Dans la période effective d’une animation `PUBLIEE` ou `EN_COURS`, ajouter un lot ou des exemplaires augmente l’effectif affiché dans Live et conserve les unités déjà annoncées. | Commandes API et parcours Animation, lecture publique après chaque opération, scénario sur deux modèles utilisant les lots externes. |
+| DE-03 | Avec A puis B déjà publiés, ajouter un exemplaire de A donne les positions A, B, A. Les listes présentent deux exemplaires de A et un de B. La clôture fige cette séquence pour les attributions et les unités sans gagnant. | Tirage déterministe en test sur une population inférieure et une population au moins égale au total, vérification des rangs et des dossiers créés. |
+| DE-04 | Le gestionnaire renseigne et corrige les données de remise après publication et après tirage, y compris pour un lot sans gagnant. En cas de plusieurs gagnants du même lot, leurs gains encore à remettre montrent l’information courante. | API et Animation avant et après tirage, sans gagnant, avec plusieurs exemplaires et hors du périmètre de gestion. |
+| DE-05 | Le gagnant autorisé relit ses informations courantes dans **Mes lots** tant que le lot est à retirer. Les gains remis, clos ou remplacés gardent leurs informations d’origine. | Lecture Live autorisée et accès croisés, absence des coordonnées dans le public. Comparaison de l’attribution, du numéro de retrait et des preuves et intentions d’envoi avant/après la correction. |
+| DE-06 | Début effectif futur, fin atteinte, état non autorisé, clôture anticipée ou gel obtenu en premier rendent l’ajout impossible. Les écritures contrôlent le tenant, la permission, la version et le rejeu. | Domaine et API, bornes exactes à l’heure serveur et concurrence PostgreSQL dans les deux ordres entre ajout et clôture. Vérifier version obsolète, rejeu identique, clé réutilisée avec un autre corps et absence d’effet partiel. |
+| DE-07 | Le gel initial, la réservation exclusive des exemplaires et la vérification du commerce pour les bons numériques s’appliquent. Les Coffrets suivent leur circuit de réservation, de paiement et de tirage publié. | Non-régression numérique et Coffrets, y compris refus des nouvelles commandes dans ces deux modes. |
+
+Les résultats de recette figurent dans
+[la vérification de livraison](verification-livraison.md#e73-evo-dotation-externe).
+Le [guide Animation](../../produit/formation/animation/guide-quotidien-animation.md)
+couvre la préparation, les modifications après publication et le suivi de remise.
+Le [guide Commerçant](../../produit/formation/commercant/guide-quotidien-commercant.md)
+décrit la remise avec QR/PIN d’un bon numérique, hors de ce périmètre externe.
+La [recette de démonstration](../../exploitation/demonstration/realisation-recette.md#complément-e73--dotations-indépendantes)
+part du brouillon externe du générateur et suit la publication, un ajout
+d’exemplaires puis la saisie des modalités de remise après le tirage. Vérifier
+la restauration des tranches rattachées à leur lot source.
+Vérifier le coût des lectures publiques et privées sur une page, l’absence de
+lecture par gain et la contention avec la clôture. Le diagnostic utilise les
+reçus et l’audit d’écriture existants. Une modification de schéma éventuelle
+doit préserver les ordres historiques et les preuves d’attribution et être
+identifiée explicitement pour la livraison.
+
 ## Portée et statut
 
 Spécification cible du 17 octobre 2026, **non implémentée par ce document**. Les choix produit restent ceux du [backlog E73](../../roadmap/terminees/epic-73-animation-et-ou-coffrets-backlog.md), notamment DEC-01 à 03, 07, 10 à 12, 19, 33 à 51. Ce chapitre couvre US01, US02 et US04 à US10 ; les périmètres et droits résiduels sont définis dans [les parcours SaaS](perimetres-parcours-saas.md), les conventions communes dans [l’architecture](architecture-contrats.md), les preuves dans [la vérification de livraison](verification-livraison.md).
@@ -181,13 +295,13 @@ Invariants normatifs :
 
 Le formulaire commence par « Coffrets » ou « Lots libres », sans présélection. En libre, le second choix obligatoire est « Gestion hors Localeo » ou « Bons numériques Localeo ». Le récapitulatif reprend le choix, la responsabilité de fourniture physique externe et la méthode de remise ; revenir à l’écran précédent ne change pas le mode implicitement.
 
-En gestion externe, chaque ligne porte un libellé, une quantité entière positive, un responsable de remise et les consignes de contact/remise. Le responsable peut être externe : ni compte Pro ni commerce Localeo actif ne sont exigés. La prévisualisation montre autant de positions de gain que d’unités déclarées, ordonnées par le gestionnaire.
+En gestion externe, chaque ligne porte un libellé et une quantité entière positive. Le responsable de remise et les consignes de contact/remise sont facultatifs selon [DE-01](#e73-evo-dotation-externe). Un responsable externe peut être indiqué avec son identité libre. La prévisualisation montre autant de positions de gain que d’unités déclarées, ordonnées par le gestionnaire avant publication.
 
 En numérique, le gestionnaire habilité crée un modèle de lot puis une quantité d’exemplaires. Un modèle possède un seul commerce de remise habilité Animation, choisi explicitement dans le périmètre autorisé. Il ne peut contenir ni solde fractionné, ni plusieurs commerces, ni plusieurs prestations consommables séparément. Le modèle n’accorde aucun droit avant attribution ; ses exemplaires ont leurs propres identifiants et références. Leur mise à disposition d’une animation est une réservation métier exclusive, pas une vente.
 
 Les champs descriptifs du modèle peuvent évoluer par nouvelle version. Une affectation conserve sa version descriptive ; les informations de dotation publiées et les bons émis ne changent pas silencieusement. Changer le commerce d’un lot déjà engagé n’est pas une édition descriptive : l’action est refusée, les procédures d’incident et de fermeture accompagnée sont utilisées.
 
-La durée commune des bons vaut 90 jours par défaut ; le gestionnaire peut choisir de 1 à 365 jours avant publication. L’ordre des lots, la durée, le mode et les descriptions engagées sont figés par la publication. Les quantités et affectations retenues sont capturées dans cette révision pour empêcher d’ajouter après publication des lots ou un ordre non annoncés. Aucun prélèvement d’exemplaire non disponible ne peut être caché par un calcul local.
+La durée commune des bons vaut 90 jours par défaut ; le gestionnaire peut choisir de 1 à 365 jours avant publication. La révision de publication fige l’ordre initial, la durée, le mode, les descriptions engagées, les quantités et les affectations publiées. Pour le seul mode externe, les ajouts de fin d’ordre et les coordonnées opérationnelles de remise suivent [E73-EVO-DOTATION-EXTERNE](#e73-evo-dotation-externe). En numérique, une affectation porte sur des exemplaires dont la disponibilité est vérifiée côté serveur.
 
 La publication libre contrôle les règles communes du moteur, les droits de souscription/type, les participations requises et sa dotation complète. Elle ne consulte pas le statut de paiement d’une commande Coffrets comme condition de succès. La publication Coffrets conserve son parcours financier et ses avertissements existants.
 
@@ -218,7 +332,7 @@ La disponibilité d’un QR ne suffit pas à autoriser une remise : version du Q
 
 1. Le gestionnaire consulte les positions de lots figées, le nombre de participants éligibles et le maximum de gagnants possible. Le moteur a clôturé l’animation et gelé sa population avec provenance et version.
 2. La confirmation explicite « Confirmer le tirage et les attributions » est la commande définitive. Aucune répétition automatique ne sert à obtenir un autre résultat. L’éventuel aperçu ne tire pas des gagnants provisoires.
-3. La politique de domaine choisit `min(nombre_lots, nombre_eligibles)` gagnants distincts aléatoirement. Le premier reçoit la première unité dans l’ordre des lots ; plusieurs exemplaires d’un modèle occupent des positions successives explicites. Les dernières unités restent non attribuées si les candidats manquent.
+3. La politique de domaine choisit `min(nombre_lots, nombre_eligibles)` gagnants distincts aléatoirement. Le premier reçoit la première unité dans l’ordre des lots. Les exemplaires regroupés avant publication occupent des positions successives explicites. En gestion externe, [DE-03](#e73-evo-dotation-externe) place les ajouts après publication en fin d’ordre. Les dernières unités restent non attribuées si les candidats manquent.
 4. Une permutation ordonnée des éligibles non gagnants constitue la réserve de suppléants, persistée avec le tirage ; elle est paginée à la lecture si nécessaire. Avec zéro candidat, le résultat documente zéro gain et ne déclenche aucun email de gain.
 5. Résultat, attributions, bons éventuels et intentions d’emails sont persistés atomiquement. Le worker d’email intervient après commit. Un rejeu rend le même résultat, les mêmes bons et le même ordre de suppléants.
 

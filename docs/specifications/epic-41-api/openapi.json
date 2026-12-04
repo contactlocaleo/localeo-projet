@@ -124130,6 +124130,18 @@
             }
           },
           {
+            "name": "ordre_tirage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Lire les tranches dans l’ordre du tirage. Par défaut, les quantités sont regroupées par lot.",
+              "default": false,
+              "title": "Ordre Tirage"
+            },
+            "description": "Lire les tranches dans l’ordre du tirage. Par défaut, les quantités sont regroupées par lot."
+          },
+          {
             "name": "Authorization",
             "in": "header",
             "required": false,
@@ -124421,6 +124433,207 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/SupprimerLigneLotExterneInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DotationPayload"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CommercantSessionBearer": []
+          }
+        ]
+      }
+    },
+    "/protected/animation-locale/animations/{animation_id}/dotation/stock-externe": {
+      "post": {
+        "tags": [
+          "Animation locale"
+        ],
+        "summary": "Ajouter Stock Lots Externes",
+        "description": "Ajoute en fin d’ordre de tirage un lot externe ou des exemplaires pendant la période de jeu, avant le gel.",
+        "operationId": "ajouter_stock_lots_externes",
+        "parameters": [
+          {
+            "name": "animation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Animation Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 128,
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Session Animation au format `Bearer <token>`.",
+              "title": "Authorization"
+            },
+            "description": "Session Animation au format `Bearer <token>`."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/AjouterLotExternePublieInput"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AjouterExemplairesLotExterneInput"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "action",
+                  "mapping": {
+                    "NOUVEAU_LOT": "#/components/schemas/AjouterLotExternePublieInput",
+                    "EXEMPLAIRES": "#/components/schemas/AjouterExemplairesLotExterneInput"
+                  }
+                },
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DotationPayload"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CommercantSessionBearer": []
+          }
+        ]
+      }
+    },
+    "/protected/animation-locale/animations/{animation_id}/dotation/lignes/{ligne_id}/remise": {
+      "patch": {
+        "tags": [
+          "Animation locale"
+        ],
+        "summary": "Modifier Remise Lot Externe",
+        "description": "Renseigne le responsable et les consignes de remise du lot externe publié, y compris après clôture et tirage.",
+        "operationId": "modifier_remise_lot_externe",
+        "parameters": [
+          {
+            "name": "animation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Animation Id"
+            }
+          },
+          {
+            "name": "ligne_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Ligne Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 128,
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Session Animation au format `Bearer <token>`.",
+              "title": "Authorization"
+            },
+            "description": "Session Animation au format `Bearer <token>`."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModifierRemiseLotExterneInput"
               }
             }
           }
@@ -153238,6 +153451,87 @@
           "complete"
         ],
         "title": "AgregatPaiement"
+      },
+      "AjouterExemplairesLotExterneInput": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "const": "EXEMPLAIRES",
+            "title": "Action"
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Version"
+          },
+          "ligne_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Ligne Id"
+          },
+          "quantite": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Quantite"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action",
+          "expected_version",
+          "ligne_id",
+          "quantite"
+        ],
+        "title": "AjouterExemplairesLotExterneInput"
+      },
+      "AjouterLotExternePublieInput": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "const": "NOUVEAU_LOT",
+            "title": "Action"
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Version"
+          },
+          "libelle": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Libelle"
+          },
+          "quantite": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Quantite"
+          },
+          "responsable_remise": {
+            "type": "string",
+            "maxLength": 250,
+            "title": "Responsable Remise",
+            "default": ""
+          },
+          "consignes": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Consignes",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action",
+          "expected_version",
+          "libelle",
+          "quantite"
+        ],
+        "title": "AjouterLotExternePublieInput"
       },
       "AjustementCreditRequest": {
         "properties": {
@@ -190568,14 +190862,14 @@
           "responsable_remise": {
             "type": "string",
             "maxLength": 250,
-            "minLength": 1,
-            "title": "Responsable Remise"
+            "title": "Responsable Remise",
+            "default": ""
           },
           "consignes": {
             "type": "string",
             "maxLength": 4000,
-            "minLength": 1,
-            "title": "Consignes"
+            "title": "Consignes",
+            "default": ""
           },
           "ordre": {
             "type": "integer",
@@ -190589,8 +190883,6 @@
         "required": [
           "libelle",
           "quantite",
-          "responsable_remise",
-          "consignes",
           "ordre"
         ],
         "title": "LigneLotExterneInput"
@@ -195357,6 +195649,33 @@
           "expectedVersion"
         ],
         "title": "ModifierReferentielCommercantRequest"
+      },
+      "ModifierRemiseLotExterneInput": {
+        "properties": {
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Version"
+          },
+          "responsable_remise": {
+            "type": "string",
+            "maxLength": 250,
+            "title": "Responsable Remise"
+          },
+          "consignes": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Consignes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "responsable_remise",
+          "consignes"
+        ],
+        "title": "ModifierRemiseLotExterneInput"
       },
       "ModifierRendezVous": {
         "properties": {

@@ -1,5 +1,18 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## E73-EVO-DOTATION-EXTERNE
+
+**Évolution du 4 décembre 2026 — lots externes.** À la publication, la dotation
+externe fixe l’ordre initial, et le responsable de remise et les consignes
+peuvent encore être renseignés. L’organisateur peut ajouter un lot ou des
+exemplaires à la fin de cet ordre pendant le jeu, avant sa fin effective ou le
+gel. Il peut renseigner la remise après clôture et tirage. Le carnet affiche
+l’information courante pour les gains à retirer. Cette exception aux règles
+d’origine DEC-07, DEC-46, E73-CA-06 et E73-CA-08 est précisée dans les
+[critères DE-01 à DE-07](../../specifications/epic-73-animation-et-ou-coffrets/dotation-lots.md#critères-et-preuves-attendues)
+et le [parcours de remise](../../specifications/epic-73-animation-et-ou-coffrets/gestion-lots-remises.md#e73-evo-dotation-externe).
+La qualification de cette évolution suit ses propres preuves.
+
 ## Évolution du 1er décembre 2026 — suivi de l’activité depuis le tableau de bord
 
 **E73-EVO-SUIVI-TABLEAU-DE-BORD** présente les quatre compteurs courants
