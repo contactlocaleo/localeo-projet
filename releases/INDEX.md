@@ -1,5 +1,6 @@
 # Releases
 
+- [DEMO du 4 décembre 2026 — Lots externes E73](2026-12-04-demo-lots-externes-e73.md) — Backend, Marketplace et Live, Animation.
 - [DEMO du 4 décembre 2026](2026-12-04-demo-integrale.md) — Backend, Marketplace et Live, Animation et Commerçant.
 - [Préparer une livraison vérifiable](../docs/exploitation/deploiement/preparer-livraison.md) : références des cinq dépôts, preuves, migrations et contrôles opérateur.
 
