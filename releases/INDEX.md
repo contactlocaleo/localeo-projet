@@ -1,5 +1,6 @@
 # Releases
 
+- [Préparation PROD du 5 décembre 2026](2026-12-05-prod-v354-v356.md) — Lecteur Live, palier v354, retrait du limiteur et lots externes E73.
 - [DEMO du 4 décembre 2026 — Lots externes E73](2026-12-04-demo-lots-externes-e73.md) — Backend, Marketplace et Live, Animation.
 - [DEMO du 4 décembre 2026](2026-12-04-demo-integrale.md) — Backend, Marketplace et Live, Animation et Commerçant.
 - [Préparer une livraison vérifiable](../docs/exploitation/deploiement/preparer-livraison.md) : références des cinq dépôts, preuves, migrations et contrôles opérateur.
