@@ -1,5 +1,6 @@
 # Releases
 
+- [DEMO du 4 décembre 2026](2026-12-04-demo-integrale.md) — Backend, Marketplace et Live, Animation et Commerçant.
 - [Préparer une livraison vérifiable](../docs/exploitation/deploiement/preparer-livraison.md) : références des cinq dépôts, preuves, migrations et contrôles opérateur.
 
 - [Commits coordonnés de la réorganisation du 18 septembre 2026](reorganisation-coordonnee-2026-09-18.json) : SHAs des quatre applications ; aucun déploiement effectué.
