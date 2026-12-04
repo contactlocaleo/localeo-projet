@@ -1,10 +1,10 @@
 # Release DEMO du 4 décembre 2026
 
-La livraison comprend le Backend, Marketplace et Live, Animation et Commerçant. Les trois interfaces servent déjà les versions candidates. Le Backend apporte le delta fonctionnel et nécessite une fenêtre de transition avant le lancement de la livraison intégrale.
+La livraison comprend le Backend, Marketplace et Live, Animation et Commerçant. Les quatre services servent les versions candidates au relevé de préparation. Le workflow intégral doit appliquer v355 et redéployer les quatre services.
 
 | Application | Version candidate sur `demo` | Version servie au relevé |
 | --- | --- | --- |
-| Backend | `bb05c55067976a44c98c2b58c270fa0d9c516d8f` | `557370753f6e12bf9bd13eaa01e835e19ea4da04` |
+| Backend | `bb05c55067976a44c98c2b58c270fa0d9c516d8f` | Même version |
 | Marketplace et Live | `fec982cabc55c318974b3c33271f4c43c7b2aeb2` | Même version |
 | Animation | `9bad25878ed5bdde99e2c5d6d59973e1c8ac3063` | Même version |
 | Commerçant | `b46ca13942be65a8530ac0af9842e327e64f60f2` | Même version |
@@ -20,14 +20,14 @@ Les quatre branches `demo` intègrent les `main` publiés avec les mêmes conten
 
 ## Configuration et migrations
 
-Le relevé initial de DEMO comptait 243 migrations enregistrées jusqu’à v346. Les migrations v347 à v354 préparent l’ordonnancement et ses contrôles. v355 retire les deux tables du limiteur Live, utilisées par le Backend initial. La fenêtre dédiée fait servir un Backend compatible sur v354, draine les anciens écrivains puis applique v355. Le manifeste de lancement se prépare à partir du registre relu après cette fenêtre. [Procédure v355](../docs/exploitation/deploiement/deployer-localeo-github-actions.md#retrait-du-limiteur-de-lectures-live)
+Le registre DEMO compte 251 entrées jusqu’à v354 au relevé du 4 décembre à 15 h 53, heure de Paris. Le Backend `bb05c550` sert le trafic sur ce schéma et l’ancienne version `55737075` est désactivée. Le contrôle a constaté l’absence de verrou actif de l’ancienne purge. Le workflow appliquera v355, qui retire les deux tables dédiées au limiteur Live. [Procédure v355](../docs/exploitation/deploiement/deployer-localeo-github-actions.md#retrait-du-limiteur-de-lectures-live)
 
-Le job `backup` crée et vérifie l’export PostgreSQL au lancement du workflow intégral, avant la configuration et les migrations. La fenêtre v355 couvre ses propres écritures, qui précèdent ce lancement. [Sauvegarde et reprise](../docs/exploitation/deploiement/deployer-localeo-github-actions.md#5-sauvegarder-postgresql-et-préparer-la-reprise)
+Le job `backup` crée et vérifie l’export PostgreSQL au lancement du workflow intégral, avant la configuration et les migrations. Le redéploiement Backend remet l’ordonnanceur CRON en service avec les valeurs TARGET. [Sauvegarde et reprise](../docs/exploitation/deploiement/deployer-localeo-github-actions.md#5-sauvegarder-postgresql-et-préparer-la-reprise)
 
 | Clé Backend | Valeur cible |
 | --- | --- |
 | `LOCALEO_DOCUMENTATION_REVISION` | SHA Projet publié avec cette note et injecté par l’exécuteur |
-| `LOCALEO_SCHEDULER_ENABLED` | `true` pour le Backend final. La configuration de transition utilise `false` pendant la fenêtre. |
+| `LOCALEO_SCHEDULER_ENABLED` | `true` pour reprendre le CRON au redéploiement. Le processus Backend au relevé utilise `false`. |
 | `LOCALEO_SCHEDULER_CRON_LOCALEO_LIVE_EDITORIAL_DIFFUSER` | `0 * * * *` |
 | `LOCALEO_SCHEDULER_CRON_ONBOARDING_PREPARATION` | `*/10 * * * *` |
 
