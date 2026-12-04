@@ -20,7 +20,9 @@ Les quatre branches `demo` intègrent les `main` publiés avec les mêmes conten
 
 ## Configuration et migrations
 
-La base DEMO contient 243 migrations enregistrées jusqu’à v346. Les migrations v347 à v354 préparent l’ordonnancement et ses contrôles. v355 retire les deux tables du limiteur Live, encore utilisées par le Backend servi au relevé. La fenêtre dédiée fait servir un Backend compatible sur v354, draine les anciens écrivains puis applique v355. La préparation du manifeste de lancement reprend ensuite sur le registre relu. [Procédure v355](../docs/exploitation/deploiement/deployer-localeo-github-actions.md#retrait-du-limiteur-de-lectures-live)
+Le relevé initial de DEMO comptait 243 migrations enregistrées jusqu’à v346. Les migrations v347 à v354 préparent l’ordonnancement et ses contrôles. v355 retire les deux tables du limiteur Live, utilisées par le Backend initial. La fenêtre dédiée fait servir un Backend compatible sur v354, draine les anciens écrivains puis applique v355. Le manifeste de lancement se prépare à partir du registre relu après cette fenêtre. [Procédure v355](../docs/exploitation/deploiement/deployer-localeo-github-actions.md#retrait-du-limiteur-de-lectures-live)
+
+Le job `backup` crée et vérifie l’export PostgreSQL au lancement du workflow intégral, avant la configuration et les migrations. La fenêtre v355 couvre ses propres écritures, qui précèdent ce lancement. [Sauvegarde et reprise](../docs/exploitation/deploiement/deployer-localeo-github-actions.md#5-sauvegarder-postgresql-et-préparer-la-reprise)
 
 | Clé Backend | Valeur cible |
 | --- | --- |

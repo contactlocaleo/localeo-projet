@@ -13,6 +13,8 @@ Demander l’environnement si l’utilisateur n’a pas explicitement indiqué T
 
 Une demande de préparer une release déclenche le parcours complet, avec les commits et push nécessaires au lot. Une demande limitée au manifeste, à une revue locale ou à une étape isolée garde son périmètre. L’approbation de l’exécuteur, les changements de configuration distante, les opérations SQL et le déclenchement du déploiement relèvent d’une action distincte.
 
+Pour une livraison DEMO ou PROD avec le backend, la sauvegarde PostgreSQL intervient au lancement. Le job `backup` du workflow crée l’export et attend qu’il soit prêt avant la configuration et les migrations. La préparation du dossier relève le registre en lecture. Une intervention SQL hors workflow suit la procédure de sauvegarde propre à cette intervention. [Sauvegarde et reprise](../../../docs/exploitation/deploiement/deployer-localeo-github-actions.md#5-sauvegarder-postgresql-et-préparer-la-reprise)
+
 ## Relever les versions, examiner les epics et promouvoir les branches
 
 1. Relever les SHA complets des `main` distants, des branches de livraison et des versions réellement servies par Render. Comparer les versions servies aux candidats pour identifier le lot. Signaler séparément les changements locaux. Vérifier et publier sur `main` les commits locaux compris dans le lot avant la promotion. Contrôler au préalable si ce push déclenche TEST et si ce déploiement est autorisé.
@@ -55,4 +57,4 @@ Donner les liens vers la note, le dossier et le workflow, les SHA à livrer et l
 | Variable GitHub | `DEMO_APPROVED_EXECUTOR_SHA` ou `PROD_APPROVED_EXECUTOR_SHA` | SHA complet de `main` relevé après publication |
 | Secrets GitHub | `<PREFIX>_TARGET_RENDER_ENV_JSON`, `<PREFIX>_TARGET_MARKETPLACE_ENV_JSON`, `<PREFIX>_TARGET_ANIMATION_ENV_JSON`, `<PREFIX>_TARGET_COMMERCANT_ENV_JSON` selon le périmètre | Liens vers les fichiers privés préparés |
 
-Préciser le périmètre du workflow. Avec le backend, il crée l’export PostgreSQL et exécute le job de migration. Pour une livraison d’interfaces seules, il réserve puis déploie les services sélectionnés. Si la préparation reste bloquée, indiquer le prérequis et laisser en attente les paramètres de publication concernés. Relire les SHA des branches si elles avancent avant le lancement.
+Préciser le périmètre du workflow. Avec le backend, les jobs `backup` et `migrate` prennent en charge la sauvegarde et le registre au lancement. Pour une livraison d’interfaces seules, il réserve puis déploie les services sélectionnés. Si la préparation reste bloquée, indiquer le prérequis et laisser en attente les paramètres de publication concernés. Relire les SHA des branches si elles avancent avant le lancement.
