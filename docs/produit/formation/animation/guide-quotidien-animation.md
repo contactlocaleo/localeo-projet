@@ -404,11 +404,13 @@ Dans **Suivre l’activité → Tirages**, choisissez **À venir**. Ce filtre af
 
 Ouvrez l’édition dans la bonne commune. Les réglages disponibles dépendent du jeu, de vos droits et de l’état de l’animation.
 
-1. Ouvrez **Dossier**. Le réglage des dates s’affiche à la première ouverture lorsque votre accès le permet. Si vous avez consulté une autre vue, choisissez **Dates, inscriptions et capacité** sous **Informations**. Vérifiez la période, la fermeture des inscriptions et la capacité d’accueil avant de modifier un champ autorisé.
-2. Vérifiez l’heure de Paris. Si vous choisissez une fin à minuit, le dernier jour de l’animation est la veille de la date saisie.
-3. Indiquez le motif demandé et lisez les effets affichés. Après **Enregistrer les paramètres**, vérifiez les valeurs enregistrées et les supports de diffusion à régénérer.
+1. Dans **Dossier → Informations**, choisissez **Dates, inscriptions et capacité**. Modifiez les champs accessibles. Les horaires sont en heure de Paris. Avec une fin à minuit, le dernier jour inclus est la veille.
+2. Saisissez votre **Commentaire de justification**, puis choisissez **Enregistrer les paramètres**. Si un message signale une erreur, corrigez le champ indiqué ou suivez l’action proposée. Votre saisie reste affichée.
+3. Vérifiez **Modification confirmée** et les valeurs enregistrées. Si les horaires ont changé, régénérez les supports de diffusion.
 
-![Dans les rubriques du dossier, Dates, inscriptions et capacité ouvre les champs de l’édition.](illustrations/guide-quotidien/dates-dossier-1024.png)
+![La capacité est réglée à 40. Le commentaire explique la modification et le bouton permet de l’enregistrer.](illustrations/guide-quotidien/modifier-parametres-1024.png)
+
+Si la nouvelle échéance rouvre les inscriptions, choisissez **Enregistrer et rouvrir les inscriptions** pour confirmer.
 
 ### Retrouver les autres réglages
 

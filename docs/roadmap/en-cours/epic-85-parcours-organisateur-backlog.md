@@ -210,6 +210,18 @@ des six modèles. Le correctif précise **E85-CA-09, 19 et 31**.
 [Gestes et droits](../../specifications/epic-85-parcours-organisateur/README.md#supprimer-une-inscription-et-clôturer-depuis-le-dossier) ·
 [Recette](../../specifications/epic-85-parcours-organisateur/recette.md)
 
+### E85-EVO-DATES-DOSSIER · 5 décembre 2026
+
+Dans **Dossier → Informations → Dates, inscriptions et capacité**, le
+gestionnaire modifie les champs autorisés et justifie sa décision dans un
+commentaire unique. Cette saisie remplace les vérifications détaillées dans
+Animation. Un refus indique la règle à corriger et conserve la saisie.
+Le serveur continue à vérifier les changements et décide si l’organisateur
+doit confirmer une réouverture. Ce parcours précise **E85-CA-19**.
+[Spécification](../../specifications/epic-85-parcours-organisateur/README.md#modifier-les-dates-les-inscriptions-et-la-capacité) ·
+[Recette](../../specifications/epic-85-parcours-organisateur/recette.md) ·
+[Preuves locales](../../specifications/epic-85-parcours-organisateur/verification-livraison.md#e85-evo-dates-dossier--5-décembre-2026)
+
 ## Impacts et passage à la spécification
 
 | Sujet | Impact initial |

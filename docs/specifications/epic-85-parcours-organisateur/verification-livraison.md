@@ -480,3 +480,26 @@ le générateur de démonstration suffisent pour ce parcours. Les contrôles
 de mutation utilisent des fixtures locales et une base jetable. Le guide
 Commerçant conserve ses gestes de validation et de remise dans Pro.
 [Guide Commerçant](../../produit/formation/commercant/guide-quotidien-commercant.md)
+
+## E85-EVO-DATES-DOSSIER · 5 décembre 2026
+
+Le formulaire d’Animation sur base `fca5121` transmet les champs modifiés et
+un commentaire de justification. Le Backend sur base `cde04643` accepte ce
+corps et contrôle les vérifications détaillées des clients qui les fournissent.
+Le serveur continue à vérifier la période, le gel, les droits et les conditions
+d’exploitation. La commande et son reçu fournissent les valeurs confirmées.
+[Spécification E85-CA-19](README.md#modifier-les-dates-les-inscriptions-et-la-capacité)
+
+| Contrôle local | Résultat |
+| --- | --- |
+| Formulaire Animation | Chromium à 1 280 et 390 px valide la capacité, l’obligation du commentaire, le refus d’une fermeture après la fin et la reprise avec la saisie conservée. Le test vérifie la confirmation distincte de réouverture au clavier, la réconciliation avec la même clé, le conflit de version et la lecture seule. Les valeurs d’un enregistrement confirmé restent visibles lors d’une lecture indisponible. [Recette](../../../../localeo-animation/tests/browser/parametres-exploitation.mjs) |
+| Domaine, API et persistance | 49 tests passent avec `test_isolated.py` sur PostgreSQL 18 jetable. Ils couvrent les refus de dates, le financement et les accords avec commentaire seul, la persistance du motif et le rejeu des commandes avec ou sans vérifications. [Domaine](../../../../localeo-backend/tests/domain/animation_locale/test_parametres_exploitation_dedicated.py) · [API](../../../../localeo-backend/tests/api/test_parametres_exploitation_api_t6.py) · [PostgreSQL](../../../../localeo-backend/tests/security/test_parametres_exploitation_postgres.py) |
+| Consommateurs | Les trois schémas moteur utilisés pour la lecture, la commande et les refus correspondent octet pour octet aux exports backend. Le contrôle global relève huit écarts dans d’autres schémas et un écart de manifeste. Le banc ERP couvre six scénarios de saisie et de lecture à 1 280 et 390 px. [Recette ERP](../../../../localeo-backend/tests/browser/parametres-exploitation-erp.cjs) |
+| Animation | Types, lint et build PWA passent. La suite Node réussit 457 tests. Les cinq tests ciblés du formulaire sont rejoués sur la version finale. La recette organisateur réussit 43 scénarios sur le build final. [Tests ciblés](../../../../localeo-animation/tests/parametres-exploitation.test.mjs) · [Navigation organisateur](../../../../localeo-animation/tests/browser/po-organisateur.mjs) |
+| Guide Animation | La page 26 montre la saisie du commentaire et l’enregistrement. Les 38 pages sont rendues et relues. Le sommaire rejoint chaque chapitre. `pnpm guide:check` et la recette à 1 024 et 390 px vérifient la copie et le PDF servi depuis le compte et l’aide. [PDF](../../../livrables/formation/animation/guide-quotidien-localeo-animation.pdf) |
+
+La persistance et la démonstration réutilisent les dates, capacités et tables
+existantes. Le guide Commerçant couvre les gestes Pro de consultation et de
+participation. Le changement de saisie relève du guide Animation. Pour une
+mise en ligne, livrer le Backend avant Animation afin que la commande avec
+commentaire seul soit déjà acceptée.

@@ -1,5 +1,24 @@
 # Captures du guide utilisateur Animation
 
+## Modifier les dates, les inscriptions ou la capacité le 5 décembre 2026
+
+Le [formulaire de réglage](modifier-parametres-1024.png) montre une capacité et
+son commentaire avant enregistrement dans **Dossier → Informations → Dates,
+inscriptions et capacité**. La capture utilise le build local Animation sur
+`fca5121` avec l’évolution E85, Chromium et une API fictive.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/e85-dates-dossier-20261205/build-final'
+$env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/e85-dates-dossier-20261205/captures-finales'
+$env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/e85-dates-dossier-20261205/recette-guide-finale'
+node scripts/build-pwa-tests.mjs
+node tests/browser/animation-guide.mjs --only=exploitation --captures-only
+```
+
+Le guide reprend les 278 derniers pixels de hauteur de `exploitation-1024.png`
+sous le nom `modifier-parametres-1024.png`, avec la capacité, le commentaire et
+le bouton d’enregistrement.
+
 ## Préparer et modifier la remise d’un lot externe le 4 décembre 2026
 
 Le build local Animation sur `c274fe9` avec l’évolution E73 utilise des lots

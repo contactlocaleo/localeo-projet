@@ -175,6 +175,23 @@ La liste et le bandeau partagent le libellé du statut métier. Le gestionnaire 
 
 Les contrôles de fin distinguent les lots encore attribuables des lots définitivement sans gagnant. Seuls les seconds peuvent faire l’objet d’une justification lorsqu’elle est autorisée. Le reçu de publication présente la date effective si elle est connue et un accès au suivi autorisé. La ligne d’un participant donne accès à son détail et aux commandes permises. Le bilan précise si le tirage est à venir, en cours ou confirmé. Il garde un zéro confirmé et signale explicitement une lecture indisponible.
 
+### Modifier les dates, les inscriptions et la capacité
+
+**E85-EVO-DATES-DOSSIER · 5 décembre 2026 · E85-CA-19.** Dans **Dossier →
+Informations → Dates, inscriptions et capacité**, modifier directement les
+champs autorisés, renseigner **Commentaire de justification** et choisir
+**Enregistrer les paramètres**. Le serveur enregistre le commentaire avec les
+valeurs modifiées et contrôle dates, permissions et conditions d’exploitation.
+La lecture seule et la saisie en heure de Paris suivent les règles en vigueur.
+
+Le formulaire indique le champ à corriger pour une saisie invalide. Un refus
+serveur explique la contrainte et conserve les valeurs et le commentaire.
+Si la nouvelle échéance rouvre les inscriptions, le premier envoi est refusé
+et le bouton **Enregistrer et rouvrir les inscriptions** permet de le confirmer.
+Une modification de période enregistrée signale les supports à régénérer.
+[Règles et contrat T6-QA02](../epic-55-moteur-animation/conception-technique.md#précisions-de-recette-transversale-t6) ·
+[Recette E85-CA-19](recette.md)
+
 ### Supprimer une inscription et clôturer depuis le dossier
 
 Sur les six modèles, **Dossier → Informations → Suivi des participations →
