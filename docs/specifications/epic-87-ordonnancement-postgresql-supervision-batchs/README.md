@@ -200,13 +200,48 @@ Présenter le plan et son résultat attendu par environnement. Le registre backe
 
 ### Pilotage dans Localeo Ops (E87-US-06)
 
-Dans **File de traitement → Planifications → Bascule de l’ordonnanceur**, un administrateur historique voit la source, la cible de suspension, l’environnement et la portée **Tous les territoires**. Il confirme avec un motif la suspension vers l’autre moteur, puis l’ouverture de ce moteur ou l’annulation vers la source précédente. La suspension laisse finir les traitements déjà admis. Le tableau des planifications conserve le mode, la santé et les dates de contrôle de chaque profil.
+Dans **File de traitement → Planifications → Bascule de l’ordonnanceur**, un administrateur historique voit la source, la cible de suspension, l’environnement et la portée **Tous les territoires**. Il confirme avec un motif la suspension vers l’autre moteur, puis l’ouverture de ce moteur ou l’annulation vers la source précédente. La suspension laisse finir les traitements déjà admis. Le tableau des planifications affiche le mode et la santé de chaque profil ainsi que ses horodatages en heure de Paris.
+
+Dans **Contrôle de cohérence**, l’administrateur voit si la configuration
+chargée correspond à la version PostgreSQL active. Quand l’empreinte change,
+le diagnostic applique la même comparaison que le coordinateur. Un changement
+de présence, de traitement, de route HTTP, de mode, d’activation ou de règle de
+déclenchement produit **Écart bloquant**. Le tableau identifie les profils et
+les champs différents et affiche le mode, l’activation et le déclenchement de
+chaque côté. Les paramètres d’appel et les empreintes restent côté serveur.
+Si les déclenchements concordent malgré l’empreinte différente, le diagnostic
+affiche **Synchronisation en attente**. Les modes cron et suspendu affichent
+**Non applicable**. Le diagnostic est en lecture seule.
+
+**Appliquer les cadences chargées** est proposé quand le mode PostgreSQL est
+actif et que l’écart bloquant porte exclusivement sur la période ou la phase
+de profils **Intervalle** de même fuseau. Le bail actif atteste la version du
+Backend, les réglages du coordinateur et l’empreinte des profils effectivement
+chargés. Le motif, la session ADMIN et le CSRF sont requis. Une révision
+opaque lie la confirmation aux écarts affichés, au bail et à la génération.
+Le dépôt relit ces faits sous verrou et refuse une révision périmée, un
+traitement encore engagé ou un passage hors occurrence sans fin attestée.
+
+La transaction enregistre les cadences confirmées, avance la génération
+et journalise l’acteur, le motif et les périodes et phases avant et après.
+Elle remet en attente les réservations sans admission et conserve les
+occurrences et les curseurs. L’empreinte précédente est invalidée jusqu’à la
+préparation normale du coordinateur. Le prochain balayage peut matérialiser
+des échéances déjà dues selon les cadences adoptées. La reprise s’effectue en
+mode PostgreSQL.
+
+Pour les profils actifs dont le batch autorise l’exécution manuelle,
+**Exécuter…** ouvre le diagnostic et le formulaire existants avec les paramètres
+enregistrés pour le profil sélectionné. Les profils Stripe de 14 et 90 jours préremplissent chacun
+leur propre fenêtre. La lecture privée des planifications indique la capacité
+`lancement_manuel`. L’admission du passage exige la session ADMIN, le CSRF et le
+verrou commun au batch. L’historique attribue le passage à l’acteur manuel.
 
 La lecture présente les baux actifs et les passages sans fin attestée. Au retour vers le cron, elle liste les effets incertains et signale un blocage calendaire. Une décision de rapprochement requiert une preuve dans le motif et la référence du passage. Une occurrence PostgreSQL exige sa version et une issue explicite. Pour laisser le moteur PostgreSQL traiter une échéance calendaire due, annuler la suspension puis retenter le retour après observation du passage.
 
 Le backend s’appuie sur les mêmes transactions et journaux que la CLI. Les commandes privées d’Ops utilisent la session ADMIN, le CSRF et la génération affichée. Un changement de génération, un traitement encore engagé ou un prérequis d’ouverture absent est refusé. Une relecture actualise l’état et conserve le motif saisi. Une confirmation périmée doit être rouverte sur le nouvel état. La console ne renvoie pas automatiquement une commande d’issue inconnue. Les deux moteurs partagent PostgreSQL et le coordinateur. Le retour au cron requiert donc une base et un coordinateur disponibles.
 
-La lecture privée `GET /internal/ops/file-traitement/planifications` expose le diagnostic de bascule quand les deux paramètres de transition sont actifs. La commande privée `POST /internal/ops/file-traitement/bascule` accepte la suspension, l’ouverture, l’annulation ou le rapprochement d’un passage sous la génération courante. L’acteur est issu de la session. Le dépôt vérifie l’état sous verrou et écrit dans les journaux E87 existants. Un refus de transition produit un conflit HTTP 409. Les deux entrées sont destinées à la console Ops, avec les mêmes permissions et une réponse sans cache.
+La lecture privée `GET /internal/ops/file-traitement/planifications` expose le diagnostic de bascule quand les deux paramètres de transition sont actifs. La commande privée `POST /internal/ops/file-traitement/bascule` accepte la suspension, l’ouverture, l’annulation, le rapprochement d’un passage ou l’application des cadences sous la génération courante. L’acteur est issu de la session. Le dépôt vérifie l’état sous verrou et écrit dans les journaux E87 existants. Un refus de transition produit un conflit HTTP 409. Les deux entrées sont destinées à la console Ops, avec les mêmes permissions et une réponse sans cache.
 
 ### Entretien de l’historique des exécutions (E87-US-07)
 
@@ -250,7 +285,8 @@ Les cas ci-dessous déclinent les quatorze critères du backlog. Chaque ligne de
 | E87-CA-02, E87-CA-03 · Arrêt et concurrence | Tester commit jamais atteint, arrêt entre commit et signal, notification dupliquée, reconnexion, deux leaders, perte de réponse après admission et mort après effet. Vérifier le reçu, l’état de chaque élément et le refus d’acquittement de l’ancien détenteur. Faire entrer un lancement ERP manuel concurrent par son point d’entrée normal. |
 | E87-CA-04, E87-CA-05 · Invariants et fournisseurs | Campagne avec audience figée et quota unique, clôture sur décision explicite, simulation sans effet externe, gel, révocation et paiement idempotent. Simuler deux destinations Web Push et interrompre après acceptation de la première. L’issue incertaine est visible et exclue de la reprise automatique. |
 | E87-CA-06 · Temps métier | Vérifier minutes paires et impaires, phases CRM, calendriers Paris et UTC, dates de changement d’heure en 2027, indépendance Stripe 14/90 jours. Reprendre après trois jours d’arrêt sur 1 001 coffrets, contrôler les cohortes, la déduplication avant pagination et le sort des relances hors fenêtre. |
-| E87-CA-07 à E87-CA-09 · Ops | Couvrir ADMIN, profils refusés, accès direct, CSRF, répétition après réponse perdue, conflit de version et refus des éléments incertains. Contrôler filtres, pagination, navigation retour, lecture sans écriture, bureau, 390 et 320 px, texte à 200 %, clavier, réseau absent et session expirée. |
+| E87-CA-07 à E87-CA-09 · Ops | Couvrir ADMIN, profils refusés, accès direct, CSRF, répétition après réponse perdue, conflit de version et refus des éléments incertains. Contrôler filtres, pagination, navigation retour, lecture sans écriture, bureau, 390 et 320 px, texte à 200 %, clavier, réseau absent et session expirée. Depuis un navigateur hors de France, vérifier les horodatages des planifications et la date de coupure de la purge en heure de Paris. |
+| E87-CA-11 · Passage manuel d’un profil | Ouvrir le formulaire depuis les deux lignes Stripe et vérifier la fenêtre préremplie pour chacune. Vérifier la simulation et les paramètres du profil de tirage libre, ainsi que l’indisponibilité de l’action pour les batchs qui refusent le lancement manuel et pendant une suspension. |
 | E87-CA-12 · Stock par type et par état | Vérifier les compteurs de l’exemple des emails et leurs références à 10 h. Avancer l’horloge au-delà de 10 h 15 sans écriture et retrouver deux emails en retard. Accepter ensuite le premier email et vérifier qu’il quitte les envois à traiter. Filtrer deux SMS en erreur, l’un à réessayer et l’autre sans réessai, puis deux destinations Web Push dont une seule incertaine. À 07 h 15, consulter les coffrets placés aux deux bornes de la fenêtre de relance de 07 h 30. Avant et après inscription du passage, à données métier égales, retrouver la même cohorte et les mêmes références. Contrôler une échéance future, un préavis clos `HORS_FENETRE`, une mesure indisponible, plusieurs pages et une actualisation concurrente. |
 | E87-CA-13 · Journée complète et traçabilité individuelle | Vérifier les références et les compteurs de l’exemple de 00 h 06, au passage de minuit et lors des deux changements d’heure. Ajouter une livraison suivie aujourd’hui pour un email envoyé hier. Purger 101 anciennes activités locales déjà passées au backoffice. Depuis l’exécution, retrouver leurs 101 références après suppression, sur trois pages de 50, 50 et 1. Annuler la transaction dans un second essai et vérifier l’absence de succès enregistré. Sur Stripe, rapprocher le même virement avec les deux profils puis interrompre une page fournisseur. Contrôler le décompte par profil, l’unicité dans la vue commune et la couverture partielle annoncée. Pour chaque ligne de la matrice, comparer les références issues des décisions effectives du batch à celles de la liste. Tester aussi le passage vide, la simulation et l’absence de contenus, de coordonnées et de secrets dans les reçus. |
 | E87-CA-10 · Capacité et délai utilisateur | En charge nominale, pour les files à admission immédiate dont la fenêtre est ouverte et la capacité disponible au commit, viser un p95 inférieur à 5 s du commit à la réservation. Pour l’actualisation CRM, mesurer séparément l’attente jusqu’à la phase d’admission de 5 min et le délai de réservation une fois celle-ci ouverte. Avec écoute coupée et leader sain, vérifier la détection au prochain balayage de 30 s. À N puis 10N et sous charge mixte, comparer appels HTTP à vide, débit, âge du premier travail dû, latences applicatives, requêtes et plans SQL, connexions, contentions et coût des consultations Ops. Distinguer attente métier, délai du moteur et temps fournisseur. [Convention de performance](../../architecture/transverse/performance-volumetrie.md) |
