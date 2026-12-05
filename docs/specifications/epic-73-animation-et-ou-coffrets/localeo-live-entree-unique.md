@@ -1,5 +1,43 @@
 # E73 — Localeo Live, entrée unique des animations
 
+## Évolution du 5 décembre 2026 — résultats personnels de tirage
+
+### E73-EVO-LIVE-RESULTATS-TIRAGE
+
+La fiche mettait la frise et le libellé générique **Résultat publié** avant
+le résultat personnel. Les maquettes du 5 décembre placent **Mon tirage**
+sous l’identité de l’animation, avant la frise et les accès secondaires.
+Le titre, le pictogramme et la couleur distinguent les états. La fiche
+personnelle conserve les accès aux étapes, au règlement, aux actualités et
+aux échanges selon les droits existants.
+
+| Critère | Comportement observable | Preuve attendue |
+| --- | --- | --- |
+| **E73-RT-01** | **Hors tirage** après réalisation, **Qualifié pour le tirage** pendant l’attente, **Vous n’avez pas été tiré au sort** et **Vous avez gagné !** ont chacun un titre et un pictogramme. La qualification refusée avant le tirage est **Non qualifié pour le tirage**. La date de tirage est affichée si elle est connue, sans heure. | Comparer les rendus et assertions de `live-animation-workflow` aux quatre maquettes. |
+| **E73-RT-02** | **Participation à compléter** indique le geste encore possible. **Qualification à venir** indique qu’une réponse de tombola est enregistrée et que la qualification sera connue après la clôture. **Tirage annulé** garde l’accès aux nouvelles. Une attribution remplacée ou une animation sans tirage a son propre titre. Les motifs et compteurs utilisent uniquement les validations et la correction autorisées par la projection. Une date ou un compteur ne décide jamais de l’issue du tirage. | Vérifier les projections des six moteurs, la tombola à question et les parcours à compléter, bloqués ou en attente de clôture. |
+| **E73-RT-03** | Le gagnant voit le nom du lot s’il est disponible et ouvre **Voir mon lot** ou les lots de sa participation, selon la destination confirmée. Pour un résultat sans gain, **Merci d’avoir joué ! On rejoue à la prochaine animation ?** précède **Découvrir d’autres animations**. Ce lien ouvre le programme sur action volontaire, avec un retour contextualisé lorsque la participation est conservée au carnet. | Vérifier le gain ciblé et le repli filtré, l’ouverture du programme, le retour et le focus dans `live-animation-workflow` et `live-result-suggestions`. |
+| **E73-RT-04** | En cas de relecture échouée, **Résultat à vérifier** distingue le dernier état connu et propose **Actualiser le résultat**. La relecture garde le contexte et l’accès au lot attend la lecture confirmée. Un refus retire le résultat et les données de la fiche. L’ouverture du résultat ne charge aucun catalogue de suggestions et ne change pas les communes suivies. | Simuler délai, panne, reprise et refus. Vérifier les requêtes et l’état des communes suivies. |
+| **E73-RT-05** | La fiche garde une frise unique et les étapes consultables. La qualification et la clôture préservent les restrictions de mutation. Le bloc reste lisible sur mobile, au clavier, en couleurs forcées et avec le texte à 200 %. | `live-common-participation-tracking`, recettes de la fiche et du parcours aux largeurs 320, 390 et 1280 px. |
+
+Cette composition précise **E73-LR-04** et **E73-AF-02**. Le domaine reste
+propriétaire de `resultat_personnel_tirage`, de la qualification et de
+l’attribution. Marketplace affiche `resultat_tirage`, `qualification_question`,
+la progression et le gain déjà lus sur la fiche privée. Le lien vers le gain
+réutilise la vérification de destination de **Mes lots**. Le cas sans gain
+repose sur une participation incluse dans un tirage confirmé. Depuis un
+accès temporaire, **Découvrir** s’ouvre dans un onglet séparé pour garder la
+fiche accessible dans l’onglet initial.
+[Contrat Live](../epic-42-localeo-live/backend-api.md#récompenses-personnelles-et-tirages-qualifiés--3-novembre-2026)
+
+Le guide Animation précise comment orienter le participant et le gagnant.
+Les gestes de validation et de remise du guide Commerçant gardent les mêmes
+libellés et droits. Les scénarios de recette utilisent des réponses simulées.
+Les projections, permissions, migrations, données de démonstration et
+procédures d’exploitation en service couvrent le périmètre.
+
+La [recette de l’évolution](verification-livraison.md#e73-evo-live-resultats-tirage)
+consigne les vérifications de cette composition.
+
 ## Évolution du 3 décembre 2026 — ouvrir ma participation depuis l’e-mail
 
 ### E73-EVO-LIVE-AJOUT-DEPUIS-EMAIL

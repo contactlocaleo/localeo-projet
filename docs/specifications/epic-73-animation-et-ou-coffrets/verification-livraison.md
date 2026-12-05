@@ -1,5 +1,60 @@
 # E73 — Vérification, migration et livraison
 
+## E73-EVO-LIVE-RESULTATS-TIRAGE
+
+[Critères E73-RT-01 à E73-RT-05](localeo-live-entree-unique.md#e73-evo-live-resultats-tirage)
+du 5 décembre 2026. La recette locale Marketplace utilise des réponses
+simulées, des builds isolés et la base Git `338ae2e` complétée par le diff
+de l’évolution.
+
+| Critère | Preuve |
+| --- | --- |
+| RT-01 | `live-animation-workflow.spec.cjs` examine les verdicts de la fiche. Les captures à 390 px montrent le titre et le pictogramme avant **Mon suivi**, avec la date connue. |
+| RT-02 | `animation-workflow.test.cjs` vérifie les faits transmis par le serveur, y compris l’annulation d’une Tombola publique dont la qualification était en attente. `e74-tombola-email.spec.cjs` vérifie la lecture conditionnelle de la question et de sa correction. |
+| RT-03 | `live-animation-workflow.spec.cjs` vérifie le lot ciblé et le repli vers les lots de la participation. `live-result-suggestions.spec.cjs` éprouve le parcours de découverte au clavier et le retour. `live-return-navigation.test.cjs` vérifie la restauration de la liste d’origine. |
+| RT-04 | Les recettes du suivi vérifient la lecture incertaine, le nouveau bouton de reprise, la disparition du résultat sur refus et l’absence de requête de programme avant le clic. |
+| RT-05 | `live-common-participation-tracking.spec.cjs` couvre les six moteurs à 320, 390 et 1280 px, avec une seule frise et le texte à 200 %. Les quatre parcours à étapes gardent leur accès et leur retour. |
+
+Les 396 tests de `npm run test:security` et l’ESLint ciblé passent. Les
+contrôles documentaires `check_guidance.py` et
+`sync_documentation.py --check-sources` passent.
+
+La campagne élargie `2026-12-05T12-04-06-058Z-vssrlS` a été arrêtée au
+seuil de huit échecs. Les exécutions isolées sur `338ae2e`
+`2026-12-05T12-07-27-441Z-mhFIZk` et
+`2026-12-05T12-18-29-953Z-kubP3n` ont reproduit ces huit échecs
+sur les vignettes et la découverte E74, les réponses du Juste Prix et des
+Vitrines et une assertion de frise dans le détail du parcours Vitrines.
+
+La campagne ciblée `2026-12-05T12-07-45-381Z-CSESTp` compte 71 succès
+sur 82 scénarios. Les 18 rendus des six moteurs et les six vérifications
+des états communs ont réussi. Dix échecs ont atteint le délai pendant
+l’ouverture du carnet ou de la fiche. La référence
+`2026-12-05T12-19-43-834Z-zQCgnP` a reproduit la dernière divergence
+sur **Sans tirage**. La recette vérifie désormais la qualification en cours
+pour la tombola encore ouverte et **Non prévu** à l’étape Tirage.
+
+Sur l’arbre final d’empreinte `7a34b622…`, le passage à un worker
+`2026-12-05T12-20-47-398Z-Bd6gA2` a validé 14 des 16 scénarios ciblés,
+dont le retour au clavier après **Découvrir**, la relecture après panne
+et l’onglet séparé de l’accès temporaire. Deux assertions ont été
+précisées pour attendre la destination du gain et retrouver le message
+du tirage inconnu à son nouvel emplacement. Leur reprise
+`2026-12-05T12-23-34-484Z-63gCE2` passe les deux scénarios, dont le contrôle
+du trophée en couleurs forcées et l’ouverture du lot au clavier.
+
+Le [guide Animation](../../produit/formation/animation/guide-quotidien-animation.md)
+précise la qualification en attente et l’accès au lot depuis la fiche
+personnelle. Les captures organisateur restent exactes. Les 38 pages du PDF
+régénéré ont été rendues et vérifiées. `npm run guide:check` confirme
+l’égalité de la copie embarquée. `animation-guide.mjs --access-only`
+a validé le PDF servi à 390 et 1024 px, l’accès clavier et la disponibilité
+pendant une panne simulée du support.
+
+Le guide Commerçant continue de décrire la validation du passage, la
+présentation du bon et la remise. La fiche du tirage réutilise les
+projections, les rôles et les données de démonstration existants.
+
 ## E73-EVO-DOTATION-EXTERNE
 
 Vérifications locales du 4 décembre 2026 pour les

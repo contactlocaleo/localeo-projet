@@ -1,5 +1,14 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## Évolution du 5 décembre 2026 — résultats personnels de tirage
+
+**E73-EVO-LIVE-RESULTATS-TIRAGE** rend distincts le hors tirage, la
+qualification en attente, le résultat sans gain et le gain dès l’ouverture
+de la fiche personnelle. Le résultat sans gain invite à découvrir une
+prochaine animation. Les états intermédiaires et incertains donnent le
+prochain geste selon les faits disponibles.
+[Critères E73-RT-01 à E73-RT-05](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-resultats-tirage)
+
 ## E73-EVO-DOTATION-EXTERNE
 
 **Évolution du 4 décembre 2026 — lots externes.** À la publication, la dotation

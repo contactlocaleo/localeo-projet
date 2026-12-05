@@ -1,5 +1,18 @@
 # Principes directeurs UX de Localeo Live
 
+## Résultats personnels de tirage — 5 décembre 2026
+
+Placez **Mon tirage** sous l’identité de la participation et avant la
+frise **Mon suivi**. Donnez au résultat personnel un titre, un pictogramme,
+une raison confirmée si elle est connue et une action adaptée. Un parcours
+encore jouable indique ce qui reste à faire. La date prévue reste distincte
+du résultat confirmé.
+
+Le gagnant ouvre son lot. Le participant qualifié sans gain reçoit un
+remerciement et un lien volontaire vers **Découvrir**. Si la lecture a
+échoué, identifiez le dernier état connu et proposez l’actualisation.
+[Critères E73-RT](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-resultats-tirage)
+
 ## Accès rapides de la fiche animation — 29 novembre 2026
 
 Présentez l’identité, les conditions essentielles et l’action **Continuer mon

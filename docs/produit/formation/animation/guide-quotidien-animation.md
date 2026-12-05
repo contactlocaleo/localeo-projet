@@ -1,6 +1,6 @@
 # Localeo Animation - Votre guide au quotidien
 
-<!-- Source canonique du PDF. Générateur dans localeo-animation/scripts/generate-animation-guide.py. Édition du 4 décembre 2026. Les captures montrent l’application réelle avec les pictogrammes communs et des données fictives. -->
+<!-- Source canonique du PDF. Générateur dans localeo-animation/scripts/generate-animation-guide.py. Édition du 5 décembre 2026. Les captures montrent l’application réelle avec les pictogrammes communs et des données fictives. -->
 
 <!-- Sommaire : Prendre en main votre espace -->
 
@@ -168,7 +168,7 @@ Après la sélection des commerces, choisissez **Continuer** pour ouvrir **Missi
 
 Dans un brouillon, ouvrez **Préparation → Configuration → Informations et période**, choisissez **Modifier**, puis retrouvez **Question de qualification** et enregistrez.
 
-Dans l’e-mail de confirmation, **Ajouter à mon carnet Live** enregistre le ticket dans le carnet du navigateur et l’ouvre directement. Les habitants peuvent aussi choisir **Retrouver ma participation**. Le téléphone est facultatif. Le résultat de leur réponse est consultable après la clôture dans **Mon carnet**.
+Le bouton **Ajouter à mon carnet Live** de l’e-mail enregistre et ouvre le ticket. **Retrouver ma participation** reste disponible. Le téléphone est facultatif. Depuis **Mon carnet**, **Mon tirage** affiche **Qualification à venir** après l’enregistrement de la réponse, puis le statut après clôture. La correction y figure si elle est publiée.
 
 ### Afficher le code du jour pour les inscriptions sur place
 
@@ -488,7 +488,7 @@ Attendez la clôture et vérifiez que les lots et les dossiers attendus sont pr�
 1. Après clôture, choisissez **Tirage au sort** dans **Clôture** si cette vue est proposée. Vérifiez la date annoncée, le nombre de personnes éligibles et les lots. **Confirmer le tirage** engage l’attribution. Si personne n’est éligible et que le jeu l’autorise, le bouton indique **Enregistrer un tirage sans gagnant**.
 2. Si le tirage est en cours ou si la réponse tarde, vérifiez son état dans cette même vue. Retrouvez les gagnants dans **Clôture → Gains et remises**. Pour les lots de plusieurs éditions, ouvrez **Suivre l’activité → Lots et remises**.
 3. Pour un lot externe, choisissez **Déclarer la remise du lot** dans le détail du gain ou **Enregistrer la remise** depuis **Lots et remises**, si l’action est proposée.
-4. Si le champ **Numéro de retrait** s’affiche, demandez au gagnant les huit chiffres de **Mes lots → Voir les consignes** dans Localeo Live. Il les retrouve aussi en ouvrant le lien personnel du gain. Saisissez les huit chiffres, y compris le zéro initial s’il y en a un.
+4. Si **Numéro de retrait** s’affiche, demandez et saisissez les huit chiffres du gagnant, zéro initial compris. Il les trouve dans **Mes lots → Voir les consignes** ou via le lien personnel du gain. Depuis sa participation dans **Mon carnet**, il peut aussi choisir **Voir mon lot** ou **Voir mes lots** dans **Mon tirage**, puis ouvrir les consignes.
 5. Indiquez le motif et la date si elle est proposée et nécessaire. Cochez la confirmation demandée, puis confirmez. Quand un numéro est demandé, attendez la confirmation à l’écran pour remettre le lot. Si le numéro est refusé, relisez celui du gain avec le gagnant avant de réessayer.
 
 ![Saisissez le numéro et attendez la confirmation avant de remettre le lot.](illustrations/guide-quotidien/remise-1024.png)
