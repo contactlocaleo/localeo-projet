@@ -1,5 +1,31 @@
 # E73 — Localeo Live, entrée unique des animations
 
+## Évolution du 5 décembre 2026 — actions et états sur mobile
+
+### E73-EVO-LIVE-ACTIONS-MOBILE
+
+Les quatre maquettes rapprochent le prochain geste de l’état qui l’explique
+dans la fiche personnelle, Mon carnet, Découvrir et Mes lots. La composition
+mobile s’applique jusqu’à 600 px et laisse le texte s’agrandir et se répartir
+sur plusieurs lignes.
+
+| Critère | Comportement observable | Preuve attendue |
+| --- | --- | --- |
+| **E73-MA-01** | À 320 px et à taille de texte standard, le nom **Localeo Live** tient sur une ligne. Les commandes restent accessibles avec des cibles de 44 px. La fiche place le retour contextualisé et l’actualisation sur la même rangée. | Comparer les rendus à 320 et 390 px, les cibles et le texte à 200 %. |
+| **E73-MA-02** | Dans la fiche personnelle jouable, **Participation à compléter** rapproche la progression confirmée de **Continuer mon parcours**. Le Passeport affiche une seule fois les visites validées sur le total requis. La frise suit ce bloc. **Conditions et règlement** reste un lien nommé lorsqu’il existe. **Options** regroupe les raccourcis autorisés, avec leurs libellés, les repères non lus et le retour du focus. Les étapes, le PIN, le partage et le résultat personnel restent conditionnés par les droits et la lecture. | Vérifier le Passeport à 320 px, les six moteurs et les retours du règlement, des échanges et des notifications. Vérifier le partage de l’adresse publique et les fiches en lecture. |
+| **E73-MA-03** | Sur mobile, une carte du carnet qui ouvre la participation affiche **Voir ma participation** sous l’état confirmé ou sous l’état à vérifier. Les options de la carte regroupent **Notifications** et **Masquer** selon leur disponibilité. Le repère confirmé des notifications non lues reste visible. | Vérifier les cartes du Passeport et de la Tombola, les accès manquants, le retour au carnet et la confirmation de masquage. |
+| **E73-MA-04** | Dans Découvrir, une recherche d’animations complète et vide affiche les filtres appliqués, **Aucune animation ne correspond** et **Effacer les filtres**. L’effacement recharge le programme de la commune active. L’état vide territorial conserve **Modifier mes communes**. Les données partielles, en cours de chargement ou en échec conservent leurs actions adaptées. | Simuler recherche complète, recherche paginée, échec et absence d’animations dans la commune. |
+| **E73-MA-05** | Sur mobile, **Mes tirages à venir** passe avant l’état vide des lots lorsque la liste confirme l’absence de lot disponible. Chaque tirage qualifié connu affiche la date prévue ou **Date du tirage à annoncer**, un accès à la participation et l’ajout à l’agenda si la date est exploitable. Un lot disponible reste prioritaire. L’historique suit. | Vérifier les vues avec retrait, tirages seuls, date annoncée ou inconnue, lecture partielle et lots masqués. |
+
+Cette composition précise **E73-AF-03**, **E73-HNC-01 à 03**, **E73-LR-04**
+et **E73-RT-05** pour les écrans concernés. Marketplace exploite les règles,
+les droits, les faits de progression et les projections déjà lus. Les
+contrats, les autres consommateurs, les migrations et le générateur
+conservent leurs entrées et leurs sorties.
+
+La [recette Localeo Live](verification-livraison.md#e73-evo-live-actions-mobile)
+regroupe les vérifications de cette composition.
+
 ## Évolution du 5 décembre 2026 — résultats personnels de tirage
 
 ### E73-EVO-LIVE-RESULTATS-TIRAGE

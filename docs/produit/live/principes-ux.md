@@ -1,5 +1,21 @@
 # Principes directeurs UX de Localeo Live
 
+## Actions et états sur mobile — 5 décembre 2026
+
+Gardez le nom Localeo Live sur une ligne à 320 px à taille de texte standard.
+Dans la fiche personnelle jouable, rapprochez l’état, la progression
+confirmée et **Continuer mon parcours**. Laissez **Mon suivi** visible.
+Gardez un accès nommé au règlement et présentez le partage et les autres
+raccourcis dans **Options**, avec des commandes explicites.
+
+Dans **Mon carnet**, placez **Voir ma participation** sous l’état de la
+carte. Dans **Découvrir**, une recherche complète sans correspondance
+montre les filtres appliqués et permet de les effacer dans la commune
+active. Dans **Mes lots**, les tirages qualifiés à venir précèdent l’état
+vide lorsque les lots disponibles sont absents d’après la lecture complète.
+Un retrait disponible garde la première place.
+[Critères E73-MA](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-actions-mobile)
+
 ## Résultats personnels de tirage — 5 décembre 2026
 
 Placez **Mon tirage** sous l’identité de la participation et avant la

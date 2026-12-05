@@ -1,5 +1,12 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## Évolution du 5 décembre 2026 — actions et états sur mobile
+
+**E73-EVO-LIVE-ACTIONS-MOBILE** rapproche la progression et le prochain
+geste sur la fiche et dans le carnet, traite les recherches sans résultat
+dans leur commune et adapte l’ordre des tirages et des retraits dans Mes
+lots. [Critères E73-MA-01 à E73-MA-05](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-actions-mobile)
+
 ## Évolution du 5 décembre 2026 — résultats personnels de tirage
 
 **E73-EVO-LIVE-RESULTATS-TIRAGE** rend distincts le hors tirage, la

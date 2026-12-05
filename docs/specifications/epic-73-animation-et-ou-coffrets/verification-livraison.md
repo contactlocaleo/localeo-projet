@@ -1,5 +1,40 @@
 # E73 — Vérification, migration et livraison
 
+## E73-EVO-LIVE-ACTIONS-MOBILE
+
+[Critères E73-MA-01 à E73-MA-05](localeo-live-entree-unique.md#e73-evo-live-actions-mobile)
+du 5 décembre 2026. La recette locale Marketplace utilise des réponses
+simulées. La base Git est `c74d50d`.
+
+| Critère | Scénarios |
+| --- | --- |
+| MA-01 | `live-common-participation-tracking.spec.cjs` mesure l’en-tête, les cibles et le premier geste du Passeport à 320 px. Les rendus des six moteurs sont éprouvés à 320, 390 et 1280 px et avec le texte à 200 %. |
+| MA-02 | Les recettes du suivi vérifient la frise unique, l’accès aux étapes, les verdicts et le partage public. Les tests de la fiche et des échanges couvrent le retour du règlement, le retour du focus après une fenêtre et la conservation du brouillon. |
+| MA-03 | `live-unified-carnet.spec.cjs` et `live-carnet-notifications.spec.cjs` vérifient le libellé et la destination exacts, la priorité visuelle de l’action, les options et le nombre de nouvelles non lues. |
+| MA-04 | `live-iconography-discovery.spec.cjs` vérifie la recherche filtrée à 320 px, le focus et la commune après effacement, les résultats partiels et la différence avec une commune sans animation. |
+| MA-05 | `live-lots-unified.spec.cjs` vérifie l’ordre à 390 et 601 px, le retrait disponible, le retour à la carte, l’agenda, la pagination, le lot masqué et l’échec de relecture. |
+
+Les 18 combinaisons de moteur et de largeur et les six vérifications
+d’état commun ont réussi dans la campagne
+`2026-12-05T14-13-05-024Z-mtztTW`, interrompue avant le rapport final.
+Les campagnes ciblées `2026-12-05T14-24-29-337Z-fr533k` et
+`2026-12-05T14-27-30-819Z-lJDGAg` couvrent les quatre surfaces,
+les fenêtres de la fiche, le clavier et les retours des échanges et
+des notifications. La reprise des lots vérifie les cibles visibles
+après le bouton **Masquer** dans l’ordre du clavier.
+La reprise `2026-12-05T14-30-23-846Z-WVyBUP` valide les quatre scénarios
+du Passeport à 320 et 390 px, avec les tampons dans les étapes, l’ouverture
+volontaire du QR et le refus de présentation.
+
+Les 396 tests de `npm run test:security` et l’ESLint des fichiers
+modifiés passent.
+
+Le [guide Animation](../../produit/formation/animation/guide-quotidien-animation.md)
+décrit déjà l’accès à **Mon tirage** et les consignes de retrait dans
+**Mes lots**. Le [guide Commerçant](../../produit/formation/commercant/guide-quotidien-commercant.md)
+décrit les mêmes gestes de validation en commerce et de remise. Les passages
+et leurs illustrations restent applicables aux lecteurs des deux guides.
+
 ## E73-EVO-LIVE-RESULTATS-TIRAGE
 
 [Critères E73-RT-01 à E73-RT-05](localeo-live-entree-unique.md#e73-evo-live-resultats-tirage)
