@@ -1,6 +1,6 @@
 # EPIC 87 — Ordonnancement PostgreSQL et supervision des batchs dans Localeo Ops
 
-**À faire · Spécification du 27 novembre 2026.** Le backend conserve le travail confirmé dans PostgreSQL. Un coordinateur hébergé dans FastAPI détecte les éléments éligibles et les échéances. Localeo Ops expose l’activité de chaque batch dans la journée, le résultat de chaque élément et le stock restant par type et par état. L’administrateur peut demander une reprise ciblée. [Backlog et critères E87-CA-01 à E87-CA-13](../../roadmap/a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) · [Matrice de migration de chaque batch](migration-par-batch.md)
+**À faire · Spécification du 27 novembre 2026.** Le backend conserve le travail confirmé dans PostgreSQL. Un coordinateur hébergé dans FastAPI détecte les éléments éligibles et les échéances. Localeo Ops expose l’activité de chaque batch dans la journée, le résultat de chaque élément et le stock restant par type et par état. L’administrateur peut demander une reprise ciblée. [Backlog et critères E87-CA-01 à E87-CA-14](../../roadmap/a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) · [Matrice de migration de chaque batch](migration-par-batch.md)
 
 ## Existant et périmètre
 
@@ -208,9 +208,36 @@ Le backend s’appuie sur les mêmes transactions et journaux que la CLI. Les co
 
 La lecture privée `GET /internal/ops/file-traitement/planifications` expose le diagnostic de bascule quand les deux paramètres de transition sont actifs. La commande privée `POST /internal/ops/file-traitement/bascule` accepte la suspension, l’ouverture, l’annulation ou le rapprochement d’un passage sous la génération courante. L’acteur est issu de la session. Le dépôt vérifie l’état sous verrou et écrit dans les journaux E87 existants. Un refus de transition produit un conflit HTTP 409. Les deux entrées sont destinées à la console Ops, avec les mêmes permissions et une réponse sans cache.
 
+### Entretien de l’historique des exécutions (E87-US-07)
+
+Dans **File de traitement → Planifications → Entretien de l’historique**,
+l’administrateur peut simuler en lecture seule la purge des exécutions du
+premier lot, puis la confirmer avec un motif. La portée est **Tous les
+territoires** de l’environnement affiché. La même règle s’applique sur TEST,
+DEMO et PROD. La commande privée vérifie la session ADMIN, le CSRF et la
+concordance de la connexion avec l’hôte et le nom attendus pour la cible.
+[Paramètres de la cible](../../exploitation/technique/reference-configuration-environnement.md#entretien-de-lhistorique-des-batchs)
+
+Une exécution `SUCCES` ou `ECHEC` est éligible si sa `date_fin` est
+strictement antérieure à la coupure de sept jours calculée en UTC et figée à
+la confirmation. Le dépôt protège les exécutions liées à une occurrence, une
+observation ou un rapprochement E87, le dernier passage par code et par profil
+avec ses ex æquo et les succès cron utiles à la bascule sur 90 jours.
+
+Le registre technique conserve une purge active au plus par base. Chaque
+transaction examine jusqu’à 500 lignes dans l’ordre `(date_fin, id)` à l’aide
+des index existants. Les liens sont revérifiés après verrouillage. Le commit
+valide ensemble les suppressions, le reçu et la progression. La commande
+fonctionne en mode cron et en mode PostgreSQL. Une bascule ou une contention
+reporte le lot et conserve le curseur. L’administrateur peut arrêter après le
+lot en cours, lire le reçu après une réponse perdue et reprendre la même
+purge après rechargement. Le générateur de démonstration classe ce registre
+comme technique. Le remplacement de l’historique efface les curseurs de purge
+de la cible. [Parcours opérateur](../../exploitation/exploitation/localeo-ops.md#entretenir-lhistorique-des-exécutions-de-batchs)
+
 ## Recette, impacts et preuves
 
-Les cas ci-dessous déclinent les treize critères du backlog. Chaque ligne de la matrice fournit en plus un scénario propre à son batch. Les tests de concurrence et de notification doivent utiliser un vrai PostgreSQL jetable. Simuler les fournisseurs et injecter les arrêts autour des commits, des appels externes et de la réponse HTTP. Les mesures de performance utilisent les mêmes données et la même capacité pour les deux moteurs.
+Les cas ci-dessous déclinent les quatorze critères du backlog. Chaque ligne de la matrice fournit en plus un scénario propre à son batch. Les tests de concurrence et de notification doivent utiliser un vrai PostgreSQL jetable. Simuler les fournisseurs et injecter les arrêts autour des commits, des appels externes et de la réponse HTTP. Les mesures de performance utilisent les mêmes données et la même capacité pour les deux moteurs.
 
 | Critères | Preuves à produire à l’implémentation |
 | --- | --- |
@@ -222,6 +249,9 @@ Les cas ci-dessous déclinent les treize critères du backlog. Chaque ligne de l
 | E87-CA-12 · Stock par type et par état | Vérifier les compteurs de l’exemple des emails et leurs références à 10 h. Avancer l’horloge au-delà de 10 h 15 sans écriture et retrouver deux emails en retard. Accepter ensuite le premier email et vérifier qu’il quitte les envois à traiter. Filtrer deux SMS en erreur, l’un à réessayer et l’autre sans réessai, puis deux destinations Web Push dont une seule incertaine. À 07 h 15, consulter les coffrets placés aux deux bornes de la fenêtre de relance de 07 h 30. Avant et après inscription du passage, à données métier égales, retrouver la même cohorte et les mêmes références. Contrôler une échéance future, un préavis clos `HORS_FENETRE`, une mesure indisponible, plusieurs pages et une actualisation concurrente. |
 | E87-CA-13 · Journée complète et traçabilité individuelle | Vérifier les références et les compteurs de l’exemple de 00 h 06, au passage de minuit et lors des deux changements d’heure. Ajouter une livraison suivie aujourd’hui pour un email envoyé hier. Purger 101 anciennes activités locales déjà passées au backoffice. Depuis l’exécution, retrouver leurs 101 références après suppression, sur trois pages de 50, 50 et 1. Annuler la transaction dans un second essai et vérifier l’absence de succès enregistré. Sur Stripe, rapprocher le même virement avec les deux profils puis interrompre une page fournisseur. Contrôler le décompte par profil, l’unicité dans la vue commune et la couverture partielle annoncée. Pour chaque ligne de la matrice, comparer les références issues des décisions effectives du batch à celles de la liste. Tester aussi le passage vide, la simulation et l’absence de contenus, de coordonnées et de secrets dans les reçus. |
 | E87-CA-10 · Capacité et délai utilisateur | En charge nominale, pour les files à admission immédiate dont la fenêtre est ouverte et la capacité disponible au commit, viser un p95 inférieur à 5 s du commit à la réservation. Pour l’actualisation CRM, mesurer séparément l’attente jusqu’à la phase d’admission de 5 min et le délai de réservation une fois celle-ci ouverte. Avec écoute coupée et leader sain, vérifier la détection au prochain balayage de 30 s. À N puis 10N et sous charge mixte, comparer appels HTTP à vide, débit, âge du premier travail dû, latences applicatives, requêtes et plans SQL, connexions, contentions et coût des consultations Ops. Distinguer attente métier, délai du moteur et temps fournisseur. [Convention de performance](../../architecture/transverse/performance-volumetrie.md) |
+| E87-CA-14 · Purge manuelle de l’historique | Sur PostgreSQL jetable, contrôler la limite exacte des sept jours, les preuves E87, l’ajout concurrent de liens, le report en bascule, l’arrêt et la reprise idempotente après perte de réponse. Mesurer un lot à volume représentatif. Vérifier le refus d’une cible incohérente, d’une session hors ADMIN ou d’un CSRF invalide. Vérifier la simulation et les compteurs dans Ops sur les trois cibles après livraison. |
+
+La recette locale de la purge s’appuie sur les [tests PostgreSQL](../../../../localeo-backend/tests/integration/test_ops_purge_historique_postgres.py), les [tests API Ops](../../../../localeo-backend/tests/api/test_ops_file_traitement_api.py) et la [recette navigateur](../../../../localeo-backend/tests/browser/ops-file-traitement.cjs).
 
 **Contrats, données et démonstration.** Le backend produit la lecture privée d’Ops à partir des preuves des domaines, des reçus par élément et des occurrences. Vérifier les index et les plans pour la journée, l’état, l’échéance et l’exécution. Mesurer le coût d’écriture par lot et celui d’une consultation avec plusieurs pages. À la migration, établir pour chaque profil l’heure de début de couverture et reprendre uniquement les preuves datées fiables. Une matinée ancienne connue seulement par ses totaux apparaît **Historique partiel** avec la période concernée. Après activation de la traçabilité, contrôler le décompte individuel sur toutes les branches du profil. Régénérer les OpenAPI documentaires et vérifier les contrats embarqués concernés. Le jeu de démonstration couvre les CA-12 et CA-13, avec une file vide, un report, un succès après erreur et des références purgées encore consultables. Les travailleurs restent isolés pendant le transfert. [Exports et lecteurs](../../exploitation/deploiement/reference-documentation-centralisee.md)
 
