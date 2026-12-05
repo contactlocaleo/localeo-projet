@@ -228,12 +228,17 @@ Le registre technique conserve une purge active au plus par base. Chaque
 transaction examine jusqu’à 500 lignes dans l’ordre `(date_fin, id)` à l’aide
 des index existants. Les liens sont revérifiés après verrouillage. Le commit
 valide ensemble les suppressions, le reçu et la progression. La commande
-fonctionne en mode cron et en mode PostgreSQL. Une bascule ou une contention
-reporte le lot et conserve le curseur. L’administrateur peut arrêter après le
-lot en cours, lire le reçu après une réponse perdue et reprendre la même
-purge après rechargement. Le générateur de démonstration classe ce registre
-comme technique. Le remplacement de l’historique efface les curseurs de purge
-de la cible. [Parcours opérateur](../../exploitation/exploitation/localeo-ops.md#entretenir-lhistorique-des-exécutions-de-batchs)
+fonctionne en mode cron et en mode PostgreSQL. Le refus PostgreSQL d’un verrou
+renvoie `409` avec le code `PURGE_VERROU_OCCUPE`. Sur **Planifications**, Ops
+retente automatiquement le même lot avec la même version. Le délai double à
+chaque refus de verrou, de 1 à 8 secondes, et revient à 1 seconde après succès.
+La page ouverte envoie les lots, y compris depuis un onglet en arrière-plan.
+La fermeture de la page ou le départ de **Planifications** annule l’attente.
+Le lot déjà envoyé peut se terminer. Une bascule ou un résultat incertain
+demande une relecture du reçu et une reprise explicite. L’administrateur peut
+aussi arrêter la progression après le lot en cours. Le générateur de
+démonstration classe ce registre comme technique. Le remplacement de
+l’historique efface les curseurs de purge de la cible. [Parcours opérateur](../../exploitation/exploitation/localeo-ops.md#entretenir-lhistorique-des-exécutions-de-batchs)
 
 ## Recette, impacts et preuves
 
@@ -249,7 +254,7 @@ Les cas ci-dessous déclinent les quatorze critères du backlog. Chaque ligne de
 | E87-CA-12 · Stock par type et par état | Vérifier les compteurs de l’exemple des emails et leurs références à 10 h. Avancer l’horloge au-delà de 10 h 15 sans écriture et retrouver deux emails en retard. Accepter ensuite le premier email et vérifier qu’il quitte les envois à traiter. Filtrer deux SMS en erreur, l’un à réessayer et l’autre sans réessai, puis deux destinations Web Push dont une seule incertaine. À 07 h 15, consulter les coffrets placés aux deux bornes de la fenêtre de relance de 07 h 30. Avant et après inscription du passage, à données métier égales, retrouver la même cohorte et les mêmes références. Contrôler une échéance future, un préavis clos `HORS_FENETRE`, une mesure indisponible, plusieurs pages et une actualisation concurrente. |
 | E87-CA-13 · Journée complète et traçabilité individuelle | Vérifier les références et les compteurs de l’exemple de 00 h 06, au passage de minuit et lors des deux changements d’heure. Ajouter une livraison suivie aujourd’hui pour un email envoyé hier. Purger 101 anciennes activités locales déjà passées au backoffice. Depuis l’exécution, retrouver leurs 101 références après suppression, sur trois pages de 50, 50 et 1. Annuler la transaction dans un second essai et vérifier l’absence de succès enregistré. Sur Stripe, rapprocher le même virement avec les deux profils puis interrompre une page fournisseur. Contrôler le décompte par profil, l’unicité dans la vue commune et la couverture partielle annoncée. Pour chaque ligne de la matrice, comparer les références issues des décisions effectives du batch à celles de la liste. Tester aussi le passage vide, la simulation et l’absence de contenus, de coordonnées et de secrets dans les reçus. |
 | E87-CA-10 · Capacité et délai utilisateur | En charge nominale, pour les files à admission immédiate dont la fenêtre est ouverte et la capacité disponible au commit, viser un p95 inférieur à 5 s du commit à la réservation. Pour l’actualisation CRM, mesurer séparément l’attente jusqu’à la phase d’admission de 5 min et le délai de réservation une fois celle-ci ouverte. Avec écoute coupée et leader sain, vérifier la détection au prochain balayage de 30 s. À N puis 10N et sous charge mixte, comparer appels HTTP à vide, débit, âge du premier travail dû, latences applicatives, requêtes et plans SQL, connexions, contentions et coût des consultations Ops. Distinguer attente métier, délai du moteur et temps fournisseur. [Convention de performance](../../architecture/transverse/performance-volumetrie.md) |
-| E87-CA-14 · Purge manuelle de l’historique | Sur PostgreSQL jetable, contrôler la limite exacte des sept jours, les preuves E87, l’ajout concurrent de liens, le report en bascule, l’arrêt et la reprise idempotente après perte de réponse. Mesurer un lot à volume représentatif. Vérifier le refus d’une cible incohérente, d’une session hors ADMIN ou d’un CSRF invalide. Vérifier la simulation et les compteurs dans Ops sur les trois cibles après livraison. |
+| E87-CA-14 · Purge manuelle de l’historique | Sur PostgreSQL jetable, contrôler la limite exacte des sept jours, les preuves E87, l’ajout concurrent de liens, le report en bascule, l’arrêt et la reprise idempotente après perte de réponse. Dans Ops, contrôler la relance du même lot après un refus de verrou, y compris dans un onglet en arrière-plan, et l’arrêt de l’envoi des lots en quittant la page. Mesurer un lot à volume représentatif. Vérifier le refus d’une cible incohérente, d’une session hors ADMIN ou d’un CSRF invalide. Vérifier la simulation et les compteurs dans Ops sur les trois cibles après livraison. |
 
 La recette locale de la purge s’appuie sur les [tests PostgreSQL](../../../../localeo-backend/tests/integration/test_ops_purge_historique_postgres.py), les [tests API Ops](../../../../localeo-backend/tests/api/test_ops_file_traitement_api.py) et la [recette navigateur](../../../../localeo-backend/tests/browser/ops-file-traitement.cjs).
 
