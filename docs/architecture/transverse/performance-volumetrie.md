@@ -41,9 +41,13 @@ Les listes de paramètres `IN`, les actions groupées, les quantités demandées
 
 ## P04 — Index conçus à partir des requêtes
 
-Chaque chemin critique nomme ses prédicats d’égalité/périmètre, plage, tri et contrainte d’unicité ; la migration propose les index correspondants. Choisir l’ordre des colonnes selon la requête effective, souvent contexte/égalités puis plage/tri et ID. Vérifier les accès globaux des workers séparément des accès par tenant : un index commençant par tenant ne suffit pas automatiquement à une recherche globale des échéances.
+Chaque chemin critique décrit ses filtres d’égalité, de périmètre et de plage, son tri et ses besoins d’unicité. Choisir l’ordre des colonnes selon la requête effective, souvent en plaçant le périmètre et les égalités avant la plage, le tri et l’identifiant. Vérifier séparément les accès par tenant et les accès globaux des workers, notamment pour la recherche d’échéances.
 
-Vérifier les index des clés de relation utilisées par jointures et suppressions ; leur présence n’est pas déduite de l’existence d’une FK. Prévoir les unicités d’idempotence et les index partiels des états actifs/à traiter quand ils sont adaptés. Éviter les index redondants : coût d’écriture, taille, maintenance et contention font partie de la décision.
+Pour les jointures et les suppressions, vérifier si les colonnes des clés étrangères sont couvertes par un index adapté. Prévoir les unicités d’idempotence et les index partiels des états actifs ou à traiter quand ils sont adaptés.
+
+- Avant tout ajout, recenser les index de la table dans les migrations, y compris ceux créés par les clés primaires et les contraintes `UNIQUE`. Vérifier les définitions présentes dans `pg_indexes` sur une base de test au niveau du schéma de départ.
+- Réutiliser un index existant s’il couvre le besoin. Comparer les définitions et la couverture des requêtes en tenant compte de la méthode d’indexation, de l’ordre des colonnes ou expressions, de l’unicité et du prédicat des index partiels. Examiner les recouvrements entre index simples et composites. `CREATE INDEX IF NOT EXISTS` vérifie uniquement le nom de l’index.
+- Documenter dès la conception la contrainte d’intégrité à garantir ou la requête et le gain attendu. Évaluer le coût pour le stockage, les écritures, la maintenance et la contention. Pour un ajout motivé par la performance, confirmer le gain en comparant les plans avant et après sur des données représentatives.
 
 Pour l’email ou les textes normalisés, aligner normalisation métier, colonne/expression indexée et prédicat. Une recherche par sous-chaîne, un `OR` sur plusieurs champs ou un filtre JSON ne bénéficient pas automatiquement d’un index B-tree ordinaire ; prévoir un accès adapté ou restreindre explicitement le contrat de recherche. Ne pas ajouter un moteur ou une extension sans besoin démontré.
 
