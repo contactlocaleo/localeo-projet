@@ -1,5 +1,36 @@
 # E73 — Vérification, migration et livraison
 
+## E73-EVO-LIVE-FICHE-COMMUNE
+
+[Critères E73-FC-01 à E73-FC-05](localeo-live-entree-unique.md#e73-evo-live-fiche-commune)
+du 5 décembre 2026. La recette locale Marketplace utilise des réponses
+simulées et des builds isolés sur la base Git `f3d62a7`.
+
+| Critère | Scénarios |
+| --- | --- |
+| FC-01 | `live-public-detail-fd.spec.cjs` et `live-common-participation-tracking.spec.cjs` vérifient le gabarit public et personnel, les actions au clavier, le texte à 200 % et les largeurs de référence. |
+| FC-02 | `live-public-detail-fd.spec.cjs` vérifie le choix explicite entre deux accès, la reprise et la récupération. `live-participations-navigation.spec.cjs` ouvre une ancienne animation suivie dans le détail public et vérifie le retour à sa ligne par les deux commandes de retour. |
+| FC-03 | `live-public-detail-fd.spec.cjs` et `live-tombola-simplicity.spec.cjs` retardent les lectures. Ils vérifient l’ossature, le règlement direct et le cadre d’une image lente puis indisponible. |
+| FC-04 | Les mêmes scénarios comparent la position et les dimensions du titre, de la carte et de son action à un pixel près pendant une relecture identique. `live-public-detail-fd.spec.cjs` et `live-animation-workflow.spec.cjs` éprouvent aussi le passage de la date de fin pendant la lecture. La recette personnelle couvre la reprise après une panne et le retrait des informations après un refus. |
+| FC-05 | `live-common-participation-tracking.spec.cjs`, `live-animation-workflow.spec.cjs` et `e74-tombola-email.spec.cjs` vérifient les lectures des six moteurs, la consultation des étapes, les verdicts et la correction conditionnelle de la Tombola publique. |
+
+Les campagnes Chromium `2026-12-05T15-38-18-403Z-k9p414`,
+`2026-12-05T15-50-43-825Z-3D0GZk` et `2026-12-05T15-52-48-779Z-VHKZSr`
+couvrent les gabarits et les relectures de la fiche. La campagne
+`2026-12-05T15-30-20-954Z-AmkjpV` vérifie également le retour dans la liste
+historique, le lien e-mail, la correction et le retour vers Découvrir
+après un tirage sans gain. Les captures relues montrent la fiche publique
+à 320 px et le résultat personnel à 390 px.
+
+Le [guide Animation](../../produit/formation/animation/guide-quotidien-animation.md)
+décrit déjà l’accès à **Mon tirage**, l’attente de qualification et les
+consignes de retrait du lot. Le
+[guide Commerçant](../../produit/formation/commercant/guide-quotidien-commercant.md)
+décrit le parcours de validation en commerce et la remise. Les gestes
+et les captures de ces guides restent applicables. Les projections des API
+et les données de démonstration existantes alimentent ce gabarit. Le build
+Marketplace suffit à la livraison de ce changement de présentation.
+
 ## E73-EVO-LIVE-ACTIONS-MOBILE
 
 [Critères E73-MA-01 à E73-MA-05](localeo-live-entree-unique.md#e73-evo-live-actions-mobile)

@@ -1,5 +1,12 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## Évolution du 5 décembre 2026 — détail d’animation et chargement stable
+
+**E73-EVO-LIVE-FICHE-COMMUNE** rapproche la fiche publique et la fiche
+personnelle de Localeo Live. La première lecture et les actualisations
+conservent les repères de la fiche en attendant les faits autorisés.
+[Critères E73-FC-01 à E73-FC-05](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-fiche-commune)
+
 ## Évolution du 5 décembre 2026 — actions et états sur mobile
 
 **E73-EVO-LIVE-ACTIONS-MOBILE** rapproche la progression et le prochain

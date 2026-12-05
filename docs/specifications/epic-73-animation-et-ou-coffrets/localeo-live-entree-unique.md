@@ -1,5 +1,29 @@
 # E73 — Localeo Live, entrée unique des animations
 
+## Évolution du 5 décembre 2026 — détail d’animation et chargement stable
+
+### E73-EVO-LIVE-FICHE-COMMUNE
+
+La fiche personnelle compacte était réservée aux parcours jouables et la
+fiche publique présentait l’état dans une autre composition. La relecture
+personnelle remplaçait aussi temporairement le verdict par **Vérification
+du tirage…**. Le modèle **Qualification à venir** donne maintenant la
+hiérarchie commune aux deux fiches.
+
+| Critère | Comportement observable | Preuve attendue |
+| --- | --- | --- |
+| **E73-FC-01** | **Retour** et **Actualiser** précèdent l’identité, le visuel, la carte d’état et son action. **Mon suivi** suit la carte personnelle. Le règlement publié a un accès nommé. Sur mobile, **Options** regroupe les autres actions autorisées. Les informations pratiques suivent. La présentation dépend de la largeur. | Comparer les fiches publiques et personnelles aux états déterminants à 320, 393 et 1280 px, avec le texte à 200 % et au clavier. |
+| **E73-FC-02** | **Mon tirage** rend les faits personnels confirmés. **État de l’animation** rend les faits publics et le prochain geste disponible. Depuis une fiche publique, l’ouverture personnelle est volontaire et le choix reste explicite si plusieurs accès existent. Une ancienne animation suivie ouvre la fiche publique et retrouve sa ligne au retour. | Vérifier les entrées Découvrir, carnet, notifications, lots et e-mail. Vérifier les droits, la remontée des gains, le règlement et les retours avec plusieurs participations. |
+| **E73-FC-03** | La première lecture affiche une ossature neutre. L’état et l’action deviennent visibles ensemble à la réception des informations nécessaires. Le visuel garde son cadre en cours de chargement et après échec. Les lectures secondaires alimentent leurs propres sections. | Retarder séparément la projection, la résolution de l’accès et l’image. Vérifier l’absence du panneau de vérification transitoire et la position des commandes déjà affichées. |
+| **E73-FC-04** | L’actualisation garde le dernier rendu confirmé. Les actions exigeant une confirmation récente sont suspendues à leur emplacement. Le nouveau rendu apparaît en une fois. En cas d’échec, le dernier état connu est signalé et la reprise reste accessible. Un refus retire les données concernées. | Retarder la relecture, mesurer la position du titre, de la carte et de son action. Couvrir résultat identique, changement d’état, erreur, refus et réponse devenue obsolète. |
+| **E73-FC-05** | Qualification, clôture, droits de lecture, validation, retrait et choix de participation suivent les faits du serveur. L’évolution réutilise les lectures existantes et la navigation conserve son contexte. | Vérifier les six moteurs, les étapes de Passeport, Chasse, Vitrines et Juste Prix et la correction conditionnelle de la Tombola publique. Contrôler les requêtes des fiches et les refus. |
+
+Cette évolution complète **MA-02**, **RT-04**, **FD-02**, **FD-10** et
+**FD-12**. Le Backend fournit les états et les capacités, Marketplace
+les présente. Les lectures et réponses existantes couvrent le besoin,
+avec des données simulées pour la recette. Les guides utilisateur sont
+relus autour de l’accès au suivi et aux consignes de retrait.
+
 ## Évolution du 5 décembre 2026 — actions et états sur mobile
 
 ### E73-EVO-LIVE-ACTIONS-MOBILE

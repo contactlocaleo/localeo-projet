@@ -1,5 +1,19 @@
 # Principes directeurs UX de Localeo Live
 
+## Détail d’animation et chargement stable — 5 décembre 2026
+
+Placez le retour et l’actualisation avant l’identité, le visuel et la
+carte d’état sur les fiches publique et personnelle. La carte porte les
+faits de l’accès courant et son prochain geste. **Mon suivi** suit la
+carte personnelle. Le règlement publié et **Options** occupent les
+mêmes emplacements sur mobile.
+
+À la première lecture, utilisez une ossature neutre. Réservez le cadre du
+visuel et affichez l’action avec l’état qui l’autorise. En actualisation,
+gardez le dernier rendu confirmé et la place des gestes suspendus.
+Présentez les données reçues ensemble, avec retour et focus conservés.
+[Critères E73-FC](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-fiche-commune)
+
 ## Actions et états sur mobile — 5 décembre 2026
 
 Gardez le nom Localeo Live sur une ligne à 320 px à taille de texte standard.
