@@ -12,7 +12,7 @@ import sys
 import uuid
 
 import quality
-from render_release_sources import GitSource, config_catalog, migration_plan
+from render_release_sources import GitSource, MIGRATION_NAME, config_catalog, migration_plan
 
 ROOT = Path(__file__).resolve().parents[1]
 APPS = ("backend", "marketplace", "commercant", "animation")
@@ -113,6 +113,56 @@ def validate_request(request):
     for value in applications.values():
         sha(value)
     sha(request["documentation_sha"])
+
+
+def validate_rollout(manifest):
+    if "rollout" not in manifest:
+        return
+    applications = manifest.get("applications")
+    require(manifest.get("environment") in ("demo", "prod") and isinstance(applications, dict)
+            and "backend" in applications and applications.keys() <= set(APPS),
+            "A rollout requires the backend on DEMO or PROD")
+    rollout = manifest["rollout"]
+    shape(rollout, ("migrate_before_version", "intermediate"), ("migrate_with_intermediate_version",))
+    database = manifest.get("database")
+    require(isinstance(database, dict) and isinstance(database.get("migrations"), dict),
+            "A rollout requires a migration plan")
+    migrations = database["migrations"]
+    files = migrations.get("files")
+    pending = migrations.get("pending")
+    require(isinstance(files, list) and isinstance(pending, list) and pending
+            and all(isinstance(name, str) for name in pending) and len(set(pending)) == len(pending),
+            "A rollout requires pending migrations from the catalog")
+    catalog = {}
+    for item in files:
+        require(isinstance(item, dict) and isinstance(item.get("filename"), str)
+                and item["filename"] not in catalog, "Invalid or duplicate migration catalog entry")
+        catalog[item["filename"]] = item
+    versions = []
+    for name in pending:
+        match = MIGRATION_NAME.fullmatch(name)
+        item = catalog.get(name, {})
+        require(match and type(item.get("version")) is int and item["version"] == int(match[1])
+                and item.get("excluded") is False, "Pending rollout migration differs from catalog")
+        versions.append(item["version"])
+    before = rollout["migrate_before_version"]
+    latest = max(versions)
+    require(type(before) is int and 0 <= before < latest, "Rollout must leave migrations after its first stage")
+    intermediate = rollout["intermediate"]
+    require(isinstance(intermediate, list), "Rollout intermediate deployments must be an ordered list")
+    deployed = set()
+    for step in intermediate:
+        shape(step, ("application", "sha"))
+        app = step["application"]
+        require(isinstance(app, str) and app in applications and app not in deployed,
+                "Intermediate application is duplicate or outside the rollout scope")
+        require(sha(step["sha"]) != applications[app]["sha"], "Intermediate and final revisions must differ")
+        deployed.add(app)
+    if "migrate_with_intermediate_version" in rollout:
+        with_intermediate = rollout["migrate_with_intermediate_version"]
+        require("backend" in deployed and type(with_intermediate) is int and before < with_intermediate <= latest
+                and any(before < version <= with_intermediate for version in versions),
+                "Migrations with intermediate code require its backend and a nonempty pending range")
 
 
 def check_row(checks, key, passed, present=True):
@@ -263,7 +313,7 @@ def evidence_template(root, request, request_hash):
 
 
 def prepare(root, request, *, request_hash, evidence=None, evidence_hash=None,
-            quality_report=None, bundle=None, demo_report=None, dataset=None, now=None):
+            quality_report=None, bundle=None, demo_report=None, dataset=None, rollout=None, now=None):
     """Recompute all local evidence; supplied receipts never confer authorization."""
     now = now or datetime.now(timezone.utc)
     validate_request(request)
@@ -347,7 +397,7 @@ def prepare(root, request, *, request_hash, evidence=None, evidence_hash=None,
                                             for key, path in input_paths.items()))
     essential = essential_checks(applications)
     blockers = [x["id"] for x in checks if x["status"] != "passed" and x["id"] in essential]
-    return {"schema_version": 1, "kind": "render_release_plan", "mode": "plan",
+    manifest = {"schema_version": 1, "kind": "render_release_plan", "mode": "plan",
             "profile": "simple",
             "id": str(uuid.uuid4()), "created_at": now.isoformat(), "expires_at": (now + MAX_AGE).isoformat(),
             "environment": env, "workspace_id": workspace, "documentation_sha": request["documentation_sha"],
@@ -364,6 +414,10 @@ def prepare(root, request, *, request_hash, evidence=None, evidence_hash=None,
                             "Executor must revalidate trusted policy, SHA, target and evidence before any write.",
                             "Configuration catalogue is static and non-exhaustive; no secret values are read or stored.",
                             "No workflow, backup, approval, migration or deployment was executed."]}
+    if rollout is not None:
+        manifest["rollout"] = rollout
+        validate_rollout(manifest)
+    return manifest
 
 
 def output_directory(root, requested=None):
@@ -380,6 +434,7 @@ def output_directory(root, requested=None):
 
 
 def write_dossier(folder, manifest):
+    validate_rollout(manifest)
     path = folder / "manifest.json"
     deployment = {
         "schema_version": 2,
@@ -397,6 +452,8 @@ def write_dossier(folder, manifest):
         "status": manifest["status"],
         "blockers": manifest["blockers"],
     }
+    if "rollout" in manifest:
+        deployment["rollout"] = manifest["rollout"]
     if manifest["database"] is not None:
         database = manifest["database"]
         migration = database["migrations"]
@@ -413,6 +470,18 @@ def write_dossier(folder, manifest):
              "", "Préparation locale ; aucune autorisation ni exécution de déploiement.",
              "Les reçus importés restent déclaratifs. L'exécuteur devra les revérifier.", "",
              f"Empreinte SHA256 : `{fingerprint}`", ""]
+    if "rollout" in deployment:
+        rollout = deployment["rollout"]
+        before = rollout["migrate_before_version"]
+        lines.extend(("## Étapes intermédiaires", "",
+                      f"Le premier passage couvre les migrations en attente jusqu’à `v{before}`."
+                      if before else "Le premier passage ne comporte aucune migration.", ""))
+        lines.extend(f"- `{step['application']}` à la révision `{step['sha']}`" for step in rollout["intermediate"])
+        if rollout["intermediate"]:
+            lines.append("")
+        if "migrate_with_intermediate_version" in rollout:
+            lines.extend(("Le backend intermédiaire couvre ensuite les migrations en attente "
+                          f"jusqu’à `v{rollout['migrate_with_intermediate_version']}`.", ""))
     shown = essential_checks(manifest["applications"])
     lines.extend(("| Contrôle bloquant | Résultat |", "| --- | --- |"))
     lines.extend(f"| {x['id']} | {x['status']} |" for x in manifest["checks"] if x["id"] in shown)
@@ -432,9 +501,10 @@ def verify(path, expected, now=None):
     manifest = read_json(path)
     require(manifest.get("schema_version") == 2 and manifest.get("kind") == "render_release_plan")
     require(manifest.get("environment") in BRANCHES)
-    require(set(manifest) == {"schema_version", "kind", "created_at", "expires_at", "environment",
-                              "workspace_id", "documentation_sha", "applications", "database", "status", "blockers"},
-            "Unexpected deployment attributes")
+    shape(manifest, ("schema_version", "kind", "created_at", "expires_at", "environment",
+                     "workspace_id", "documentation_sha", "applications", "database", "status", "blockers"),
+          ("rollout",))
+    validate_rollout(manifest)
     require(manifest.get("status") in ("blocked", "prepared_for_review"))
     instant = now or datetime.now(timezone.utc)
     start, end = date(manifest["created_at"]), date(manifest["expires_at"])
@@ -462,8 +532,9 @@ def main(argv=None):
     plan.add_argument("--bundle", type=Path)
     plan.add_argument("--demo-report", type=Path)
     plan.add_argument("--dataset", type=Path)
+    plan.add_argument("--rollout", type=Path, help="Path to a JSON transition plan for DEMO or PROD")
     plan.add_argument("--output", type=Path)
-    check = sub.add_parser("verify", help="Check supplied fingerprint and expiry only; no authorization or remote validation")
+    check = sub.add_parser("verify", help="Check integrity, expiry and manifest shape without remote validation")
     check.add_argument("--manifest", type=Path, required=True)
     check.add_argument("--sha256", required=True)
     args = parser.parse_args(argv)
@@ -494,10 +565,14 @@ def main(argv=None):
             print(f"Unknown receipts template: {folder / 'evidence.template.json'}")
             return 0
         evidence = read_json(args.evidence) if args.evidence else None
+        rollout = None
+        if args.rollout is not None:
+            rollout = read_json(args.rollout)
+            require(isinstance(rollout, dict), "A rollout requires a JSON object")
         manifest = prepare(root, request, request_hash=quality.digest(args.request), evidence=evidence,
                            evidence_hash=quality.digest(args.evidence) if args.evidence else None,
                            quality_report=args.quality_report, bundle=args.bundle, demo_report=args.demo_report,
-                           dataset=args.dataset)
+                           dataset=args.dataset, rollout=rollout)
         folder = output_directory(root, args.output)
         fingerprint = write_dossier(folder, manifest)
         print(f"{manifest['status']}: {folder / 'manifest.json'}\nsha256: {fingerprint}")

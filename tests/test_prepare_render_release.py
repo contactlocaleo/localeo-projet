@@ -209,9 +209,7 @@ class DossierTests(unittest.TestCase):
         inventory_path.write_text(json.dumps(self.inventory), encoding="utf-8")
         self.commits = {}
         for name, path in self.apps.items():
-            self.git(path, "add", "-A")
-            self.git(path, "commit", "-qm", "Fixture")
-            self.commits[name] = self.git(path, "rev-parse", "HEAD").strip()
+            self.commit_fixture(name)
             (path / ".env").write_text("PRIVATE_TOKEN=PRIVATE_MUST_NOT_ESCAPE\n", encoding="utf-8")
         self.request = {"schema_version": 1, "environment": "test",
                         "applications": {"marketplace": self.commits["localeo-marketplace"]},
@@ -220,6 +218,12 @@ class DossierTests(unittest.TestCase):
     def git(self, root, *args):
         return subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True,
                               text=True, timeout=15).stdout
+
+    def commit_fixture(self, name):
+        path = self.apps[name]
+        self.git(path, "add", "-A")
+        self.git(path, "commit", "-qm", "Fixture")
+        self.commits[name] = self.git(path, "rev-parse", "HEAD").strip()
 
     def call(self, *args):
         with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
@@ -246,6 +250,7 @@ class DossierTests(unittest.TestCase):
             manifest = release.read_json(manifest_path)
             self.assertEqual("prepared_for_review", manifest["status"])
             self.assertEqual([], manifest["blockers"])
+            self.assertNotIn("rollout", manifest)
             self.assertIn("ci.marketplace", (dossier / "plan.md").read_text(encoding="utf-8"))
             self.assertIsNone(manifest["database"])
             self.assertEqual(2, manifest["schema_version"])
@@ -259,6 +264,67 @@ class DossierTests(unittest.TestCase):
             old = manifest_path.read_bytes()
             self.assertEqual(2, self.call("plan", "--request", candidate / "request.json", "--output", dossier))
             self.assertEqual(old, manifest_path.read_bytes())
+
+    def test_rollout_from_file_preserves_order_and_blocked_verdict(self):
+        self.inventory["environments"]["demo"] = deepcopy(self.inventory["environments"]["test"])
+        (self.root / release.INVENTORY).write_text(json.dumps(self.inventory), encoding="utf-8")
+        self.commit_fixture("localeo-projet")
+        candidate = self.root / ".artifacts/deploiement/candidate"
+        dossier = self.root / ".artifacts/deploiement/result"
+        self.assertEqual(0, self.call("init", "--environment", "demo", "--applications", "backend", "marketplace",
+                                     "--output", candidate))
+        template = release.read_json(candidate / "evidence.template.json")
+        template["database"].update(observed_at=datetime.now(timezone.utc).isoformat(), binding_verified=True,
+                                    registry={"tracking_exists": True, "rows": [
+                                        {"filename": "v10_fixture.sql", "checksum_sha256": HASH}]})
+        evidence = candidate / "evidence.json"
+        evidence.write_text(json.dumps(template), encoding="utf-8")
+        files = [{"version": version, "filename": f"v{version}_fixture.sql", "excluded": False}
+                 for version in (10, 12, 16, 30)]
+        migrations = {"files": files, "runner_sha256": HASH, "blockers": [],
+                      "pending": [item["filename"] for item in files[1:]]}
+        rollout = {"migrate_before_version": 12, "intermediate": [
+            {"application": "marketplace", "sha": "d" * 40}, {"application": "backend", "sha": "e" * 40}],
+            "migrate_with_intermediate_version": 16}
+        rollout_file = candidate / "rollout.json"
+        rollout_file.write_text(json.dumps(rollout), encoding="utf-8")
+        (self.apps["localeo-marketplace"] / "app.py").write_text("# local change\n", encoding="utf-8")
+        with patch.object(release, "migration_plan", return_value=migrations):
+            self.assertEqual(1, self.call("plan", "--request", candidate / "request.json", "--evidence", evidence,
+                                          "--rollout", rollout_file, "--output", dossier))
+        manifest_path = dossier / "manifest.json"
+        manifest = release.verify(manifest_path, release.quality.digest(manifest_path))
+        self.assertEqual(rollout, manifest["rollout"])
+        self.assertEqual("blocked", manifest["status"])
+        self.assertEqual(["source.marketplace"], manifest["blockers"])
+        plan = (dossier / "plan.md").read_text(encoding="utf-8")
+        self.assertLess(plan.index("- `marketplace`"), plan.index("- `backend`"))
+        self.assertIn("`v16`", plan)
+
+        gate_only = {"migrate_before_version": 0, "intermediate": []}
+        release.validate_rollout({**manifest, "environment": "prod", "rollout": gate_only})
+
+        changes = ({"rollout": None}, {"rollout": "other"}, {"environment": "test"},
+                   {"applications": {"marketplace": manifest["applications"]["marketplace"]}})
+        for change in changes:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                release.validate_rollout({**manifest, **change})
+        for change in ({"unknown": True}, {"migrate_before_version": True}, {"migrate_before_version": -1},
+                       {"migrate_before_version": 30}, {"migrate_with_intermediate_version": 12},
+                       {"migrate_with_intermediate_version": 15}, {"migrate_with_intermediate_version": 31},
+                       {"migrate_with_intermediate_version": None}, {"intermediate": rollout["intermediate"][:1]},
+                       {"intermediate": rollout["intermediate"] * 2},
+                       {"intermediate": [{"application": "animation", "sha": "e" * 40}]},
+                       {"intermediate": [{"application": "backend", "sha": self.commits["localeo-backend"]}]},
+                       {"intermediate": [{"application": "backend", "sha": "abc"}]}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                release.validate_rollout({**manifest, "rollout": {**rollout, **change}})
+
+        rollout_file.write_text("null", encoding="utf-8")
+        invalid = dossier.with_name("invalid")
+        self.assertEqual(2, self.call("plan", "--request", candidate / "request.json", "--evidence", evidence,
+                                      "--rollout", rollout_file, "--output", invalid))
+        self.assertFalse(invalid.exists())
 
     def test_request_digest_mismatch_is_refused_before_quality(self):
         evidence = {"schema_version": 1, "environment": "test", "request_sha256": "d" * 64}

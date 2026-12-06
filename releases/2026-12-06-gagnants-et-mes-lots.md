@@ -1,7 +1,7 @@
 # Préparation DEMO et PROD du 6 décembre 2026
 
 Le lot reprend les sources publiées sur `main` de Backend, Marketplace et Live,
-Animation et Pro. Pro entre dans le palier PROD. En DEMO, son site sert déjà
+Animation et Pro. Pro entre dans la livraison PROD. En DEMO, son site sert déjà
 un arbre identique au candidat. Marketplace livre ensemble Coffrets et Live.
 
 ## Parcours livrés
@@ -14,10 +14,10 @@ un arbre identique au candidat. Marketplace livre ensemble Coffrets et Live.
   l'appareil courant. Le lot enregistré se rouvre dans **Mes lots**. Le lot de
   livraison apporte aussi les résultats personnels du tirage, les fiches et
   parcours mobiles et l'ouverture d'un bon ou Coffret depuis la participation.
-  Le palier PROD reprend en plus la récupération groupée, le retrait des
+  La livraison PROD reprend en plus la récupération groupée, le retrait des
   participations supprimées et la lecture des modalités de remise à jour.
   [Parcours habitant](../docs/specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md)
-- **Pro.** Le palier PROD met à jour les contrats embarqués. La remise d'un bon
+- **Pro.** La livraison PROD met à jour les contrats embarqués. La remise d'un bon
   en commerce suit le parcours décrit dans le guide. [Guide Commerçant](../docs/produit/formation/commercant/guide-quotidien-commercant.md#4--remettre-un-lot-à-un-gagnant)
 
 ## DEMO
@@ -42,34 +42,37 @@ sur ces trois services en DEMO. Conserver les valeurs de la cible, notamment
 le mode actuel de l'ordonnanceur. Le workflow fournit la révision du bundle
 documentaire au Backend.
 
-## PROD par paliers
+## PROD jusqu’à v359 en un lancement
 
-| Application | Version servie au relevé | Source `main` de l'état final |
+| Application | Version servie au relevé | SHA de livraison sur `prod` |
 | --- | --- | --- |
-| Backend | `ce72a9b668cbfdd6f7d59ba5f7aec97697780fd2` | `f654ec4d232975202a29754caed393b1d3762d3f` |
-| Marketplace et Live | `c2796eff1b89290db3d54956306ac25388f25e1a` | `96000837780486bd6115c156b59b66a0148aae26` |
-| Animation | `4511f98b835171423e832b73405496a6831c2ec8` | `50f2095a57520d3e2def1a08920e361b1152a486` |
-| Pro | `dd0584331915f5d1e5f1a6309cf90ed573cf9482` | `2d4f9f507a19a62aee3a1eb00a2ceb8aeac9531d` |
+| Backend | `ce72a9b668cbfdd6f7d59ba5f7aec97697780fd2` | `f05fd9c0bc84b97bcb1621540d4e1291b21c7de3` |
+| Marketplace et Live | `c2796eff1b89290db3d54956306ac25388f25e1a` | `178737820b4e0ae521ab0d26c242e77ae911a64d` |
+| Animation | `4511f98b835171423e832b73405496a6831c2ec8` | `049ef2479ba625392b91ac6d80f355e42541bbf2` |
+| Pro | `dd0584331915f5d1e5f1a6309cf90ed573cf9482` | `001c0cb2d5ae0e50f060b1a5350555d158f4c1db` |
 
-1. Revoir l'isolation PROD et publier par le canal Git habilité. Livrer d'abord
-   le lecteur Live déjà préparé sur `prod` à `33b10413f6a7e963d14948f993c3539d650c1a2a`.
-2. Livrer le Backend v354 `c25ed357586d239d363fd70df3cb2e25f601b2e0`, Animation
-   `5474f93ceed4f53f67c861c8a33146363308fc86` et Pro
-   `001c0cb2d5ae0e50f060b1a5350555d158f4c1db`. Le registre relevé compte
-   243 entrées jusqu'à **v346**. Le palier applique **v347 à v354**.
-3. Servir le Backend compatible avec le retrait du limiteur sur le schéma v354,
-   drainer les anciens écrivains puis appliquer **v355** par l'opération
-   spécifique. Relire le registre avant toute préparation du dernier palier.
-4. Fixer les branches et le dossier finaux après cette transition. Prévoir
-   **v356 à v359** selon le registre alors observé, avec la même pause des
-   tirages qu'en DEMO avant v358–v359. Pro aura reçu son arbre final au palier v354.
+Les quatre branches `prod` contiennent les arbres de `main` retenus. Le registre
+relevé compte 243 entrées jusqu’à **v346**. La publication du dossier exige la
+revue de l’isolation PROD. [Installation et publication](../docs/exploitation/deploiement/installer-executeur-deploiement.md#3-fixer-le-dossier-et-la-révision-autorisés)
 
-Le plan des paliers précédents est détaillé dans la [préparation PROD du 5 décembre](2026-12-05-prod-v354-v356.md).
-Le [retrait du limiteur](../docs/exploitation/deploiement/deployer-localeo-github-actions.md#retrait-du-limiteur-de-lectures-live)
-fixe l'ordre de v355 et ses preuves. Les phases finales seront épinglées à la
-tête de `prod` obtenue après les paliers précédents.
+1. Après la sauvegarde, appliquer **v347 à v354**, déployer le lecteur Live
+   `33b10413f6a7e963d14948f993c3539d650c1a2a` puis le Backend compatible
+   `7f95395f90905594f743b097172567fb7ef7635a` sur v354.
+2. Dans le même run, confirmer le drainage de la version précédente, de l’ancien
+   ordonnanceur et de la purge Live. Constater la suspension des tirages libres
+   et Coffrets, de leurs traitements et le drainage de leurs transactions.
+   [Retrait du limiteur Live](../docs/exploitation/deploiement/deployer-localeo-github-actions.md#retrait-du-limiteur-de-lectures-live) · [Pause des tirages](../docs/exploitation/exploitation/gerer-tirages-libres-animation.md#bascule-vers-la-validation-individuelle)
+3. Le workflow applique **v355** depuis le checkout du Backend compatible, puis
+   **v356 à v359** depuis celui du Backend final. Il livre les quatre révisions
+   finales et contrôle leurs reçus. La recette précède la réouverture des tirages.
+   [Déploiement avec une phase intermédiaire](../docs/exploitation/deploiement/deployer-localeo-github-actions.md#déploiement-avec-une-phase-intermédiaire)
 
-Pour PROD, vérifier la politique de l'ordonnanceur E87 au palier v354. Au relevé,
+La recette sur PostgreSQL 18 jetable a confirmé les 13 migrations, la readiness
+sur v354 et v359, et le refus de la suite avant la confirmation. GitHub et
+Render ont été simulés pour cet essai. Les [paliers du 5 décembre](2026-12-05-prod-v354-v356.md)
+retracent la préparation antérieure.
+
+Pour PROD, vérifier la politique de l'ordonnanceur E87 lors de la bascule. Au relevé,
 le mode PostgreSQL n'est pas activé dans la configuration propre du service.
 Les clés de connexion `LISTEN`, de déclenchement et d'identité de purge sont à
 examiner pour les seules capacités retenues en PROD. [Configuration et bascule E87](../docs/exploitation/technique/planifier-et-superviser-batchs.md#bascule-groupée-vers-postgresql)
