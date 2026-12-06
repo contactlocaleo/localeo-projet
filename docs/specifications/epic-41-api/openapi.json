@@ -121013,24 +121013,6 @@
             }
           },
           {
-            "name": "Authorization",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Session Animation au format `Bearer <token>`.",
-              "title": "Authorization"
-            },
-            "description": "Session Animation au format `Bearer <token>`."
-          },
-          {
             "name": "perimetre_animations",
             "in": "query",
             "required": false,
@@ -121052,6 +121034,24 @@
               "title": "Perimetre Animations"
             },
             "description": "Périmètre des animations autorisées. Actives exclut les archives, archivées les sélectionne, toutes réunit les deux."
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Session Animation au format `Bearer <token>`.",
+              "title": "Authorization"
+            },
+            "description": "Session Animation au format `Bearer <token>`."
           }
         ],
         "responses": {
@@ -143116,7 +143116,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ProjectionBon"
+                  "$ref": "#/components/schemas/ProjectionBonGestion"
                 }
               }
             }
@@ -143203,7 +143203,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ProjectionBon"
+                  "$ref": "#/components/schemas/ProjectionBonGestion"
                 }
               }
             }
@@ -143290,7 +143290,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ProjectionBon"
+                  "$ref": "#/components/schemas/ProjectionBonGestion"
                 }
               }
             }
@@ -143377,7 +143377,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ProjectionBon"
+                  "$ref": "#/components/schemas/ProjectionBonGestion"
                 }
               }
             }
@@ -143464,7 +143464,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ProjectionBon"
+                  "$ref": "#/components/schemas/ProjectionBonGestion"
                 }
               }
             }
@@ -150556,6 +150556,758 @@
         "security": [
           {
             "AdminSessionCookie": []
+          }
+        ]
+      }
+    },
+    "/public/localeo-live/installations/{installation_id}/recompenses/{gain_id}/acces": {
+      "post": {
+        "tags": [
+          "Localeo Live"
+        ],
+        "summary": "Ouvrir Acces Recompense Live",
+        "operationId": "ouvrir_acces_recompense_live_public_localeo_live_installations__installation_id__recompenses__gain_id__acces_post",
+        "parameters": [
+          {
+            "name": "installation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Installation Id"
+            }
+          },
+          {
+            "name": "gain_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Gain Id"
+            }
+          },
+          {
+            "name": "x-localeo-live-secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Localeo-Live-Secret"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccesRecompenseLivePayload"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Installation Localeo Live invalide",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Accès au lot indisponible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/protected/animation-locale/animations/{animation_id}/attributions-tirage": {
+      "get": {
+        "tags": [
+          "Animation locale"
+        ],
+        "summary": "Lister Attributions Tirage",
+        "operationId": "lister_attributions_tirage_protected_animation_locale_animations__animation_id__attributions_tirage_get",
+        "parameters": [
+          {
+            "name": "animation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Animation Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1024
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Session Animation au format `Bearer <token>`.",
+              "title": "Authorization"
+            },
+            "description": "Session Animation au format `Bearer <token>`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageAttributionsTirage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CommercantSessionBearer": []
+          }
+        ]
+      }
+    },
+    "/protected/animation-locale/animations/{animation_id}/attributions-tirage/{gain_id}": {
+      "get": {
+        "tags": [
+          "Animation locale"
+        ],
+        "summary": "Consulter Attribution Tirage",
+        "operationId": "consulter_attribution_tirage_protected_animation_locale_animations__animation_id__attributions_tirage__gain_id__get",
+        "parameters": [
+          {
+            "name": "animation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Animation Id"
+            }
+          },
+          {
+            "name": "gain_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Gain Id"
+            }
+          },
+          {
+            "name": "envois_cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1024
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Envois Cursor"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Session Animation au format `Bearer <token>`.",
+              "title": "Authorization"
+            },
+            "description": "Session Animation au format `Bearer <token>`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttributionTirage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CommercantSessionBearer": []
+          }
+        ]
+      }
+    },
+    "/protected/animation-locale/animations/{animation_id}/attributions-tirage/{gain_id}/commandes/{cle}": {
+      "get": {
+        "tags": [
+          "Animation locale"
+        ],
+        "summary": "Consulter Recu Attribution Tirage",
+        "operationId": "consulter_recu_attribution_tirage_protected_animation_locale_animations__animation_id__attributions_tirage__gain_id__commandes__cle__get",
+        "parameters": [
+          {
+            "name": "animation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Animation Id"
+            }
+          },
+          {
+            "name": "gain_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Gain Id"
+            }
+          },
+          {
+            "name": "cle",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200,
+              "title": "Cle"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Session Animation au format `Bearer <token>`.",
+              "title": "Authorization"
+            },
+            "description": "Session Animation au format `Bearer <token>`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecuAttributionTirage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CommercantSessionBearer": []
+          }
+        ]
+      }
+    },
+    "/protected/animation-locale/animations/{animation_id}/attributions-tirage/{gain_id}/informer": {
+      "post": {
+        "tags": [
+          "Animation locale"
+        ],
+        "summary": "Informer Gagnant",
+        "operationId": "informer_gagnant_protected_animation_locale_animations__animation_id__attributions_tirage__gain_id__informer_post",
+        "parameters": [
+          {
+            "name": "animation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Animation Id"
+            }
+          },
+          {
+            "name": "gain_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Gain Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200,
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Session Animation au format `Bearer <token>`.",
+              "title": "Authorization"
+            },
+            "description": "Session Animation au format `Bearer <token>`."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InformerGagnant"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttributionTirage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CommercantSessionBearer": []
+          }
+        ]
+      }
+    },
+    "/protected/animation-locale/animations/{animation_id}/attributions-tirage/{gain_id}/annuler": {
+      "post": {
+        "tags": [
+          "Animation locale"
+        ],
+        "summary": "Annuler Resultat Tirage",
+        "operationId": "annuler_resultat_tirage_protected_animation_locale_animations__animation_id__attributions_tirage__gain_id__annuler_post",
+        "parameters": [
+          {
+            "name": "animation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Animation Id"
+            }
+          },
+          {
+            "name": "gain_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Gain Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200,
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Session Animation au format `Bearer <token>`.",
+              "title": "Authorization"
+            },
+            "description": "Session Animation au format `Bearer <token>`."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnnulerResultat"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttributionTirage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CommercantSessionBearer": []
+          }
+        ]
+      }
+    },
+    "/protected/animation-locale/animations/{animation_id}/attributions-tirage/{gain_id}/tirer-remplacant": {
+      "post": {
+        "tags": [
+          "Animation locale"
+        ],
+        "summary": "Tirer Remplacant",
+        "operationId": "tirer_remplacant_protected_animation_locale_animations__animation_id__attributions_tirage__gain_id__tirer_remplacant_post",
+        "parameters": [
+          {
+            "name": "animation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Animation Id"
+            }
+          },
+          {
+            "name": "gain_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Gain Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200,
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Session Animation au format `Bearer <token>`.",
+              "title": "Authorization"
+            },
+            "description": "Session Animation au format `Bearer <token>`."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionAttribution"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttributionTirage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CommercantSessionBearer": []
+          }
+        ]
+      }
+    },
+    "/protected/animation-locale/animations/{animation_id}/attributions-tirage/{gain_id}/renvoyer": {
+      "post": {
+        "tags": [
+          "Animation locale"
+        ],
+        "summary": "Renvoyer Notification Gagnant",
+        "operationId": "renvoyer_notification_gagnant_protected_animation_locale_animations__animation_id__attributions_tirage__gain_id__renvoyer_post",
+        "parameters": [
+          {
+            "name": "animation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Animation Id"
+            }
+          },
+          {
+            "name": "gain_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Gain Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200,
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Session Animation au format `Bearer <token>`.",
+              "title": "Authorization"
+            },
+            "description": "Session Animation au format `Bearer <token>`."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenvoyerNotificationGagnant"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttributionTirage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "CommercantSessionBearer": []
           }
         ]
       }
@@ -179480,6 +180232,11 @@
             },
             "type": "array",
             "title": "Actions Disponibles"
+          },
+          "validation_individuelle": {
+            "type": "boolean",
+            "title": "Validation Individuelle",
+            "default": false
           }
         },
         "type": "object",
@@ -184659,19 +185416,26 @@
             "type": "string",
             "enum": [
               "ATTRIBUE",
-              "REMPLACE"
+              "REMPLACE",
+              "A_VALIDER"
             ],
             "title": "Statut"
           },
           "email_statut": {
             "type": "string",
             "enum": [
+              "NON_DEMANDE",
               "EN_ATTENTE",
               "ENVOYE",
               "ECHEC",
               "INCERTAIN"
             ],
             "title": "Email Statut"
+          },
+          "validation_individuelle": {
+            "type": "boolean",
+            "title": "Validation Individuelle",
+            "default": false
           },
           "premier_envoi_reussi_at": {
             "anyOf": [
@@ -184800,8 +185564,15 @@
             "$ref": "#/components/schemas/CommerceRemiseBon"
           },
           "expires_at": {
-            "type": "string",
-            "format": "date-time",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Expires At"
           },
           "statut_remise": {
@@ -184815,6 +185586,7 @@
           "etat_bon": {
             "type": "string",
             "enum": [
+              "A_VALIDER",
               "VALIDE",
               "EXPIRE",
               "REVOQUE",
@@ -185383,19 +186155,26 @@
             "type": "string",
             "enum": [
               "ATTRIBUE",
-              "REMPLACE"
+              "REMPLACE",
+              "A_VALIDER"
             ],
             "title": "Statut"
           },
           "email_statut": {
             "type": "string",
             "enum": [
+              "NON_DEMANDE",
               "EN_ATTENTE",
               "ENVOYE",
               "ECHEC",
               "INCERTAIN"
             ],
             "title": "Email Statut"
+          },
+          "validation_individuelle": {
+            "type": "boolean",
+            "title": "Validation Individuelle",
+            "default": false
           },
           "premier_envoi_reussi_at": {
             "anyOf": [
@@ -185654,19 +186433,26 @@
             "type": "string",
             "enum": [
               "ATTRIBUE",
-              "REMPLACE"
+              "REMPLACE",
+              "A_VALIDER"
             ],
             "title": "Statut"
           },
           "email_statut": {
             "type": "string",
             "enum": [
+              "NON_DEMANDE",
               "EN_ATTENTE",
               "ENVOYE",
               "ECHEC",
               "INCERTAIN"
             ],
             "title": "Email Statut"
+          },
+          "validation_individuelle": {
+            "type": "boolean",
+            "title": "Validation Individuelle",
+            "default": false
           },
           "premier_envoi_reussi_at": {
             "anyOf": [
@@ -189859,6 +190645,17 @@
               }
             ],
             "title": "Nombre Eligibles"
+          },
+          "validation_individuelle": {
+            "type": "boolean",
+            "title": "Validation Individuelle",
+            "default": false
+          },
+          "nombre_resultats_a_traiter": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Nombre Resultats A Traiter",
+            "default": 0
           },
           "action": {
             "anyOf": [
@@ -199473,7 +200270,7 @@
         "properties": {
           "items": {
             "items": {
-              "$ref": "#/components/schemas/ProjectionBon"
+              "$ref": "#/components/schemas/ProjectionBonGestion"
             },
             "type": "array",
             "title": "Items"
@@ -215084,6 +215881,11 @@
           "deeplink": {
             "type": "string",
             "title": "Deeplink"
+          },
+          "acces_depuis_participation": {
+            "type": "boolean",
+            "title": "Acces Depuis Participation",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -215217,7 +216019,7 @@
           "result": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/ProjectionBon"
+                "$ref": "#/components/schemas/ProjectionBonGestion"
               },
               {
                 "type": "null"
@@ -225215,6 +226017,11 @@
             ],
             "title": "Realise At"
           },
+          "validation_individuelle": {
+            "type": "boolean",
+            "title": "Validation Individuelle",
+            "default": false
+          },
           "gains": {
             "items": {
               "$ref": "#/components/schemas/GainAnimationPayload"
@@ -229403,6 +230210,628 @@
           "familles"
         ],
         "title": "SyntheseDemandesErp"
+      },
+      "AccesRecompenseLivePayload": {
+        "properties": {
+          "nature": {
+            "type": "string",
+            "enum": [
+              "COFFRET",
+              "BON_NUMERIQUE"
+            ],
+            "title": "Nature"
+          },
+          "ressource_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Ressource Id"
+          },
+          "acces": {
+            "type": "string",
+            "title": "Acces"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nature",
+          "ressource_id",
+          "acces"
+        ],
+        "title": "AccesRecompenseLivePayload"
+      },
+      "AnnulerResultat": {
+        "properties": {
+          "expected_version": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Expected Version"
+          },
+          "motif": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 3,
+            "title": "Motif"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "motif"
+        ],
+        "title": "AnnulerResultat"
+      },
+      "AttributionTirage": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "animation_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Animation Id"
+          },
+          "participant_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Participant Id"
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "LOT_EXTERNE",
+              "BON_NUMERIQUE",
+              "COFFRET"
+            ],
+            "title": "Nature"
+          },
+          "rang": {
+            "type": "integer",
+            "title": "Rang"
+          },
+          "libelle": {
+            "type": "string",
+            "title": "Libelle"
+          },
+          "beneficiaire": {
+            "type": "string",
+            "title": "Beneficiaire"
+          },
+          "statut": {
+            "type": "string",
+            "enum": [
+              "A_VALIDER",
+              "A_REMPLACER",
+              "VALIDE",
+              "ANNULE",
+              "SANS_GAGNANT",
+              "REMPLACE"
+            ],
+            "title": "Statut"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "valide_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valide At"
+          },
+          "annule_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annule At"
+          },
+          "annulation_motif": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annulation Motif"
+          },
+          "actions_disponibles": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "INFORMER",
+                "ANNULER",
+                "TIRER_REMPLACANT",
+                "RENVOYER_EMAIL",
+                "RENVOYER_WEB_PUSH"
+              ]
+            },
+            "type": "array",
+            "title": "Actions Disponibles"
+          },
+          "canaux": {
+            "items": {
+              "$ref": "#/components/schemas/CanalGain"
+            },
+            "type": "array",
+            "title": "Canaux"
+          },
+          "envois": {
+            "items": {
+              "$ref": "#/components/schemas/EnvoiGain"
+            },
+            "type": "array",
+            "title": "Envois"
+          },
+          "envois_next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Envois Next Cursor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "animation_id",
+          "participant_id",
+          "nature",
+          "rang",
+          "libelle",
+          "beneficiaire",
+          "statut",
+          "version",
+          "valide_at",
+          "annule_at",
+          "annulation_motif",
+          "actions_disponibles",
+          "canaux",
+          "envois",
+          "envois_next_cursor"
+        ],
+        "title": "AttributionTirage"
+      },
+      "CanalGain": {
+        "properties": {
+          "canal": {
+            "type": "string",
+            "enum": [
+              "EMAIL",
+              "SMS",
+              "WEB_PUSH"
+            ],
+            "title": "Canal"
+          },
+          "disponible": {
+            "type": "boolean",
+            "title": "Disponible"
+          },
+          "motif_indisponibilite": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Motif Indisponibilite"
+          }
+        },
+        "type": "object",
+        "required": [
+          "canal",
+          "disponible",
+          "motif_indisponibilite"
+        ],
+        "title": "CanalGain"
+      },
+      "EnvoiGain": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "canal": {
+            "type": "string",
+            "enum": [
+              "EMAIL",
+              "SMS",
+              "WEB_PUSH"
+            ],
+            "title": "Canal"
+          },
+          "statut": {
+            "type": "string",
+            "title": "Statut"
+          },
+          "demande_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Demande At"
+          },
+          "mis_a_jour_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mis A Jour At"
+          },
+          "accepte_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accepte At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "canal",
+          "statut",
+          "demande_at",
+          "mis_a_jour_at",
+          "accepte_at"
+        ],
+        "title": "EnvoiGain"
+      },
+      "InformerGagnant": {
+        "properties": {
+          "expected_version": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Expected Version"
+          },
+          "canaux": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "EMAIL",
+                "SMS",
+                "WEB_PUSH"
+              ]
+            },
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 1,
+            "title": "Canaux"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "canaux"
+        ],
+        "title": "InformerGagnant"
+      },
+      "PageAttributionsTirage": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "HISTORIQUE",
+              "VALIDATION_INDIVIDUELLE",
+              "NON_LANCE"
+            ],
+            "title": "Mode"
+          },
+          "validation_individuelle": {
+            "type": "boolean",
+            "title": "Validation Individuelle"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AttributionTirage"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "nombre_a_traiter": {
+            "type": "integer",
+            "title": "Nombre A Traiter"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode",
+          "validation_individuelle",
+          "items",
+          "next_cursor",
+          "has_more",
+          "nombre_a_traiter"
+        ],
+        "title": "PageAttributionsTirage"
+      },
+      "ProjectionBonGestion": {
+        "properties": {
+          "dossier_fin_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dossier Fin Ref"
+          },
+          "contract_version": {
+            "type": "string",
+            "const": "1",
+            "title": "Contract Version",
+            "default": "1"
+          },
+          "bon_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Bon Id"
+          },
+          "attribution_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Attribution Id"
+          },
+          "exemplaire_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Exemplaire Id"
+          },
+          "animation_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Animation Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "generation_qr": {
+            "type": "integer",
+            "title": "Generation Qr"
+          },
+          "libelle": {
+            "type": "string",
+            "title": "Libelle"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "consignes": {
+            "type": "string",
+            "title": "Consignes"
+          },
+          "commerce": {
+            "$ref": "#/components/schemas/CommerceBon"
+          },
+          "etat": {
+            "type": "string",
+            "enum": [
+              "VALIDE",
+              "EXPIRE",
+              "REVOQUE",
+              "CONSOMME",
+              "COMMERCE_NON_AUTORISE"
+            ],
+            "title": "Etat"
+          },
+          "attributed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Attributed At"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Expires At"
+          },
+          "validation_active": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ValidationBon"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "validation_active_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Validation Active Id"
+          },
+          "actions_disponibles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Actions Disponibles"
+          },
+          "operation_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operation Id"
+          },
+          "etat_courant": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EtatCourantBon"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rejoue": {
+            "type": "boolean",
+            "title": "Rejoue",
+            "default": false
+          },
+          "validation_individuelle": {
+            "type": "boolean",
+            "title": "Validation Individuelle",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "bon_id",
+          "attribution_id",
+          "exemplaire_id",
+          "animation_id",
+          "version",
+          "generation_qr",
+          "libelle",
+          "description",
+          "consignes",
+          "commerce",
+          "etat",
+          "attributed_at",
+          "expires_at",
+          "actions_disponibles"
+        ],
+        "title": "ProjectionBonGestion"
+      },
+      "RecuAttributionTirage": {
+        "properties": {
+          "statut": {
+            "type": "string",
+            "enum": [
+              "CONFIRMEE",
+              "NON_ENREGISTREE"
+            ],
+            "title": "Statut"
+          },
+          "resultat": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AttributionTirage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "statut",
+          "resultat"
+        ],
+        "title": "RecuAttributionTirage"
+      },
+      "RenvoyerNotificationGagnant": {
+        "properties": {
+          "expected_version": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Expected Version"
+          },
+          "canal": {
+            "type": "string",
+            "enum": [
+              "EMAIL",
+              "WEB_PUSH"
+            ],
+            "title": "Canal"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version",
+          "canal"
+        ],
+        "title": "RenvoyerNotificationGagnant"
+      },
+      "VersionAttribution": {
+        "properties": {
+          "expected_version": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Expected Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "expected_version"
+        ],
+        "title": "VersionAttribution"
       }
     },
     "securitySchemes": {

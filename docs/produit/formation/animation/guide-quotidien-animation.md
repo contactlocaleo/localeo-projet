@@ -1,6 +1,6 @@
 # Localeo Animation - Votre guide au quotidien
 
-<!-- Source canonique du PDF. Générateur dans localeo-animation/scripts/generate-animation-guide.py. Édition du 5 décembre 2026. Les captures montrent l’application réelle avec les pictogrammes communs et des données fictives. -->
+<!-- Source canonique du PDF. Générateur dans localeo-animation/scripts/generate-animation-guide.py. Édition du 6 décembre 2026. Les captures montrent l’application réelle avec les pictogrammes communs et des données fictives. -->
 
 <!-- Sommaire : Prendre en main votre espace -->
 
@@ -483,43 +483,49 @@ Au-delà de 10 000 animations, raccourcissez la période pour pouvoir exporter. 
 
 Pour Vitrines et Juste Prix, **Actualiser** relit le nombre de participants traités. Choisissez **Poursuivre la clôture** si le traitement est encore en cours et que l’action est proposée.
 
-## 21 · Tirer au sort et suivre la remise des lots
+## 21 · Tirer au sort et remettre les lots
 
-Attendez la clôture et vérifiez que les lots et les dossiers attendus sont prêts.
+Attendez la clôture et vérifiez que les lots sont prêts. Cette procédure s’applique aussi aux animations déjà publiées dont le tirage reste à effectuer.
 
-1. Après clôture, choisissez **Tirage au sort** dans **Clôture** si cette vue est proposée. Vérifiez la date annoncée, le nombre de personnes éligibles et les lots. **Confirmer le tirage** engage l’attribution. Si personne n’est éligible et que le jeu l’autorise, le bouton indique **Enregistrer un tirage sans gagnant**.
-2. Si le tirage est en cours ou si la réponse tarde, vérifiez son état dans cette même vue. Retrouvez les gagnants dans **Clôture → Gains et remises**. Pour les lots de plusieurs éditions, ouvrez **Suivre l’activité → Lots et remises**.
-3. Pour un lot externe, choisissez **Déclarer la remise du lot** dans le détail du gain ou **Enregistrer la remise** depuis **Lots et remises**, si l’action est proposée.
-4. Si **Numéro de retrait** s’affiche, demandez et saisissez les huit chiffres du gagnant, zéro initial compris. Il les trouve dans **Mes lots → Voir les consignes** ou via le lien personnel du gain. Depuis sa participation dans **Mon carnet**, il peut aussi choisir **Voir mon lot** ou **Voir mes lots** dans **Mon tirage**, puis ouvrir les consignes.
-5. Indiquez le motif et la date si elle est proposée et nécessaire. Cochez la confirmation demandée, puis confirmez. Quand un numéro est demandé, attendez la confirmation à l’écran pour remettre le lot. Si le numéro est refusé, relisez celui du gain avec le gagnant avant de réessayer.
+1. Dans **Clôture → Tirage au sort**, vérifiez la date annoncée, le nombre de personnes éligibles et les lots, puis choisissez **Lancer le tirage**. Si le calcul est en cours, relisez son état depuis cette vue.
+2. Sous **Résultats du tirage**, relisez chaque résultat **À valider**. À côté du lot et de la personne concernée, choisissez **Informer le gagnant**.
+3. Sélectionnez les canaux disponibles que vous souhaitez utiliser, puis choisissez **Valider et programmer les envois**. Le résultat passe **Validé** et le lot rejoint **Clôture → Gains et remises**. Si une demande reste à vérifier, choisissez **Vérifier l’enregistrement** avant de continuer.
 
-![Saisissez le numéro et attendez la confirmation avant de remettre le lot.](illustrations/guide-quotidien/remise-1024.png)
+![Choisissez les canaux proposés pour ce gagnant, puis validez son lot et programmez les envois.](illustrations/guide-quotidien/confirmation-gagnant-1280.png)
 
-Après un tirage confirmé sans gagnant, les contrôles de fin indiquent combien de lots restent à justifier. Dans **Clôture → Dossiers de fin et archivage**, ouvrez le dossier, choisissez **Justifier les lots sans gagnant** et saisissez le motif. Vérifiez la quantité avant de confirmer. Le dossier passe à **Justifié**.
+### Annuler et tirer un remplaçant
 
-Pour un lot externe dont le dossier est déjà clôturé, retrouvez le gain dans **Lots et remises** ou **Bilan → Dossiers de gains → Dossiers de fin et archivage**. Si **Forcer le retrait du lot** est proposé, indiquez le motif et attestez la remise effective pour l’enregistrer sans numéro.
+Si le résultat est encore **À valider** et que vous avez constaté une erreur, choisissez **Annuler ce résultat**, saisissez le motif et confirmez. Lorsque le lot passe **À remplacer**, choisissez **Tirer un remplaçant**. Vérifiez son résultat avant de l’informer. Si aucun canal n’est disponible pour une personne, son résultat reste **À valider** et peut être annulé.
 
-## 21 bis · Retrouver les lots et rappeler les bénéficiaires
+Si aucun candidat ne reste, le lot est **Sans gagnant**. Si le tirage commence avec une population vide et que le jeu le permet, choisissez **Enregistrer un tirage sans gagnant**. Dans **Clôture → Dossiers de fin et archivage**, ouvrez **Justifier les lots sans gagnant**, vérifiez la quantité et saisissez le motif. Le dossier passe **Justifié**.
 
-Ouvrez **Suivre l’activité → Lots et remises** pour retrouver les gains de plusieurs éditions.
+### Enregistrer la remise d’un lot
 
-1. Recherchez un bénéficiaire ou une référence. Ouvrez **Filtres** pour choisir les animations **Actives**, **Archivées** ou **Toutes**, sélectionner une édition ou préciser les autres critères. Le bouton indique combien de critères du volet sont actifs. Refermez le volet pour retrouver la liste avec ces critères.
-2. Choisissez un indicateur pour afficher les lots correspondants. **Détails** donne accès aux autres états et à la date des chiffres. **Tous les lots** enlève le filtre de tâche et garde les autres critères.
-3. Pour rappeler des bénéficiaires, cochez les lots souhaités puis choisissez **Rappeler la sélection**. Vérifiez les destinataires avant de confirmer. L’email et la remise sont suivis séparément. **Envoi à vérifier** signale que l’issue du message reste à établir.
+Pour un lot externe, choisissez **Déclarer la remise du lot** dans le détail du gain ou **Enregistrer la remise** dans **Lots et remises**. Le commerce désigné valide un bon numérique avec son QR ou son PIN. Pour un coffret, lisez les prestations utilisées et restantes.
 
-![La recherche et le bouton Filtres sont au-dessus de la liste. Le périmètre d’animations choisi est affiché près du titre.](illustrations/guide-quotidien/lots-remises-recherche-1024.png)
+Si **Numéro de retrait** s’affiche, saisissez les huit chiffres du gagnant, zéro initial compris. Il les trouve dans **Mes lots → Voir les consignes**, depuis **Mon carnet → Mon tirage** ou via le lien personnel du gain. Renseignez le motif et la date si elle est demandée, cochez la confirmation, puis attendez le résultat avant de remettre le lot. Si le numéro est refusé, relisez-le avec le gagnant.
 
-Un lot externe se retire au lieu indiqué. Le commerce désigné valide un bon numérique avec son QR ou son PIN. Pour un coffret, lisez les prestations utilisées et celles qui restent lorsqu’elles sont connues.
+Pour un lot externe déjà clôturé, ouvrez le dossier depuis **Lots et remises** ou **Bilan → Dossiers de gains → Dossiers de fin et archivage**. Si **Forcer le retrait du lot** est proposé, renseignez le motif et attestez la remise effective.
 
-Choisissez **Ajouter un suivi** lorsque l’action est proposée. Renseignez le formulaire et choisissez **Enregistrer le suivi** pour consigner un événement dans l’historique du gain.
+## 21 bis · Suivre les envois aux gagnants
+
+Ouvrez **Clôture → Gains et remises** ou **Suivre l’activité → Lots et remises**.
+
+1. Recherchez le lot par bénéficiaire ou référence. Dans la liste globale, **Filtres** permet de choisir le périmètre des animations ou une édition.
+2. Choisissez **Suivre les envois** dans le détail du gain. Lisez le canal, la date et l’état de chaque tentative. La livraison et l’ouverture s’affichent lorsqu’elles sont attestées. Actualisez si le résultat reste à vérifier.
+3. Si l’action est proposée, choisissez **Renvoyer l’e-mail** ou **Renvoyer la notification**, puis **Confirmer le renvoi**. La nouvelle tentative apparaît dans l’historique.
+
+![L’historique donne l’état de chaque tentative et propose les renvois disponibles.](illustrations/guide-quotidien/canaux-gagnant-390.png)
+
+### Rappeler des bénéficiaires
+
+Dans **Lots et remises**, choisissez un indicateur ou **Tous les lots**. Cochez les lots souhaités et choisissez **Rappeler la sélection**. Vérifiez les destinataires avant de confirmer.
+
+Pour consigner un événement dans l’historique du gain, choisissez **Ajouter un suivi**, renseignez le formulaire et enregistrez-le.
 
 ### Modifier les consignes de retrait d’un lot externe
 
-Après la publication, ouvrez **Dossier → Informations → Configuration publiée → Lots**. Depuis la liste des gains, **Ouvrir les lots** mène à la même rubrique quand le raccourci s’affiche. Choisissez **Modifier la remise** si l’action est proposée, y compris après le tirage et avant **Terminer l’animation**.
-
-Complétez **Responsable de la remise** ou **Consignes de contact et de remise**, puis choisissez **Enregistrer la remise**. Les gagnants qui attendent encore leur lot relisent les informations à jour dans **Mes lots → Voir les consignes**. Pour leur envoyer un message, utilisez l’action d’envoi du gain quand elle est proposée.
-
-![Relisez les consignes de retrait puis enregistrez-les pour les bénéficiaires concernés.](illustrations/guide-quotidien/modifier-remise-externe-1280.png)
+Dans **Dossier → Informations → Configuration publiée → Lots**, choisissez **Modifier la remise** si l’action est proposée. Complétez le responsable ou les consignes et enregistrez. Les gagnants relisent les consignes à jour dans **Mes lots**.
 
 ## 22 · Faire le bilan et préparer une nouvelle édition
 

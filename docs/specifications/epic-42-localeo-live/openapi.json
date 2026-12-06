@@ -11172,6 +11172,95 @@
           }
         }
       }
+    },
+    "/public/localeo-live/installations/{installation_id}/recompenses/{gain_id}/acces": {
+      "post": {
+        "tags": [
+          "Localeo Live"
+        ],
+        "summary": "Ouvrir Acces Recompense Live",
+        "operationId": "ouvrir_acces_recompense_live_public_localeo_live_installations__installation_id__recompenses__gain_id__acces_post",
+        "parameters": [
+          {
+            "name": "installation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Installation Id"
+            }
+          },
+          {
+            "name": "gain_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Gain Id"
+            }
+          },
+          {
+            "name": "x-localeo-live-secret",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Localeo-Live-Secret"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccesRecompenseLivePayload"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Installation Localeo Live invalide",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Accès au lot indisponible",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -72412,6 +72501,11 @@
           "deeplink": {
             "type": "string",
             "title": "Deeplink"
+          },
+          "acces_depuis_participation": {
+            "type": "boolean",
+            "title": "Acces Depuis Participation",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -86119,6 +86213,35 @@
           "preparation"
         ],
         "title": "PreparationPayload"
+      },
+      "AccesRecompenseLivePayload": {
+        "properties": {
+          "nature": {
+            "type": "string",
+            "enum": [
+              "COFFRET",
+              "BON_NUMERIQUE"
+            ],
+            "title": "Nature"
+          },
+          "ressource_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Ressource Id"
+          },
+          "acces": {
+            "type": "string",
+            "title": "Acces"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nature",
+          "ressource_id",
+          "acces"
+        ],
+        "title": "AccesRecompenseLivePayload"
       }
     },
     "securitySchemes": {

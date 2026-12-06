@@ -1,5 +1,9 @@
 # EPIC 73 — Dotation, tirages et remise des lots
 
+Le parcours courant des tirages dont le résultat reste à enregistrer est décrit
+dans [Valider et informer les gagnants après le tirage](validation-gagnants.md).
+Les sections historiques ci-dessous documentent le circuit initial et ses décisions.
+
 Évolution du **15 novembre 2026 — E73-EVO-GESTION-LOTS** :
 [Lots et remises](gestion-lots-remises.md) consolide les gains depuis
 **Suivre l’activité**, avec distribution/remise directe, compteurs par nature

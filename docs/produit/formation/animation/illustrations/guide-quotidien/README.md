@@ -1,5 +1,11 @@
 # Captures du guide utilisateur Animation
 
+## Valider un gagnant et suivre ses envois le 6 décembre 2026
+
+La confirmation montre le choix des canaux dans **Clôture → Tirage au sort → Résultats du tirage**. L’historique montre les états et les actions de renvoi après **Suivre les envois**. Les deux vues utilisent les composants de l’application sur la base `a05edcf` avec les changements de validation individuelle, Chromium et une API fictive. [Confirmation à 1280 px](confirmation-gagnant-1280.png) · [Historique à 390 px](canaux-gagnant-390.png)
+
+Depuis `localeo-animation`, exécuter `node tests/browser/draw-awards.mjs`. Le script enregistre les panneaux et le rapport dans `tmp/gagnants-ui-*`. Les deux images portent le même nom dans la sortie de recette et dans ce dossier.
+
 ## Modifier les dates, les inscriptions ou la capacité le 5 décembre 2026
 
 Le [formulaire de réglage](modifier-parametres-1024.png) montre une capacité et

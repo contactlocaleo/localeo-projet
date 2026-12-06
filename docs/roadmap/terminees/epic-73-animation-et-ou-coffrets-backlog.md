@@ -1,5 +1,13 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## Évolution du 6 décembre 2026 — validation des gagnants et suivi des envois
+
+**E73-EVO-VALIDATION-GAGNANTS** distingue le tirage, la validation individuelle
+avec choix des canaux et la remise. La bascule inclut les éditions déjà publiées
+dont le tirage reste à enregistrer. L’organisateur peut annuler un résultat
+provisoire, tirer son remplaçant et suivre ou renvoyer les annonces autorisées.
+[Parcours, compatibilité et critères VG](../../specifications/epic-73-animation-et-ou-coffrets/validation-gagnants.md)
+
 ## Évolution du 5 décembre 2026 — détail d’animation et chargement stable
 
 **E73-EVO-LIVE-FICHE-COMMUNE** rapproche la fiche publique et la fiche
