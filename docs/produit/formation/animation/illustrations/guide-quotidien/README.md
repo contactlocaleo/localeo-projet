@@ -1440,3 +1440,19 @@ Les captures [bureau](pilotage-resultats-1024.png) et
 Elles proviennent de Localeo Animation sur la base de `c274fe9` avec le nouveau
 libellé. Le banc `node tests/browser/dashboard-pilotage-guide.mjs` utilise
 des données fictives aux largeurs de 1 024 et 390 pixels.
+
+## Reprise du paiement et actions de création du 6 décembre 2026
+
+La capture du [paiement interrompu](paiement-interrompu-390.png) montre l’interface Animation sur la base de `fe20abb` avec le correctif local. Les coffrets, la commande et la page Stripe sont simulés. Les bancs vérifient le parcours et l’alignement des actions de création à 320, 390 et 1 280 pixels, avec une commande au clavier.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/e46-resume-final-dist'
+$env:ANIMATION_BROWSER_ARTIFACTS = 'tmp/e46-resume-footer'
+node scripts/build-pwa-tests.mjs
+node tests/browser/po-creation-continuite.mjs
+node tests/browser/animation-lots.mjs --reprise-paiement
+```
+
+L’image provient de `tmp/animation-lots-qa`. Le pied de page de création est visible sur les captures de recette `creation-actions-*.png` dans `tmp/e46-resume-footer`.
+
+Les 42 pages ont été rendues et relues. `pnpm guide:check` confirme l’égalité avec la copie embarquée. `node tests/browser/animation-guide.mjs --access-only` vérifie le lien au clavier et le PDF servi par le build à 390 et 1 024 pixels.

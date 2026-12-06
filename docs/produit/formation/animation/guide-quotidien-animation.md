@@ -108,7 +108,7 @@ Préparez le nom, les dates et le type de jeu. Vous pourrez compléter le brouil
 
 ### Reprendre plus tard
 
-Renseignez le nom, puis choisissez **Enregistrer la préparation** ou **Autres actions → Enregistrer et quitter**. Dans **Animations → Préparations**, choisissez **Reprendre la préparation**.
+Renseignez le nom, puis choisissez **Enregistrer la préparation** à côté de **Continuer** en bas de l’écran. Pour quitter après l’enregistrement, ouvrez **Autres actions → Enregistrer et quitter**. Dans **Animations → Préparations**, choisissez **Reprendre la préparation**.
 
 ### Choisir un jeu
 
@@ -252,9 +252,21 @@ Pendant le jeu, ouvrez **Dossier → Informations → Configuration publiée →
 
 ### Si vous offrez des bons ou des coffrets
 
-Pour des **bons numériques**, préparez le modèle et le commerce de remise. Créez les bons dans le stock, sélectionnez les exemplaires disponibles dans le bon ordre et confirmez leur affectation. Vérifiez leur durée de validité. Chaque bon s’utilise en une seule fois. Pour des **coffrets**, sélectionnez-les et vérifiez leur financement avant la publication.
+Pour des **bons numériques**, préparez le modèle et le commerce de remise. Créez les bons dans le stock, sélectionnez les exemplaires disponibles dans le bon ordre et confirmez leur affectation. Vérifiez leur durée de validité. Chaque bon s’utilise en une seule fois.
+
+Pour régler des **coffrets**, ouvrez **Paiement des lots** depuis **Préparation → Lots**. Vérifiez la commande et terminez le paiement chez Stripe. Attendez l’état **Lots payés et réservés** avant de publier.
 
 Le mode de dotation est figé après un engagement ou la publication. Si un changement de mode est encore proposé en préparation, lisez la confirmation avant d’agir. Certaines descriptions de lots peuvent être retirées.
+
+## 11 bis · Reprendre le paiement d’un coffret
+
+Si vous avez fermé Stripe, vous pouvez terminer le règlement depuis le même brouillon.
+
+1. Rouvrez l’animation et allez dans **Préparation → Lots → Paiement des lots**.
+2. Choisissez **Reprendre le paiement**. Stripe rouvre la session si elle est encore utilisable. Si elle a expiré sans paiement, Localeo ouvre une nouvelle session pour cette commande. Relisez le montant affiché chez Stripe.
+3. Si Localeo attend la confirmation, choisissez **Actualiser** dans **Paiement des lots**. Le résultat attendu est **Lots payés et réservés**.
+
+![Choisissez Reprendre le paiement pour rouvrir Stripe depuis la commande affichée.](illustrations/guide-quotidien/paiement-interrompu-390.png)
 
 ## 12 · Publier une animation
 

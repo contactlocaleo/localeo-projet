@@ -1,5 +1,15 @@
 # Registre des anomalies
 
+## Correctif du 6 décembre 2026 — Reprendre le paiement des coffrets après fermeture de Stripe
+
+Dans le brouillon **LSA** sur DEMO, la fermeture de Stripe avant règlement a laissé le message « Confirmation Stripe en cours » sans action de reprise. Localement, la commande en cours projetait uniquement une attente et la lecture perdait la commande dès que Stripe la signalait expirée.
+
+Le backend relit la session Stripe au clic sur **Reprendre le paiement**. Il renvoie le lien d’une session encore payable ou ouvre une nouvelle session sur la même commande après expiration impayée. La confirmation et la réservation restent liées au paiement vérifié. Le pied de page de création du portail réunit les actions d’enregistrement et **Continuer**. Les [contrats de reprise](../../specifications/epic-46-paiement-lots-animation/contrats-api.md#reprendre-un-paiement-interrompu-ou-expiré) et le [guide Animation](../../produit/formation/animation/guide-quotidien-animation.md#11-bis--reprendre-le-paiement-dun-coffret) décrivent le parcours.
+
+Le scénario échoue d’abord sur la tentative de créer une autre session alors que Stripe peut rouvrir l’originale. Le lanceur isolé valide 112 tests ciblés couvrant notamment la reprise, l’expiration, le refus sur un état inconnu, la confirmation concurrente et le crédit. Les 843 contrôles d’architecture et de couverture du backend passent. `pnpm check` valide les types, le lint, 462 tests et le build Animation. Les bancs navigateur vérifient le retour au brouillon et les actions au clavier à 320, 390 et 1 280 pixels.
+
+La modification utilise les références Stripe existantes et le même endpoint. Elle concerne les gestionnaires Animation et leur commande de lots. Le guide Commerçant décrit les versements des commerces et leurs validations. Le générateur DEMO ne crée aucune session Stripe de ce type. La preuve porte sur Backend `42679c48` et Animation `fe20abb` avec le correctif local et des sessions simulées.
+
 ## Correctif du 22 novembre 2026 — HTTP 500 à l'ouverture du tableau de bord TEST
 
 **Cause démontrée.** La référence

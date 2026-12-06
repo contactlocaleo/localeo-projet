@@ -69,7 +69,15 @@ La transaction associe l'instance au gain avant activation. En cas d'échec avan
 ## Expiration et reprise
 
 - `checkout.session.expired` fait passer la tentative en `EXPIREE` si aucun paiement n'est confirmé.
-- Une reprise crée une nouvelle session sur la commande immuable.
+- Fermer Stripe laisse la commande en cours. **Reprendre le paiement** relit
+  la session et renvoie le lien si elle est ouverte et impayée au montant
+  attendu. Stripe peut avoir terminé une session alors que Localeo attend
+  encore la confirmation. Dans ce cas, l’organisateur peut actualiser son suivi.
+- Une session confirmée expirée et impayée peut être remplacée sur la même
+  commande. Si la part à régler par Stripe a changé, Localeo ferme d’abord
+  l’ancienne session auprès de Stripe et libère la réservation de crédit
+  associée. La tentative de remplacement utilise la même clé Stripe pour une
+  même commande et sa session précédente, même après une réponse perdue.
 - Une session ancienne confirmée tardivement est acceptée seulement si aucun autre paiement de la commande n'est confirmé.
 - Deux confirmations financières différentes placent la commande en incident critique ; aucune instance supplémentaire n'est créée automatiquement.
 

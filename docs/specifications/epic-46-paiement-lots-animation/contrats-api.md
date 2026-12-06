@@ -97,24 +97,35 @@ La réponse expose :
 - incident de réconciliation avec code public assaini.
 - documents disponibles, dont le reçu consolidé et le dossier de facturation.
 
-Exemple d'action :
+Exemple d’action pour une commande Stripe en cours :
 
 ```json
 {
-  "code": "ATTENDRE_CONFIRMATION",
-  "libelle": "Confirmation Stripe en cours",
-  "autorisee": false
+  "code": "REPRENDRE_PAIEMENT",
+  "libelle": "Reprendre le paiement",
+  "autorisee": true
 }
 ```
 
-## Reprendre après échec ou expiration
+## Reprendre un paiement interrompu ou expiré
 
 ```http
 POST /protected/animation-locale/animations/{animation_id}/commande-lots/{commande_id}/reprendre
 Idempotency-Key: animation:{animation_id}:commande:{commande_id}:reprise:{numero}
 ```
 
-La reprise crée une nouvelle session Stripe sur la même commande immuable uniquement si aucun paiement n'est confirmé. Elle ne crée pas une seconde commande ni de nouvelles lignes.
+La requête exige l’autorisation d’achat sur l’animation. Localeo relit la
+session Stripe de la commande courante. Une session ouverte et impayée, dont
+le montant correspond au financement courant, renvoie son URL. Une session
+expirée et impayée peut être remplacée sur la même commande, avec ses lignes
+et son total d’origine. La dernière commande expirée ou échouée reste
+accessible à la lecture quand ses lots correspondent à la configuration.
+
+Si Stripe a terminé la session et que Localeo attend encore sa confirmation,
+la réponse propose `ATTENDRE_CONFIRMATION` et renvoie `checkout_url: null`.
+Une commande déjà payée est également renvoyée sans URL de paiement. Si
+Stripe ne permet pas de vérifier la session, l’API refuse la reprise et rend
+le contrôle à l’utilisateur.
 
 ## Validation de publication
 
