@@ -29,13 +29,17 @@ un arbre identique au candidat. Marketplace livre ensemble Coffrets et Live.
 | Animation | `fac297560885baf357a425f31abff4d499da2abf` | `0725205a0cddbe808413df2ee8e55d4c6d88ea91` |
 | Pro, déjà servi | `b46ca13942be65a8530ac0af9842e327e64f60f2` | Même arbre que `main` |
 
-Le registre DEMO contient 254 migrations jusqu'à **v357**. La livraison attend
-**v358 et v359**. Avant le lancement, suspendre les nouveaux tirages et leurs
-traitements, puis laisser terminer les transactions actives. Le worker
-de tirage était activé au relevé. Le dossier passe en revue avant la
-confirmation de cette fenêtre. Après les migrations et le déploiement des
-trois services, reprendre avec les workers compatibles et vérifier la reprise
-des opérations déjà préparées. [Bascule des tirages](../docs/exploitation/exploitation/gerer-tirages-libres-animation.md#bascule-vers-la-validation-individuelle)
+Le registre DEMO contient 254 entrées jusqu’à **v357**. Le dossier couvre les
+migrations **v358 et v359**. Le workflow sauvegarde la base, puis le job
+`transition` attend la confirmation opérateur de la pause des nouveaux
+tirages libres et Coffrets, de leurs traitements et du drainage des
+transactions actives. Il poursuit ensuite les deux migrations et livre
+Backend, Marketplace et Live, puis Animation dans le même lancement.
+[Exécution de la transition](../docs/exploitation/deploiement/deployer-localeo-github-actions.md#déploiement-avec-une-phase-intermédiaire)
+
+Après vérification des versions livrées, contrôler la reprise des opérations
+déjà préparées et rouvrir les commandes avec les workers compatibles.
+[Bascule des tirages](../docs/exploitation/exploitation/gerer-tirages-libres-animation.md#bascule-vers-la-validation-individuelle)
 
 La comparaison des sources ne relève aucune nouvelle clé de configuration
 sur ces trois services en DEMO. Conserver les valeurs de la cible, notamment
