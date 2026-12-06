@@ -1,5 +1,17 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## Évolution du 6 décembre 2026 — détail des e-mails et SMS de gagnants
+
+**E73-EVO-DETAIL-ENVOIS-GAGNANTS** rend le dernier e-mail et le dernier SMS
+consultables dans le lot et enrichit le suivi de chaque tentative.
+[Règle et preuve VG-09](../../specifications/epic-73-animation-et-ou-coffrets/validation-gagnants.md#e73-evo-detail-envois-gagnants).
+
+## Évolution du 6 décembre 2026 — annoncer après une clôture anticipée
+
+**E73-EVO-TIRAGE-CLOTURE-ANTICIPEE** permet d’annoncer un tirage futur avant
+la fin prévue dès que l’animation est effectivement clôturée.
+[Règle et preuves LC12](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-tirage-cloture-anticipee).
+
 ## Évolution du 6 décembre 2026 — compteur du menu Lots et remises
 
 **E73-EVO-COMPTEURS-MENU** inclut désormais les résultats **À valider** dans

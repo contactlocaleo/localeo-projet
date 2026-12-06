@@ -417,12 +417,11 @@ Si la nouvelle échéance rouvre les inscriptions, choisissez **Enregistrer et r
 Dans le panneau, choisissez une autre entrée sous **Informations**.
 
 - **Contact public** permet de mettre à jour les coordonnées d’aide. Pour les afficher, cochez **Visible par les habitants dans Live**, vérifiez l’aperçu et choisissez **Enregistrer et publier ce contact**.
-- **Date annoncée du tirage** permet de fixer un rendez-vous aux participants qualifiés. Indiquez la date en heure de Paris, choisissez **Annoncer cette date** et vérifiez le rendez-vous affiché.
 - Dans **Configuration publiée**, choisissez **Information** pour relire la fiche, **Règles** pour vérifier le fonctionnement du jeu ou **Lots** pour consulter la dotation.
 
 ### Après la clôture
 
-Pour un jeu avec tirage, retrouvez l’annonce de sa date dans **Clôture → Tirage → Date annoncée du tirage**. Si le retrait des coordonnées est autorisé, choisissez **Contact public** sous **Informations** dans **Dossier**.
+Si le retrait des coordonnées est autorisé, choisissez **Contact public** sous **Informations** dans **Dossier**.
 
 ## 17 bis · Corriger la réponse d’une tombola publique
 
@@ -435,6 +434,23 @@ Vous pouvez corriger la réponse attendue d’une tombola publique avec question
 ![La marge publiée de 5 € donne une plage de 80 € à 90 € pour la nouvelle réponse attendue de 85 €.](illustrations/guide-quotidien/modifier-reponse-publiee-1280.png)
 
 À la clôture, cette réponse sert à évaluer toutes les inscriptions, y compris celles déjà enregistrées.
+
+## 17 ter · Annoncer la date du tirage
+
+Donnez un rendez-vous aux participants qualifiés dans Live. Ouvrez **Dossier → Informations → Date annoncée du tirage**. Après la clôture, ouvrez **Clôture → Tirage → Date annoncée du tirage**.
+
+1. Saisissez un horaire futur en heure de Paris. Tant que l’animation est ouverte, choisissez un horaire au plus tôt à la fin prévue. Après une clôture anticipée, vous pouvez choisir un horaire avant la fin prévue.
+2. Choisissez **Annoncer cette date** et vérifiez le rendez-vous affiché.
+
+![Le rendez-vous s’affiche après l’annonce, même s’il précède la fin prévue de l’animation clôturée.](illustrations/guide-quotidien/exploitation-tirage-cloture-anticipee-1024.png)
+
+### Corriger l’horaire saisi
+
+Si l’horaire est trop tôt, corrigez-le directement dans le champ, puis choisissez **Annoncer cette date**.
+
+![La date saisie reste modifiable après le refus.](illustrations/guide-quotidien/exploitation-tirage-390.png)
+
+Si l’annonce a changé depuis l’ouverture du formulaire, choisissez **Relire la date enregistrée**. Vérifiez le rendez-vous affiché avant d’envoyer votre modification.
 
 ## 18 · Consulter l’activité de votre commune sur une période
 
@@ -517,13 +533,15 @@ Pour un lot externe déjà clôturé, ouvrez le dossier depuis **Lots et remises
 
 ## 21 ter · Suivre les envois aux gagnants
 
-Ouvrez **Clôture → Gains et remises** ou **Suivre l’activité → Lots et remises**.
+Ouvrez **Suivre l’activité → Lots et remises**. Le suivi est aussi accessible depuis **Clôture → Gains et remises**.
 
-1. Recherchez le lot par bénéficiaire ou référence. Dans la liste globale, **Filtres** permet de choisir le périmètre des animations ou une édition.
-2. Choisissez **Suivre les envois** dans le détail du gain. Lisez le canal, la date et l’état de chaque tentative. La livraison et l’ouverture s’affichent lorsqu’elles sont attestées. Actualisez si le résultat reste à vérifier.
-3. Si l’action est proposée, choisissez **Renvoyer l’e-mail** ou **Renvoyer la notification**, puis **Confirmer le renvoi**. La nouvelle tentative apparaît dans l’historique.
+1. Recherchez le lot par bénéficiaire ou référence, puis ouvrez son détail. Utilisez **Filtres** pour choisir le périmètre des animations ou une édition.
+2. Dans **Derniers e-mails et SMS**, vérifiez le destinataire utilisé, l’objet de l’e-mail, le texte disponible et l’état du dernier envoi de chaque canal. Les liens personnels sont masqués.
 
-![L’historique donne l’état de chaque tentative et propose les renvois disponibles.](illustrations/guide-quotidien/canaux-gagnant-390.png)
+![Consultez les derniers messages et leurs destinataires directement dans le lot.](illustrations/guide-quotidien/suivi-messages-lot-1280.png)
+
+3. Choisissez **Suivre les envois** pour relire les tentatives précédentes. Actualisez si le résultat reste à vérifier. Quand le texte d’un e-mail a été effacé, l’objet et le destinataire restent visibles s’ils sont conservés.
+4. Si l’action est proposée, choisissez **Renvoyer l’e-mail** ou **Renvoyer la notification**, puis **Confirmer le renvoi**. La nouvelle tentative apparaît dans l’historique.
 
 ### Rappeler des bénéficiaires
 

@@ -1,5 +1,51 @@
 # Captures du guide utilisateur Animation
 
+## Consulter les messages envoyés aux gagnants — 6 décembre 2026
+
+Les derniers e-mails et SMS sont visibles dans le détail d’un lot de **Lots et
+remises**. **Suivre les envois** donne le détail de chaque tentative. Les deux
+captures utilisent le portail construit sur `50f2095` avec API fictive et le
+suivi enrichi. [Détail du lot à 1280 px](suivi-messages-lot-1280.png) ·
+[Historique des tentatives à 390 px](suivi-envois-detail-390.png).
+
+Depuis `localeo-animation`, reproduisez les captures avec Chromium.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/trace-envois-ui-dist'
+$env:ANIMATION_BROWSER_ARTIFACTS = 'tmp/trace-envois-ui-artifacts'
+node scripts/build-pwa-tests.mjs
+node tests/browser/lots-remises.mjs trace-envois
+node tests/browser/draw-awards.mjs
+```
+
+## Annoncer un tirage après une clôture anticipée — 6 décembre 2026
+
+La recette utilise une édition fictive clôturée le 21 novembre, dont le dernier
+jour prévu était le 29 novembre. Le rendez-vous du 27 novembre est confirmé dans
+**Clôture → Tirage → Date annoncée du tirage**. La confirmation et l’horaire
+viennent du portail construit sur `50f2095` avec une API de recette.
+[Capture à 1024 px](exploitation-tirage-cloture-anticipee-1024.png).
+
+Depuis `localeo-animation`, reproduisez le cas avec les variables de capture
+ci-dessous et `node tests/browser/animation-guide.mjs --only=exploitation-tirage-cloture-anticipee --captures-only`.
+
+## Corriger une date de tirage annoncée — 6 décembre 2026
+
+Le formulaire dans **Dossier → Informations → Date annoncée du tirage**
+conserve la date saisie et affiche le motif du refus. La capture utilise le
+build local Animation sur `50f2095` avec le correctif et une API fictive.
+[Capture à 390 px](exploitation-tirage-390.png).
+
+Depuis `localeo-animation`, reproduisez la capture avec Chromium.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/date-tirage-annonce-build'
+$env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/date-tirage-annonce-captures'
+$env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/date-tirage-annonce-guide'
+node scripts/build-pwa-tests.mjs
+node tests/browser/animation-guide.mjs --only=exploitation-tirage --captures-only
+```
+
 ## Traiter les résultats depuis Lots et remises — 6 décembre 2026
 
 La [confirmation de l’annulation à 390 px](ouvrir-tirage-apres-annulation-390.png)

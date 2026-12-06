@@ -184,10 +184,13 @@ L'annonce est gérée par `GET/PUT …/animation-locale/animations/{id}/tirage-a
 sur les surfaces `/protected` (Animation) et `/internal` (ERP). La commande
 demande `expected_version`, `date_prevue` avec offset ou null pour retirer
 l'annonce, et `Idempotency-Key`. Elle vérifie les droits courants, le tenant,
-le verrou d'animation et la version avant écriture/audit. La date doit être future
-et au moins égale à la fin effective de l'animation ; un résultat déjà confirmé
-ou une annulation interdit la modification. La version initiale est 0. Cette
-annonce informative ne déclenche ni tirage automatique ni notification.
+le verrou d'animation et la version avant écriture/audit. La date doit être future.
+Tant que l’animation reste ouverte, elle doit être au moins égale à la fin configurée. À l’état
+`CLOTUREE`, une date future peut précéder la fin prévue, selon le
+[critère LC12](../epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-tirage-cloture-anticipee).
+Un résultat déjà confirmé ou une annulation interdit la modification. La version
+initiale est 0. Cette annonce informative ne déclenche ni tirage automatique ni
+notification.
 
 La migration backend `v287_e73_live_audit.sql` précède les lecteurs : importance
 des campagnes et table `animation_tirages_annonces`. Les annonces sont incluses

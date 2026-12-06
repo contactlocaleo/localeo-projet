@@ -150794,6 +150794,18 @@
             }
           },
           {
+            "name": "inclure_messages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Inclut les derniers e-mails et SMS et leur détail selon les droits.",
+              "default": false,
+              "title": "Inclure Messages"
+            },
+            "description": "Inclut les derniers e-mails et SMS et leur détail selon les droits."
+          },
+          {
             "name": "Authorization",
             "in": "header",
             "required": false,
@@ -230638,7 +230650,7 @@
           },
           "envois": {
             "items": {
-              "$ref": "#/components/schemas/EnvoiGain"
+              "$ref": "#/components/schemas/EnvoiGainDetail"
             },
             "type": "array",
             "title": "Envois"
@@ -230653,6 +230665,15 @@
               }
             ],
             "title": "Envois Next Cursor"
+          },
+          "derniers_envois": {
+            "items": {
+              "$ref": "#/components/schemas/EnvoiGainDetail"
+            },
+            "type": "array",
+            "maxItems": 2,
+            "title": "Derniers Envois",
+            "description": "Derniers e-mail et SMS, indépendants du curseur de l’historique."
           },
           "coordonnees_beneficiaire": {
             "anyOf": [
@@ -230755,6 +230776,129 @@
           "accepte_at"
         ],
         "title": "EnvoiGain"
+      },
+      "EnvoiGainDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "canal": {
+            "type": "string",
+            "enum": [
+              "EMAIL",
+              "SMS",
+              "WEB_PUSH"
+            ],
+            "title": "Canal"
+          },
+          "statut": {
+            "type": "string",
+            "title": "Statut"
+          },
+          "demande_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Demande At"
+          },
+          "mis_a_jour_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mis A Jour At"
+          },
+          "accepte_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accepte At"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MessageEnvoiGain"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "canal",
+          "statut",
+          "demande_at",
+          "mis_a_jour_at",
+          "accepte_at"
+        ],
+        "title": "EnvoiGainDetail"
+      },
+      "MessageEnvoiGain": {
+        "properties": {
+          "destinataire": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Destinataire"
+          },
+          "objet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Objet"
+          },
+          "contenu": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contenu",
+            "description": "Texte conservé du message, avec les liens d’accès masqués."
+          }
+        },
+        "type": "object",
+        "required": [
+          "destinataire",
+          "objet",
+          "contenu"
+        ],
+        "title": "MessageEnvoiGain"
       },
       "InformerGagnant": {
         "properties": {

@@ -27,6 +27,35 @@ Le domaine Animation porte les transitions. Les commandes de gestion utilisent l
 
 La [procédure d’exploitation](../../exploitation/exploitation/gerer-tirages-libres-animation.md#bascule-vers-la-validation-individuelle) décrit l’ordre de livraison et la reprise.
 
+## E73-EVO-DETAIL-ENVOIS-GAGNANTS
+
+Évolution du 6 décembre 2026. Le suivi présentait le canal, la date et l’état des
+tentatives. Le détail du lot présente aussi le dernier e-mail et le dernier SMS
+enregistrés. **Suivre les envois** donne le même niveau de détail pour chaque
+tentative de l’historique, avec les commandes de renvoi déjà disponibles.
+
+Pour chaque e-mail ou SMS, le détail reprend le destinataire de la tentative,
+l’objet pour l’e-mail et le texte de la copie conservée. Le texte est rendu sans
+mise en forme HTML et les liens d’accès sont masqués côté serveur. Les corps
+d’e-mail déjà effacés restent indisponibles. L’adresse ou le numéro utilisés
+pour une tentative proviennent de son envoi, y compris si l’inscription a
+changé depuis.
+
+Le GET privé du détail de l’attribution accepte `inclure_messages=true`.
+`derniers_envois` contient au plus un e-mail et un SMS, indépendamment de la page
+d’historique. Chaque tentative peut porter un `message` avec `destinataire`,
+`objet` et `contenu`. Cette projection est réservée à `animation:envoyer_gain`
+pour le gagnant courant dont les coordonnées restent consultables. Un lecteur
+simple ou un dossier anonymisé conserve les métadonnées de suivi. Les listes,
+réponses d’action et reçus conservent leur projection de métadonnées.
+
+La lecture du lot sélectionné alimente l’aperçu et la première page du suivi.
+Les listes gardent leurs lectures groupées. L’historique lit 25 tentatives,
+avec au plus deux aperçus supplémentaires. Le backend réutilise les outboxes et
+la conservation existantes. Les données de démonstration utilisent les mêmes
+preuves de transport. Les procédures de rapprochement et de renvoi s’appliquent
+depuis l’historique enrichi.
+
 ## Critères et preuves
 
 | Critère | Résultat observable | Contrôle |
@@ -39,8 +68,30 @@ La [procédure d’exploitation](../../exploitation/exploitation/gerer-tirages-l
 | VG-06 | Les documents, les contrats embarqués et la recette de démonstration décrivent les gestes actuels. | Contrôles de sources, guide Animation rendu et servi, revue du geste de remise Commerçant |
 | VG-07 | Le gestionnaire habilité consulte les coordonnées inscrites du gagnant courant dès le résultat provisoire. Une habilitation de simple lecture ou une inscription anonymisée masque les coordonnées. | Lecture et habilitation sur PostgreSQL, contrat de détail, recette Animation sur mobile et bureau |
 | VG-08 | Le gestionnaire traite un lot provisoire dans Lots et remises. Après annulation, il retrouve le tirage de l’édition pour tirer le remplaçant. La liste confirme le changement sans perdre ses critères. | Lectures filtrées et droits sur PostgreSQL, contrat et recette Animation |
+| VG-09 | Le dernier e-mail et le dernier SMS sont visibles dans le détail du lot. L’historique donne les données encore disponibles pour chaque tentative, avec les droits du gagnant courant, le suivi des états et le renvoi existant. | Projection et droits sur PostgreSQL, contrat de détail, recette Animation et guide rendu |
 
 Les éditions de démonstration à tirer passent par le parcours normal. Les historiques synthétiques conservent leurs preuves, et la table de suivi est incluse dans le registre de conservation.
+
+### Vérification du détail des envois
+
+- **VG-09, backend `f654ec4d` avec l’évolution locale.** Les 878 tests isolés
+  couvrent l’architecture, le contrat et les services touchés. Les neuf tests
+  PostgreSQL des suites `test_communications_gagnants_postgres.py` et
+  `test_validation_gagnants_postgres.py` vérifient l’adresse effectivement
+  utilisée, les droits et l’anonymisation, le masquage des liens, le corps purgé
+  et le dernier canal absent de la page courante. Les deux contrats OpenAPI
+  reprennent la route et les schémas produits par l’export hors ligne.
+- **VG-09, Animation `50f2095` avec l’évolution locale.** Les recettes
+  `lots-remises.mjs trace-envois` et `draw-awards.mjs` vérifient le détail dès
+  l’ouverture du lot, la réutilisation de la lecture dans l’historique, la
+  pagination et le renvoi aux formats mobile et ordinateur. Les tests emploient
+  une API simulée. Un refus d’accès efface le contenu privé. En cas de reçu de
+  renvoi inaccessible, la vérification garde la même clé et l’issue incertaine.
+  La recette `animation-guide.mjs --only=remise` confirme les
+  envois visibles dans le détail du gain et sert le guide Animation synchronisé.
+  Le PDF de 41 pages inclut le geste à la page 34. Les recettes Organisateur,
+  Dotation et les scénarios Gains isolés de Productivité passent. La recherche
+  mobile AP15 du banc élargi échoue aussi sur la version de référence `50f2095`.
 
 ### Vérification du détail d’inscription
 

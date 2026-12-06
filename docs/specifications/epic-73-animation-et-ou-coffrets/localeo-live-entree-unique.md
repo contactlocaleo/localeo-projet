@@ -1,5 +1,42 @@
 # E73 — Localeo Live, entrée unique des animations
 
+## Évolution du 6 décembre 2026 — annoncer après une clôture anticipée
+
+### E73-EVO-TIRAGE-CLOTURE-ANTICIPEE
+
+La fin prévue servait de borne à toute annonce, y compris après une clôture
+anticipée. Un gestionnaire autorisé peut désormais annoncer un tirage futur
+dès que l’animation est `CLOTUREE`, même si le rendez-vous précède la fin prévue.
+Avant la clôture confirmée, la borne reste la date de fin configurée avec les
+surcharges d’exploitation. Une clôture dont le calcul est en cours suit encore
+cette règle. La date de tirage doit toujours être strictement future.
+
+Le domaine valide l’annonce à partir de l’état relu sous verrou. Le statut
+`CLOTUREE` atteste la fin des participations, y compris pour les éditions
+historiques dont l’instant de clôture est absent. La commande conserve les
+habilitations, la version attendue, l’idempotence et l’audit. Elle refuse une
+animation sans tirage, annulée, terminée ou archivée, ainsi qu’un tirage réalisé,
+confirmé ou annulé. Live affiche le rendez-vous enregistré. L’annonce et
+l’exécution du tirage restent des actions distinctes.
+
+| Critère | Preuve attendue | Contrat et documentation | Données et exploitation |
+| --- | --- | --- | --- |
+| LC12 | Refuser un horaire futur avant la fin prévue tant que l’animation est ouverte. Accepter le même horaire une fois la clôture confirmée, y compris dans un dossier historique. Refuser un horaire passé ou égal à l’instant courant après la clôture. Vérifier la relecture, les versions et le rejeu, ainsi que l’annonce dans Animation et l’ERP. | Le [contrat des annonces](../epic-42-localeo-live/backend-api.md) conserve ses champs et ses codes d’erreur. Le [guide Animation](../../produit/formation/animation/guide-quotidien-animation.md#17-ter--annoncer-la-date-du-tirage) couvre les deux situations. Le guide Commerçant traite les actions du commerçant. | L’état et la date d’annonce utilisent les données existantes. La génération et la restauration de démonstration continuent de transporter ces faits avec le même schéma. Les réglages de déploiement et les actions de clôture s’appliquent comme pour les annonces existantes. |
+
+Les contrôles ciblés passent sur la base Backend `f654ec4d` avec l’évolution
+locale. Les 35 tests isolés couvrent le domaine, le contrat et les récompenses
+Live. Sur PostgreSQL jetable, les deux variantes de clôture de
+`test_annonce_date_avant_fin_apres_cloture_anticipee` passent après avoir
+reproduit le refus initial. La sélection de cinq tests vérifie aussi le rejeu,
+le retrait, la concurrence et les preuves de clôture historiques.
+
+La recette `animation-guide.mjs` sur la base Animation `50f2095` montre la même
+date refusée avant la clôture et enregistrée après, à 390 et 1024 px avec une
+API fictive. `tirage-annonce-erp.cjs` passe à quatre formats. Les 17 tests
+du carnet et de l’agenda Live passent. La sélection Backend élargie compte
+921 succès et un échec du test de synthèse des rappels personnels, reproduit
+sur `f654ec4d` avec le même décalage entre participants et éléments simulés.
+
 ## Correctif du 6 décembre 2026 — retrouver un gain reçu par e-mail
 
 Le lien personnel d’un lot externe ou d’un bon numérique ouvre le gain
@@ -1453,7 +1490,7 @@ sont consignées dans le suivi de réalisation, distinctes des tests prévus ici
 | LC09 | Les états bloquants proposent une aide contextualisée, avec coordonnées publiques autorisées lorsqu'elles existent et une procédure explicite sinon. | Aucun contact inventé, contexte du lot/animation et mobile. |
 | LC10 | Le lieu actuellement accessible propose un itinéraire si son adresse est connue ; aucune étape future cachée n'est révélée. | Parcours chasse/passeport, adresse absente et lien encodé. |
 | LC11 | La découverte propose recherche, filtres et sélection « Pour plus tard » sur l'appareil, distincte d'une inscription ; le partage ne contient que l'URL publique. | Recherche bornée, pagination, stockage refusé, partage sans token. |
-| LC12 | Une date de tirage planifiée reste informative, ne déclenche pas de tirage et ne confirme pas de gain ; Live la présente seulement si elle existe et permet son ajout volontaire à l'agenda. | Configuration autorisée, date invalide, concurrence, API, affichage/repli et agenda sans donnée personnelle. |
+| LC12 | Une date de tirage planifiée reste informative, ne déclenche pas de tirage et ne confirme pas de gain ; Live la présente seulement si elle existe et permet son ajout volontaire à l'agenda. | Configuration autorisée, date invalide, [clôture anticipée](#e73-evo-tirage-cloture-anticipee), concurrence, API, affichage/repli et agenda sans donnée personnelle. |
 
 Les célébrations reposent uniquement sur une étape réellement validée ou une
 qualification confirmée. Elles respectent la réduction des animations et ne
@@ -1468,7 +1505,8 @@ Push réel, de caméra physique ou étude auprès d'habitants.
 
 L'annonce de tirage est modifiable depuis Animation et le suivi ERP par un
 gestionnaire autorisé, avec version attendue et clé d'idempotence. La date doit
-être future et ne pas précéder la fin de l'animation ; elle peut être retirée.
+être future et suivre la [borne applicable selon la clôture](#e73-evo-tirage-cloture-anticipee).
+Le gestionnaire peut retirer l’annonce.
 Le domaine interdit la modification après réalisation/confirmation ou annulation
 du tirage, ou lorsque l'animation est annulée ou archivée. Le fichier d'agenda contient uniquement
 le titre et la date annoncée, sans accès personnel ni alarme imposée. Il ne se
