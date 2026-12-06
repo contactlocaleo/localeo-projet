@@ -180,17 +180,18 @@ node scripts/build-pwa-tests.mjs
 node tests/browser/animation-guide.mjs --only=pilotage-suivi --captures-only
 ```
 
-## Repérer les compteurs du menu le 1er décembre 2026
+## Repérer les compteurs du menu le 6 décembre 2026
 
 [Les extraits du menu](compteurs-menu-1280.png) proviennent du portail
-construit depuis `e3b5c72` avec l’évolution locale. La capture sous Chromium
+construit depuis `1a27f27` avec le nouveau compteur. La capture sous Chromium
 à 1 280 px montre la ligne **Animations** et les trois lignes de **Suivre
-l’activité** qui portent une pastille. Les chiffres et la commune sont
-fictifs. Le banc vérifie aussi les pastilles dans le tiroir **Plus** sur
+l’activité** qui portent une pastille. La pastille **Lots et remises** affiche
+15 pour 12 retraits externes et 3 lots à valider. Les données sont fictives.
+Le banc vérifie aussi les pastilles dans le tiroir **Plus** sur
 téléphone et leur disparition à zéro. Il utilise un port local éphémère.
 
 ```powershell
-$env:ANIMATION_TEST_DIST = 'tmp/guide-compteurs-navigation-build-capture-20261201'
+$env:ANIMATION_TEST_DIST = 'tmp/guide-compteurs-navigation-build-capture-20261206'
 node scripts/build-pwa-tests.mjs
 node tests/browser/navigation-counts.mjs
 ```

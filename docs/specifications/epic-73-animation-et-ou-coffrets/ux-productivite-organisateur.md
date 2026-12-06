@@ -810,33 +810,44 @@ de navigation. La maquette validée ajoute des pastilles orange clair alignées
 | --- | --- | --- |
 | CM-01 | **Animations** | Éditions au statut `EN_COURS`. |
 | CM-02 | **Tirages** | Tirages du groupe **Prêts à lancer** dans le périmètre **Actives**, selon les droits courants et la recommandation serveur `TIRER`. |
-| CM-03 | **Lots et remises** | Lots externes de la file **Lots externes à retirer** dans le périmètre **Actives**, selon le classement `LOT_A_RETIRER`. |
+| CM-03 | **Lots et remises** | Somme des lots externes **À retirer** (`LOT_A_RETIRER`) et des résultats **À valider** (`A_VALIDER`) des trois natures de lots dans le périmètre **Actives**. La carte **Lots à remettre** du tableau de bord compte les seuls lots externes **À retirer** et ouvre cette file. |
 | CM-04 | **Messages habitants** | Conversations **À traiter** du périmètre **Actives**. La file exclut les participants anonymisés. |
 | CM-05 | **Affichage et actualisation** | Pastille pour une valeur positive relue avec succès. Les noms des boutons, les destinations, les filtres et le focus sont conservés. Une description accessible indique ce que le nombre représente. Les compteurs suivent la commune courante et les confirmations de traitement. |
 
 Le backend fournit `GET /protected/animation-locale/compteurs-navigation`.
 Le portail transmet les identifiants `partenaire_id` et `commune_id` affichés.
 Le service de productivité revalide la session, `animation:lire` et la
-correspondance avec le périmètre demandé, puis lit quatre agrégats SQL dans
+correspondance avec le périmètre demandé, puis lit cinq agrégats SQL dans
 un même instantané. Le filtre **Actives** exclut les
 archives. Les agrégats réutilisent les prédicats des listes et portent sur
 toutes les pages autorisées, indépendamment des filtres de l’écran ouvert.
-La réponse contient quatre entiers positifs ou nuls et utilise
+La réponse contient cinq entiers positifs ou nuls, dont `lots_a_remettre` et
+`lots_a_valider` pour les deux files de lots. Elle utilise
 `Cache-Control: private, no-store`.
 [Contrat canonique EPIC 41](../epic-41-api/openapi.json).
 
-Une lecture du menu hydrate quatre nombres et aucun dossier. Son coût SQL
+Une lecture du menu hydrate les compteurs sans charger les dossiers. Son coût SQL
 varie avec la population du périmètre autorisé. Le portail relit sur les
 événements de consultation et les confirmations pertinentes. Une réponse
 obsolète est écartée. Un changement de commune dans un autre onglet peut
 rendre le périmètre affiché obsolète. La lecture est alors refusée avec `404`.
 Une indisponibilité, y compris avec un backend antérieur, masque les
 pastilles jusqu’à la prochaine lecture réussie.
+Si le serveur fournit seulement `lots_a_remettre`, la pastille **Lots et remises**
+affiche ce nombre pendant la transition.
 
 | Critères | Preuves attendues | Impacts |
 | --- | --- | --- |
 | CM-01 à CM-04 | Contrat HTTP et tests PostgreSQL avec éditions actives et archivées, pagination, communes et organisations étrangères, droits modifiés et traitement confirmé. Bornes SQL et comparaison N/10N en base isolée. | Projection additive backend et contrat EPIC 41 recopié dans son consommateur Animation. |
 | CM-05 | Navigateur bureau et tiroir mobile, chiffres positifs, zéro, changement de commune avec lecture retardée et relecture après commande. | Guide Animation, capture du menu réel et PDF synchronisé. Le guide Commerçant décrit son propre menu et ses propres notifications. |
+
+Le 6 décembre 2026, les tests PostgreSQL ont compté les trois natures de
+résultats provisoires et contrôlé le passage à la validation ou à l’annulation
+ainsi que l’exclusion des archives et des autres communes. La recette
+Chromium a vérifié la somme sur ordinateur et dans **Plus**, son
+actualisation après les décisions de tirage et le repli sans le nouveau
+champ. La carte **Lots à remettre** a fait l’objet d’un contrôle séparé.
+Le banc de capacité N/10N n’a pas été rejoué pour ce changement.
 
 La lecture utilise les statuts, habilitations et données existants, sans
 migration, secret ni adaptation du générateur de démonstration. Livrer le

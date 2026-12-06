@@ -34,7 +34,7 @@ Dans **Rappels et autres alertes**, choisissez **Supprimer de mon tableau de bor
 
 ### Repérer les compteurs du menu
 
-Vérifiez la commune affichée. Sur téléphone, ouvrez **Plus**. Les pastilles indiquent les **animations en cours**, les **tirages prêts à lancer**, les **lots externes à retirer** et les **conversations à traiter**. Choisissez la rubrique pour ouvrir sa liste. Sa pastille disparaît lorsque le compteur revient à zéro.
+Vérifiez la commune affichée. Sur téléphone, ouvrez **Plus**. La pastille **Lots et remises** additionne les lots **À valider** et les lots externes **À retirer**. Les autres pastilles signalent les animations en cours, les tirages prêts et les conversations à traiter. Une pastille disparaît à zéro.
 
 ![Deux extraits du menu montrent les pastilles à droite des rubriques.](illustrations/guide-quotidien/compteurs-menu-1280.png)
 

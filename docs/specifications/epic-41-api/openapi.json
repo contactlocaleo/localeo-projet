@@ -166748,6 +166748,12 @@
             "title": "Lots A Remettre",
             "description": "Lots externes dans la file Lots externes à retirer."
           },
+          "lots_a_valider": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Lots A Valider",
+            "description": "Résultats de tirage dans la file Lots à valider."
+          },
           "conversations_a_traiter": {
             "type": "integer",
             "minimum": 0.0,
@@ -166760,6 +166766,7 @@
           "animations_en_cours",
           "tirages_prets",
           "lots_a_remettre",
+          "lots_a_valider",
           "conversations_a_traiter"
         ],
         "title": "CompteursNavigationAnimationPayload"

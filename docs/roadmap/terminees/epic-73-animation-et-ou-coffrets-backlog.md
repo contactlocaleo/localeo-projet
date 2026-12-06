@@ -1,5 +1,12 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## Évolution du 6 décembre 2026 — compteur du menu Lots et remises
+
+**E73-EVO-COMPTEURS-MENU** inclut désormais les résultats **À valider** dans
+la pastille **Lots et remises**. La carte du tableau de bord continue
+d’indiquer le nombre de lots externes **À retirer**.
+[Règle CM-03](../../specifications/epic-73-animation-et-ou-coffrets/ux-productivite-organisateur.md#évolution-du-1er-décembre-2026--compteurs-du-menu-animation)
+
 ## Évolution du 6 décembre 2026 — traiter les résultats depuis Lots et remises
 
 **E73-EVO-LOTS-A-VALIDER** rend les lots provisoires traitables depuis la liste
