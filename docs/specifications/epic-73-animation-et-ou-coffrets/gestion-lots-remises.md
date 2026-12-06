@@ -1,5 +1,15 @@
 # Gestion centralisée des lots et remises — E73-EVO-GESTION-LOTS
 
+## Résultats de tirage à valider
+
+L’indicateur **Lots à valider** compte les résultats provisoires encore à
+traiter dans le périmètre et les critères de recherche actifs. Les mêmes
+lignes sont accessibles par le filtre d’état. La liste s’actualise après une
+décision confirmée. Un résultat annulé passe **À remplacer** et le
+gestionnaire peut rejoindre l’onglet **Tirage au sort** de l’édition.
+Les règles de validation, d’annulation et de suppléance sont celles du
+[parcours du tirage](validation-gagnants.md#parcours-et-règles).
+
 ## E73-EVO-DOTATION-EXTERNE
 
 Évolution du 4 décembre 2026 pour les lots libres gérés hors Localeo. La

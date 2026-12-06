@@ -91273,6 +91273,8 @@
               "anyOf": [
                 {
                   "enum": [
+                    "A_VALIDER",
+                    "A_REMPLACER",
                     "LOT_A_RETIRER",
                     "BON_A_UTILISER",
                     "COFFRET_A_DISTRIBUER",
@@ -91570,6 +91572,8 @@
               "anyOf": [
                 {
                   "enum": [
+                    "A_VALIDER",
+                    "A_REMPLACER",
                     "LOT_A_RETIRER",
                     "BON_A_UTILISER",
                     "COFFRET_A_DISTRIBUER",
@@ -150814,7 +150818,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AttributionTirage"
+                  "$ref": "#/components/schemas/DetailAttributionTirage"
                 }
               }
             }
@@ -166620,6 +166624,11 @@
             "type": "integer",
             "title": "Gains Courants"
           },
+          "a_valider": {
+            "type": "integer",
+            "title": "A Valider",
+            "default": 0
+          },
           "lots_externes_a_retirer": {
             "type": "integer",
             "title": "Lots Externes A Retirer"
@@ -177072,7 +177081,9 @@
                 "ENVOYER_RAPPEL",
                 "ATTESTER_REMISE",
                 "CLOTURER_DOSSIER",
-                "FORCER_RETRAIT"
+                "FORCER_RETRAIT",
+                "TRAITER_RESULTAT_TIRAGE",
+                "OUVRIR_TIRAGE"
               ]
             },
             "type": "array",
@@ -192489,6 +192500,8 @@
           "etat_operationnel": {
             "type": "string",
             "enum": [
+              "A_VALIDER",
+              "A_REMPLACER",
               "LOT_A_RETIRER",
               "BON_A_UTILISER",
               "COFFRET_A_DISTRIBUER",
@@ -192526,7 +192539,9 @@
                 "ENVOYER_RAPPEL",
                 "ATTESTER_REMISE",
                 "CLOTURER_DOSSIER",
-                "FORCER_RETRAIT"
+                "FORCER_RETRAIT",
+                "TRAITER_RESULTAT_TIRAGE",
+                "OUVRIR_TIRAGE"
               ]
             },
             "type": "array",
@@ -230447,6 +230462,224 @@
           "motif_indisponibilite"
         ],
         "title": "CanalGain"
+      },
+      "CoordonneesBeneficiaire": {
+        "properties": {
+          "prenom": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prenom"
+          },
+          "nom": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nom"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "telephone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telephone"
+          }
+        },
+        "type": "object",
+        "required": [
+          "prenom",
+          "nom",
+          "email",
+          "telephone"
+        ],
+        "title": "CoordonneesBeneficiaire"
+      },
+      "DetailAttributionTirage": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "animation_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Animation Id"
+          },
+          "participant_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Participant Id"
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "LOT_EXTERNE",
+              "BON_NUMERIQUE",
+              "COFFRET"
+            ],
+            "title": "Nature"
+          },
+          "rang": {
+            "type": "integer",
+            "title": "Rang"
+          },
+          "libelle": {
+            "type": "string",
+            "title": "Libelle"
+          },
+          "beneficiaire": {
+            "type": "string",
+            "title": "Beneficiaire"
+          },
+          "statut": {
+            "type": "string",
+            "enum": [
+              "A_VALIDER",
+              "A_REMPLACER",
+              "VALIDE",
+              "ANNULE",
+              "SANS_GAGNANT",
+              "REMPLACE"
+            ],
+            "title": "Statut"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "valide_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valide At"
+          },
+          "annule_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annule At"
+          },
+          "annulation_motif": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Annulation Motif"
+          },
+          "actions_disponibles": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "INFORMER",
+                "ANNULER",
+                "TIRER_REMPLACANT",
+                "RENVOYER_EMAIL",
+                "RENVOYER_WEB_PUSH"
+              ]
+            },
+            "type": "array",
+            "title": "Actions Disponibles"
+          },
+          "canaux": {
+            "items": {
+              "$ref": "#/components/schemas/CanalGain"
+            },
+            "type": "array",
+            "title": "Canaux"
+          },
+          "envois": {
+            "items": {
+              "$ref": "#/components/schemas/EnvoiGain"
+            },
+            "type": "array",
+            "title": "Envois"
+          },
+          "envois_next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Envois Next Cursor"
+          },
+          "coordonnees_beneficiaire": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CoordonneesBeneficiaire"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Coordonnées d'inscription du titulaire courant pour les gestionnaires habilités à la remise."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "animation_id",
+          "participant_id",
+          "nature",
+          "rang",
+          "libelle",
+          "beneficiaire",
+          "statut",
+          "version",
+          "valide_at",
+          "annule_at",
+          "annulation_motif",
+          "actions_disponibles",
+          "canaux",
+          "envois",
+          "envois_next_cursor",
+          "coordonnees_beneficiaire"
+        ],
+        "title": "DetailAttributionTirage"
       },
       "EnvoiGain": {
         "properties": {

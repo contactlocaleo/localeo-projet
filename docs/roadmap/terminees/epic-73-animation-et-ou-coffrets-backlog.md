@@ -1,5 +1,17 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## Évolution du 6 décembre 2026 — traiter les résultats depuis Lots et remises
+
+**E73-EVO-LOTS-A-VALIDER** rend les lots provisoires traitables depuis la liste
+globale. L’annulation mène au tirage de l’édition pour remplacer le gagnant.
+[Parcours et critère VG-08](../../specifications/epic-73-animation-et-ou-coffrets/validation-gagnants.md#critères-et-preuves)
+
+## Évolution du 6 décembre 2026 — détail d’inscription du gagnant
+
+**E73-EVO-COORDONNEES-GAGNANT** permet au gestionnaire habilité de vérifier
+l’identité et les coordonnées renseignées dès le résultat provisoire.
+[Parcours et critère VG-07](../../specifications/epic-73-animation-et-ou-coffrets/validation-gagnants.md#critères-et-preuves)
+
 ## Évolution du 6 décembre 2026 — validation des gagnants et suivi des envois
 
 **E73-EVO-VALIDATION-GAGNANTS** distingue le tirage, la validation individuelle

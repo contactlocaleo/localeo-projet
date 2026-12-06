@@ -488,8 +488,8 @@ Pour Vitrines et Juste Prix, **Actualiser** relit le nombre de participants trai
 Attendez la clôture et vérifiez que les lots sont prêts. Cette procédure s’applique aussi aux animations déjà publiées dont le tirage reste à effectuer.
 
 1. Dans **Clôture → Tirage au sort**, vérifiez la date annoncée, le nombre de personnes éligibles et les lots, puis choisissez **Lancer le tirage**. Si le calcul est en cours, relisez son état depuis cette vue.
-2. Sous **Résultats du tirage**, relisez chaque résultat **À valider**. À côté du lot et de la personne concernée, choisissez **Informer le gagnant**.
-3. Sélectionnez les canaux disponibles que vous souhaitez utiliser, puis choisissez **Valider et programmer les envois**. Le résultat passe **Validé** et le lot rejoint **Clôture → Gains et remises**. Si une demande reste à vérifier, choisissez **Vérifier l’enregistrement** avant de continuer.
+2. Sous **Résultats du tirage**, choisissez **Voir les coordonnées** sur le résultat **À valider** pour vérifier la personne retenue.
+3. Une fois le résultat vérifié, choisissez **Informer le gagnant**. Sélectionnez les canaux disponibles, puis choisissez **Valider et programmer les envois**. Le résultat passe **Validé** et le lot rejoint **Clôture → Gains et remises**. Si une demande reste à vérifier, choisissez **Vérifier l’enregistrement** avant de continuer.
 
 ![Choisissez les canaux proposés pour ce gagnant, puis validez son lot et programmez les envois.](illustrations/guide-quotidien/confirmation-gagnant-1280.png)
 
@@ -507,7 +507,15 @@ Si **Numéro de retrait** s’affiche, saisissez les huit chiffres du gagnant, z
 
 Pour un lot externe déjà clôturé, ouvrez le dossier depuis **Lots et remises** ou **Bilan → Dossiers de gains → Dossiers de fin et archivage**. Si **Forcer le retrait du lot** est proposé, renseignez le motif et attestez la remise effective.
 
-## 21 bis · Suivre les envois aux gagnants
+## 21 bis · Consulter les coordonnées du gagnant
+
+1. Dans **Clôture → Tirage au sort**, repérez le résultat associé au lot.
+2. Choisissez **Voir les coordonnées** pour vérifier le nom, le prénom, l’e-mail et le téléphone renseignés à l’inscription. Le détail est réservé aux gestionnaires habilités à la remise.
+3. Vérifiez la personne retenue avant de choisir **Informer le gagnant**. Vous pouvez aussi relire ses coordonnées après la validation. Le contrôle s’effectue sans envoyer de message.
+
+![Les coordonnées disponibles apparaissent sous le résultat du tirage.](illustrations/guide-quotidien/coordonnees-gagnant-390.png)
+
+## 21 ter · Suivre les envois aux gagnants
 
 Ouvrez **Clôture → Gains et remises** ou **Suivre l’activité → Lots et remises**.
 
@@ -526,6 +534,14 @@ Pour consigner un événement dans l’historique du gain, choisissez **Ajouter 
 ### Modifier les consignes de retrait d’un lot externe
 
 Dans **Dossier → Informations → Configuration publiée → Lots**, choisissez **Modifier la remise** si l’action est proposée. Complétez le responsable ou les consignes et enregistrez. Les gagnants relisent les consignes à jour dans **Mes lots**.
+
+## 21 quater · Traiter les résultats à valider depuis Lots et remises
+
+1. Dans **Suivre l’activité → Lots et remises**, choisissez **Lots à valider**, puis **Traiter le résultat** sur le lot voulu. Vous pouvez rechercher un bénéficiaire ou limiter la liste à une animation.
+2. Pour confirmer l’attribution, choisissez **Informer le gagnant**, sélectionnez les canaux et cliquez sur **Valider et programmer les envois**. Le lot quitte la liste **À valider**.
+3. Si vous devez écarter le résultat, choisissez **Annuler ce résultat**, saisissez le motif et confirmez. Le lot passe **À remplacer**. Choisissez **Ouvrir le tirage au sort**, puis **Tirer un remplaçant** dans l’animation. Vérifiez le nouveau résultat avant d’informer cette personne.
+
+![Après l’annulation, ouvrez le tirage de l’animation pour désigner le remplaçant.](illustrations/guide-quotidien/ouvrir-tirage-apres-annulation-390.png)
 
 ## 22 · Faire le bilan et préparer une nouvelle édition
 

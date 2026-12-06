@@ -1,10 +1,22 @@
 # Captures du guide utilisateur Animation
 
+## Traiter les résultats depuis Lots et remises — 6 décembre 2026
+
+La [confirmation de l’annulation à 390 px](ouvrir-tirage-apres-annulation-390.png)
+montre l’accès au tirage après le traitement du lot. Capture de l’interface
+sur la base `b007c49` avec les changements de Lots et remises et une API
+locale simulée. Depuis `localeo-animation`, précompiler avec
+`node scripts/build-pwa-tests.mjs`, puis exécuter
+`node tests/browser/lots-remises.mjs resultats-provisoires` avec
+`ANIMATION_TEST_DIST` pointant sur le même répertoire de build.
+
 ## Valider un gagnant et suivre ses envois le 6 décembre 2026
 
 La confirmation montre le choix des canaux dans **Clôture → Tirage au sort → Résultats du tirage**. L’historique montre les états et les actions de renvoi après **Suivre les envois**. Les deux vues utilisent les composants de l’application sur la base `a05edcf` avec les changements de validation individuelle, Chromium et une API fictive. [Confirmation à 1280 px](confirmation-gagnant-1280.png) · [Historique à 390 px](canaux-gagnant-390.png)
 
 Depuis `localeo-animation`, exécuter `node tests/browser/draw-awards.mjs`. Le script enregistre les panneaux et le rapport dans `tmp/gagnants-ui-*`. Les deux images portent le même nom dans la sortie de recette et dans ce dossier.
+
+La [consultation des coordonnées à 390 px](coordonnees-gagnant-390.png) a été capturée le 6 décembre 2026 avec la même recette Chromium sur la base `b007c49` et les changements de détail du gagnant. Ouvrir **Voir les coordonnées** dans un résultat **À valider** pour retrouver la vue. L’inscription et ses coordonnées sont fictives.
 
 ## Modifier les dates, les inscriptions ou la capacité le 5 décembre 2026
 
