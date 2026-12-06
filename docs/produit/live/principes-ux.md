@@ -1,5 +1,16 @@
 # Principes directeurs UX de Localeo Live
 
+## Retrouver mes coffrets — 6 décembre 2026
+
+Dans **Mon carnet**, placez **Mes coffrets** et le raccourci **Coffrets
+utilisés** avant **En cours**. Le raccourci mène directement aux coffrets
+utilisés visibles sur l’appareil. **Mes coffrets** sépare **À utiliser**,
+**Utilisés** et **Expirés**. Une vignette de gain associe le texte **Coffret
+d’animation** et le pictogramme du coffret. Ajoutez le nom de l’animation quand
+l’attribution et l’instance correspondent. Présentez le nombre restant quand
+il est connu. Une fiche utilisée donne directement accès aux prestations et à
+leurs dates connues. [Critères E73-MC](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-mes-coffrets)
+
 ## Détail d’animation et chargement stable — 5 décembre 2026
 
 Placez le retour et l’actualisation avant l’identité, le visuel et la

@@ -1,5 +1,46 @@
 # E73 — Vérification, migration et livraison
 
+## E73-EVO-LIVE-MES-COFFRETS
+
+[Critères E73-MC-01 à E73-MC-05](localeo-live-entree-unique.md#e73-evo-live-mes-coffrets)
+du 6 décembre 2026. La recette utilise la bibliothèque locale et les réponses
+simulées du passeport et des gains. Elle relie le passage en commerce simulé à
+la relecture du coffret et au retour dans le carnet.
+
+| Critère | Scénarios de vérification |
+| --- | --- |
+| MC-01 | `live-unified-carnet.spec.cjs` couvre le raccourci direct, le compteur au-delà de la fenêtre chargée et sa disparition après masquage du dernier utilisé. |
+| MC-02 | La même recette couvre la sélection, le retour au clavier et les lectures en erreur ou refusées. `live-return-navigation.test.cjs` borne le filtre transmis au retour. |
+| MC-03 | `live-lots-unified.spec.cjs` vérifie la provenance conservée après ouverture du gain depuis la participation. `live-unified-carnet.spec.cjs` vérifie le repère avec le seul lien. La projection locale exige la correspondance des deux identifiants dans `live-unified-carnet.test.cjs`. |
+| MC-04 | `live-unified-carnet.spec.cjs` simule la fermeture du QR avant et après validation, le retour durant la relecture et la consultation des dates. `library-backup.test.cjs` couvre les réponses désordonnées et le renouvellement d’accès avec IndexedDB. |
+| MC-05 | `live-unified-carnet.spec.cjs`, `live-carnet-visibility.spec.cjs` et `pin-validation-coffret-closure.spec.cjs` couvrent les actions autorisées, les états terminaux et la portée du masque. |
+
+Sur la base Marketplace `e84e747`, les 32 contrôles ciblés des projections,
+des masques et des retours passent. La preuve IndexedDB en navigateur confirme
+qu’une lecture ancienne laisse le passeport récent en place. Une annulation
+confirmée plus tard peut rouvrir le coffret. Un accès remplacé rend l’ancienne
+réponse sans effet sur la bibliothèque.
+
+La campagne Chromium `2026-12-06T22-25-17-340Z-IjUqDy` passe ses cinq
+scénarios. À 320 px, le carnet affiche le coffret utilisé après une réponse
+reçue au retour de la fiche. À 390 px, la dernière validation conduit à la
+fiche utilisée et les retours replacent le focus. La recette vérifie aussi
+le dernier état connu après une réponse 503, l’accès à renouveler après une
+réponse 410, le masquage et le compteur au-delà de la pagination. Les captures
+des deux tailles montrent Mon carnet, la vue Utilisés et le détail consultatif.
+
+Le scénario PIN CA04 sur Live à 390 px passe dans la campagne
+`2026-12-06T22-33-03-193Z-V1Fhe6`. La validation continue de passer par la
+confirmation commerçant et la relecture du passeport.
+Dans la campagne `2026-12-06T22-39-54-538Z-rkxXcm`, les deux scénarios
+d’ajout et de renouvellement depuis Mes lots passent. Après le reçu d’ajout,
+le carnet et la fiche présentent le nom de l’animation associé au gain.
+
+À 390 px, la campagne `2026-12-06T22-41-49-750Z-waRjok` vérifie le masquage
+et le réaffichage du coffret d’animation avec un coffret acheté homonyme.
+Le scénario historique de vérification des trois natures reste en échec sur
+un délai de chargement ultérieur, à l’étape de réaffichage du bon numérique.
+
 ## E73-EVO-LIVE-FICHE-COMMUNE
 
 [Critères E73-FC-01 à E73-FC-05](localeo-live-entree-unique.md#e73-evo-live-fiche-commune)

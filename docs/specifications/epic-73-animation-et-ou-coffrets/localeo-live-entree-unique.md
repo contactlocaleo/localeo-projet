@@ -1,5 +1,52 @@
 # E73 — Localeo Live, entrée unique des animations
 
+## Évolution du 6 décembre 2026 — retrouver mes coffrets
+
+### E73-EVO-LIVE-MES-COFFRETS
+
+Le coffret enregistré se mêle aux participations dans **Mon carnet** et rejoint
+l’historique commun dès sa consommation complète. La variante B des maquettes
+donne accès à l’écran personnel **Mes coffrets** depuis le haut du carnet.
+Le lien **Coffrets utilisés** ouvre directement la vue correspondante.
+
+Le parcours part du résultat **Mon tirage** ou du lien personnel du coffret.
+Depuis un gain accessible, **Ajouter ce coffret au carnet** enregistre l’accès
+sur l’appareil. Le lien du coffret permet le même enregistrement quand la
+participation manque. **Mes lots** reste le suivi des gains des participations
+accessibles. Le coffret, ses prestations et son historique restent consultables
+avec un lien personnel valide, selon les droits déjà appliqués par le Backend.
+
+| Critère | Comportement observable | Preuve prévue |
+| --- | --- | --- |
+| **E73-MC-01** | **Mon carnet** place **Mes coffrets** avant **En cours** lorsque des coffrets sont visibles sur l’appareil. La ligne **Coffrets utilisés** compte uniquement les coffrets visibles dont le dernier état connu est utilisé, y compris au-delà de la page courante. Elle ouvre directement **Utilisés**. Les coffrets et animations restent aussi dans leur liste commune et l’historique général. | Carnet avec une participation, plusieurs coffrets et un seul coffret utilisé. Retour après la dernière prestation et masquage du dernier utilisé. |
+| **E73-MC-02** | **Mes coffrets** distingue **À utiliser**, **Utilisés** et **Expirés**. Les accès en attente, refusés et les autres états indisponibles restent retrouvables dans une section distincte. Un échec transitoire conserve le dernier état connu. Le retour depuis un détail retrouve le filtre, la carte si elle est encore présente, le défilement et le focus. | Recherche directe de la vue utilisée, navigation au clavier, retour depuis la fiche, lecture indisponible et sortie de la liste des éléments masqués. |
+| **E73-MC-03** | Le texte **Coffret d’animation**, son pictogramme et un accent visuel distinguent un gain identifié par le passeport. Le nom de l’animation s’affiche lorsqu’un gain connu correspond à la même attribution et à la même instance. Un coffret ouvert par son seul lien affiche le libellé générique si le nom manque. Un coffret partiel indique **En cours** avec le nombre de prestations restantes connu. | Gain issu de Mes lots, ajout par lien seul, deux instances homonymes, vignette et fiche à 320 et 390 px. |
+| **E73-MC-04** | La fermeture du QR relit le passeport. Les faits relus déterminent le nombre restant et le classement. Après la validation confirmée de la dernière prestation, le coffret passe dans **Utilisés**. Sa fiche ouvre les prestations utilisées avec leurs dates disponibles et affiche la date de dernière utilisation lorsqu’elle est connue. | Deux prestations, fermeture du QR avant validation, validation partielle puis finale et réouverture depuis **Coffrets utilisés**. |
+| **E73-MC-05** | Le Backend continue de décider de l’état du coffret et des droits de consultation et d’utilisation. Le QR et le PIN passent par les actions autorisées et restent absents d’une fiche utilisée ou expirée. Le masquage continue de relier le gain et l’instance exacte, dans le carnet, **Mes coffrets** et **Mes lots**. | Régression du QR, du PIN, du refus de lecture et du masquage, avec un coffret homonyme distinct. |
+
+La composition mobile reprend la couverture carrée, la date utile, le libellé
+d’origine et l’action de la vignette. Les états connus viennent du passeport et
+de la progression confirmée par le Backend. Une entrée ancienne utilise les
+prestations effectivement renseignées. Le nom associé à un gain passe de la vue
+autorisée à la fiche ou à l’ajout et reste facultatif. La relecture du passeport
+vérifie l’identité du gain et de l’instance avant de conserver ce nom.
+
+Cette évolution complète HNC-06 à HNC-08 et LCN-02. Le carnet utilise ses
+projections locales pour afficher les raccourcis. Les lectures existantes de
+la liste des coffrets et du détail s’appliquent aux vues filtrées. Après une
+présentation du QR, la relecture porte seulement sur le coffret ouvert. Si
+l’habitant revient au carnet avant la réponse, la relecture se termine et
+actualise cette seule entrée. Une réponse antérieure à une lecture déjà
+enregistrée ou associée à un accès remplacé laisse le dernier état connu en place.
+
+| Impacts communs aux critères | Décision |
+| --- | --- |
+| Contrats et données | Les champs existants du passeport et des récompenses suffisent. Le stockage local accepte une provenance facultative. Les migrations, API, droits de remise et déploiement Backend sont sans objet. |
+| Guides et exploitation | Les gestes Animation de suivi et les gestes Commerçant de validation restent ceux décrits dans les deux guides. Le changement de présentation concerne la consultation habitant dans Live. La lecture et les liens de récupération existants permettent la reprise. |
+| Démonstration | Les dotations et états présents sont réutilisables. La recette simulée fournit les usages partiel, complet et expiré. Le générateur utilise les mêmes données et règles. |
+
+[Recette de cette évolution](verification-livraison.md#e73-evo-live-mes-coffrets).
+
 ## Évolution du 6 décembre 2026 — annoncer après une clôture anticipée
 
 ### E73-EVO-TIRAGE-CLOTURE-ANTICIPEE

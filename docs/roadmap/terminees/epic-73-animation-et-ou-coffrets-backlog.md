@@ -1,5 +1,12 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## Évolution du 6 décembre 2026 — retrouver mes coffrets
+
+**E73-EVO-LIVE-MES-COFFRETS** identifie les coffrets gagnés et donne un accès
+direct aux coffrets utilisés depuis **Mon carnet**. L’écran **Mes coffrets**
+distingue les coffrets à utiliser, utilisés et expirés.
+[Critères MC-01 à MC-05 et recette](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-mes-coffrets).
+
 ## Évolution du 6 décembre 2026 — détail des e-mails et SMS de gagnants
 
 **E73-EVO-DETAIL-ENVOIS-GAGNANTS** rend le dernier e-mail et le dernier SMS

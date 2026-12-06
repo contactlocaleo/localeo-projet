@@ -1,5 +1,9 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+**6 décembre 2026 — E73-EVO-LIVE-MES-COFFRETS.** Le carnet identifie les
+coffrets d’animation et ouvre directement les coffrets utilisés.
+[Critères MC-01 à MC-05](localeo-live-entree-unique.md#e73-evo-live-mes-coffrets).
+
 **29 novembre 2026 — E73-EVO-NUMERO-RETRAIT.** Le gagnant d’un lot externe
 présente le numéro affiché dans Live et l’organisateur le saisit dans
 Animation. [Critères NR-01 à NR-06](gestion-lots-remises.md#e73-evo-numero-retrait).
