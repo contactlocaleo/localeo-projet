@@ -456,8 +456,8 @@ Le QR peut Ãªtre visualisÃ© et imprimÃ© dans un format exploitable.
 
 ## 8.5 Images
 
-- si une image mÃ©tier est fournie, elle doit Ãªtre utilisÃ©e en prioritÃ©
-- sinon un visuel de fallback est utilisÃ©
+- Une photo propre au coffret ou à l’expérience reste prioritaire sur la photo du commerce.
+- Sur la fiche commerçant, les cartes d’adresses et les aperçus de coffret qui utilisent la photo d’un commerce, un pictogramme et le texte **Aucune photo** occupent le cadre en l’absence de photo publique. En cas d’échec du chargement, le cadre indique que le visuel est indisponible. [Critères de présentation des pages Marketplace](../../specifications/epic-81-parcours-ux-marketplace/README.md#e81-evo-01--parcours-public-et-accueil-pc-du-29-novembre-2026)
 
 ## 8.6 Post-paiement
 
