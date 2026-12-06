@@ -1,5 +1,36 @@
 # E73 — Localeo Live, entrée unique des animations
 
+## Correctif du 6 décembre 2026 — retrouver un gain reçu par e-mail
+
+Le lien personnel d’un lot externe ou d’un bon numérique ouvre le gain
+qu’il désigne. Après vérification du lien, **Ajouter à mes lots** garde
+l’accès à ce gain dans le carnet du navigateur et ouvre **Mes lots** avec
+le focus sur sa carte. Une simple consultation convient aussi sur un
+appareil partagé. Un échec de stockage laisse le gain ouvert et permet
+de réessayer l’ajout.
+
+La liste réunit les gains enregistrés sur l’appareil et ceux des
+participations accessibles. Elle affiche une seule carte par attribution
+externe ou par bon. Quand les deux accès existent, l’état issu de la
+participation fait foi pour la liste. Une carte issue du navigateur indique
+le dernier état connu. Le détail relit l’accès courant avant de présenter un
+numéro de retrait ou un QR. Un lien expiré ou révoqué retire l’accès local
+correspondant. Le masquage reste propre au gain et se gère depuis
+**Retrouver mon carnet**.
+
+Le carnet et ses sauvegardes gardent la preuve limitée au gain, sa référence
+et les champs de la carte. Les consignes et les preuves de retrait sont lues
+à l’ouverture du détail. Les sauvegardes v1 gardent les entrées reconnues par
+les anciens lecteurs et ajoutent les lots externes dans un champ facultatif.
+Le ticket reste accessible par **Ajouter à mon carnet Live** dans le premier
+e-mail, ou par la récupération vérifiée avec l’adresse d’inscription.
+
+La recette utilise deux participations d’une même animation, un lien de
+gain sans ticket associé à l’installation, un refus d’enregistrement suivi
+d’un réessai, la réouverture après actualisation et la révocation d’un lien.
+Les API de consultation et les gestes de remise présentés dans les guides
+Animation et Commerçant s’appliquent à ces gains.
+
 ## Évolution du 5 décembre 2026 — détail d’animation et chargement stable
 
 ### E73-EVO-LIVE-FICHE-COMMUNE
