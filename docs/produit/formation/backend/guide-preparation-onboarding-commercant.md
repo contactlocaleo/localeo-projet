@@ -125,10 +125,11 @@ approuvés avant diffusion.
 
 **Confirmer explicitement chaque séquence d'envoi.** À l'échéance,
 la communication apparaît « À confirmer » dans le dossier et la file de travail.
-Vérifier l'email et le mobile destinataires, le rendez-vous, les contenus et PJ,
-ainsi que la fenêtre d'envoi affichée. Cliquer « Confirmer l'envoi du mail et du
-SMS » autorise ensemble le pack et son SMS nominal. Fermer ou annuler ne transmet
-rien. Sans confirmation, l'action reste à traiter et son retard est visible.
+Vérifier le rendez-vous, les coordonnées, les contenus et PJ, ainsi que la
+fenêtre d'envoi affichée. Si l’aperçu présente un e-mail et un SMS, la confirmation
+autorise les deux. Si le SMS est indisponible, la confirmation autorise l’e-mail
+seul. Fermer ou annuler ne transmet rien. Sans confirmation, l'action reste à
+traiter et son retard est visible.
 La confirmation légère de rendez-vous, le rappel J−1, le SMS de secours et les
 avis de report/annulation ou correctifs demandent chacun une confirmation
 distincte. Une modification des coordonnées,
@@ -143,9 +144,10 @@ Un email accepté par le fournisseur ou techniquement délivré ne prouve ni sa
 lecture ni sa compréhension. Un envoi simulé ne prouve aucune livraison réelle.
 
 Le SMS annonce le mail seulement après son acceptation certaine. Si le mail
-échoue définitivement, un SMS de secours à confirmer peut demander de vérifier l'adresse
-sans annoncer un mail envoyé. Un échec SMS ne renvoie pas le mail. Si le mail
-échoue après le SMS nominal, créer une action humaine plutôt qu'un deuxième SMS.
+échoue définitivement, un SMS de secours à confirmer peut demander de vérifier
+l'adresse. Un échec SMS ne renvoie pas le mail. Si le mail échoue après le SMS
+nominal, créer une action humaine. Si un SMS de rappel ou de secours est
+indisponible, le dossier affiche le motif.
 
 En cas de résultat incertain, faire rapprocher l'envoi par l'exploitation avant
 toute reprise. Corriger les coordonnées invalides ou une pièce jointe indisponible
@@ -318,8 +320,9 @@ Un report ou une annulation impose de revoir les communications concernées.
 
 Dans **Communications**, préparer l'aperçu du type voulu, lire les destinataires,
 le contenu et les pièces jointes, puis confirmer explicitement. Fermer l'aperçu
-ne confirme rien. Le pack mail et SMS nominal constitue une seule séquence ;
-confirmation de rendez-vous, rappel, secours, report et annulation sont distincts.
+ne confirme rien. Le pack mail et son SMS nominal éventuel se confirment
+ensemble. La confirmation de rendez-vous, le rappel, le secours, le report et
+l’annulation sont des séquences distinctes.
 Une erreur de version ou un résultat incertain demande une actualisation avant
 toute autre action. Ne pas cliquer à répétition pour forcer un envoi.
 

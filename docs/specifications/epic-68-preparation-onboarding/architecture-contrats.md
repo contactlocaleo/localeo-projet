@@ -339,10 +339,11 @@ Seul un gestionnaire disposant de `onboarding.gerer` peut autoriser explicitemen
 l'envoi. La programmation du rendez-vous, sa sauvegarde et la simple prévisualisation
 ne donnent aucune autorisation. Cette règle appartient au domaine OnBoard et
 s'applique aux commandes API, aux batchs et aux reprises, pas seulement à une modale ERP.
-Une confirmation porte sur le pack mail + SMS nominal ensemble. La confirmation
-de rendez-vous, le rappel J−1, le secours SMS, les avis de report/annulation et
-les correctifs sont chacun des séquences distinctes à confirmer. L'autorisation
-du pack n'autorise ni les rappels ni un destinataire ou un contenu différent.
+Une confirmation porte sur le pack e-mail et, si l’aperçu le contient, le SMS
+nominal. La confirmation de rendez-vous, le rappel J−1, le secours SMS, les avis
+de report/annulation et les correctifs sont chacun des séquences distinctes à
+confirmer. L'autorisation du pack n'autorise ni les rappels ni un destinataire
+ou un contenu différent.
 Sans validation, aucune remise fournisseur : conserver l'action en attente,
 signaler le retard et ne jamais assimiler le silence à un accord. Après J,
 neutraliser les messages devenus inutiles et attribuer une action humaine.
@@ -436,6 +437,15 @@ Ces garanties évitent les duplications évitables ; elles ne promettent pas un
 | Issue inconnue | Ni nominal ni secours ; rapprochement fournisseur / opérateur, puis décision tracée |
 | Livraison échouée après SMS nominal engagé ou remis | Tâche humaine, pas de second SMS de secours automatique |
 | Mode simulation | Affichage SIMULE ; aucune preuve de livraison ou réception humaine, aucun déclenchement d'un canal réel |
+
+L’aperçu et le transport appliquent la configuration de la variante SMS et la
+limite d’un segment. Lorsque le SMS du pack est désactivé, `snapshot.sms`
+conserve un contenu vide et `segments` vaut `0`. L’autorisation s’applique
+alors à l’e-mail du pack. Les aperçus d’un rappel ou d’un secours désactivés
+portent un blocage. Avant remise, le traitement annule avec motif un SMS
+encore en attente ou en échec certain si le parcours est désactivé, le texte
+excède un segment ou le lien est expiré. Il conserve les résultats connus et
+les issues incertaines à rapprocher. [Conditions de préparation des SMS](communications-supports.md#étapes-3-et-5--sms)
 
 Le SMS a son propre résultat certain/incertain et ses tentatives. Un échec SMS
 n'entraîne jamais le renvoi du mail. Si l'heure du rendez-vous est dépassée,

@@ -10,7 +10,7 @@ d'autorisation et de reprise sont dans l'[architecture](architecture-contrats.md
 | --- | --- |
 | 1. Référencer et ouvrir le dossier | Aucun message E68 implicite ; l'invitation d'identité existante reste un parcours distinct |
 | 2. Planifier le rendez-vous | Email léger et ICS, aperçu puis confirmation explicite par le gestionnaire |
-| 3. Préparer et confirmer les communications | Pack J−7 : mail avec deux supports, prestations et accès préparation ; SMS nominal autorisé avec le pack, remis après acceptation certaine du mail |
+| 3. Préparer et confirmer les communications | Pack J−7 avec deux supports, prestations et accès à la préparation. Si l’aperçu contient un SMS nominal, le pack en autorise la remise après acceptation certaine de l’e-mail. |
 | 4. Accompagner la préparation | Questions/réponses et confirmations dans le même compte ; contrat PDF téléchargeable pour lecture/impression, sans upload marchand |
 | 5. Faire le point avant J | Rappel J−1 à confirmer distinctement ; report/annulation/secours avec leur propre confirmation |
 | 6. Conduire le rendez-vous | Support du déroulé 10/15/10/25 ; signature du contrat jour J et pratique |
@@ -20,11 +20,12 @@ d'autorisation et de reprise sont dans l'[architecture](architecture-contrats.md
 ce document sont préparés à leur échéance mais restent « À confirmer » jusqu'à
 validation explicite par un gestionnaire Localeo habilité, après aperçu exact
 des destinataires, contenus, PJ et fenêtre d'envoi. Une validation couvre le
-pack mail et son SMS nominal ; les confirmations de rendez-vous, rappels,
-secours et avis correctifs ont chacun leur validation. Les conditions fournisseur
-du SMS restent nécessaires après cette autorisation. La planification, l'aperçu
-et le silence ne déclenchent aucun envoi. Toute modification pertinente exige
-un nouvel aperçu et une nouvelle confirmation avant remise.
+pack e-mail et le SMS nominal présenté dans son aperçu. Les confirmations de
+rendez-vous, rappels, secours et avis correctifs ont chacun leur validation.
+Les conditions fournisseur du SMS restent nécessaires après cette autorisation.
+La planification, l'aperçu et le silence ne déclenchent aucun envoi. Toute
+modification pertinente exige un nouvel aperçu et une nouvelle confirmation
+avant remise.
 
 ## E68-EVO-CADENCE — Préparation toutes les dix minutes, 4 décembre 2026
 
@@ -203,32 +204,53 @@ public en substitution silencieuse.
 
 ## Étapes 3 et 5 — SMS
 
-**Nominal, uniquement après acceptation certaine du pack mail :**
+**Évolution du 7 décembre 2026.** Les trois variantes dépendent des clés
+`sms.erp.onboard.pack.enabled`, `sms.erp.onboard.rappel.enabled` et
+`sms.erp.onboard.secours.enabled`. Chaque SMS occupe un segment au maximum.
+Le pack e-mail reste disponible en l’absence de SMS nominal. Un rappel ou un
+secours désactivé reste indisponible dans le dossier. [Réglage des parcours SMS](../../exploitation/technique/reference-configuration-environnement.md#activer-les-sms-par-parcours)
 
-> Localeo : RDV le {{date_courte}} à {{heure}} avec {{referent_court}}.
-> Un mail a été envoyé à {{email}} avec les étapes et les éléments à préparer.
-> Question : {{contact_court}}.
+**Nominal, après acceptation certaine du pack e-mail**
 
-**Secours, échec mail définitif confirmé et aucun nominal engagé :**
+> RDV le {{date_courte}} à {{heure}}. Infos de préparation envoyées par e-mail. Contact : {{contact_court}}.
 
-> Localeo : RDV le {{date_courte}} à {{heure}} avec {{referent_court}}.
-> Nous n'avons pas pu vous transmettre le mail de préparation.
-> Merci de vérifier votre adresse avec nous : {{contact_court}}.
+Pour Animation seule, le pack annonce l’accès envoyé par e-mail. Le rendu peut
+retirer le contact si l’ensemble dépasse un segment.
 
-**Rappel J−1, canal SMS retenu en ARB-08 :**
+> Votre accès Animation a été envoyé par e-mail. Contact : {{contact_court}}.
 
-> Localeo : rappel de votre RDV demain {{date_courte}} à {{heure}} avec
-> {{referent_court}}, {{modalite_courte}}. Un imprévu ? {{contact_court}}.
+**Rappel J−1, canal SMS retenu en ARB-08**
 
-Ne pas tronquer l'adresse email ou le nom en données trompeuses pour tenir dans
-un SMS. Prévisualiser le nombre de segments et la limite réelle du fournisseur,
-avec cas accents, email long et longs noms ; refus de rendu excessif avec action
-humaine. Le service de liens courts Localeo remplace dans l’aperçu le lien Teams
-du rappel et les éventuelles URL HTTP(S) du contact. Le calcul des segments
-porte sur le SMS affiché. La confirmation, l’envoi et la reprise réutilisent
-le contenu exact de cet aperçu, avec la destination d’origine. Les liens
-d’accès à la préparation restent dans l’e-mail.
-Un numéro absent/invalide ou un SMS en issue inconnue reste visible dans le dossier.
+> Rappel RDV le {{date_courte}} à {{heure}}. Teams : {{lien_court}} Contact : {{contact_court}}.
+
+Pour un rendez-vous physique, le lieu prend la place du lien Teams. Le rappel
+conserve d’abord le lien ou le lieu entier. Si nécessaire, le SMS invite à
+demander les modalités au contact ou au référent.
+
+**Secours, après échec e-mail définitif confirmé et si aucun nominal n’a été engagé**
+
+> E-mail de préparation non remis. RDV le {{date_courte}} à {{heure}}. Vérifiez votre adresse avec {{contact_court}}.
+
+Pour conserver une consigne exploitable dans un segment, le rendu peut retirer
+la date puis orienter le destinataire vers le référent.
+
+Le service de liens courts Localeo remplace le lien Teams et les URL HTTP(S)
+du contact dans l’aperçu. Le backend compte les segments sur le texte affiché.
+La confirmation et la remise portent sur cet aperçu. Le SMS éventuel reste
+absent si aucun texte compatible n’est possible. Les liens d’accès à la
+préparation figurent dans l’e-mail. Un numéro absent ou invalide reste visible
+dans le dossier. [Calcul du budget SMS](../../exploitation/technique/reprendre-notifications-sortantes.md#sms-désactivés-ou-hors-budget)
+
+Si le parcours est désactivé, le texte excède un segment ou un lien est périmé,
+un SMS historique autorisé ou en échec certain passe à `ANNULEE` avant remise.
+Le suivi indique `SMS_DESACTIVE`, `SMS_HORS_SEGMENT` ou `LIEN_SMS_EXPIRE` selon
+la cause. Les preuves d’acceptation ou de livraison restent dans l’historique,
+ainsi que les issues inconnues à rapprocher.
+Les preuves attendues couvrent les trois rendus et les variantes compactes,
+le pack confirmé sans SMS, les SMS historiques et le rapprochement. Voir
+`tests/infrastructure/test_rendu_onboarding_animation.py` et
+`tests/application/conformite_fiscale_bum/test_communications_preparation.py`
+dans le backend.
 
 ## Étape 5 — Report et annulation
 

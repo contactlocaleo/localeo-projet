@@ -14,6 +14,9 @@ après fin/archivage, avec 48 heures minimum. Preuves à produire en GL.
 
 ## Évolution du 11 novembre 2026 — notifications de gains par SMS
 
+Les règles de déclenchement et de longueur en vigueur figurent dans
+l’[évolution du 7 décembre 2026](#évolution-du-7-décembre-2026--activation-et-segment-unique).
+
 **E73-EVO-GAINS-SMS** complète les notifications existantes : lorsqu’un
 participant a renseigné un téléphone, chaque notification de lot prépare aussi
 un SMS transactionnel. Périmètre : coffrets gagnés, lots externes et bons
@@ -56,8 +59,8 @@ réservations et reprises existantes. Un rejeu sous verrou retrouve l’identifi
 SMS stable ; un échec avant commit n’acquiert aucun message. L’acceptation
 fournisseur n’est pas une preuve de livraison ni de lecture. La limite existante
 d’une réponse fournisseur perdue après acceptation demeure : aucune promesse
-de livraison externe exactement une fois. Les liens peuvent nécessiter plusieurs
-segments SMS, facturés selon le fournisseur ; aucun raccourcisseur tiers ajouté.
+de livraison externe exactement une fois. Le premier comportement permettait
+des SMS de plusieurs segments et utilisait les liens courts Localeo.
 
 La relance des coffrets consomme la clé `Idempotency-Key` déjà obligatoire dans
 son contrat HTTP : reçu d’opération stable par acteur, commune, animation, gain
@@ -77,6 +80,41 @@ déjà `sms_sortants` en `replace` et sa vérification refuse les livraisons
 historiques : pas de nouvelle donnée ni adaptation du schéma de démonstration.
 Une nouvelle attribution en démonstration suit les services ordinaires avec les
 téléphones synthétiques ; le transport reste explicitement neutralisé en test.
+
+## Évolution du 7 décembre 2026 — activation et segment unique
+
+Le SMS de gain dépend de `sms.animation.gain.enabled`, actif par défaut. La
+configuration désactivée rend le canal SMS indisponible sur l’aperçu d’une
+annonce individuelle et empêche le dépôt automatique. L’organisateur peut
+choisir parmi les autres canaux disponibles. Le même réglage s’applique aux
+renvois historiques qui préparent un e-mail accompagné d’un SMS. Les contrôles
+du numéro et de l’accès du gagnant continuent de s’appliquer.
+[Référence de configuration des parcours](../../exploitation/technique/reference-configuration-environnement.md#activer-les-sms-par-parcours)
+
+Le modèle utilise le libellé dynamique du lot et un lien de retrait personnel.
+
+> Vous avez remporté le lot {lot} lors de {animation}. Pour le retirer : {lien court}
+
+Si le texte complet dépasse un segment, le rendu retire le nom de l’animation.
+La version la plus courte présente le lot sur la première ligne et le lien
+de retrait sur la seconde. Elle abrège le libellé du lot si nécessaire.
+Le lien court conserve son texte, sa destination et sa durée de
+validité. Si aucun texte compatible ne peut être produit, le SMS est
+indisponible et les autres canaux peuvent suivre leur traitement. Le backend
+compte les unités du texte final avant remise. Les SMS historiques en attente
+suivent les règles de la file sortante.
+[Mesure et reprise d’un SMS](../../exploitation/technique/reprendre-notifications-sortantes.md#sms-désactivés-ou-hors-budget)
+
+| Critères E73 touchés | Comportement observable | Preuve backend ciblée |
+| --- | --- | --- |
+| GS-01 et GS-02 | Canal indisponible quand le parcours est coupé ou quand aucun SMS compatible n’est possible. Modèle actif par défaut, lot dynamique et lien entier, même avec des libellés longs. | `tests/domain/animation_locale/test_notification_gain_sms.py`, `tests/application/animation_locale/test_notification_gain_sms.py` et `tests/application/animation_locale/test_notification_gain_coffret_sms.py` |
+| GS-03 et GS-05 | Persistance, résolution et idempotence du lien dans le cas actif. Les échecs de transport et la reprise conservent le message initial. Le réglage et le budget s’appliquent aux SMS historiques avant une nouvelle remise. | `tests/security/test_notification_gain_sms_postgres.py` et scénarios du batch SMS dans `tests/application/animation_locale/test_notification_gain_sms.py` |
+
+L’application backend consulte le réglage avant d’utiliser la politique de
+gain et le calcul commun des segments. Le canal réutilise la réponse
+d’indisponibilité des annonces individuelles. Les données de démonstration
+existantes passent par les préparateurs courants, avec les règles de simulation
+habituellement applicables. L’évolution n’exige aucune migration SQL.
 
 ## Correctif du 21 novembre 2026 — gestion de la dotation dans Animation
 
