@@ -172709,14 +172709,35 @@
             "title": "Motif"
           },
           "acteur_id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Acteur Id"
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acteur Id",
+            "description": "Gestionnaire auteur de la décision, null pour un acquittement automatique."
           },
           "decided_at": {
             "type": "string",
             "format": "date-time",
             "title": "Decided At"
+          },
+          "email_delivre_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email Delivre At",
+            "description": "Date de livraison confirmée du mail du gain."
           }
         },
         "additionalProperties": false,
@@ -177055,6 +177076,22 @@
                 "type": "null"
               }
             ]
+          },
+          "livraison_email": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "EN_ATTENTE",
+                  "ECHEC",
+                  "A_VERIFIER"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Livraison Email"
           }
         },
         "additionalProperties": false,

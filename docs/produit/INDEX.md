@@ -16,7 +16,7 @@ Vision fonctionnelle, parcours, identité visuelle et formations.
 - [formation/backend/guide-backoffice-localeo.md](formation/backend/guide-backoffice-localeo.md)
 - [formation/commercant/guide-commercant.md](formation/commercant/guide-commercant.md)
 - [Source du guide quotidien Localeo Pro](formation/commercant/guide-quotidien-commercant.md) et [PDF illustré avec sommaire des gestes métier](../../livrables/formation/commercant/guide-quotidien-localeo-commercant.pdf), édition du 25 novembre 2026.
-- [Source du guide quotidien Localeo Animation](formation/animation/guide-quotidien-animation.md) et [PDF illustré avec sommaire des gestes métier](../../livrables/formation/animation/guide-quotidien-localeo-animation.pdf), édition du 25 novembre 2026.
+- [Source du guide quotidien Localeo Animation](formation/animation/guide-quotidien-animation.md) et [PDF illustré avec sommaire des gestes métier](../../livrables/formation/animation/guide-quotidien-localeo-animation.pdf), édition du 7 décembre 2026.
 - [Maintenir les deux guides avec chaque évolution](../organisation/maintenance-guides-utilisateurs.md).
 - [identite-visuelle/marketplace/hero-centre-bourg.md](identite-visuelle/marketplace/hero-centre-bourg.md)
 - [identite-visuelle/marketplace/hero-fromager.md](identite-visuelle/marketplace/hero-fromager.md)

@@ -63,18 +63,19 @@ une seconde éligibilité à la fin.
 | Nature | Preuve de traitement | Refus significatif |
 | --- | --- | --- |
 | Lot externe | Remise déclarée encore effective, ou décision explicite de clôture motivée (refus, abandon, autre motif documenté) | Contact, email envoyé ou simple refus enregistré sans décision de clôture ne suffisent pas |
-| Bon numérique | Consommation effective, ou clôture motivée avec révocation du bon par la commande existante dans la même transaction | Expiration seule, email envoyé, révocation sans décision de dossier ne suffisent pas |
-| Coffret | Remise/réception explicitement attestée, ou dossier explicitement clôturé avec motif | `ENVOYE` et instance créée ne valent pas attestation de remise |
+| Bon numérique | Consommation effective, clôture automatique après livraison attestée de l'e-mail du gain, ou clôture manuelle motivée avec révocation dans la même transaction | Expiration seule, email envoyé, révocation sans décision de dossier ne suffisent pas |
+| Coffret | Remise/réception explicitement attestée, clôture automatique après livraison attestée de l'e-mail du gain, ou clôture manuelle motivée | `ENVOYE` et instance créée ne valent pas attestation de remise |
 | Lot sans gagnant | Justification explicite couvrant le nombre exact d’unités publiées non attribuées, à leur version courante | Une absence de ligne sur une page ne prouve pas l’absence de gain |
 
-Les décisions sont datées et attribuées à l’acteur habilité, avec identité du
-gain et de l’animation, nature, version et motif. Les gains remplacés restent
+Les décisions sont datées et attribuées à l’acteur habilité ou au système
+pour l’acquittement, avec identité du gain et de l’animation, nature,
+version et motif. Les gains remplacés restent
 historiques ; seule leur attribution courante doit être résolue. Un tirage
 initial ou supplémentaire non confirmé bloque la fin. La justification des
 unités sans gagnant est agrégée et bornée : aucune matérialisation de milliards
 d’unités ni chargement de toutes les lignes en mémoire.
 
-La clôture d’un dossier numérique annonce clairement sa révocation avant la
+La clôture manuelle d’un dossier numérique annonce clairement sa révocation avant la
 confirmation ; elle réutilise la règle et l’autorisation de révocation existantes.
 La fin ne révoque aucun droit implicitement. La consommation d’un coffret acquis
 dans le domaine Coffrets reste indépendante de la gestion de son animation.
@@ -83,6 +84,31 @@ La décision explicite de clôturer un dossier arrête, dans la même transactio
 ses intentions d'e-mail de gain encore à préparer ou en échec de préparation.
 Les e-mails déjà déposés ne sont ni effacés ni retirés. Le motif du dossier
 conserve la décision ; **Terminer** n'annule aucune intention silencieusement.
+
+### E73-EVO-ACQUITTEMENT-GAIN · 7 décembre 2026
+
+Une animation **Clôturée** peut terminer la gestion d'un dossier de Coffret
+distribué ou de bon QR attribué dès que Brevo atteste la livraison de l'e-mail
+contenant ce lot au bénéficiaire courant. Le dossier passe **Clôturé
+automatiquement** avec le commentaire daté « Acquittement du mail d’envoi du
+lot ». La preuve conserve l'identifiant local du message et la date de
+livraison. Elle relève du système. La consommation effective du bon ou des
+prestations est enregistrée par leurs commandes habituelles. **Terminer
+l’animation** et **Archiver** restent des actions explicites.
+
+Le batch de suivi réutilise le résultat fournisseur et rapproche de façon
+bornée les messages historiques dont il peut relire un événement `delivered`.
+La preuve lie la référence fournisseur, le destinataire, l'intention d'envoi
+du lot et le gain courant. Les remises manuelles, échecs, simples envois,
+ouvertures, rappels sans lien de remise et changements de gagnant ne déclenchent
+aucune clôture automatique. Les droits et liens de gain, les rappels et
+les envois déjà engagés suivent leurs règles propres.
+
+| Critère | Acceptation observable | Preuve et impacts |
+| --- | --- | --- |
+| FA-ACQ-01 | Livraison confirmée d'un e-mail de Coffret ou de bon QR courant. Le domaine clôture le dossier une seule fois sous le verrou de l'animation et conserve la preuve. Expédition, ouverture seule, échec, preuve absente ou gain remplacé laissent le dossier à résoudre. | Tests du domaine, du suivi fournisseur et du parcours PostgreSQL, dont preuve historique et rejeu. Migration additive des preuves et suivi borné. |
+| FA-ACQ-02 | Le dossier sort de **À résoudre**, garde le motif dans **Tous les dossiers** et reste clôturé pendant l'usage ultérieur. Les lots restent exploitables par les parcours Commerçant et Live, même après fin/archivage. | Vérifier projection, compteurs, décision et consommation distinctes, et compatibilité du générateur de démonstration. La décision `CLOTURE_AUTO_EMAIL` est une lecture avec `acteur_id: null`, les commandes humaines gardent leur contrat. |
+| FA-ACQ-03 | Une fiche ouverte apparaît une fois. Le dossier unique expose l'action directement et un retour de fiche restitue le filtre et le contexte. Les cas d'attente et d'échec de livraison restent explicites. | Recette Animation à 320 et 1 280 px, liens directs, retour, confirmation et guide Animation actualisé. Le guide Commerçant décrit les mêmes gestes de validation des lots. |
 
 ### Correctif du 14 novembre 2026 — retrait d'un lot externe après clôture du dossier
 

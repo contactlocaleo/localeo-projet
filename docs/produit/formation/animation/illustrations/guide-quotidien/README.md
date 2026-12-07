@@ -1,5 +1,35 @@
 # Captures du guide utilisateur Animation
 
+## Régler les dossiers de fin — 7 décembre 2026
+
+La [confirmation dans le dossier](dossier-fin-action-1280.png) montre où
+indiquer le motif lorsqu’une attestation reste à faire. Le
+[dossier clôturé automatiquement](dossier-fin-acquitte-1280.png) présente la
+décision datée et le commentaire d’acquittement après confirmation de livraison.
+Les captures proviennent de Localeo Animation sur la base `2c049c7` avec
+l’évolution des dossiers de fin, dans Chromium avec une édition et des lots
+fictifs.
+
+Depuis `localeo-animation`, reproduisez le parcours à 1 280 et 390 px.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/cloture-guide-20261207/dist'
+$env:ANIMATION_GUIDE_CAPTURE_ROOT = 'tmp/cloture-guide-20261207/captures'
+$env:ANIMATION_GUIDE_ARTIFACTS = 'tmp/cloture-guide-20261207/recette'
+node scripts/build-pwa-tests.mjs
+node tests/browser/animation-guide.mjs --only=dossiers-fin --captures-only
+```
+
+Le scénario ouvre le dossier seul dans **À résoudre**, puis simule le retour
+de confirmation de livraison et relit le motif dans **Tous les dossiers**.
+Les deux captures à 1 280 px servent au PDF.
+
+Les 43 pages ont été rendues et relues. Le sommaire mène aux 42 gestes.
+Après synchronisation du PDF, un second build et le même scénario sans
+`--captures-only` vérifient l’accès au clavier à 390 et 1 280 px. Le PDF
+servi est identique au PDF canonique. Le lien reste accessible quand
+l’assistance est indisponible.
+
 ## Lire le détail d’un coffret et ses envois — 7 décembre 2026
 
 Le [détail du coffret à 1 280 px](fiche-express-coffret-1280.png) montre les

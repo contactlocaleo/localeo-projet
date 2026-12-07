@@ -525,7 +525,7 @@ Attendez la clôture et vérifiez que les lots sont prêts. Cette procédure s�
 
 Si le résultat est encore **À valider** et que vous avez constaté une erreur, choisissez **Annuler ce résultat**, saisissez le motif et confirmez. Lorsque le lot passe **À remplacer**, choisissez **Tirer un remplaçant**. Vérifiez son résultat avant de l’informer. Si aucun canal n’est disponible pour une personne, son résultat reste **À valider** et peut être annulé.
 
-Si aucun candidat ne reste, le lot est **Sans gagnant**. Si le tirage commence avec une population vide et que le jeu le permet, choisissez **Enregistrer un tirage sans gagnant**. Dans **Clôture → Dossiers de fin et archivage**, ouvrez **Justifier les lots sans gagnant**, vérifiez la quantité et saisissez le motif. Le dossier passe **Justifié**.
+Si aucun candidat ne reste, le lot est **Sans gagnant**. Si le jeu le permet, choisissez **Enregistrer un tirage sans gagnant** quand personne n’est éligible. Dans **Clôture → Gains et fin → Dossiers de fin et archivage**, choisissez **Justifier les lots sans gagnant**, vérifiez la quantité et saisissez le motif. Le dossier passe **Justifié**.
 
 ### Enregistrer la remise d’un lot
 
@@ -575,6 +575,24 @@ Dans **Dossier → Informations → Configuration publiée → Lots**, choisisse
 
 ![Après l’annulation, ouvrez le tirage de l’animation pour désigner le remplaçant.](illustrations/guide-quotidien/ouvrir-tirage-apres-annulation-390.png)
 
+## 21 quinquies · Régler les dossiers de fin
+
+Une fois l’animation clôturée, ouvrez **Clôture → Gains et fin → Dossiers de fin et archivage**.
+
+1. Dans **À résoudre**, consultez les dossiers ouverts. Si un seul dossier reste à traiter, son action est affichée directement.
+2. Pour un coffret ou un bon numérique, la confirmation de livraison de l’e-mail donnant accès au lot clôture le dossier. Utilisez **Actualiser** pour relire la liste. Une fois la confirmation enregistrée, le dossier quitte **À résoudre**.
+3. Choisissez **Tous les dossiers**. Si plusieurs dossiers s’affichent, choisissez **Ouvrir le dossier** sur le lot voulu. Lisez l’état **Clôturé automatiquement**, la date et le commentaire **Acquittement du mail d’envoi du lot**.
+
+![Le dossier clôturé reste consultable avec la date et le commentaire.](illustrations/guide-quotidien/dossier-fin-acquitte-1280.png)
+
+Le gagnant peut utiliser le bon ou les prestations du coffret selon leurs conditions habituelles. La consommation est enregistrée au moment de l’utilisation. Depuis la fiche, **Revenir aux dossiers de fin** retrouve le filtre sélectionné.
+
+### Si une action reste attendue
+
+Vérifiez le lot et le bénéficiaire dans **À résoudre**. Choisissez l’action proposée, saisissez le motif demandé et confirmez dans le dossier. Pour un e-mail qui reste en attente ou en échec, ouvrez le détail du lot dans **Gains et remises**, puis choisissez **Suivre les envois**.
+
+![La confirmation reprend le lot et le bénéficiaire avant l’enregistrement.](illustrations/guide-quotidien/dossier-fin-action-1280.png)
+
 ## 22 · Faire le bilan et préparer une nouvelle édition
 
 À la clôture, ouvrez **Vue d’ensemble → Suivi de l’édition → Bilan provisoire**. Une fois l’édition terminée, ouvrez **Bilan → Rapport** pour retrouver le bilan définitif.
@@ -589,7 +607,7 @@ Sous **Bilan → Résultats**, retrouvez **Objectifs**, **Origine des inscriptio
 
 ### Terminer puis archiver
 
-Quand les derniers dossiers sont réglés, ouvrez **Dossiers de fin et archivage** dans **Clôture** et choisissez **Terminer l’animation**. Vérifiez l’état **Terminée**. Dans **Bilan**, la même entrée permet de relire les preuves et d’archiver si votre accès le permet. Retrouvez ensuite le bilan et les documents autorisés dans **Animations → Mes archives**.
+Quand les derniers dossiers sont réglés, ouvrez **Clôture → Gains et fin → Dossiers de fin et archivage** et choisissez **Terminer l’animation**, puis confirmez. Vérifiez l’état **Terminée**. Dans **Bilan → Dossiers de gains → Dossiers de fin et archivage**, relisez les preuves et choisissez **Archiver l’animation** si votre accès le permet. Retrouvez ensuite le bilan et les documents autorisés dans **Animations → Mes archives**.
 
 ### Repartir de l’édition précédente
 

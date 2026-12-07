@@ -7042,3 +7042,22 @@ La simulation finale et la lecture du schéma confirment que chaque gain
 La qualification des interfaces est locale et la recette connectée RM-10-03
 reste à jouer sur son jeu dédié. L’activation du contrôle côté serveur suit
 la livraison des interfaces et du backend compatibles. [Procédure d’activation](../../exploitation/technique/configurer-epic-73.md#numero-de-retrait-des-lots-externes).
+
+## E73-EVO-ACQUITTEMENT-GAIN · 7 décembre 2026
+
+| Critère | Preuve locale |
+| --- | --- |
+| FA-ACQ-01 | Les 16 cas sur PostgreSQL 18 avec réponses Brevo synthétiques passent. Ils couvrent le lien du message, le constat daté, les refus et le rejeu concurrent. La migration `v360` a été appliquée sur une base vierge. Sur 1 000 puis 10 000 e-mails synthétiques avec 1 % de candidats, la recherche historique rend cinq lignes en 0,249 puis 1,128 ms. L'index partiel est utilisé à 10 000. [Tests PostgreSQL](../../../../localeo-backend/tests/security/test_cloture_acquittement_gain_postgres.py) |
+| FA-ACQ-02 | Le bon QR reste utilisable après archivage et le Coffret prend en compte la validation réelle d'une prestation. Le dossier conserve l'acquittement quand l'usage du lot évolue. L'API et son contrat embarqué exposent la décision et la date fournisseur. Les 61 contrôles de fin, remises, transport et scénarios de démonstration de fin passent. |
+| FA-ACQ-03 | Un dossier fourni à la liste et au détail apparaissait deux fois avec le build de référence. Sur le build corrigé, 20 scénarios de fin et quatre scénarios de productivité passent à 320 et 1 280 px, dont retour à la page d'origine, confirmation et reprise sur conflit. Les scénarios élargis de blocage avant clôture et de rapport d'archive échouent aux mêmes assertions sur la version de référence. [Tests navigateur](../../../../localeo-animation/tests/browser/fin-animation.mjs) |
+
+Le lanceur de compatibilité de la démonstration a passé ses 14 scénarios
+sur deux clusters PostgreSQL 18 jetables après migration v360, avec
+génération, installation, reprise et restauration. La recette utilise des
+réponses fournisseur simulées.
+
+Le guide Animation a été mis à jour avec les captures de l'action et de la
+décision automatique. Les 43 pages ont été rendues et relues, et les 42 liens
+du sommaire contrôlés. Le PDF servi correspond au canonique sur ordinateur et
+mobile. Le guide Commerçant conserve ses gestes de validation des lots.
+[Guide Animation](../../../livrables/formation/animation/guide-quotidien-localeo-animation.pdf)

@@ -1782,3 +1782,12 @@ attester la remise par le retrait exceptionnel motivé.
 la confirmation d’inscription pour enregistrer son accès et ouvrir sa fiche
 personnelle directement. [Critères AM-01 à AM-04](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-ajout-depuis-email) ·
 [Recette](../../specifications/epic-73-animation-et-ou-coffrets/verification-livraison.md#e73-evo-live-ajout-depuis-email).
+
+## Évolution du 7 décembre 2026 — acquittement du mail de remise
+
+**E73-EVO-ACQUITTEMENT-GAIN.** La livraison attestée de l'e-mail d'un
+Coffret ou d'un bon QR clôture le dossier avec une trace datée. Les usages
+ultérieurs du lot suivent leurs commandes habituelles. La fiche de fin affiche
+le dossier une fois et rapproche l'action à réaliser du lot.
+[Critères FA-ACQ-01 à 03](../../specifications/epic-73-animation-et-ou-coffrets/fin-animation-archives.md#e73-evo-acquittement-gain--7-décembre-2026) ·
+[Preuves locales](../../specifications/epic-73-animation-et-ou-coffrets/verification-livraison.md#e73-evo-acquittement-gain--7-décembre-2026).
