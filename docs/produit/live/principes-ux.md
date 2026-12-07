@@ -19,6 +19,10 @@ faits de l’accès courant et son prochain geste. **Mon suivi** suit la
 carte personnelle. Le règlement publié et **Options** occupent les
 mêmes emplacements sur mobile.
 
+Depuis la Marketplace, un contexte communal confirmé donne comme retour
+principal **Retour aux animations de [commune]**. Une entrée depuis Live
+reprend son contexte de consultation. [Évolution E81-EVO-02](../../specifications/epic-81-parcours-ux-marketplace/README.md#e81-evo-02--la-commune-dabord--7-décembre-2026)
+
 À la première lecture, utilisez une ossature neutre. Réservez le cadre du
 visuel et affichez l’action avec l’état qui l’autorise. En actualisation,
 gardez le dernier rendu confirmé et la place des gestes suspendus.

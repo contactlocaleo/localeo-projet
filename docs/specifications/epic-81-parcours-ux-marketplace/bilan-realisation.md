@@ -96,3 +96,28 @@ E81 passe en **Terminée** sur demande explicite de clôture forcée lors de la 
 | CA-10 | Exécuter les six scénarios auprès d’utilisateurs réels. |
 
 Configurer le retour Live vers `https://demo-coffrets.localeo.city` sur DEMO via `LOCALEO_MARKETPLACE_PUBLIC_ORIGIN`. L’origine PROD correspond au domaine attendu. Vérifier les liens interdomaines après la promotion, avec les textes et CGV de la cible. Le périmètre de présentation publique est sans impact sur les parcours des guides Animation et Commerçant.
+
+## E81-EVO-02 — La commune d’abord · 7 décembre 2026
+
+L’évolution est implémentée localement dans Localeo Marketplace à partir de la base f99bc82. La [spécification E81-EVO-02](README.md#e81-evo-02--la-commune-dabord--7-décembre-2026) rattache l’accueil, la recherche, la commune et les fiches publiques à la décision retenue. L’en-tête communal resserre le titre, le code postal et le changement de ville. La liste verticale des adresses remplace le carrousel communal sur mobile. Les filtres et tris restent disponibles pour comparer plusieurs offres.
+
+La rubrique Expériences reste accessible, y compris via les entrées existantes. L’agenda présente l’état et les dates du catalogue public. Les cas de lecture incomplète, de refus et d’absence confirmée gardent chacun leur présentation. Le retour depuis Live réutilise la commune de la fiche publique et les origines configurées. Les liens depuis une fiche retrouvent aussi le panneau communal et le contrôle de départ quand il existe.
+
+Les guides [Commerçant](../../produit/formation/commercant/guide-quotidien-commercant.md) (mise à jour de la page publique et aperçu) et [Animation](../../produit/formation/animation/guide-quotidien-animation.md) (publication du visuel et consultation) ont été relus. Ils documentent les gestes partenaires, leurs écrans et leurs captures. Les modifications portent sur la navigation publique des habitants et réutilisent les données déjà publiées. Les étapes de gestion et les guides distribués demeurent applicables.
+
+Contrats, permissions, migrations, données de démonstration et environnement d’exploitation réutilisent les versions existantes. L’itinéraire s’affiche à partir d’une adresse postale publique complète. La projection Marketplace actuelle exclut l’adresse détaillée et la fiche indique alors son indisponibilité. La garantie du coffret provient du catalogue, dont les promesses peu détaillées demandent une clarification éditoriale.
+
+### Preuves de l’évolution
+
+| Critère | Vérification locale |
+| --- | --- |
+| E81-CA-16 | Les suites accueil et recherche passent de 320 à 1440 px. Elles couvrent l’ordre des correspondances exactes, le repli des filtres, la sauvegarde de la saisie et le retour à l’action. Les quatre entrées par hôte Live passent lors de leurs reprises. |
+| E81-CA-17 | Les suites communales passent sur mobile et ordinateur. Elles vérifient l’arrivée sur la Vue d’ensemble, l’agenda en attente, vide ou indisponible, le repli avec flag désactivé, la lecture verticale des adresses et la continuité d’une rubrique ouverte par ancre après retrait du dernier filtre. Les assertions portant sur la capsule Commune Localeo et le carrousel sont remplacées par le titre et le code postal visibles, la liste et ses gestes au clavier. |
+| E81-CA-18 | Les fiches passent avec des données pratiques présentes, absentes ou en échec. La recette vérifie le titre complet, le contenu indicatif, le zoom à 200 % et l’achat simulé. Le visuel de repli du coffret est relu à 390 px et le bouton d’achat reste visible à 320 × 568 px. |
+| E81-CA-19 | Le parcours Beychac et Caillau part de la recherche, ouvre Live, retrouve l’onglet Animations et son focus, puis ouvre une adresse et le coffret. Les tests de retour Live couvrent aussi les origines interne et externe, l’accès direct, la commune incohérente et l’annulation de l’inscription. |
+
+La recette intégrée Playwright compte **57 scénarios réussis** sur le bundle local isolé (`2026-12-07T09-59-39-778Z-Bn65pA`). Les quatre scénarios supplémentaires de mise en page communale passent (`2026-12-07T09-59-39-512Z-3EuMNl`). Après l’ajustement du visuel de repli, le scénario Beychac et la compacité de la fiche coffret repassent (`2026-12-07T10-03-32-449Z-LZFL6R`, `2026-12-07T10-04-17-875Z-TEmOYc`). Les quatre parcours d’hôtes sont couverts par les essais `2026-12-07T10-01-31-756Z-9VYkVo` (serveur partagé) et `2026-12-07T10-03-50-558Z-a2zUzX` (site statique). Les rapports restent dans `test-results/visual-runs/` du dépôt Marketplace.
+
+L’exécution élargie des fiches Live compte 80 réussites sur 83 (`2026-12-07T09-48-33-763Z-ZTDiph`). Le libellé de clôture et le pictogramme d’un geste commercial échouent aussi sur la base f99bc82 (`ZikzCn`, `jIxGcZ`). Le troisième scénario attendait une carte dans le catalogue. Sa relance isolée passe sur la base et sur l’évolution (`TjCpGy`, `HRkCsC`).
+
+La suite de sécurité Marketplace passe avec **401 tests**. ESLint passe sur les sources, scripts et tests. La commande globale rencontre des dossiers temporaires auxquels Windows refuse l’accès. Les contrôles documentaires et de diff passent sur le périmètre. La recette utilise des réponses API simulées. Les effets de l’évolution sur les habitants et son rendu sur DEMO restent à mesurer après livraison.
