@@ -1,5 +1,51 @@
 # Gestion centralisée des lots et remises — E73-EVO-GESTION-LOTS
 
+## E73-EVO-DETAIL-LOT — Fiche express du 7 décembre 2026
+
+Depuis **Voir le détail du lot**, la fiche précédente affichait le texte intégral
+des derniers messages à l’ouverture. Sur un coffret commencé, il fallait
+défiler pour atteindre l’historique et le retour. La fiche express garde
+la fermeture en tête et organise la lecture autour du gain et de l’action
+autorisée pour son état.
+
+| Critère | Comportement observable | Preuve |
+| --- | --- | --- |
+| DL-01 | Le lot, le bénéficiaire, l’animation et l’état apparaissent en tête. L’échéance et les informations utiles à la nature du gain précèdent les commandes. Pour un coffret, les prestations utilisées et restantes sont explicites, y compris si un compteur est inconnu. | Banc Lots et remises, cas coffret commencé, remise externe et lecture seule. |
+| DL-02 | Les derniers e-mails et SMS présentent canal, état et date. **Voir le message** ouvre les détails du canal choisi. **Suivre les envois** reste accessible avec son historique et ses actions autorisées. | Banc Lots et remises, ouverture au clavier et vérification des messages, actualisation, pagination et perte d’accès. |
+| DL-03 | **Dossier** et **Historique du lot** s’ouvrent à la demande. Les décisions de clôture et de retrait exceptionnel sont dans **Dossier**. Le retour en tête rend le focus à la liste et conserve le contexte. Les confirmations, les saisies, les réessais et la vérification d’un résultat incertain suivent les règles existantes. | Banc Lots et remises, navigation, décisions, conflit, retrait avec numéro et résultat incertain, sur bureau et téléphone. |
+
+La présentation se fonde sur les états, droits, compteurs et messages déjà lus
+par Animation. Le domaine reste propriétaire des décisions de remise, de
+distribution et de rappel. L’évolution porte sur le lecteur Animation et son
+[guide utilisateur](../../produit/formation/animation/guide-quotidien-animation.md).
+Le parcours Commerçant conserve ses commandes de validation. Les points d’accès,
+contrats, habilitations, appels, données persistées, paramètres de déploiement
+et générateur de démonstration sont ceux de la gestion des lots. Les preuves UI
+utilisent des réponses synthétiques.
+
+### Vérification locale
+
+Sur Animation (base `7f7da71` et modifications locales), `pnpm typecheck`,
+`pnpm lint` et les 462 tests de `pnpm test` réussissent. Le build PWA
+synthétique est produit avec `scripts/build-pwa-tests.mjs`.
+
+Le profil `fiche-express navigation trace-envois` de
+`tests/browser/lots-remises.mjs` passe 13 cas à 320, 390, 1 024 et 1 280 px,
+avec un profil de texte à 200 %. Il vérifie la lecture du coffret commencé,
+le repli et l’actualisation, la lecture distincte des e-mails et SMS, le refus
+d’accès et le retour du focus au clavier. Le rapport reste dans
+`tmp/fiche-express-lots-browser/gl-lots-ui-captures-mpmwxs/report.json`.
+
+La matrice complète passe 153 cas sur ce même build, avec les confirmations,
+les conflits, les restrictions de droits et les résultats incertains.
+Le rapport est conservé dans
+`tmp/fiche-express-lots-browser/gl-lots-ui-captures-jZ3CAO/report.json`.
+
+Les captures synthétiques du guide ont été vérifiées sur le build final.
+Les 42 pages du PDF ont été rendues, les pages modifiées relues et la copie
+embarquée contrôlée. `tests/browser/animation-guide.mjs --access-only`
+confirme l’accès au PDF et son contenu à 390 et 1 024 px.
+
 ## Résultats de tirage à valider
 
 L’indicateur **Lots à valider** compte les résultats provisoires encore à

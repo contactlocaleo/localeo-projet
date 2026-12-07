@@ -614,6 +614,12 @@ encore exerçables, avec au moins 48 heures par bénéficiaire et animation.
 Les contrats, permissions, migrations, démonstration, budgets et preuves prévues
 sont dans la matrice GL. La clôture historique E73 et ses compteurs restent inchangés.
 
+### Fiche express du 7 décembre 2026
+
+**E73-EVO-DETAIL-LOT**, [critères DL-01 à DL-03](../../specifications/epic-73-animation-et-ou-coffrets/gestion-lots-remises.md#e73-evo-detail-lot--fiche-express-du-7-décembre-2026).
+Le détail met l’état et les commandes utiles en tête. Le dossier, l’historique
+et le contenu des messages restent consultables à la demande.
+
 ## Évolution du 13 novembre 2026 — clonage d’une animation
 
 **E73-EVO-CLONAGE** : rendre le mécanisme existant « Nouvelle édition » accessible

@@ -1,5 +1,25 @@
 # Captures du guide utilisateur Animation
 
+## Lire le détail d’un coffret et ses envois — 7 décembre 2026
+
+Le [détail du coffret à 1 280 px](fiche-express-coffret-1280.png) montre les
+prestations, l’échéance, les actions disponibles et l’état du dernier e-mail à
+l’ouverture. [L’historique des envois à 390 px](fiche-express-suivi-envois-390.png)
+s’affiche après avoir choisi **Suivre les envois**, puis **Voir le message**.
+Les données sont fictives.
+Les captures proviennent du build local Animation sur la base `7f7da71` avec
+l’évolution du détail du lot, Chromium et une API simulée.
+
+Depuis `localeo-animation`, reproduisez le parcours dans un build isolé.
+
+```powershell
+$env:ANIMATION_TEST_DIST = 'tmp/fiche-express-lots-browser-dist-final'
+$env:ANIMATION_BROWSER_ARTIFACTS = 'tmp/fiche-express-lots-browser'
+New-Item -ItemType Directory -Path $env:ANIMATION_BROWSER_ARTIFACTS -Force | Out-Null
+node scripts/build-pwa-tests.mjs
+node tests/browser/lots-remises.mjs fiche-express
+```
+
 ## Consulter les messages envoyés aux gagnants — 6 décembre 2026
 
 Les derniers e-mails et SMS sont visibles dans le détail d’un lot de **Lots et

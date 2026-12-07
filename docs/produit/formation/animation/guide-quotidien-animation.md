@@ -1,6 +1,6 @@
 # Localeo Animation - Votre guide au quotidien
 
-<!-- Source canonique du PDF. Générateur dans localeo-animation/scripts/generate-animation-guide.py. Édition du 6 décembre 2026. Les captures montrent l’application réelle avec les pictogrammes communs et des données fictives. -->
+<!-- Source canonique du PDF. Générateur dans localeo-animation/scripts/generate-animation-guide.py. Édition du 7 décembre 2026. Les captures montrent l’application réelle avec les pictogrammes communs et des données fictives. -->
 
 <!-- Sommaire : Prendre en main votre espace -->
 
@@ -529,11 +529,11 @@ Si aucun candidat ne reste, le lot est **Sans gagnant**. Si le tirage commence a
 
 ### Enregistrer la remise d’un lot
 
-Pour un lot externe, choisissez **Déclarer la remise du lot** dans le détail du gain ou **Enregistrer la remise** dans **Lots et remises**. Le commerce désigné valide un bon numérique avec son QR ou son PIN. Pour un coffret, lisez les prestations utilisées et restantes.
+Pour un lot externe, choisissez **Déclarer la remise du lot** dans le détail du gain ou **Enregistrer la remise** dans **Lots et remises**. Le commerce désigné valide un bon numérique avec son QR ou son PIN. Dans le détail d’un coffret, lisez les prestations utilisées et restantes.
 
 Si **Numéro de retrait** s’affiche, saisissez les huit chiffres du gagnant, zéro initial compris. Il les trouve dans **Mes lots → Voir les consignes**, depuis **Mon carnet → Mon tirage** ou via le lien personnel du gain. Renseignez le motif et la date si elle est demandée, cochez la confirmation, puis attendez le résultat avant de remettre le lot. Si le numéro est refusé, relisez-le avec le gagnant.
 
-Pour un lot externe déjà clôturé, ouvrez le dossier depuis **Lots et remises** ou **Bilan → Dossiers de gains → Dossiers de fin et archivage**. Si **Forcer le retrait du lot** est proposé, renseignez le motif et attestez la remise effective.
+Pour un lot externe clôturé, ouvrez **Voir le détail du lot → Dossier** ou passez par **Bilan → Dossiers de gains → Dossiers de fin et archivage**. Si **Forcer le retrait du lot** est proposé, indiquez le motif et attestez la remise effective.
 
 ## 21 bis · Consulter les coordonnées du gagnant
 
@@ -547,17 +547,19 @@ Pour un lot externe déjà clôturé, ouvrez le dossier depuis **Lots et remises
 
 Ouvrez **Suivre l’activité → Lots et remises**. Le suivi est aussi accessible depuis **Clôture → Gains et remises**.
 
-1. Recherchez le lot par bénéficiaire ou référence, puis ouvrez son détail. Utilisez **Filtres** pour choisir le périmètre des animations ou une édition.
-2. Dans **Derniers e-mails et SMS**, vérifiez le destinataire utilisé, l’objet de l’e-mail, le texte disponible et l’état du dernier envoi de chaque canal. Les liens personnels sont masqués.
+1. Recherchez le lot par bénéficiaire ou référence. Au besoin, choisissez une édition ou un périmètre dans **Filtres**. Ouvrez **Voir le détail du lot** et vérifiez le bénéficiaire, l’état et l’échéance.
+2. Dans **Derniers e-mails et SMS**, lisez l’état et la date du dernier envoi. Choisissez **Voir le message** pour lire le destinataire, l’objet et le texte disponibles. Les liens personnels sont masqués.
 
-![Consultez les derniers messages et leurs destinataires directement dans le lot.](illustrations/guide-quotidien/suivi-messages-lot-1280.png)
+![Dans le détail du coffret, repérez les prestations, l’échéance et l’état du dernier e-mail. Ouvrez Voir le message pour en lire le contenu.](illustrations/guide-quotidien/fiche-express-coffret-1280.png)
 
-3. Choisissez **Suivre les envois** pour relire les tentatives précédentes. Actualisez si le résultat reste à vérifier. Quand le texte d’un e-mail a été effacé, l’objet et le destinataire restent visibles s’ils sont conservés.
+3. Choisissez **Suivre les envois** pour relire les tentatives précédentes. Actualisez si le résultat reste à vérifier. Si le texte a été effacé, ouvrez **Voir le message** pour lire les éléments conservés.
 4. Si l’action est proposée, choisissez **Renvoyer l’e-mail** ou **Renvoyer la notification**, puis **Confirmer le renvoi**. La nouvelle tentative apparaît dans l’historique.
+
+Ouvrez **Historique du lot** pour relire les événements du gain. La croix en haut de la fiche vous ramène à la liste.
 
 ### Rappeler des bénéficiaires
 
-Dans **Lots et remises**, choisissez un indicateur ou **Tous les lots**. Cochez les lots souhaités et choisissez **Rappeler la sélection**. Vérifiez les destinataires avant de confirmer.
+Dans le détail d’un lot, choisissez **Envoyer un rappel** si l’action est proposée. Pour plusieurs lots, cochez-les dans la liste et choisissez **Rappeler la sélection**. Vérifiez les destinataires avant de confirmer.
 
 Pour consigner un événement dans l’historique du gain, choisissez **Ajouter un suivi**, renseignez le formulaire et enregistrez-le.
 
