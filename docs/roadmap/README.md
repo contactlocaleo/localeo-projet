@@ -1,5 +1,10 @@
 # Roadmap par etat
 
+**6 décembre 2026 — EPIC 89, À faire.** Onboard guide le gestionnaire en cinq
+étapes, avec un écran par action. Le titulaire dépose sa convention dans Pro
+et peut proposer une prestation avant ou après l’ouverture de Coffrets.
+[Cadrage et critères](a-faire/epic-89-onboarding-commercant-coffrets-backlog.md).
+
 **4 décembre 2026 — E73-EVO-DOTATION-EXTERNE.** Dans une animation en cours,
 l’organisateur peut enrichir les lots libres externes avant le gel. Il peut
 compléter les informations de remise après le tirage. Les gagnants les
@@ -292,12 +297,12 @@ Le bilan conserve la dette préexistante de lecture bornée et les actions de li
 
 Classement consolidé le 18 septembre 2026, complété le 22 octobre par les EPIC 74 et 75. Les backlogs des applications sont
 réunis dans les dossiers d'état, avec un seul fichier par EPIC. Le suivi inclut
-les 88 identifiants du tronc commun et trois identifiants applicatifs distincts.
+les 89 identifiants du tronc commun et trois identifiants applicatifs distincts.
 
 | Etat | Epics | Dossier |
 | --- | ---: | --- |
 | Terminees | 70 | [terminees/](terminees/README.md) |
-| A faire | 10 | [a-faire/](a-faire/README.md) |
+| A faire | 11 | [a-faire/](a-faire/README.md) |
 | En cours | 8 | [en-cours/](en-cours/README.md) |
 | Abandonnees | 2 | [abandonnees/](abandonnees/README.md) |
 | Fusionnee | 1 | Epic 61 reprise dans l'[Epic 60](terminees/epic-60-vision-360-commercialisation-backlog.md) |
@@ -502,6 +507,7 @@ précise la provenance et les divergences historiques conservées.
 | 86 | A faire | [Support autonome en lecture seule dans Animation et Pro](a-faire/epic-86-support-autonome-lecture-seule-backlog.md) · Compte nominatif, passkey, menu client complet, audit des lectures et budgets de charge. |
 | 87 | A faire | [Ordonnancement PostgreSQL et supervision des batchs dans Localeo Ops](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) |
 | 88 | Terminée | [Localeo Tâches](terminees/epic-88-localeo-taches-backlog.md). [Clôture forcée du 30 novembre](../specifications/epic-88-localeo-taches/recette-livraison.md#clôture-forcée-du-30-novembre-2026) avec activation et recette de la PWA, du stockage et des alertes à mener sur cible. |
+| 89 | À faire | [Refonte de l’onboarding commerçant pour les Coffrets](a-faire/epic-89-onboarding-commercant-coffrets-backlog.md). Parcours Onboard en cinq étapes, convention déposée dans Pro et suivi des propositions jusqu’au modèle réutilisable. |
 | Autres identifiants du tronc commun | Terminees | Statut produit consolide conserve ; les anciennes mentions de stories a faire ne rouvrent pas ces epics. |
 
 Les changements des Epics 5, 12 et 47 corrigent des incoherences entre les

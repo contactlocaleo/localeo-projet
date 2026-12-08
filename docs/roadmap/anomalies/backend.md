@@ -670,6 +670,23 @@ Les deux tests HTTP ciblés et le test de reprise bornée sur PostgreSQL jetable
 passent sur le backend local `d4e26d90`. Les guides Commerçant et Animation
 décrivent les parcours de gestion, distincts des suggestions de la Marketplace.
 
+### 6 décembre 2026 — reprise historique confirmée sur DEMO
+
+Le journal Render rattache `LOC-55c985de-63e7-4270-b3b6-18bfa55db08b`
+au 503 de `GET /public/commercialisation/recherche` sur DEMO. Le backend
+`1.0.0+dc061bd` répond 503 pour « Latresne » et « coffret ». La liste publique
+des animations répond 200. Chromium reproduit « Recherche indisponible. »
+dans les suggestions de la barre d’accueil de Localeo Coffrets DEMO. La touche
+Entrée ouvre la page de résultats et donne accès à la commune de Latresne.
+
+Le comptage PostgreSQL en lecture seule et la simulation de l’outil de reprise
+confirment **11 animations avec `nom_recherche = NULL`** sur DEMO.
+Le [guide d’exploitation](../../exploitation/exploitation/parcours-plateforme-animation.md#réparer-catalogue_animation_en_preparation)
+décrit le remplissage de cette projection et le contrôle HTTP après reprise.
+Sur le backend local `42679c48`, le test du refus HTTP et le test de reprise
+sur PostgreSQL jetable passent. Ce dernier contrôle également les versions
+et dates métier après le remplissage des projections.
+
 ## ANO-BE-E73-CORS-COFFRETS — Origine Coffrets TEST absente du CORS
 
 Signalement du **30 octobre 2026** depuis `https://test-coffrets.localeo.city`.

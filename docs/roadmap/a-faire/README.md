@@ -4,7 +4,9 @@ Spécifications V1 du 5 octobre : [E70 — PIN](../../specifications/epic-70-val
 
 [Retour à la roadmap](../README.md)
 
-Dix EPIC sont classées à faire. Les bilans techniques et réserves de chaque backlog restent conservés.
+Onze EPIC sont classées à faire. Les bilans techniques et réserves de chaque backlog restent conservés.
+
+- [EPIC 89 — Refonte de l’onboarding commerçant pour les Coffrets](epic-89-onboarding-commercant-coffrets-backlog.md). Six critères couvrent le parcours Onboard en cinq étapes, le dépôt de convention dans Pro et la première offre réutilisable.
 
 - **EPIC 87 — Ordonnancement PostgreSQL et supervision dans Localeo Ops.** Six stories couvrent la migration des batchs, le diagnostic et la reprise ciblée. [Backlog](epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md)
 

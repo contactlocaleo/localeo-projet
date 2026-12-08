@@ -35,6 +35,7 @@ d’implémentation et de clôture rappellent cette exigence.
 | Skill | Usage | Exemple |
 | --- | --- | --- |
 | [localeo-documentation](../../.agents/skills/localeo-documentation/SKILL.md) | Migration, consolidation et audit documentaire avec consommateurs | « Utilise $localeo-documentation pour consolider les documents de cet epic. » |
+| [localeo-workshop-ux](../../.agents/skills/localeo-workshop-ux/SKILL.md) | Préparation et simulation d’un atelier métier, UX ou technique à partir du thème, de la population, du résultat et des intrants | « Prépare un atelier UX sur la reprise du scan dans Localeo Pro, avec des commerçants, pour comparer deux pistes. Utilise les captures et le compte rendu fournis. » |
 | [localeo-invariants](../../.agents/skills/localeo-invariants/SKILL.md) | Règle métier, transition ou contrat partagé | « Utilise $localeo-invariants pour vérifier cette évolution avant de la coder. » |
 | [localeo-creer-epic](../../.agents/skills/localeo-creer-epic/SKILL.md) | Cadrer un besoin en vérifiant la roadmap existante | « Crée ou enrichis l'epic correspondant à ce besoin. » |
 | [localeo-specifier-epic](../../.agents/skills/localeo-specifier-epic/SKILL.md) | Transformer le cadrage en comportements et contrats testables | « Spécifie cette epic et ses impacts transverses. » |

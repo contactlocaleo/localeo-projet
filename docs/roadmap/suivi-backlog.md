@@ -1,5 +1,9 @@
 # Suivi backlog
 
+**6 décembre 2026 — EPIC 89, À faire.** Six critères couvrent la progression
+dans Onboard, le dépôt de convention dans Pro, l’activation et le suivi des
+propositions jusqu’au catalogue. [Backlog](a-faire/epic-89-onboarding-commercant-coffrets-backlog.md).
+
 **30 novembre 2026 — Clôture forcée de E68, E74, E81, E84 et E88.** Les réserves de livraison figurent dans les [bilans des epics terminées](terminees/README.md).
 
 **29 novembre 2026 — EPIC 88, En cours.** Douze critères couvrent les accès, la collaboration, les pièces jointes et les notifications WebPush et e-mail. [Backlog](terminees/epic-88-localeo-taches-backlog.md) · [Recette et livraison](../specifications/epic-88-localeo-taches/recette-livraison.md)
@@ -41,8 +45,8 @@ Le classement courant est dans la [roadmap commune](README.md). Le suivi des EPI
 
 Évolution transverse du 29 septembre 2026 : [PWA-20260929 — installation et mise à jour](../specifications/installation-mise-a-jour-pwa.md), appliquée aux sept PWA existantes. Les états et clôtures historiques des EPIC restent inchangés ; preuves locales et recette appareil sont distinguées dans la spécification.
 
-- 91 identifiants EPIC suivis, dont 88 du tronc commun et 3 identifiants applicatifs distincts.
-- 10 EPIC à faire et 8 en cours.
+- 92 identifiants EPIC suivis, dont 89 du tronc commun et 3 identifiants applicatifs distincts.
+- 11 EPIC à faire et 8 en cours.
 - EPICs fusionnees : 1 (EPIC-61 vers EPIC-60).
 - 70 EPIC terminées, dont 68 du tronc commun et 2 applicatives. Deux EPIC abandonnées.
 - US / PRD detaillees dans le tableau historique : 415, jusqu'a `EPIC-45`.
@@ -50,14 +54,14 @@ Le classement courant est dans la [roadmap commune](README.md). Le suivi des EPI
 - Référence de pilotage · [EPIC à faire](a-faire/README.md), [EPIC en cours](en-cours/README.md) et [EPIC terminées](terminees/README.md).
 - Classement et motifs : [index de la roadmap](README.md).
 - Le tableau detaille des US ci-dessous reste un historique consolide. Pour les
-  epics 46 à 88, les backlogs dédiés portent le détail et le tableau `Sources
+  epics 46 à 89, les backlogs dédiés portent le détail et le tableau `Sources
   consolidees` porte l'etat global courant.
 
 ### Repartition des EPICs par etat retenu
 
 | Etat | Nombre |
 | --- | ---: |
-| A faire | 10 |
+| A faire | 11 |
 | En cours | 8 |
 | Abandonne | 2 |
 | Fusionnee | 1 |
@@ -705,3 +709,4 @@ anciennes US restent historiques.
 | EPIC-86 | A faire | [Support autonome en lecture seule dans Animation et Pro](a-faire/epic-86-support-autonome-lecture-seule-backlog.md), critères E86-CA-01 à E86-CA-09. |
 | EPIC-87 | A faire | Ordonnancement PostgreSQL et supervision dans Localeo Ops, critères E87-CA-01 à E87-CA-13. [Backlog](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) |
 | EPIC-88 | Terminée | [Localeo Tâches](terminees/epic-88-localeo-taches-backlog.md) · [Clôture forcée du 30 novembre](../specifications/epic-88-localeo-taches/recette-livraison.md#clôture-forcée-du-30-novembre-2026) |
+| EPIC-89 | À faire | [Refonte de l’onboarding commerçant pour les Coffrets](a-faire/epic-89-onboarding-commercant-coffrets-backlog.md) · Cinq étapes dans Onboard et suivi de la convention et des prestations dans Pro. |
