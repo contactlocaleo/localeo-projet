@@ -1,5 +1,15 @@
 # Principes directeurs UX de Localeo Live
 
+## Book de conception V2 — 8 décembre 2026
+
+Le bandeau compact associe le blason, **Notifications** et **Menu**.
+Dans la navigation basse, le fond teinté identifie la destination active.
+Présenter l’échéance et le geste utiles à l’étape en cours. Les états d’attente
+portent un libellé et les retours de succès suivent la confirmation du Backend.
+Garder le contexte de commune, d’animation et de participation dans les liens,
+ainsi que la position et le focus au retour.
+[Planches et critères V2](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-ux-v2).
+
 ## Retrouver mes coffrets — 6 décembre 2026
 
 Dans **Mon carnet**, placez **Mes coffrets** et le raccourci **Coffrets

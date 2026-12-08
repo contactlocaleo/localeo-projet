@@ -1,5 +1,74 @@
 # E73 — Vérification, migration et livraison
 
+## E73-EVO-LIVE-UX-V2
+
+[Planches et critères V2](localeo-live-entree-unique.md#e73-evo-live-ux-v2)
+du 8 décembre 2026. La recette s’exécute dans le dépôt
+`localeo-marketplace` sur la base `146e79f` avec les changements locaux,
+Chromium et des réponses API simulées. Les rapports du lanceur sont conservés
+sous `test-results/visual-runs/`.
+
+| Critère | Code et preuves du parcours |
+| --- | --- |
+| UXV2-01 | `LiveApp`, `LiveHome`, `LiveExploreNav`, `LiveDiscovery` en recette par `live-discovery-shell.spec.cjs`, `live-header-mobile.spec.cjs` et le scénario E73-UXV2 de `live-participation-discovery.spec.cjs`. |
+| UXV2-02 | `LivePublicAnimationView`, formulaire Live et `LiveSavedConfirmation` en recette par `live-public-detail-fd.spec.cjs` et `live-participation-confirmation.spec.cjs`. La confirmation de l’inscription provient du reçu. Une lecture du passeport, bornée à cette participation et annulable, ajoute la progression sans différer le reçu. |
+| UXV2-03 | `LiveUnifiedCarnet` et `LiveAnimationGame` en recette par `live-passport-direct-validation.spec.cjs`, `live-journey-pages.spec.cjs` et `live-common-participation-tracking.spec.cjs`. La confirmation de visite exige le commerce prouvé par la lecture. |
+| UXV2-04 | `LiveLots` et `useLiveRewards` en recette par `live-lots-unified.spec.cjs`. Le tableau de bord autorisé donne les états personnels des participations et le bon fournit les coordonnées de son lieu de retrait. |
+| UXV2-05 | `LiveMerchants` et `LiveCoffretDetail` en recette par `live-merchant-detail-unified.spec.cjs`, `live-coffret-discovery.spec.cjs` et `live-coffret-purchase.spec.cjs`. |
+| UXV2-06 | `LiveMessages` et `LiveResidentConversations` en recette par `live-inbox-ux.spec.cjs`, `live-message-dismissal.spec.cjs` et `resident-conversations.spec.cjs`. La cloche ouvre une page. Une saisie ou une confirmation déjà ouverte peut consulter les notifications sans quitter son écran. |
+| UXV2-07 | `LiveCarnetRecovery` en recette par `live-carnet-recovery.spec.cjs`. Le compte de confirmation porte sur les participations ajoutées. Le lien vers Mes lots donne accès aux lots associés. |
+
+Les 13 scénarios de la campagne `2026-12-08T19-21-28-485Z-jVX54q`
+confirment le retour au sélecteur de communes, la navigation de Découvrir au
+formulaire, l’action **Participer** au-dessus de la barre basse à 390 px,
+le retour exact au carnet et la réconciliation d’un envoi incertain. La
+fiche reste exploitable à 320 × 568 px avec le texte à 200 %.
+La campagne `2026-12-08T19-29-34-473Z-o1oKeB` passe les contrôles de
+pagination des dotations et de refus de lecture. La reprise
+`2026-12-08T19-32-58-980Z-GXxe0j` passe ses sept scénarios, dont les
+quatre écarts de la campagne précédente et l’ordre du visuel, du lot et
+des consignes à 768 et 1280 px.
+
+La campagne `2026-12-08T19-19-44-098Z-SDknhy` passe ses six scénarios du
+Passeport. Elle couvre les adresses et les itinéraires à 320, 390 et 1280 px,
+le retour à la même visite à 200 %, l’échec temporaire de lecture et les
+confirmations de dernière visite et de qualification. Le carnet et son
+pictogramme de repli ont également été vérifiés à 320 et 390 px. La campagne
+`2026-12-08T19-13-14-982Z-d10s0c` passe cinq scénarios complémentaires,
+dont les paginations Vitrines et Juste Prix.
+
+Les recettes de Mes lots, des commerces et des coffrets ont été rejouées
+sur plusieurs builds. Les six contrôles finaux de
+`2026-12-08T19-31-37-817Z-APIQZJ` passent. Ils couvrent le suivi ciblé, la
+pagination, le QR visible au-dessus de la barre basse à 320 × 568 px, la
+confirmation du retrait et le reçu PIN, y compris si la réponse initiale
+se perd. Le reçu indique l’heure de Paris à la seconde. La recette vérifie
+aussi les fiches commerçant à 320, 390 et 1280 px, la préséance des
+expériences du coffret et le lien vers la fiche Marketplace vérifiée.
+
+Les huit scénarios de `2026-12-08T19-19-37-906Z-dD3QQs` passent. Le
+centre de notifications restaure la position et le focus à l’identique,
+y compris avec du texte agrandi. Cette reprise résout les trois écarts de
+la campagne `2026-12-08T19-13-38-939Z-wTp8Ir`, qui avait passé les 30 autres
+scénarios de contexte des échanges, de conservation du brouillon et de
+récupération du carnet.
+
+Les 402 tests de sécurité et de projection, les 22 tests du serveur
+Marketplace et ESLint sur les sources, tests et scripts passent.
+
+Les guides quotidiens **Commerçant** et **Animation** ont été relus sur la
+validation en boutique, la remise et les messages habitants. Le commerçant
+scanne les mêmes QR depuis Pro, et l’organisateur traite les remises et les
+messages habitants depuis les entrées déjà illustrées dans son guide.
+Les coordonnées et l’itinéraire de retrait figurent sur le bon personnel.
+La synthèse Mes lots ajoute une seule lecture du suivi autorisé de 25
+participations au plus, pour un carnet avec une participation reconnue.
+Les pages suivantes se chargent sur demande.
+Le reçu de récupération indique les participations ajoutées et donne accès
+aux lots associés. Les lectures QR et les envois d’e-mails de récupération
+sont simulés en recette. La livraison concerne la présentation Marketplace,
+avec les contrats, les données de démonstration et la configuration actuels.
+
 ## E73-EVO-LIVE-MES-COFFRETS
 
 [Critères E73-MC-01 à E73-MC-05](localeo-live-entree-unique.md#e73-evo-live-mes-coffrets)

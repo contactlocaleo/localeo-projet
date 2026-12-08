@@ -1,5 +1,10 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## Évolution du 8 décembre 2026 — revue de l’interface Localeo Live
+
+**E73-EVO-LIVE-UX-V2** intègre le book de conception de l’atelier du
+8 décembre dans les parcours habitant. [Critères et recette](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-ux-v2).
+
 ## Évolution du 6 décembre 2026 — retrouver mes coffrets
 
 **E73-EVO-LIVE-MES-COFFRETS** identifie les coffrets gagnés et donne un accès

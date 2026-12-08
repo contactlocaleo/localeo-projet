@@ -1,5 +1,36 @@
 # E73 — Localeo Live, entrée unique des animations
 
+## Évolution du 8 décembre 2026 — intégrer le book de conception Live V2
+
+### E73-EVO-LIVE-UX-V2
+
+Le [book validé pour intégration](../../../ateliers/ux-workshops/localeo-live/2026-12-08/Book-UX-Localeo-Live-V2.pdf)
+et la [note de revue](../../../ateliers/ux-workshops/localeo-live/2026-12-08/Note-revue-UX-V2-Localeo-Live.docx)
+décrivent les parcours habitant. Les planches 01 à 25 sont la cible.
+Les repères actifs de Mon carnet, Mes lots et Découvrir restent distincts.
+La simplification donne la priorité à l’échéance et à l’action utiles,
+préserve la commune, le contexte de la campagne et de la participation,
+et fait correspondre chaque confirmation à une lecture ou un reçu confirmé.
+
+| Critère | Cible et comportement à préserver | Preuve prévue |
+| --- | --- | --- |
+| **E73-UXV2-01** · Planches 01 et repères communs | Bandeau compact avec blason, Notifications et Menu. Une seule destination basse active. Découvrir présente le nom de la commune, les trois rubriques, une recherche et un filtre compacts. Mettre la première animation en valeur. La carte et la reprise d’une participation gardent leurs destinations respectives. Restituer sélection, position, focus et filtres. | Rendu à 320 et 390 px, clavier, commune longue, liste filtrée et retour, carte en cours et déjà inscrite. |
+| **E73-UXV2-02** · 02 à 04 | Fiche publique avec visuel, échéance de visite, effort et lot. L’ouverture et les règles de la campagne conditionnent les actions. L’inscription garde les champs, les consentements et la reprise actuelle. La confirmation suit l’inscription enregistrée, avec l’accès exact et le prochain geste. | Entrée flyer et liste, avant/après inscription, erreur de champ et réponse incertaine sans seconde inscription. |
+| **E73-UXV2-03** · 05 à 10 | Dans le carnet et la fiche, repérer la progression, la limite de validation et l’accès direct aux commerces. Conserver **Mon suivi**, **Mes coffrets**, les filtres et l’historique selon leur contexte. Raccourci **Mes échanges** avec la participation sélectionnée. L’itinéraire concerne le bon commerce. Le QR de visite, le QR de lieu et le PIN suivent les droits et modes existants. Une relecture échouée garde l’état connu. Visite et qualification disposent chacune d’un retour confirmé. | Reprendre le bon carnet, vérifier les confirmations 0/1/2, le mode de validation, le refus, la reprise après coupure et l’absence de double comptage. Rejouer le suivi des six moteurs et la validation commerçante si un composant commun évolue. |
+| **E73-UXV2-04** · 11 à 15 | **Mes lots** présente les retraits disponibles avant les tirages, puis l’historique. Une participation à compléter montre le prochain geste et son échéance. Chaque résultat publié suit la participation exacte, y compris sans gain. Le bon, ses droits, le PIN éventuel et les alternatives de remise restent distincts. L’historique change sur confirmation. | Coexistence en cours, qualifiée, gagnante et sans gain. Bon QR lisible, échec de relecture, retrait confirmé et accès direct à un lot retiré ou expiré. |
+| **E73-UXV2-05** · 16 et 17 | La fiche commerce relie adresse, itinéraire, animations et coffrets publiés. Le coffret montre les expériences et leurs commerces, puis le prix, la durée de validité et l’action Marketplace lorsque l’achat est autorisé. La destination et le nouvel onglet sont annoncés. Le contenu garanti et le contexte d’une dotation restent distincts. | Retour depuis le commerce, coffret achetable, consultation en dotation et absence d’offre confirmée. |
+| **E73-UXV2-06** · 18 à 22 | **Notifications** garde filtres, lecture sur les entrées affichées et éligibles, badges et actions vers la cible exacte. Le menu de carte porte la suppression autorisée. **Mes échanges** garde le contexte d’animation et de participation, y compris pour deux accès à une animation. L’état vide invite à écrire si autorisé. L’envoi et la réponse suivent les droits du fil, avec reprise du brouillon et retour aux filtres. | Lecture et suppression, ouverture depuis notification, bascule de contexte, liste vide et filtrée, échec puis reprise d’envoi, fil en lecture seule. |
+| **E73-UXV2-07** · 23 à 25 | La récupération explique l’e-mail conditionnel, le délai de renvoi et l’ouverture du lien sur le navigateur choisi. Conserver la confirmation à usage unique et la sélection explicite. Annoncer les accès réellement ajoutés, y compris en résultat partiel. Garder les accès aux éléments masqués et aux coffrets via leurs parcours. | Deux navigateurs simulés, lien expiré, liste vide, sélection partielle, ajout et accès aux lots associés. |
+
+| Impacts de l’évolution | Périmètre |
+| --- | --- |
+| Produit et droits | Le Backend reste propriétaire de l’inscription, du passage comptabilisé, de la qualification, du résultat et des droits de remise et d’échange. Live orchestre les parcours et présente ces faits. La composition V2 remplace la hiérarchie visuelle précédente sur les écrans concernés. Les critères E73-LM-07/08, E73-LR-03, MC et les modes de retrait continuent de s’appliquer. |
+| Contrats et volumes | Utiliser les lectures de catalogue et de participation, de résultat, de bon, de conversation et de récupération déjà autorisées. Conserver leurs bornes, le contexte de retour et les reprises. Le résultat sans gain nécessite un état confirmé par la participation. Aucune migration prévue. |
+| Guides et exploitation | Examiner les gestes de validation Pro, les remises et les messages Animation. Les changements de présentation habitant conservent le geste attendu de leurs interlocuteurs. Les mêmes liens d’entrée, de récupération et de reprise s’appliquent. |
+| Démonstration | Les règles et données du générateur restent celles des campagnes. Couvrir les variantes de rendu avec les fixtures, sans données ni QR de démonstration codés dans l’interface. |
+
+[Preuves locales du book V2](verification-livraison.md#e73-evo-live-ux-v2).
+
 ## Évolution du 6 décembre 2026 — retrouver mes coffrets
 
 ### E73-EVO-LIVE-MES-COFFRETS

@@ -1,5 +1,7 @@
 # Spécifications
 
+- **E73 — Book UX Localeo Live V2.** [Conception du 8 décembre et critères](epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-ux-v2).
+
 - **E73 — Retrouver mes coffrets.** **Mon carnet** distingue les coffrets d’animation et ouvre directement la vue **Utilisés**. [Critères MC-01 à MC-05](epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-mes-coffrets).
 
 - **E73 — Accès à la participation depuis l’e-mail**, [critères AM-01 à AM-04](epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-ajout-depuis-email) et [recette](epic-73-animation-et-ou-coffrets/verification-livraison.md#e73-evo-live-ajout-depuis-email). Le bouton du mail enregistre la participation et ouvre sa fiche dans Live.
