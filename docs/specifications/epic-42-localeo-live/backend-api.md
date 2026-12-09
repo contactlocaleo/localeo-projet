@@ -1,5 +1,41 @@
 # Specification backend et API - Localeo Live
 
+## Programme du jour et activité locale
+
+Les listes et fiches publiques d’animations peuvent retourner
+`date_fin_inscription`, l’instant de fermeture issu de la configuration
+effective. `inscription_ouverte` et `mode_inscription` restent les références
+pour l’action d’inscription en ligne. La fin de campagne garde son sens propre.
+
+`GET /public/exploitation/activites-locales?ville_id={id}&type_activite=NOUVEAUTES_LIVE`
+annonce les publications accessibles aujourd’hui ou hier à Paris. Le filtre
+retient `COFFRET_ACTIVE`, `ANIMATION_PUBLIEE` et `ACTUALITE_ANIMATION` dans la
+commune, avec `date_publication` et la référence du coffret ou `animation_id`.
+Le catalogue des animations et la vendabilité des coffrets déterminent
+l’accès aux destinations. Le curseur fait avancer la lecture dans les
+publications candidates, y compris si certaines sont écartées à la lecture.
+
+| Lecture publique | Fenêtre | Mesures |
+| --- | --- | --- |
+| `/public/localeo-live/activite/communes/{id}` | 7 jours | `inscriptions`, `visites`, `prestations` |
+| `/public/localeo-live/activite/commercants/{id}` | 7 jours | `visites`, `prestations` |
+| `/public/localeo-live/activite/coffrets/{id}` | 30 jours | `prestations` |
+
+Ces GET acceptent un UUID public sans secret. La réponse donne `debut`, `fin`
+et `actualise_le` au format `YYYY-MM-DD`. La fenêtre commence à minuit à Paris
+et se termine le jour civil précédent inclus. Les trois champs de mesure
+figurent toujours dans la réponse. Une mesure hors périmètre ou inférieure à
+dix prend la valeur `null`. Les inscriptions utilisent la confirmation
+effective, les visites l’état `VALIDEE` et les prestations les confirmations
+encore valides. Une ressource absente du périmètre public répond en `404`.
+Les réponses portent `Cache-Control: no-store`.
+
+Le tableau de bord privé peut fournir `derniere_visite_validee` et
+`lot_confirme` sur une participation autorisée. Ces repères conservent le
+secret d’installation et les contrôles de lecture existants. La projection
+commerce publique peut signaler `itineraire_disponible` à partir d’une adresse
+postale complète.
+
 ## Communication communale — 22 novembre 2026
 
 `categories_activees.COMMUNICATION_COMMUNALE` correspond à **Infos de mes

@@ -1,5 +1,11 @@
 # EPIC 73 — Localeo Animation et/ou Coffrets
 
+## Évolution du 9 décembre 2026 — programme du jour et activité locale
+
+**E73-EVO-LIVE-DIMENSION-LIVE** applique le book de retour de recette aux
+écrans habitant et publie les relevés d’activité de la commune, du commerce
+et du coffret. [Critères DL-01 à DL-05 et recette](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-dimension-live).
+
 ## Évolution du 8 décembre 2026 — revue de l’interface Localeo Live
 
 **E73-EVO-LIVE-UX-V2** intègre le book de conception de l’atelier du

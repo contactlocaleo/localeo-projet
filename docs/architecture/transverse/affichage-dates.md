@@ -42,6 +42,17 @@ est absent, invalide ou limité à une date civile, l’interface affiche
 Une date civile n’ajoute aucune heure. Les notifications **Précédentes**
 affichent leur date. [Critère E73-HNC-04](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-en-tetes-notifications-coffrets)
 
+### Programme du jour et activité — 9 décembre 2026
+
+Dans **Découvrir**, la première carte peut afficher l’heure publiée de la
+fermeture des inscriptions en ligne à venir le jour même. Les nouvelles
+publications locales d’aujourd’hui ou d’hier peuvent afficher leur heure réelle.
+Dans **Mon carnet**, la visite de passeport validée aujourd’hui peut afficher
+l’heure de sa preuve. Ces horaires suivent `Europe/Paris`. Une date civile
+reste une date et la fin prévue de l’animation ne fournit pas l’heure de
+fermeture des inscriptions. Les bornes du relevé d’activité sont des dates
+civiles inclusives. [Critères DL-01 à DL-04](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-dimension-live).
+
 Cette règle de présentation ne modifie ni les instants API, ni les contrôles
 d'ouverture ou d'expiration, ni les horaires pratiques des commerces, ni les
 instants exportés dans l'agenda. Les composants partagés conservent leur

@@ -1,5 +1,31 @@
 # E73 — Localeo Live, entrée unique des animations
 
+## Évolution du 9 décembre 2026 — le programme du jour et l’activité de la commune
+
+### E73-EVO-LIVE-DIMENSION-LIVE
+
+Le book **Localeo Live – Retour 1 – Maquettes Dimension Live** précise le rendu
+mobile du programme, du carnet, des lots et des fiches de découverte. Les repères
+du jour s’appuient sur les horaires et les événements publiés. Le relevé agrégé
+utilise les journées complètes de Paris qui précèdent aujourd’hui.
+
+| Critère | Comportement observable |
+| --- | --- |
+| **DL-01** | Avec une commune et le programme sans filtre, **Aujourd’hui à {commune}** ouvre sur la première animation en cours. Si l’inscription en ligne est ouverte, **Participer** mène à sa fiche. Pour une inscription existante, la reprise personnelle garde la priorité. L’heure de fermeture des inscriptions apparaît si elle est renseignée et à venir aujourd’hui. La condition d’achat et l’effort renseigné restent lisibles. Quand aucune animation n’est en cours, **Prochain rendez-vous** amène à la prochaine animation annoncée, suivi des accès aux commerces et aux communes. Les animations en attente de clôture restent identifiables. Les trois onglets utilisent la même police condensée et se réorganisent avec l’agrandissement du texte. |
+| **DL-02** | **Nouveautés** présente jusqu’à deux publications publiques datées, dans la commune, aujourd’hui et hier. Une ligne mène au coffret disponible ou à l’animation encore publique. Une annonce de résultats peut apparaître quand elle est publiée dans les actualités de l’animation. En cours de lecture, la publication d’un nouvel élément déclenche une proposition d’actualisation qui préserve la sélection et la position. |
+| **DL-03** | Sous les onglets, **L’activité à {commune} · 7 jours** ouvre un volet pour une commune à la fois. Il indique les dates du relevé et son actualisation, ainsi que les inscriptions confirmées, les visites d’animation validées et les expériences de coffrets utilisées. Chaque mesure ouvre son catalogue dans le même territoire. Les inscriptions sont rattachées à la commune pilote de l’animation. Les validations sont rattachées à la commune du commerce. Le relevé des fiches couvre sept jours pour le commerce et trente pour le coffret. Seuls les nombres à partir de dix sont publiés. Les actions restent accessibles si une mesure est masquée ou si la lecture échoue. |
+| **DL-04** | **Mon carnet** peut mettre en avant une visite de passeport validée aujourd’hui, avec l’heure de la preuve et l’accès à l’étape exacte. Les vignettes du carnet mixte ont un cadre commun. Les états de tirage réutilisent les résultats personnels. Un lot confirmé ouvre le lot exact si la lecture autorisée identifie un seul lot. **Mes lots** hiérarchise l’action disponible, le résultat et l’historique à partir des états et échéances connus. |
+| **DL-05** | Les cartes commerces donnent accès à la fiche et à un itinéraire lorsque l’adresse publiée le permet. La fiche donne accès aux animations et offres publiques connues, ainsi qu’au site s’il est renseigné. Un numéro privé ne sert jamais de destination. Les coffrets présentent le prix, la durée, la promesse garantie et un aperçu de deux expériences au plus sur la carte, sous la qualification contractuelle du catalogue. Le détail donne leurs commerces lorsqu’ils sont publics et l’action de découverte ou d’achat autorisée. |
+
+Le Backend applique les droits des lectures existantes et détermine les
+publications disponibles. Le front Marketplace rend les écrans habitant de
+Localeo Live. Les confirmations, dates, annulations et autorisations restent
+sous le contrôle de leurs producteurs actuels. Les
+[contrats de lecture](../epic-42-localeo-live/backend-api.md#programme-du-jour-et-activité-locale)
+précisent les champs et seuils. [Échéances et preuves horodatées](../../architecture/transverse/affichage-dates.md#programme-du-jour-et-activité--9-décembre-2026).
+
+[Recette de la dimension Live](verification-livraison.md#e73-evo-live-dimension-live).
+
 ## Évolution du 8 décembre 2026 — intégrer le book de conception Live V2
 
 ### E73-EVO-LIVE-UX-V2

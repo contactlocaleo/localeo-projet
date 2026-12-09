@@ -1,5 +1,52 @@
 # E73 — Vérification, migration et livraison
 
+## E73-EVO-LIVE-DIMENSION-LIVE
+
+[Critères DL-01 à DL-05](localeo-live-entree-unique.md#e73-evo-live-dimension-live)
+du 9 décembre 2026. La recette de présentation utilise Chromium et des
+réponses d’API de test dans `localeo-marketplace`. Les lectures et garde-fous
+du Backend sont contrôlés séparément. Les données de la maquette servent
+aux scénarios de recette.
+
+| Critère | Preuve |
+| --- | --- |
+| DL-01 | `live-dimension-live.spec.cjs` couvre les largeurs de 320 et 390 px, les actions d’inscription en ligne, leur fermeture horodatée, le prochain rendez-vous d’une journée calme et le texte à 200 %. |
+| DL-02 | `live-dimension-live.spec.cjs` couvre les deux liens datés, la relecture pendant la consultation et la conservation du focus si une nouveauté descend dans la pagination. `live-local-activity.test.cjs` vérifie le tri, la commune et les destinations. `test_activites_locales_filtres_categories.py` couvre la fenêtre de Paris et l’exclusion des coffrets devenus non vendables. |
+| DL-03 | `live-dimension-live.spec.cjs` couvre le volet, les destinations, le masquage, la reprise après erreur et l’absence de cumul entre communes. `test_activite_publique_live_api.py` et les suites du lecteur vérifient les sources, les seuils, les ressources publiques et le passage été/hiver. Le banc PostgreSQL jetable vérifie le plan des lectures groupées. |
+| DL-04 | Les recettes du carnet et des lots contrôlent les vignettes, la reprise de la visite confirmée, les regroupements et l’accès au lot exact. `test_tableau_de_bord_live.py` couvre la projection dans la lecture privée et son association à la participation. |
+| DL-05 | Les suites `live-merchants.spec.cjs`, `live-merchant-detail-unified.spec.cjs`, `live-coffret-discovery.spec.cjs` et `live-coffret-purchase.spec.cjs` couvrent fiches, actions publiques, présentation de l’offre et achat. `test_commercants_live.py` couvre la disponibilité de l’itinéraire selon l’adresse publiée. |
+
+Les suites JavaScript ont réussi 405 tests, dont les cas de bascule d’heure
+et de masquage du relevé. Le lot Backend ciblé a réussi 63 tests et sept
+scénarios d’intégration conditionnels ont été ignorés par le lanceur isolé.
+Le lecteur agrégé a aussi passé 872 contrôles de domaine, d’architecture et
+d’API. Son banc PostgreSQL jetable confirme le calcul à 10 000 et 100 000
+faits, avec une seule requête groupée pour les relevés de la commune ou du
+commerce sur ce banc. Les 52 scénarios distincts des fiches et catalogues
+DL-05 sont passés sur deux campagnes Chromium.
+
+La recette Découvrir a réussi 17 scénarios Chromium, dont les neuf du lot
+DL-01 à DL-03. Les 25 scénarios distincts de **Mon carnet** et **Mes lots**
+sont également passés. Les rapports du lanceur sont dans `test-results/visual-runs`
+du dépôt Marketplace, notamment `2026-12-09T12-15-47-976Z-IMu0Qj` pour
+Découvrir, `2026-12-09T12-12-12-617Z-AtQHnP` pour le carnet et les lots, et
+`2026-12-09T12-10-36-747Z-UzCTJa` pour les dernières fiches commerciales.
+
+Fichiers applicatifs dans `localeo-backend` et `localeo-marketplace`. Le
+contrat change par ajouts dans les lectures existantes et par trois nouvelles
+lectures publiques. Les agrégats lisent les tables actuelles. Les migrations,
+le générateur de démonstration et la configuration de déploiement sont hors
+du périmètre de cette évolution. La relecture des guides **Commerçant** et
+**Animation** confirme que leurs gestes de validation, de remise, de
+publication d’actualité et de mise à jour des coordonnées restent décrits
+par les parcours existants.
+
+Le catalogue qualifie le contenu des prestations d’indicatif. La fiche de
+commerce utilise le site, les horaires et l’adresse disponibles dans la
+projection publique. L’action **Appeler** dépend d’un téléphone déclaré dans
+ce contrat public. Le site et l’itinéraire sont les actions disponibles
+avec le contrat courant.
+
 ## E73-EVO-LIVE-UX-V2
 
 [Planches et critères V2](localeo-live-entree-unique.md#e73-evo-live-ux-v2)

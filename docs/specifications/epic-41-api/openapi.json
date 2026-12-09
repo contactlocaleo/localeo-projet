@@ -30016,10 +30016,10 @@
                   "type": "null"
                 }
               ],
-              "description": "Type technique exact ou categorie fonctionnelle: COFFRET, COMMERCANT, ANIMATION, NEWS.",
+              "description": "Type exact ou catégorie : COFFRET, COMMERCANT, ANIMATION, NEWS, NOUVEAUTES_LIVE (publications accessibles aujourd’hui et hier, heure de Paris).",
               "title": "Type Activite"
             },
-            "description": "Type technique exact ou categorie fonctionnelle: COFFRET, COMMERCANT, ANIMATION, NEWS."
+            "description": "Type exact ou catégorie : COFFRET, COMMERCANT, ANIMATION, NEWS, NOUVEAUTES_LIVE (publications accessibles aujourd’hui et hier, heure de Paris)."
           },
           {
             "name": "cursor",
@@ -151327,6 +151327,165 @@
           }
         ]
       }
+    },
+    "/public/localeo-live/activite/communes/{id}": {
+      "get": {
+        "tags": [
+          "Localeo Live"
+        ],
+        "summary": "Consulter Activite Live Commune",
+        "operationId": "consulter_activite_live_commune",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivitePubliqueLivePayload"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource publique introuvable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/public/localeo-live/activite/commercants/{id}": {
+      "get": {
+        "tags": [
+          "Localeo Live"
+        ],
+        "summary": "Consulter Activite Live Commercant",
+        "operationId": "consulter_activite_live_commercant",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivitePubliqueLivePayload"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource publique introuvable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/public/localeo-live/activite/coffrets/{id}": {
+      "get": {
+        "tags": [
+          "Localeo Live"
+        ],
+        "summary": "Consulter Activite Live Coffret",
+        "operationId": "consulter_activite_live_coffret",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivitePubliqueLivePayload"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource publique introuvable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -153401,6 +153560,19 @@
             ],
             "title": "Cta Url",
             "description": "Lien public ou deep link optionnel."
+          },
+          "animation_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Animation Id",
+            "description": "Animation encore publique pour le filtre NOUVEAUTES_LIVE."
           }
         },
         "type": "object",
@@ -155965,6 +156137,19 @@
               }
             ],
             "title": "Inscription Url"
+          },
+          "date_fin_inscription": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date Fin Inscription",
+            "description": "Horaire de fermeture des inscriptions selon la configuration effective, lorsqu’il est défini."
           }
         },
         "type": "object",
@@ -165594,6 +165779,12 @@
               }
             ],
             "title": "Horaires Texte"
+          },
+          "itineraire_disponible": {
+            "type": "boolean",
+            "title": "Itineraire Disponible",
+            "description": "L’adresse postale publiée contient une voie ou un lieu-dit, un code postal et une localité valides.",
+            "default": false
           }
         },
         "type": "object",
@@ -206694,6 +206885,28 @@
             ],
             "title": "Nombre Lots A Gagner",
             "description": "Total des unités prévues à la dotation publiée, pas un stock restant."
+          },
+          "derniere_visite_validee": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VisiteValideeTableauLivePayload"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Dernière visite confirmée de la journée de Paris pour ce passeport encore jouable."
+          },
+          "lot_confirme": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LotConfirmeTableauLivePayload"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Lot personnel confirmé et unique, accessible à la même installation, sans capacité de retrait."
           }
         },
         "type": "object",
@@ -210479,6 +210692,12 @@
               }
             ],
             "title": "Accessibilite"
+          },
+          "itineraire_disponible": {
+            "type": "boolean",
+            "title": "Itineraire Disponible",
+            "description": "L’adresse postale publiée contient une voie ou un lieu-dit, un code postal et une localité valides.",
+            "default": false
           }
         },
         "type": "object",
@@ -231253,6 +231472,175 @@
           "expected_version"
         ],
         "title": "VersionAttribution"
+      },
+      "ActivitePubliqueLivePayload": {
+        "properties": {
+          "debut": {
+            "type": "string",
+            "format": "date",
+            "title": "Debut"
+          },
+          "fin": {
+            "type": "string",
+            "format": "date",
+            "title": "Fin"
+          },
+          "actualise_le": {
+            "type": "string",
+            "format": "date",
+            "title": "Actualise Le"
+          },
+          "inscriptions": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 10.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inscriptions"
+          },
+          "visites": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 10.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visites"
+          },
+          "prestations": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 10.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prestations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "debut",
+          "fin",
+          "actualise_le",
+          "inscriptions",
+          "visites",
+          "prestations"
+        ],
+        "title": "ActivitePubliqueLivePayload"
+      },
+      "LotConfirmeTableauLivePayload": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "COFFRET",
+              "BON_NUMERIQUE",
+              "LOT_EXTERNE"
+            ],
+            "title": "Nature"
+          },
+          "bon_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bon Id"
+          },
+          "coffret_instance_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coffret Instance Id"
+          },
+          "etat": {
+            "type": "string",
+            "enum": [
+              "A_UTILISER",
+              "A_ACTIVER",
+              "A_RETIRER",
+              "UTILISE",
+              "REMIS",
+              "EXPIRE",
+              "ANNULE",
+              "NON_REMIS"
+            ],
+            "title": "Etat"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nature",
+          "bon_id",
+          "coffret_instance_id",
+          "etat",
+          "expires_at"
+        ],
+        "title": "LotConfirmeTableauLivePayload"
+      },
+      "VisiteValideeTableauLivePayload": {
+        "properties": {
+          "commercant_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Commercant Id"
+          },
+          "commercant_nom": {
+            "type": "string",
+            "title": "Commercant Nom"
+          },
+          "validee_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Validee At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "commercant_id",
+          "commercant_nom",
+          "validee_at"
+        ],
+        "title": "VisiteValideeTableauLivePayload"
       }
     },
     "securitySchemes": {
