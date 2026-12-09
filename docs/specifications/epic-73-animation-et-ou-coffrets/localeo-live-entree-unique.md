@@ -12,6 +12,27 @@ La simplification donne la priorité à l’échéance et à l’action utiles,
 préserve la commune, le contexte de la campagne et de la participation,
 et fait correspondre chaque confirmation à une lecture ou un reçu confirmé.
 
+Les proportions des planches sont le repère à largeur mobile. Découvrir
+présente le titre et la commune sur la même rangée, trois onglets illustrés
+puis la première photo en largeur. Dans **Animations**, **Filtrer** donne
+accès à la recherche, aux critères et à **Actualiser** sur mobile. Le formulaire
+du Passeport ouvre le règlement depuis le texte d’acceptation. Le reçu place
+le titre au-dessus du panneau de confirmation et réserve le bouton plein à
+**Ouvrir mon passeport**. Le QR de visite s’ouvre sur un écran dédié dans la
+coque de Live. Les visuels, les champs et les confirmations suivent les
+données de la campagne et de l’accès courant.
+
+Dans **Mon carnet**, la planche 05 structure la carte du passeport actif
+avec la photo publiée, l’identité, le ruban de tampons et la limite de
+visite, puis **Voir les commerces participants**. Le nom donne accès au
+détail de cette même participation. La date de tirage se lit sous l’action
+lorsqu’elle est connue. Le pictogramme identifie le passeport lorsque la
+photo manque et reprend son cadre en cas d’échec de chargement.
+Le lien de récupération suit la liste. Pour un seul passeport
+actif visible après une lecture complète, l’actualisation se trouve en
+pied de page. Dans les autres cas, elle accompagne le titre. Les filtres,
+les coffrets et l’historique s’affichent selon le contenu du carnet.
+
 | Critère | Cible et comportement à préserver | Preuve prévue |
 | --- | --- | --- |
 | **E73-UXV2-01** · Planches 01 et repères communs | Bandeau compact avec blason, Notifications et Menu. Une seule destination basse active. Découvrir présente le nom de la commune, les trois rubriques, une recherche et un filtre compacts. Mettre la première animation en valeur. La carte et la reprise d’une participation gardent leurs destinations respectives. Restituer sélection, position, focus et filtres. | Rendu à 320 et 390 px, clavier, commune longue, liste filtrée et retour, carte en cours et déjà inscrite. |
@@ -312,10 +333,10 @@ du parcours coffret sont validées.
 | **E73-HNC-07** | Le QR personnel apparaît sur action volontaire après lecture autorisée. Le détail d’une prestation disponible propose **Autre moyen de validation**, replié, lorsque le droit de présenter la demande PIN est disponible. L’ouverture du QR et la préparation du PIN ne valident aucune prestation. La confirmation du serveur fournit le reçu et la relecture détermine la progression. **Utilisé** et **Expiré** restent consultatifs. |
 | **E73-HNC-08** | Un lien personnel vérifié permet **Ajouter à mon carnet**, puis l’habitant ouvre le coffret enregistré. Un accès manquant permet la récupération volontaire. La fiche de découverte montre la présentation, le prix et la durée connus avant de poursuivre l’achat sur la Marketplace. Les droits de consultation, d’achat et d’utilisation suivent les contrats en vigueur. |
 
-Dans les trois rubriques de **Découvrir**, le sélecteur de commune s’affiche
-entre le titre et **Actualiser**. La liste ouverte occupe la largeur du
-contenu sous ces commandes. À forte taille de texte, le titre peut prendre
-sa propre ligne et les deux commandes restent côte à côte.
+Le sélecteur de commune suit le titre de **Découvrir**. La liste ouverte
+occupe la largeur du contenu. À forte taille de texte, le titre peut prendre
+sa propre ligne. Le volet **Filtrer** accueille **Actualiser** pour les
+animations sur mobile selon la composition V2.
 
 Dans **Mon carnet**, une pastille bleue numérotée à la suite du titre indique
 les notifications non lues de l’animation. Elle suit le dernier mot du titre,

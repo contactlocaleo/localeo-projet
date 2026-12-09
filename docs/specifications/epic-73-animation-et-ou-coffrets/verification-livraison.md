@@ -69,6 +69,85 @@ aux lots associés. Les lectures QR et les envois d’e-mails de récupération
 sont simulés en recette. La livraison concerne la présentation Marketplace,
 avec les contrats, les données de démonstration et la configuration actuels.
 
+### Rendu rapproché des planches
+
+La revue compare les planches à des captures de Live à 390 × 844 px sur
+la base Marketplace `d12e9b5` complétée par les ajustements visuels.
+Les dimensions de la photo, la hiérarchie des titres, l’ordre des actions
+et les propriétés des champs sont vérifiés sur les scénarios du book.
+
+Les six scénarios de `2026-12-08T20-26-53-308Z-ttfFV9` passent. La recette
+confirme notamment la première carte et son action à 320 et 390 px, le
+volet de commune aligné à 320 px avec le texte à 200 %, le blason de Live
+et le bouton de la fiche du Passeport. Elle couvre les quatre champs réels
+et la visibilité du bouton de validation à 390 px. La campagne
+`2026-12-08T20-22-10-605Z-6kJkgZ` vérifie l’ouverture du règlement au
+clavier, les deux confirmations d’inscription à 320 et 390 px et le
+maintien de la position de la carte pendant l’actualisation. Les trois
+écarts de cette campagne sont rejoués dans la reprise réussie.
+
+Les contrôles PA03 à 320 et 390 px de `2026-12-08T20-32-28-534Z-2y9a9C`
+confirment l’inscription, l’accès à la participation exacte et le retour
+au carnet.
+
+Les quatre scénarios ciblés de `2026-12-08T20-35-16-070Z-4r8bjc` passent.
+Le carnet de la planche 05 à 320 et 390 px place la photo au-dessus du titre,
+le ruban et l’échéance avant le bouton des commerces, puis le tirage et
+la récupération. La recette vérifie les liens vers la participation exacte,
+la cible d’actualisation de 44 px au-dessus de la navigation, le focus au
+passage à la qualification et l’absence de débordement à 200 %. Le carnet
+mixte conserve le filtre de statuts, le raccourci vers les coffrets et les
+actions de chaque carte.
+
+Les deux scénarios de la planche 05 de `2026-12-08T20-39-29-944Z-Mo48sc`
+confirment que le pictogramme occupe le cadre de la photo après un échec
+de chargement. Le bouton des commerces conserve sa position. Le même
+contrôle de position dans Découvrir passe dans `2026-12-08T20-43-55-178Z-mMc0K7`.
+Les deux contrôles historiques LH-07/08 confirment que le bouton se trouve
+au-dessus de la navigation. Leur sélecteur cherche le bloc de dotation à
+partir d’un titre déplacé. L’échec est reproduit sur `d12e9b5` dans
+`2026-12-08T20-41-54-990Z-EZySwS`.
+
+La campagne Carnet `2026-12-08T20-35-49-421Z-3zIDyJ` passe 39 scénarios
+sur 50. Les reprises `2026-12-08T20-43-41-931Z-bgLAt8` et
+`2026-12-08T20-44-26-538Z-GmRL9V` confirment le refus d’installation,
+l’anonymisation et la progression bornée. Huit échecs sont reproduits sur
+`d12e9b5` dans `2026-12-08T20-40-19-093Z-hyj3VH` et
+`2026-12-08T20-44-26-647Z-25KcF7`. Ils portent sur les dimensions ou le
+contenu des vignettes compactes, le repère de statut et le libellé de refus
+du stockage.
+
+Les cinq scénarios de `2026-12-08T20-35-55-264Z-nCHcm3` passent pour la liste
+des commerces, la navigation et la reprise du passeport. La campagne
+`2026-12-08T20-28-33-484Z-oVhYbK` confirme le suivi des six moteurs,
+le QR de visite à 320 et 390 px et le passage vers la qualification après
+une erreur de relecture. Les captures montrent la fiche, le QR et les deux
+confirmations de visite et de qualification. Dix échecs de cette campagne
+sur les autres moteurs sont reproduits sur `d12e9b5` dans
+`2026-12-08T20-37-49-549Z-CezB47`. Ils concernent des sélecteurs d’actions,
+des libellés attendus et l’ouverture de formulaires après sélection.
+
+Les onze scénarios de `2026-12-08T20-27-44-851Z-q0voNz` passent et documentent
+les planches 11 à 17 à 390 × 844 px. Ils vérifient le masquage et le
+réaffichage, l’accès au bon à 320 × 568 px, le zoom du QR au clavier,
+sa suspension sur refus ou panne de lecture et les liens commerce et
+coffret. L’adresse de retrait s’affiche lorsque le bon autorisé la fournit.
+
+Les huit captures de `2026-12-08T20-28-01-114Z-5VQtXD` couvrent les planches
+18 à 25. La recette vérifie notamment le contexte de l’échange, le brouillon
+et le retour au bon élément, ainsi que l’ajout confirmé d’une participation
+au carnet. La campagne plus large `2026-12-08T20-24-16-932Z-8kTa8A` passe
+34 scénarios sur 36. La suppression des trois types de notification et
+l’invalidation des lectures en cas de refus passent dans la reprise
+`2026-12-08T20-31-06-160Z-3SxVjo`.
+
+Les 402 tests de sécurité et de projection, les 22 tests serveur et ESLint
+sur les fichiers suivis passent après les ajustements. La présentation repose
+sur les contrats et les données de campagne actuels. Les guides Commerçant
+et Animation décrivent les gestes vérifiés de validation, de remise et de
+réponse au participant. La recette utilise des réponses API simulées et
+des visuels de test.
+
 ## E73-EVO-LIVE-MES-COFFRETS
 
 [Critères E73-MC-01 à E73-MC-05](localeo-live-entree-unique.md#e73-evo-live-mes-coffrets)

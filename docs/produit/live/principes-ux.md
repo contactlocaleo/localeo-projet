@@ -2,8 +2,22 @@
 
 ## Book de conception V2 — 8 décembre 2026
 
-Le bandeau compact associe le blason, **Notifications** et **Menu**.
+Le bandeau compact associe le blason officiel de Live, le mot-symbole,
+**Notifications** et **Menu**.
 Dans la navigation basse, le fond teinté identifie la destination active.
+Dans **Découvrir → Animations**, en largeur compacte, **Filtrer** regroupe
+la recherche et l’actualisation du programme. Les photos publiées occupent
+la largeur de la première carte, puis une colonne dans les cartes suivantes.
+Dans les écrans de visite et de retrait, le QR et la confirmation priment
+sur les actions secondaires.
+Dans **Mon carnet**, donner la priorité au prochain geste. Pour un passeport
+à compléter, placer les tampons et l’échéance de visite avant l’accès aux
+commerces. Le titre mène à la fiche. La date du tirage et le lien de
+récupération se lisent après l’action principale. Si la photo publiée ne
+charge pas, le pictogramme occupe le même cadre. Lorsque le seul objet
+visible est un passeport à compléter et que la lecture est complète,
+**Actualiser mon carnet** suit le lien de récupération. Dans les autres
+cas, l’actualisation accompagne le titre du carnet.
 Présenter l’échéance et le geste utiles à l’étape en cours. Les états d’attente
 portent un libellé et les retours de succès suivent la confirmation du Backend.
 Garder le contexte de commune, d’animation et de participation dans les liens,
