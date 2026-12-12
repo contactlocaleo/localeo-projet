@@ -524,6 +524,14 @@ Un refus confirmé reste prioritaire sur la conservation visuelle des données.
 La conservation du bandeau ne doit pas conserver le QR, la saisie ou le panneau
 d’un autre objet lors d’un changement de page.
 
+Chaque libellé, compteur et action dépend des lectures qui le justifient.
+Une section peut montrer les faits confirmés dès leur arrivée. Attendre la
+résolution des autres lectures avant de présenter un bilan de l’ensemble ou
+de proposer une action qui en dépend. Pendant la résolution d’un lien partagé,
+réserver la place des résultats et afficher le nom de la commune après
+confirmation. Une lecture partielle ne permet un nombre que si sa portée
+est explicite.
+
 Le même langage de chargement couvre les listes, détails, messages, commerces,
 coffrets, inscriptions, récupération et documents Live. Une vérification en
 cours ne signifie pas « indisponible ». Une actualisation échouée distingue le

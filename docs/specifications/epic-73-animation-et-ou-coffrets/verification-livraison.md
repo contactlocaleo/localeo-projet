@@ -1,5 +1,37 @@
 # E73 — Vérification, migration et livraison
 
+## Chargement des vues habitant — 12 décembre 2026
+
+Le correctif applique [LIVE-UX-08](../../produit/live/principes-ux.md#live-ux-08--préserver-le-chemin-et-les-repères-pendant-lattente)
+aux premières lectures et aux actualisations de Localeo Live.
+
+| Parcours et critères | Vérification |
+| --- | --- |
+| Mon carnet · E73-LP-12, E73-UXV2-03 | La carte en attente donne accès au lien enregistré. La progression et l’action associée arrivent ensemble. À 390 px, le coffret suivant garde sa position. Le bouton d’actualisation d’un passeport seul apparaît directement en pied de page. |
+| Mes participations et Mes lots · E73-LH-03, E73-LP-13, E73-UXV2-04 | Les compteurs de qualification et de gain attendent les états des participations de la page. Les gains confirmés et le badge sont visibles pendant la lecture du suivi. Le bilan et la proposition de synchroniser les accès attendent les réponses dont ils dépendent. |
+| Découvrir et fiches publiques · E73-FC-03, E73-UXV2-01, E81-CA-19 | Une commune partagée en attente garde une ossature et une erreur donne une alerte de territoire. Le programme attend les capacités et la lecture du carnet pour annoncer les filtres disponibles et l’action adaptée. Le retour Marketplace suit la confirmation de la commune. La fiche animation reste consultable après un échec de vérification personnelle et permet de retrouver son inscription. L’activité récente arrive sous les commandes de la fiche commerce. |
+
+Le périmètre couvre la présentation des lectures existantes dans
+`localeo-marketplace`. Les guides **Commerçant** et **Animation** ont été
+relus autour des gestes de scan, de validation, de suivi des participants
+et de remise. Ils s’appuient sur les accès et confirmations de ces parcours.
+Les cas de latence et d’erreur utilisent des réponses simulées.
+
+Sur la base Marketplace `9e16eb1` avec le correctif local, les 21 scénarios
+Chromium ciblés passent dans `2026-12-12T12-00-06-361Z-JRXQof`. Les quatre
+scénarios de reprise du carnet passent dans `2026-12-12T12-02-40-123Z-hRUxFv`,
+dont le compteur des coffrets utilisés et la position du coffret pendant la
+première lecture. Les 418 tests Node et ESLint passent. ESLint a exclu les
+répertoires d’artefacts locaux `output` et `tmp`, dont certains dossiers sont
+illisibles.
+
+La recette élargie retrouve six échecs sur la révision de référence
+`9e16eb1` dans les rapports `2026-12-12T11-59-02-992Z-oQBeQ5` et
+`2026-12-12T12-00-58-031Z-tJRgnL`. Ils concernent la position de défilement
+après deux clôtures, le ciblage du bouton d’actualisation des notifications,
+la couleur du lien de tirage à trois largeurs et le sélecteur de progression
+du Passeport à 390 px.
+
 ## E73-EVO-LIVE-DIMENSION-LIVE
 
 [Critères DL-01 à DL-05](localeo-live-entree-unique.md#e73-evo-live-dimension-live)
