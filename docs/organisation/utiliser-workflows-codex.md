@@ -11,58 +11,84 @@ Ce guide explique les demandes à formuler et les résultats à attendre. Le [gu
 
 Les skills sont sélectionnés selon la demande ou appelés explicitement avec `$nom-du-skill`. Le pilote `localeo-deployer` exige une invocation explicite et ne propose actuellement que le mode plan. Les skills n'imposent pas de nouvelle confirmation pour une action déjà autorisée. Une question produit réellement bloquante reste une question : Codex ne doit pas inventer l'arbitrage.
 
-## Exemple : du besoin à la livraison
+## Mode opératoire pour une nouvelle fonctionnalité
 
-### 1. Cadrer une epic
+Garder une conversation Codex par epic. À chaque demande, indiquer le périmètre et le point jusqu'auquel avancer. Les validations de l'utilisateur portent sur le cadrage, la spécification fonctionnelle et l'acceptation sur TEST. Codex enchaîne les travaux autorisés entre ces points et remonte les décisions nouvelles qui changent le besoin ou le périmètre. Les passages sont pilotés par ces messages. Les hooks rappellent le contexte et les preuves à restituer.
 
-> Utilise $localeo-creer-epic pour cadrer ce besoin : [problème et utilisateurs]. Vérifie d'abord si une epic existante couvre ce besoin. Périmètre souhaité : […]. Contraintes : […].
+Rattacher au bilan de l'epic les critères, leurs scénarios et les rapports réellement exécutés. Relier la note de reprise à la fiche du lot qui rassemble les validations et les preuves courantes. La note indique les décisions ouvertes, les travaux actifs et la prochaine action. [Matrice de traçabilité](cycle-epic.md#matrice-de-traçabilité) · [Fiche du lot](#tenir-et-vérifier-la-fiche-du-lot) · [Note de reprise](cycle-epic.md#reprendre-une-tâche-longue)
 
-Résultat attendu : epic créée ou existante enrichie, objectif observable, exclusions, dépendances et critères d'acceptation. Codex vérifie les identifiants et les états de la roadmap ; il ne crée pas un doublon pour suivre la conversation.
+### 1. Cadrer et valider le besoin
 
-### 2. Spécifier
+> Utilise `$localeo-creer-epic` pour cadrer ce besoin. [Décrire le problème, les utilisateurs et le résultat attendu.] Vérifie si une epic couvre déjà ce besoin. Présente le périmètre, les premiers critères d'acceptation, les impacts à valider et les questions qui changent la cible. Arrête-toi à la validation du cadrage.
 
-> Utilise $localeo-specifier-epic sur [chemin de l'epic]. Décris les règles, les comportements, les erreurs, les contrats et les tests attendus. Analyse les impacts sur les cinq dépôts, le générateur et l'exploitation. Signale les décisions manquantes.
+Codex crée ou enrichit le backlog de référence. L'utilisateur tranche les questions qui changent le besoin. Reporter les décisions dans l'epic avant de poursuivre.
 
-Résultat attendu : spécification fonctionnelle et architecture cohérentes, règle portée par le domaine, critères reliés aux scénarios de test. Les critères « prêts à implémenter » du cycle d'epic doivent être satisfaits. Une décision bloquante non tranchée limite seulement la partie dépendante ; le reste peut avancer.
+### 2. Rédiger et valider la spécification fonctionnelle
 
-### 3. Implémenter et vérifier
+> Je valide le cadrage de [epic] avec les décisions suivantes [décisions]. Utilise `$localeo-specifier-epic` en mode fonctionnel. Décris les acteurs, les parcours, les préconditions, les résultats attendus, les refus et les critères observables. Soumets la spécification à ma validation avant la conception technique.
 
-> Utilise $localeo-implementer-epic pour réaliser [chemin de la spécification]. Implémente les critères [identifiants ou tout le périmètre], ajoute les tests appropriés et actualise les documents affectés. Vérifie les consommateurs et le générateur s'ils sont concernés.
+Conserver les identifiants des critères d'acceptation dans le dossier de spécification. Au passage suivant, nommer l'epic et la version ou le chemin de la spécification validée.
 
-Résultat attendu : changements par dépôt, tests des comportements, documentation à jour et compte rendu des preuves. Codex peut déléguer une revue indépendante sur une évolution transverse. Il conserve les fichiers déjà modifiés et les contrats de chaque application.
+### 3. Concevoir, implémenter et qualifier le lot avant TEST
 
-Pour demander explicitement la vérification du jeu généré :
+> Je valide la spécification fonctionnelle de [epic, version]. Avance jusqu'à la préparation de TEST. Utilise `$localeo-specifier-epic` en mode conception et délègue les revues nécessaires. Identifie les migrations et les combinaisons de versions à vérifier. Contrôle la fiche au passage vers l'implémentation. Implémente avec `$localeo-implementer-epic`, exécute les tests prévus et fais une recette par critère avec `$localeo-verifier-exigence`. Exécute la comparaison de charge E59 sur la cible de recette autorisée [cible] si les prérequis sont réunis. Rends un verdict prêt pour TEST ou bloqué avec les preuves, les versions et l'ordre des opérations. Arrête-toi avant le push sur `main` et la mise sur TEST.
 
-> Utilise $localeo-verifier-demonstration pour vérifier la compatibilité du générateur avec [évolution]. Exécute les tests ciblés et, si les bases jetables requises sont disponibles, le cycle PostgreSQL complet. Distingue les contrôles non exécutés.
+Codex suit cet ordre dans le périmètre autorisé.
 
-### 4. Clôturer l'epic
+1. **Conception.** Préciser le propriétaire des règles, les interfaces et contrats touchés et les preuves attendues. Confier une question et des sources précises à chaque profil utile. Les revues portent selon le besoin sur les invariants, les contrats, l'UX, la sécurité, le coût d'une exécution, la volumétrie et la concurrence. Intégrer les constats et consigner les sources réellement examinées ainsi que les limites. [Profils de revue](codex.md#profils-de-revue) · [Contrôles selon le risque](cycle-epic.md#choisir-les-contrôles-et-la-revue-selon-le-risque)
+2. **Plan de migration.** Identifier le schéma de départ, les données héritées, les versions du code et les consommateurs qui peuvent coexister, l'ordre de bascule et la reprise en cas d'échec. Prévoir les combinaisons critiques à tester sur PostgreSQL jetable. [Déploiement du schéma](../exploitation/deploiement/deployer-et-verifier-schema.md)
+3. **Implémentation et tests.** Implémenter le périmètre validé et exécuter les contrôles ciblés des applications, contrats et migrations affectés. Si le jeu généré est affecté, vérifier génération et restauration avec `$localeo-verifier-demonstration`. Sélectionner les commandes à partir du registre qualité et des guides applicatifs. Vérifier les impacts sur les guides Commerçant et Animation et actualiser les guides affectés. [Commandes de contrôle](#commandes-de-contrôle) · [Maintenance des guides utilisateur](maintenance-guides-utilisateurs.md)
+4. **Recette fonctionnelle.** Relire les assertions et relier chaque critère aux preuves de succès et de refus utiles. Indiquer le dépôt, le SHA ou l'arbre local testé, le scénario, le résultat et le rapport. Distinguer une couverture complète, une preuve partielle, un échec et un contrôle non exécuté. [Noyau des preuves](cycle-epic.md#documenter-les-preuves-et-préparer-la-livraison)
+5. **Non-régression de performance.** Comparer la référence et le candidat sur une cible de recette éphémère autorisée, avec jeu de données et conditions comparables. Mesurer le nouveau parcours selon son budget et comparer un parcours existant témoin. Fixer la tolérance avant les mesures. Ajouter les mesures de volumétrie à N puis 10N, de charge mixte ou de rendu navigateur selon le risque. Conserver les références des campagnes, le verdict et les limites. [Preuves de performance, section P08](../architecture/transverse/performance-volumetrie.md) · [Procédure E59](../exploitation/technique/executer-campagne-tests-performance-api.md)
 
-> Utilise $localeo-cloturer-epic sur [numéro ou chemin de l'epic]. Vérifie la documentation utilisateur, backoffice, ops et les spécifications, la couverture par le code et les tests réellement exécutés. Si les critères sont satisfaits, passe l'epic en Terminée et déplace son backlog. Prépare le commit par dépôt et donne les actions de configuration nécessaires au déploiement.
+Figer les commits locaux du lot selon la demande et rattacher les preuves finales aux versions candidates. Contrôler la fiche avec la phase `test` avant de remettre un verdict **prêt pour TEST**. Joindre l'ordre des migrations et déploiements, les paramètres à renseigner et les parcours à recetter. Un verdict **bloqué** indique la preuve ou le prérequis manquant et la prochaine action.
 
-Le bilan détaille les preuves et les limites par critère. En clôture ordinaire, une preuve requise manquante ou un critère en échec maintient l'epic dans son état actuel. Une demande limitée à « vérifier si on peut clôturer » produit un bilan d'audit et conserve le statut.
+### 4. Déployer et recetter sur TEST
 
-Pour appliquer la clôture malgré les écarts, demander « Force la clôture de [epic] ». Le skill passe l'epic en « Terminée », déplace son backlog et consigne dans le bilan la décision et les actions restantes.
+L'utilisateur déclenche la mise sur TEST depuis les commits publiés sur `main` et suit l'ordre applicable aux services et migrations. Attendre la mise en service et relever les SHA réellement servis. Vérifier le schéma et la révision du bundle documentaire si le backend est concerné. Jouer les scénarios prévus sur TEST et conserver leur résultat dans la matrice. [Déploiement direct sur TEST](../exploitation/deploiement/deployer-localeo-github-actions.md#déploiement-direct-sur-test)
 
-Le lot de commit contient les fichiers et un message proposé. La mise à jour de l'index Git et la création du commit suivent la demande de l'utilisateur. La synthèse de déploiement précise variables, valeurs non sensibles ou valeurs à renseigner, migrations, ordre des opérations et contrôles. Le bilan indique séparément l'état de déploiement et les résultats des recettes sur la cible.
+> TEST sert [SHA par application]. Voici le registre ou sa preuve si le schéma est concerné, et les résultats de la recette [références]. Rapproche ces preuves des critères de [epic]. Indique les écarts restants et attends mon acceptation du lot.
 
-### 5. Préparer une release
+### 5. Accepter le lot et préparer DEMO ou PROD
 
-> Utilise $localeo-preparer-deploiement pour préparer la release de [epic/correctif] vers DEMO. Donne-moi le tableau des valeurs à saisir dans GitHub Actions.
+> J'accepte [epic, lot et SHA servis] sur TEST. Utilise `$localeo-cloturer-epic` si les critères sont satisfaits, puis `$localeo-preparer-deploiement` pour préparer le dossier local de revue de [DEMO ou PROD]. Donne-moi le manifeste et les prérequis de lancement selon les preuves disponibles. Arrête-toi avant publication du dossier et lancement du workflow.
 
-Le parcours complet fusionne les `main` applicatifs vers la branche cible, relève les écarts de configuration, rédige la note de version et prépare le dossier. Il crée et pousse les commits du lot, puis remet le tableau de lancement et les prérequis encore ouverts. Codex demande la cible si l’environnement est absent de la demande. [Contrôles et livrables](../exploitation/deploiement/preparer-livraison.md)
+Rattacher l'acceptation au bilan et aux versions réellement recettées. Contrôler la fiche avec la phase `dossier` avant la préparation. Si les branches de livraison avancent ou que la promotion modifie le lot, rapprocher le contenu des versions retenues des preuves et renouveler les contrôles affectés. Une clôture ordinaire exige les preuves requises. Une clôture forcée suit une demande explicite et consigne les écarts. [Clôture de l'epic](cycle-epic.md#clôturer) · [Préparation de livraison](../exploitation/deploiement/preparer-livraison.md)
 
-Pour une préparation sans publication, demander « Prépare un dossier local de revue pour DEMO ». L’approbation et le lancement du workflow relèvent d’une action distincte. TEST suit le parcours direct dans Render depuis `main`.
+Pour publier le dossier, demander la préparation complète vers une cible explicite. Ce parcours promeut les branches applicatives concernées, vérifie la configuration, publie la note et le manifeste puis remet les paramètres de lancement, selon les autorisations du lot. L'opérateur déclenche le workflow DEMO ou PROD. [Dossier DEMO ou PROD](../exploitation/deploiement/deployer-localeo-github-actions.md#déploiement-avec-dossier-sur-demo-et-prod)
 
-### 6. Préparer le plan Render
+## Tenir et vérifier la fiche du lot
+
+Copier le modèle dans le support de travail du lot, par exemple `.artifacts/codex/<epic>/lot.json`, et relier la fiche à la note de reprise. Conserver les sources fonctionnelle et technique dans le même dossier de spécification, avec des fichiers distincts pour conserver l'empreinte du fonctionnel validé pendant la conception. Les critères et décisions produit restent dans les sources de l'epic. Les chemins relatifs de la fiche sont résolus depuis la racine `localeo-projet`. [Modèle de fiche](../architecture/templates/epic-lot-template.json)
+
+| Passage | Informations à renseigner |
+| --- | --- |
+| `implementation` | Références et empreintes SHA-256 du fonctionnel et de la conception, décision liée à l'empreinte fonctionnelle, critères stables, plan de migration si requis et justification des contrôles sans objet. |
+| `test` | SHA complets des candidats utiles au lot, contrôles qualité requis et preuves de chaque critère. Lorsque requis, ajouter la preuve de migration et le résultat de comparaison de charge. |
+| `dossier` | Reçu des versions et des scénarios vérifiés sur TEST, révision documentaire si le Projet fait partie des candidats, registre vérifié en cas de migration et décision d'acceptation liée à l'empreinte du reçu. |
+
+Depuis `localeo-projet`, remplacer le chemin par celui de la fiche et choisir la phase à vérifier.
+
+```console
+python scripts/quality.py check-epic --lot .artifacts/codex/epic-exemple/lot.json --phase implementation
+python scripts/quality.py check-epic --lot .artifacts/codex/epic-exemple/lot.json --phase test
+python scripts/quality.py check-epic --lot .artifacts/codex/epic-exemple/lot.json --phase dossier
+```
+
+Le résultat JSON donne `ready` ou `blocked` avec les raisons de blocage. Utiliser des SHA et empreintes hexadécimales en minuscules. Les décisions de validation portent l'état `accepted`, leur auteur dans `by`, leur date ISO 8601 avec fuseau dans `at` et l'empreinte `sha256` du fonctionnel ou du reçu TEST validé. La recette vérifie la pertinence des scénarios et l'opérateur atteste les observations sur la cible.
+
+- **Critères et contrôles.** Pour un critère réussi, renseigner `status: passed` et une preuve avec `case` qui identifie le scénario vérifié. Référencer un rapport qualité avec `report` et `check`, ou une preuve manuelle avec `path`, `sha256` et `candidates`. Les rapports qualité reprennent la fenêtre de fraîcheur de 24 heures du runner. Déclarer les contrôles requis par leur identifiant du registre dans `required_checks`. Les contrôles techniques du lot peuvent être référencés dans `quality_proofs` avec `report` et `check`. Indiquer `test_required: true` pour les critères à rejouer sur TEST.
+- **Migrations.** Renseigner `plan` avec `path` et `sha256` si `required` vaut `true`. Avant TEST, joindre `proof` avec `status: passed`, `repo`, `sha`, `path` et `sha256`. Pour une migration hors périmètre, renseigner `reason`.
+- **Performance.** Si `required` vaut `true`, référencer dans `performance.report` le chemin et l'empreinte d'un fichier JSON de synthèse E59. La fiche et ce fichier reprennent `verdict`, `comparable`, `repo` et les objets `baseline` et `candidate`, chacun avec `run_id` et `sha`. Le passage exige le verdict `ACCEPTE` sur une comparaison exploitable. Pour une campagne hors périmètre, renseigner `reason`.
+- **Recette TEST.** Référencer dans `test.receipt` le chemin et l'empreinte d'un reçu JSON. Reporter `environment: TEST` et les SHA observés dans `served`, ainsi que `documentation_sha` si `localeo-projet` est candidat. Le reçu reprend ces observations et, si une migration est requise, `migration_registry` avec `status: verified`, `repo` et `sha`. Son champ `scenarios` indexe les résultats par identifiant de critère avec `status`, `case` et `reference`. Le passage exige au moins un scénario réussi pour un lot applicatif et un résultat `passed` documenté pour chaque critère marqué `test_required`.
+
+Sur le premier lot, relever le délai jusqu'au verdict, les contrôles rejoués, les reprises et les constats confirmés des relecteurs. Tester le passage à blanc avec une preuve partielle, un SHA remplacé et une comparaison de charge non comparable. Utiliser ces résultats pour choisir les contrôles à systématiser. [Évaluation du harnais](cycle-epic.md#évaluer-les-skills-sur-des-cas-représentatifs)
+
+## Préparer un plan Render
 
 > Utilise $localeo-deployer en mode plan pour préparer le déploiement sur test. Examine les quatre applications, les versions candidates et les blocages.
 
-Le [pilote Render](../exploitation/deploiement/piloter-deploiement-render.md) utilise
-l'inventaire déclaré (`test` suit `main`) et distingue celui-ci des observations
-fournisseurs. Sans manifeste, les HEAD sont seulement candidats. Les accès absents
-et les écarts DNS/configuration restent explicites ; aucune ressource n'est modifiée.
-Le rapport est conservé dans un nouveau dossier ignoré `.artifacts/deploiement/`.
-Le mode exécution et le verrou externe de production ne sont pas encore disponibles.
+Le pilote utilise l'inventaire déclaré et les observations disponibles en lecture seule. Il indique les versions candidates, les accès manquants et les écarts de configuration. Le résultat est un rapport de plan dans un nouveau dossier ignoré sous `.artifacts/deploiement/`. [Procédure du pilote Render](../exploitation/deploiement/piloter-deploiement-render.md)
 
 ## Exemple : faire évoluer une epic existante
 

@@ -19,7 +19,7 @@ Vérifier l’état des [guides utilisateur](../../../docs/organisation/maintena
 
 ## Décider et appliquer
 
-La confirmation ordinaire de l’utilisateur pendant la [préparation d’un dossier DEMO ou PROD](../localeo-preparer-deploiement/SKILL.md#examiner-les-epics-avant-de-générer-le-dossier) vaut demande de clôture pour les epics qu’il désigne. Une demande d’audit conserve le statut.
+La confirmation ordinaire de l’utilisateur pendant la [préparation complète d’un dossier DEMO ou PROD](../localeo-preparer-deploiement/SKILL.md#relever-les-versions-examiner-les-epics-et-promouvoir-les-branches) vaut demande de clôture pour les epics qu’il désigne. Une demande d’audit ou de diagnostic en mode plan conserve le statut.
 
 La clôture ordinaire exige que tous les critères soient vérifiés, que les contrôles requis réussissent et que la documentation et les contrats soient cohérents. Exécuter la recette sur la cible si les critères l’exigent. Consigner les dettes prouvées sans impact. Si un critère est partiel, non satisfait ou non vérifiable, conserver le statut et le chemin, documenter les actions nécessaires et poursuivre les travaux indépendants.
 

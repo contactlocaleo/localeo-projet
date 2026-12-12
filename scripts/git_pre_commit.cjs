@@ -35,7 +35,7 @@ try {
   process.stderr.write('Index Git indisponible pour le controle des workflows Codex.\n');
   process.exit(1);
 }
-const workflowInputs = /^(?:AGENTS\.md|\.agents\/skills\/.*|\.codex\/agents\/.*\.toml|\.codex\/hooks\.json|\.githooks\/pre-commit|\.pre-commit-config\.yaml|scripts\/(?:check_codex_workflows\.py|git_pre_commit\.cjs|codex_(?:context|finish)\.cjs))$/;
+const workflowInputs = /^(?:(?:AGENTS|README)\.md|\.agents\/skills\/.*|\.codex\/agents\/.*\.toml|\.codex\/hooks\.json|docs\/organisation\/(?:codex|cycle-epic|utiliser-workflows-codex)\.md|\.githooks\/pre-commit|\.pre-commit-config\.yaml|scripts\/(?:check_guidance\.py|check_codex_workflows\.py|git_pre_commit\.cjs|codex_(?:context|finish)\.cjs))$/;
 if (!changed.some(file => workflowInputs.test(file))) process.exit(0);
 
 const workflows = spawnSync(python, ['scripts/check_codex_workflows.py', '--repo', '.', '--staged'], { stdio: 'inherit', windowsHide: true });

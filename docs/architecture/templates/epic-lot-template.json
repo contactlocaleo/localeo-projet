@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "epic": "",
+  "lot": "",
+  "specification": {
+    "path": "",
+    "sha256": "",
+    "decision": {"status": "pending", "sha256": "", "by": "", "at": ""}
+  },
+  "design": {"path": "", "sha256": ""},
+  "criteria": [{"id": "", "status": "pending", "test_required": false, "proofs": []}],
+  "candidates": {},
+  "required_checks": [],
+  "quality_proofs": [],
+  "migration": {"required": false, "reason": ""},
+  "performance": {"required": true},
+  "test": {
+    "environment": "TEST",
+    "served": {},
+    "receipt": {"path": "", "sha256": ""},
+    "decision": {"status": "pending", "sha256": "", "by": "", "at": ""}
+  }
+}

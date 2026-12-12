@@ -4,6 +4,7 @@
 
 - [Cadrage d'une EPIC](epic-cadrage-template.md) : besoin, périmètre, critères d'acceptation et impacts initiaux dans le backlog canonique.
 - [Conception d'une EPIC](epic-architecture-template.md) : structure de référence lorsqu'un document de conception est nécessaire.
+- [Fiche de suivi d'un lot d'epic](epic-lot-template.json) à remplir avec les décisions et les références des preuves du lot. [Utilisation et vérification](../../organisation/utiliser-workflows-codex.md#tenir-et-vérifier-la-fiche-du-lot)
 - [ADR](adr-template.md) : structure d'une décision d'architecture datée et argumentée.
 
 ## Utilisation

@@ -7,6 +7,8 @@ description: Implémenter une epic Localeo à partir de sa spécification canoni
 
 Lire le [guide transverse](../../../AGENTS.md), la spécification ciblée et la section « Implémenter et vérifier » du [cycle d'epic](../../../docs/organisation/cycle-epic.md). Lire les instructions des applications touchées et leur statut Git avant d'éditer.
 
+Pour un lot suivi par une fiche d'epic, contrôler le passage avec `python scripts/quality.py check-epic --lot <fiche> --phase implementation`. Avant de proposer la mise sur TEST, utiliser la phase `test` sur les preuves du lot candidat. Signaler les blocages et poursuivre le travail indépendant autorisé. [Mode opératoire de la fiche du lot](../../../docs/organisation/utiliser-workflows-codex.md#tenir-et-vérifier-la-fiche-du-lot)
+
 1. Vérifier les critères de préparation et les décisions du périmètre demandé. Compléter une omission technique évidente et autorisée ; conserver explicitement les décisions métier non tranchées, sans développer leur branche dépendante. Ne pas recadrer toute l'epic pour une livraison partielle demandée.
 2. Relier les critères de cette livraison aux tests existants ou à créer. Pour un bug, reproduire le comportement fautif par une preuve ciblée lorsque possible. Réutiliser [localeo-invariants](../localeo-invariants/SKILL.md) pour choisir le propriétaire et les scénarios significatifs.
 3. Implémenter par incréments et vérifier ensemble producteurs, schémas et consommateurs modifiés. Respecter les guides locaux et leurs lanceurs de recette. Des travaux parallèles utilisent des fichiers ou worktrees distincts et des ressources d'exécution attribuées (build, port, base et rapports) ; préserver tous les changements qui ne relèvent pas de la tâche.

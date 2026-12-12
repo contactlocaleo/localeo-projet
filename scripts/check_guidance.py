@@ -40,7 +40,7 @@ def _blank(text: str) -> str:
     return "".join("\n" if char == "\n" else " " for char in text)
 
 
-def _without_code(text: str) -> str:
+def _without_code(text: str, *, keep_inline_code: bool = False) -> str:
     lines = []
     fence = None
     for line in text.splitlines(keepends=True):
@@ -55,8 +55,32 @@ def _without_code(text: str) -> str:
         else:
             lines.append(line)
     text = re.sub(r"<!--.*?-->", lambda match: _blank(match[0]), "".join(lines), flags=re.S)
+    if keep_inline_code:
+        return text
     # A matching run of backticks closes an inline code span, even over a newline.
     return re.sub(r"(?<!`)(`+)(?!`)(.*?)(?<!`)\1(?!`)", lambda match: _blank(match[0]), text, flags=re.S)
+
+
+def markdown_anchors(markdown: str) -> set[str]:
+    """Resolve the ATX headings and explicit HTML anchors used in the workflow guides."""
+    text = _without_code(markdown, keep_inline_code=True)
+    explicit = {
+        html.unescape(match[2]) for match in
+        re.finditer(r"<a\b[^>]*?\s(?:id|name)\s*=\s*(['\"])(.*?)\1", _without_code(markdown), flags=re.I)
+    }
+    headings = set()
+    for match in re.finditer(r"^ {0,3}#{1,6}[ \t]+(.+)$", text, flags=re.M):
+        heading = re.sub(r"[ \t]+#+[ \t]*$", "", match[1])
+        heading = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", heading)
+        heading = html.unescape(re.sub(r"<[^>]*>", "", heading))
+        slug = re.sub(r"[^\w\s-]", "", heading.strip().lower()).replace(" ", "-")
+        if slug:
+            anchor, occurrence = slug, 1
+            while anchor in headings:
+                anchor = f"{slug}-{occurrence}"
+                occurrence += 1
+            headings.add(anchor)
+    return headings | explicit
 
 
 def _label(text: str) -> str:

@@ -38,27 +38,35 @@ d’implémentation et de clôture rappellent cette exigence.
 | [localeo-workshop-ux](../../.agents/skills/localeo-workshop-ux/SKILL.md) | Préparation et simulation d’un atelier métier, UX ou technique à partir du thème, de la population, du résultat et des intrants | « Prépare un atelier UX sur la reprise du scan dans Localeo Pro, avec des commerçants, pour comparer deux pistes. Utilise les captures et le compte rendu fournis. » |
 | [localeo-invariants](../../.agents/skills/localeo-invariants/SKILL.md) | Règle métier, transition ou contrat partagé | « Utilise $localeo-invariants pour vérifier cette évolution avant de la coder. » |
 | [localeo-creer-epic](../../.agents/skills/localeo-creer-epic/SKILL.md) | Cadrer un besoin en vérifiant la roadmap existante | « Crée ou enrichis l'epic correspondant à ce besoin. » |
-| [localeo-specifier-epic](../../.agents/skills/localeo-specifier-epic/SKILL.md) | Transformer le cadrage en comportements et contrats testables | « Spécifie cette epic et ses impacts transverses. » |
+| [localeo-specifier-epic](../../.agents/skills/localeo-specifier-epic/SKILL.md) | Décrire le fonctionnel ou concevoir le lot à partir du fonctionnel validé | « Spécifie le fonctionnel de cette epic et soumets-le à validation. » |
 | [localeo-implementer-epic](../../.agents/skills/localeo-implementer-epic/SKILL.md) | Réaliser une spécification avec preuves et documentation | « Implémente ces critères et vérifie leurs consommateurs. » |
 | [localeo-cloturer-epic](../../.agents/skills/localeo-cloturer-epic/SKILL.md) | Vérifier l'acceptation, clôturer la roadmap, préparer le commit et la configuration de livraison | « Clôture cette epic si les documents, le code et les tests le permettent. » |
 | [localeo-faire-evoluer-epic](../../.agents/skills/localeo-faire-evoluer-epic/SKILL.md) | Faire évoluer une epic existante avec traçabilité, compatibilité et non-régression | « Fais évoluer cette epic ; actualise la spécification, implémente et vérifie les impacts. » |
 | [localeo-corriger](../../.agents/skills/localeo-corriger/SKILL.md) | Reproduire, diagnostiquer et corriger une anomalie | « Corrige cette erreur avec une preuve de non-régression. » |
 | [localeo-verifier-exigence](../../.agents/skills/localeo-verifier-exigence/SKILL.md) | Vérifier la couverture d'une exigence, des sources aux preuves de comportement | « Vérifie cette exigence dans les spécifications, le code et les tests ; expose les écarts. » |
-| [localeo-verifier-demonstration](../../.agents/skills/localeo-verifier-demonstration/SKILL.md) | Compatibilité des données générées avec le produit | « Vérifie le générateur après cette migration. » |
+| [localeo-verifier-demonstration](../../.agents/skills/localeo-verifier-demonstration/SKILL.md) | Vérification de compatibilité ou adaptation demandée du générateur | « Vérifie le générateur après cette migration. » |
 | [localeo-preparer-deploiement](../../.agents/skills/localeo-preparer-deploiement/SKILL.md) | Promouvoir les branches, préparer la note et publier le dossier de release | « Prépare la release DEMO et donne-moi les valeurs du formulaire. » |
 | [localeo-deployer](../../.agents/skills/localeo-deployer/SKILL.md) | Invocation explicite uniquement ; plan Render en lecture seule, sans exécuteur | « Utilise $localeo-deployer en mode plan pour préparer le déploiement sur test. » |
 
 Ils sont versionnables dans `.agents/skills` de **localeo-projet**. Leur nom et description permettent une sélection implicite, sauf `localeo-deployer`, dont `agents/openai.yaml` impose `allow_implicit_invocation: false` ; le corps n'est chargé qu'à l'utilisation. Les dépôts applicatifs voisins ne les découvrent pas automatiquement. Pour une tâche transverse, démarrer dans `localeo-projet` avec accès aux dépôts concernés ; sinon lire explicitement la fiche par son chemin. Aucun skill global ni copie applicative n'est installé. [Découverte et portée des skills](https://learn.chatgpt.com/docs/build-skills).
 
-Le [pilote Render](../exploitation/deploiement/piloter-deploiement-render.md) est limité au mode plan. Le contrôle local détecte la perte de sa politique explicite ; il ne prouve ni l'activation native dans Codex ni une protection effective des comptes fournisseurs. L'exécuteur et l'approbation externe de production restent à construire.
+Le pilote Render livre un diagnostic en lecture seule et des artefacts locaux ignorés. TEST suit le déploiement direct dans Render. Pour DEMO ou PROD, le parcours opérateur utilise le dossier publié et le workflow GitHub Actions. [Mode plan](../exploitation/deploiement/piloter-deploiement-render.md) · [Parcours de déploiement](../exploitation/deploiement/deployer-localeo-github-actions.md)
 
 ## Profils de revue
 
 - [localeo-invariant-reviewer](../../.codex/agents/localeo-invariant-reviewer.toml) : placement des règles, contournements par les points d'entrée, preuves comportementales.
 - [localeo-contract-reviewer](../../.codex/agents/localeo-contract-reviewer.toml) : sources, générateurs, schémas, lecteurs et compatibilité entre dépôts.
 - [localeo-ux-reviewer](../../.codex/agents/localeo-ux-reviewer.toml) : parcours, actions, retours, états de chargement/refus et accessibilité des interfaces ; revue ciblée avec preuves de code ou captures.
+- [localeo-security-reviewer](../../.codex/agents/localeo-security-reviewer.toml) examine le code en lecture seule et signale les failles étayées et les risques à confirmer. Le solliciter pour un audit défensif ou une évolution sensible concernant les accès, l'exposition d'une route, les données, les entrées externes, les secrets ou les dépendances.
+- [localeo-performance-reviewer](../../.codex/agents/localeo-performance-reviewer.toml) audite le coût d'une opération dès la conception ou la revue du code. Il évalue le travail par exécution, puis les effets du volume de données et de la concurrence selon le périmètre. Il sépare coûts déduits, risques à confirmer et dégradations mesurées. [Convention performance](../architecture/transverse/performance-volumetrie.md)
 
-Les profils sont locaux à `localeo-projet`, demandent la lecture seule et héritent du modèle/effort du parent. L'hôte et les paramètres de session restent déterminants pour les permissions effectives. Confier un sous-problème indépendant, des fichiers précis et un résultat vérifiable ; le parent intègre les conclusions. Pour des agents qui éditent, attribuer des fichiers distincts ainsi que les ressources de recette : build, serveur/port, base temporaire et rapports. Un relecteur ne démarre pas un second serveur sans coordination. Une petite correction ne justifie pas de délégation. Les nouveaux profils sont disponibles après rechargement de leur configuration, pas nécessairement dans une session déjà ouverte. [Format officiel des profils](https://learn.chatgpt.com/docs/agent-configuration/subagents).
+Les profils sont locaux à `localeo-projet`. Le suffixe `-reviewer` désigne une mission de revue en lecture seule avec modèle et effort hérités. Pour une isolation technique, sélectionner la lecture seule dans la session parente et vérifier les outils disponibles dans cette session. Les nouveaux profils sont disponibles après rechargement de leur configuration. [Permissions des sous-agents](https://learn.chatgpt.com/docs/agent-configuration/subagents#approvals-and-sandbox-controls)
+
+Confier une question indépendante, le diff ou la révision et les fichiers à lire. Le relecteur indique les sources réellement examinées, ses constats et les limites de ses preuves. Une revue sur résumé donne un avis préliminaire. Le parent intègre les résultats et attribue des fichiers et ressources de recette distincts aux agents qui exécutent des travaux en parallèle.
+
+> Délègue à `localeo-security-reviewer` une revue défensive du diff courant de `localeo-backend`. Alerte-moi sur les failles étayées et les risques à confirmer, avec leur gravité et les corrections recommandées.
+
+> Délègue à `localeo-performance-reviewer` l'audit du design de cette recherche. Identifie le coût d'une exécution, le travail évitable et les choix à améliorer. Examine ensuite les effets de dix fois plus de données et de la concurrence si ces risques concernent le parcours.
 
 ## Hooks et contrôles
 
@@ -92,7 +100,7 @@ Commencer par la commande sans option pour lire l’état effectif. Lors d’une
 
 L'installateur configure uniquement `core.hooksPath=.githooks` et `localeo.python` dans ce dépôt. Le chemin relatif est résolu depuis chaque worktree : les hooks restent disponibles si les fichiers du checkout initial disparaissent. Le montage supporté place chaque worktree Projet auprès des quatre dépôts applicatifs, avec le même Python durable disponible pour tous ; un environnement Python situé dans un checkout supprimable ne convient pas à cette configuration partagée. Il refuse de remplacer un gestionnaire contenant des hooks actifs ; aucun réglage global ni applicatif voisin n'est modifié. Node doit être disponible. Si le chemin de Python change, relancer l'installation. La [configuration pre-commit](../../.pre-commit-config.yaml) reste une alternative pour un environnement utilisant déjà ce gestionnaire ; ne pas installer les deux séparément. Le vérificateur ne stage aucun fichier et ne crée aucun commit.
 
-Le hook utilise `--staged --changed --all-markdown` : il vérifie aussi les spécifications et procédures modifiées, ainsi que les liens entrants vers une cible supprimée. Si les guides automatiques, skills, profils ou hooks concernés changent, il ajoute le validateur de configuration sur **l'index Git**. Une version non indexée d'un skill ne peut ni masquer ni faire échouer la version réellement commitée. Si l'un des contrôleurs exécutés est lui-même modifié dans l'index et diffère sur disque, les deux installations de pré-commit refusent le commit jusqu'à indexation cohérente ; elles ne modifient jamais l'index automatiquement. Il ne transforme pas les anciens liens cassés de documents inchangés en blocage d'une correction indépendante. Cette vérification incrémentale complète le contrôle général des guides.
+Le hook utilise `--staged --changed --all-markdown` pour contrôler les spécifications et procédures modifiées ainsi que les liens entrants vers une cible supprimée. Une modification d'un guide Codex, d'un skill, d'un profil ou d'un hook concerné déclenche aussi la validation de la configuration sur **l'index Git**. Lorsque le code d'un contrôleur diffère entre l'index et le disque, les deux installations de pré-commit demandent d'indexer la version complète de ce contrôleur.
 
 ## Contrôles et preuves reproductibles
 
@@ -103,6 +111,8 @@ python scripts/quality.py plan --profile workspace
 python scripts/quality.py run --profile documentation-workspace
 python scripts/check_codex_workflows.py
 ```
+
+`quality.py check-epic` lit la fiche du lot et contrôle le passage vers l'implémentation, TEST ou le dossier. Il rapproche les versions candidates, les preuves et les validations consignées. [Fiche du lot et commandes](utiliser-workflows-codex.md#tenir-et-vérifier-la-fiche-du-lot)
 
 Le chemin du rapport est affiché à l'exécution. `--output` choisit un chemin
 inexistant ; un fichier déjà présent est refusé sans écrasement. Pour relier une
@@ -118,7 +128,7 @@ Il évite les copies de configuration Playwright dans `tmp/`. Conserver les
 rapports de toutes les tentatives et indiquer exactement quels scénarios ont
 été rejoués après correction.
 
-Le [validateur de configuration](../../scripts/check_codex_workflows.py) vérifie les noms/descriptions des skills et les budgets locaux de contexte : 8000 octets pour le guide automatique racine, 14000 octets par skill, 1800 tokens au maximum pour le hook de début. Ce sont des garde-fous du projet, pas les limites universelles de Codex. Le contrôle des liens reste assuré par `check_guidance.py` ; une évaluation sur des cas représentatifs vérifie les décisions que prennent les workflows.
+Le validateur contrôle le bloc de découverte des skills Localeo. Il attend les champs `name` et `description` sous forme de chaînes simples, sur une ligne chacun. Les budgets locaux sont de 8 000 octets pour le guide automatique, 14 000 octets par skill et 1 800 jetons de contexte pour le hook de début. Le contrôle détecte aussi les profils et skills référencés absents et les ancres Markdown internes des guides Codex et skills. `check_guidance.py` vérifie les chemins de liens du corpus. [Validateur de configuration](../../scripts/check_codex_workflows.py)
 
 Les fichiers optionnels `.agents/skills/*/agents/openai.yaml` actuellement maintenus sont contrôlés : une section `interface`, trois chaînes non vides entre guillemets doubles (`display_name`, `short_description`, `default_prompt`), description courte de 25 à 64 caractères et référence au bon `$skill`. Les autres constructions YAML ne sont pas prises en charge et sont refusées ; aucun fichier optionnel n'est imposé aux autres skills.
 

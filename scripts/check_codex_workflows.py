@@ -7,16 +7,29 @@ from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import tomllib
+from urllib.parse import unquote, urlsplit
+
+if __package__:
+    from .check_guidance import local_target, markdown_anchors, markdown_links
+else:
+    from check_guidance import local_target, markdown_anchors, markdown_links
 
 
 SESSION_SOURCES = ('startup', 'resume', 'clear', 'compact', 'fork')
-READ_ONLY_REVIEWERS = {'localeo-invariant-reviewer', 'localeo-contract-reviewer', 'localeo-ux-reviewer'}
+WORKFLOW_GUIDES = (
+    'AGENTS.md',
+    'README.md',
+    'docs/organisation/codex.md',
+    'docs/organisation/cycle-epic.md',
+    'docs/organisation/utiliser-workflows-codex.md',
+)
 EXPLICIT_ONLY_SKILLS = {'localeo-deployer'}
 # Keep this scope aligned with scripts/git_pre_commit.cjs.
 WORKFLOW_INPUTS = re.compile(
-    r'(?:AGENTS\.md|\.agents/skills/.*|\.codex/agents/.*\.toml|\.codex/hooks\.json|'
+    r'(?:(?:AGENTS|README)\.md|\.agents/skills/.*|\.codex/agents/.*\.toml|\.codex/hooks\.json|'
+    r'docs/organisation/(?:codex|cycle-epic|utiliser-workflows-codex)\.md|'
     r'\.githooks/pre-commit|\.pre-commit-config\.yaml|'
-    r'scripts/(?:check_codex_workflows\.py|git_pre_commit\.cjs|codex_(?:context|finish)\.cjs))'
+    r'scripts/(?:check_guidance\.py|check_codex_workflows\.py|git_pre_commit\.cjs|codex_(?:context|finish)\.cjs))'
 )
 
 
@@ -32,7 +45,7 @@ class ConfigurationSource:
                 raise ValueError('--repo/--root doit designer la racine du depot Git')
             self.files = set(self.git('ls-files', '--cached', '-z').decode('utf-8').split('\0'))
         else:
-            paths = [root / 'AGENTS.md', root / '.codex/hooks.json']
+            paths = [root / name for name in ('.codex/hooks.json', *WORKFLOW_GUIDES)]
             paths.extend((root / '.agents/skills').glob('*/SKILL.md'))
             paths.extend((root / '.agents/skills').glob('*/agents/openai.yaml'))
             paths.extend((root / '.codex/agents').glob('*.toml'))
@@ -51,6 +64,71 @@ class ConfigurationSource:
 
     def matching(self, pattern: str) -> list[str]:
         return sorted(path for path in self.files if re.fullmatch(pattern, path))
+
+
+def discovery_value(raw: str) -> str:
+    """Read one string in the deliberately small YAML subset used by Localeo skills."""
+    value = raw.strip()
+    if value.startswith('"'):
+        return json.loads(value)
+    if value.startswith("'"):
+        if not re.fullmatch(r"'(?:[^']|'')*'", value):
+            raise ValueError('chaine YAML mal fermee')
+        return value[1:-1].replace("''", "'")
+    if (not value or value[0] in '[]{}|>&*!@%,'
+            or re.search(r':(?:\s|$)', value)
+            or value.casefold() in ('null', '~', 'true', 'false')
+            or re.fullmatch(r'[-+]?\d+(?:\.\d+)?', value)):
+        raise ValueError('chaine scalaire YAML requise')
+    return re.split(r'[ \t]+#', value, maxsplit=1)[0].rstrip()
+
+
+def discovery_fields(header: str) -> dict[str, str]:
+    fields = {}
+    for line in header.splitlines():
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        entry = re.fullmatch(r'(name|description):[ \t]+(.+)', line)
+        if not entry or entry[1] in fields:
+            raise ValueError('champ de decouverte invalide ou duplique')
+        fields[entry[1]] = discovery_value(entry[2])
+    return fields
+
+
+def workflow_link_errors(source: ConfigurationSource, files: list[str]) -> list[str]:
+    errors = []
+    anchors = {}
+    for name in files:
+        try:
+            links = markdown_links(source.read(name).decode('utf-8-sig'))
+        except (OSError, ValueError, UnicodeError):
+            continue  # The guidance and metadata checks report unreadable sources.
+        source_path = source.root / name
+        for link in links:
+            if not link.destination:
+                continue
+            target = source_path if link.destination.startswith('#') else local_target(source_path, link.destination)
+            if target is None or not target.is_relative_to(source.root):
+                continue
+            relative = target.relative_to(source.root).as_posix()
+            if re.fullmatch(r'\.codex/agents/[^/]+\.toml|\.agents/skills/[^/]+/SKILL\.md', relative):
+                if relative not in source.files:
+                    errors.append(f'{name}:{link.line}: configuration referencee absente : {relative}')
+            fragment = unquote(urlsplit(link.destination).fragment)
+            if target.suffix.lower() != '.md' or not fragment or fragment.startswith(':~:text='):
+                continue
+            if relative not in anchors:
+                try:
+                    if source.staged:
+                        content = source.read(relative)
+                    else:
+                        content = target.read_bytes()
+                    anchors[relative] = markdown_anchors(content.decode('utf-8-sig'))
+                except (OSError, ValueError, UnicodeError):
+                    anchors[relative] = None  # The link checker reports absent target files.
+            if anchors[relative] is not None and fragment not in anchors[relative]:
+                errors.append(f'{name}:{link.line}: ancre absente : {relative}#{fragment}')
+    return errors
 
 
 def has_workflow_changes(root: Path) -> bool:
@@ -82,29 +160,27 @@ def validate(root: Path, *, staged: bool = False) -> list[str]:
         except (OSError, ValueError, UnicodeError):
             errors.append(f'{label}: skill illisible')
             continue
-        parts = text.split('---', 2)
-        if len(parts) != 3 or parts[0].strip():
+        header = re.match(r'\A---[ \t]*\r?\n(.*?)^---[ \t]*(?:\r?\n|$)', text, flags=re.M | re.S)
+        if not header:
             errors.append(f'{label}: frontmatter absent')
             continue
-        # The repository deliberately uses simple scalar discovery fields.
-        entries = re.findall(r'^(name|description):[^\S\n]*(.*)$', parts[1], re.M)
-        fields = dict(entries)
-        if len(entries) != len(fields):
-            errors.append(f'{label}: champ de decouverte duplique')
-        name = fields.get('name', '').strip().strip('\"\'')
-        description = fields.get('description', '').strip().strip('\"\'')
+        try:
+            fields = discovery_fields(header[1])
+        except ValueError as error:
+            errors.append(f'{label}: frontmatter invalide : {error}')
+            continue
+        name = fields.get('name', '').strip()
+        description = fields.get('description', '').strip()
         if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', name) or len(name) > 64 or name != label:
             errors.append(f'{label}: nom de decouverte invalide')
         if name in names:
             errors.append(f'{label}: nom duplique')
         names.add(name)
-        raw_description = fields.get('description', '').strip()
-        non_scalar = raw_description.startswith(('[', '{', '|', '>', '&', '*', '!')) or raw_description.casefold() in ('null', '~', 'true', 'false') or raw_description.isnumeric()
-        if not description or len(description) > 500 or non_scalar:
+        if not description or len(description) > 500:
             errors.append(f'{label}: description scalaire requise, 500 caracteres maximum')
         if len(text.encode('utf-8')) > 14_000:
             errors.append(f'{label}: corps trop volumineux ; utiliser des references ciblees')
-        if not parts[2].strip():
+        if not text[header.end():].strip():
             errors.append(f'{label}: corps vide')
     # Deliberately small YAML subset: three quoted interface strings and an
     # optional boolean invocation policy. Reject unknown/duplicate syntax.
@@ -166,7 +242,7 @@ def validate(root: Path, *, staged: bool = False) -> list[str]:
                 errors.append(f'{label}: {field} doit etre une chaine non vide')
         if 'sandbox_mode' in profile and profile['sandbox_mode'] not in ('read-only', 'workspace-write', 'danger-full-access'):
             errors.append(f'{label}: sandbox_mode invalide')
-        if label in READ_ONLY_REVIEWERS:
+        if label.endswith('-reviewer'):
             if profile.get('sandbox_mode') != 'read-only':
                 errors.append(f'{label}: le profil de revue local doit rester en lecture seule')
             if 'model' in profile or 'model_reasoning_effort' in profile:
@@ -210,6 +286,7 @@ def validate(root: Path, *, staged: bool = False) -> list[str]:
             errors.append('SessionStart: sources non couvertes : ' + ', '.join(value for value in SESSION_SOURCES if value not in matched_sources))
     except (OSError, ValueError, KeyError, TypeError, AttributeError, UnicodeError):
         errors.append('Definition des hooks absente ou invalide')
+    errors.extend(workflow_link_errors(source, [*files, *(guide for guide in WORKFLOW_GUIDES if guide in source.files)]))
     return errors
 
 

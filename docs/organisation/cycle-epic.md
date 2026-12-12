@@ -1,6 +1,6 @@
 # Cycle de travail d'une epic Localeo
 
-Cette procédure relie cadrage, spécification, implémentation et preuves. Elle complète le [guide Codex](codex.md) et les [règles transverses](../../AGENTS.md). La [roadmap commune](../roadmap/README.md) reste l'unique référence d'état produit ; « prêt à spécifier » et « prêt à implémenter » sont des critères de préparation, pas de nouveaux statuts.
+Cette procédure relie cadrage, spécification fonctionnelle, conception, implémentation et preuves. Les points de passage décrivent la préparation du lot. La roadmap commune porte l'état produit. [Guide Codex](codex.md) · [Règles transverses](../../AGENTS.md) · [Roadmap commune](../roadmap/README.md)
 
 ## Choisir le périmètre et le contexte
 
@@ -19,17 +19,27 @@ Utiliser [localeo-creer-epic](../../.agents/skills/localeo-creer-epic/SKILL.md) 
 
 **Prêt à spécifier :** le problème et le résultat attendu sont compréhensibles, le périmètre est borné, les critères sont observables et les questions ouvertes ont une portée explicite. Une question ne bloque que les travaux qui en dépendent ; ne pas demander une validation supplémentaire pour un choix déjà autorisé.
 
+Lorsque le parcours prévoit un accord de cadrage, consigner sa décision et le périmètre accepté dans le backlog ou le suivi existant. [Mode opératoire d'une fonctionnalité](utiliser-workflows-codex.md#mode-opératoire-pour-une-nouvelle-fonctionnalité)
+
 ## Spécifier
 
-Utiliser [localeo-specifier-epic](../../.agents/skills/localeo-specifier-epic/SKILL.md). Enrichir d'abord le document canonique dans l'[index des spécifications](../specifications/INDEX.md), avec le [modèle d'architecture](../architecture/templates/epic-architecture-template.md) lorsque sa profondeur est utile.
+Utiliser [localeo-specifier-epic](../../.agents/skills/localeo-specifier-epic/SKILL.md) et conserver le point d'arrêt demandé. Enrichir le dossier canonique existant ou le créer dans l'[index des spécifications](../specifications/INDEX.md).
 
 Le dossier d’une spécification dédiée porte l’identifiant complet de l’epic en préfixe, en minuscules et avec des tirets, par exemple `docs/specifications/epic-83-cles-acces-localeo-pro/`. Pour un identifiant applicatif, conserver son namespace, par exemple `epic-marketplace-54-identite-visuelle/`. Lier le README du dossier depuis le backlog et l’index. Les dossiers transverses gardent un nom qui décrit leur sujet.
 
+### Spécification fonctionnelle
+
+Décrire l'existant vérifié, les acteurs, les parcours, les résultats attendus, les refus et les effets à préserver. Garder les identifiants des critères d'acceptation. Distinguer les règles confirmées, les hypothèses et les arbitrages ouverts. Si le parcours prévoit une validation fonctionnelle, rattacher l'accord au lot et à la version ou référence précise de la spécification avant d'engager la conception qui en dépend. Lorsqu'une demande autorise les deux phases et tranche les décisions nécessaires, poursuivre dans le périmètre donné.
+
+### Conception détaillée
+
 La conception rapproche le comportement existant vérifié et le comportement cible. Identifier les invariants et leur propriétaire selon la [matrice d'architecture](../architecture/transverse/controle-architecture.md), puis les entrées API, ERP, batch et interfaces réellement affectées. Décrire les transitions autorisées et refusées, les permissions et les effets secondaires. Examiner concurrence, répétition, reprise après échec et audit selon le risque.
 
-Un contrat partagé indique son producteur, sa source canonique, ses générateurs et consommateurs. La spécification précise la compatibilité avec les données et versions existantes, les migrations nécessaires et l'ordre de livraison lorsque les applications ne peuvent évoluer indépendamment. Ne pas inventer de compatibilité ascendante ni de migration réversible sans preuve.
+Un contrat partagé indique son producteur, sa source canonique, ses générateurs et consommateurs. Pour chaque changement de données, identifier le schéma de départ, les données héritées, les couples code–schéma utilisés pendant la bascule, l'ordre de migration et la reprise en cas d'échec. Prévoir des preuves sur PostgreSQL jetable pour les couples et les données qui conditionnent la livraison. Préciser les impacts sur le générateur, la restauration et les lecteurs, ou justifier leur absence. [Modèle d'architecture](../architecture/templates/epic-architecture-template.md) · [Déploiement du schéma](../exploitation/deploiement/deployer-et-verifier-schema.md)
 
-Évaluer les risques de coût et de trafic avec les [seuils de vérification](#choisir-les-contrôles-et-la-revue-selon-le-risque). Appliquer la [convention performance et volumétrie](../architecture/transverse/performance-volumetrie.md) aux chemins dont les requêtes, bornes, index, hydratations, traitements ou cadences changent. Une projection enrichie depuis les mêmes faits déjà chargés peut justifier l’absence de nouvelle campagne ; une jointure, un chargement paresseux ou une requête supplémentaire doit être examiné. Les mesures de capacité requises restent à produire avant activation ; liens, index présents et tests fonctionnels ne les remplacent pas.
+Évaluer le coût par exécution, la volumétrie et la concurrence pour les chemins affectés. Fixer les budgets et les preuves attendues avant les mesures. Examiner notamment les effets d'une jointure, d'un chargement paresseux ou d'une requête supplémentaire. Une projection enrichie depuis les mêmes faits déjà chargés peut justifier une preuve existante. [Convention performance et volumétrie](../architecture/transverse/performance-volumetrie.md)
+
+Choisir les revues nécessaires avant le code selon les [risques du lot](#choisir-les-contrôles-et-la-revue-selon-le-risque). Donner à chaque profil une question, le périmètre autorisé, la version de conception ou la révision du diff et les sources minimales. Demander les sources réellement lues, la nature des preuves, les constats et leurs limites. Pour la sécurité, transmettre les flux, droits et données pour distinguer protections prévues et contrôles vérifiés ensuite. Pour la performance, transmettre le parcours, les budgets et les mesures disponibles. L'agent principal intègre les constats et trace les actions restantes. [Profils de revue](codex.md#profils-de-revue)
 
 ### Matrice de traçabilité
 
@@ -45,7 +55,7 @@ Conserver cette matrice dans la spécification ou son bilan existant, pas dans u
 | --- | --- | --- | --- | --- | --- |
 | Identifiant du critère | Déclencheur, résultat/refus, domaine et entrées | Test ou scénario, chemin, commande, état réel | Source canonique à modifier ou raison d'absence d'impact | Scénario, schéma, permissions, restauration ou raison d'absence d'impact | Migration, configuration, diagnostic, reprise ou raison d'absence d'impact |
 
-**Prêt à implémenter :** les comportements du périmètre ont des critères et preuves prévues ; les responsabilités et contrats sont identifiés ; les impacts de données, documentation, démonstration et exploitation sont examinés ; aucun arbitrage bloquant n'est implicite. Les tests prévus ne sont pas présentés comme exécutés. Une partie indépendante peut être implémentée avant résolution d'une autre, si ce découpage est explicite.
+**Prêt à implémenter** lorsque le lot a des critères et des preuves prévues, que les responsabilités, contrats, impacts et revues nécessaires sont instruits et que les décisions dont il dépend sont tranchées. Les preuves attendues incluent les couples code–schéma, les données héritées et les budgets applicables lorsque le lot les affecte. Une partie indépendante peut être implémentée si son périmètre et ses dépendances sont explicites.
 
 ## Implémenter et vérifier
 
@@ -55,7 +65,7 @@ Les tests doivent prouver les résultats observables : domaine pour les invarian
 
 Pour une correction, reproduire le défaut avec un test ciblé lorsque cela apporte une preuve utile. Ne pas ajouter de tests qui recopient l'implémentation ou d'assertions d'import factices. Exécuter les contrôles requis puis élargir si les changements ou résultats révèlent un risque supplémentaire. Un échec d'architecture ne justifie pas l'absence silencieuse des tests fonctionnels.
 
-Les travaux parallèles doivent avoir des fichiers ou worktrees distincts et des résultats attendus précis. Attribuer aussi les ressources d'exécution : répertoire de build, serveur et port, base temporaire, rapports. Un agent libère les ressources à la fin ou signale les processus qui restent actifs. Utiliser les lanceurs applicatifs isolant leurs sorties ; un port distinct ne protège pas un `dist` partagé. Une revue indépendante est utile pour une règle sensible, un contrat partagé ou un parcours UI significatif : demander les scénarios manquants et les risques concrets aux profils décrits dans le guide Codex. L'agent principal intègre et vérifie les corrections.
+Les travaux parallèles doivent avoir des fichiers ou worktrees distincts et des résultats attendus précis. Avant l'exécution, attribuer à chaque lot ou agent le répertoire de build, le serveur et son port, la base temporaire et le dossier de rapports qu'il utilise. Utiliser les lanceurs qui isolent ces ressources, y compris les sorties `dist`. Chaque agent libère ses ressources ou signale les processus actifs. Faire relire le diff et ses preuves par les profils adaptés lorsque le risque le justifie. L'agent principal intègre et vérifie les corrections.
 
 ### Choisir les contrôles et la revue selon le risque
 
@@ -64,13 +74,22 @@ Les exigences locales et critères acceptés restent requis. Choisir les preuves
 | Déclencheur | Preuves et revue adaptées |
 | --- | --- |
 | Texte, lien, style ou focus local sans effet sur règle/contrat/coût d’accès | Liens ou interaction/rendu concernés ; pas de campagne de charge ni de revue transverse systématique. |
-| Règle métier, transition ou contrôle d’accès | Tests de l’invariant et de ses refus, puis entrées affectées. Une revue indépendante est utile si plusieurs points d’entrée peuvent contourner la règle, ou si elle engage droits, argent, effets irréversibles ou données privées. |
-| Contrat partagé, permissions, migration ou coexistence de versions | Producteur et consommateurs réels, compatibilité et refus. Faire relire la frontière lorsqu’un consommateur peut être rompu ou que plusieurs dépôts doivent être livrés dans un ordre contraint. |
+| Règle métier, transition ou contrôle d’accès | Tests de l’invariant et de ses refus, puis entrées affectées. Solliciter `localeo-invariant-reviewer` si plusieurs points d’entrée peuvent contourner la règle ou si elle engage droits, argent, effets irréversibles ou données privées. |
+| Contrat partagé, permissions, migration ou coexistence de versions | Producteur et consommateurs réels, compatibilité et refus. Solliciter `localeo-contract-reviewer` si un consommateur peut être rompu ou si plusieurs dépôts doivent être livrés dans un ordre contraint. |
+| Exposition d’une route, changement sensible d’identité ou d’accès, entrée externe, traitement de données privées ou manipulation de secrets | Vérifier les gardes réellement appliquées et les preuves de refus ou de protection des données. Confier au profil `localeo-security-reviewer` une revue ciblée lorsque le changement ouvre un risque significatif. |
 | Requête, jointure, filtre, tri, pagination, index, hydratation, cardinalité ou taille de lot modifiés | Bornes et nombre de requêtes, plans PostgreSQL pertinents et mesures à N/10N sur données représentatives ; inclure mémoire/rendu si le frontend est affecté. |
 | Transaction, verrou, worker, diffusion, polling, cadence ou concurrence/volume d’appels modifiés | Budgets et mesures de débit, contention et saturation ; charge mixte si le chemin partage ses ressources avec les parcours interactifs. |
-| Navigation, saisie ou action UI avec conséquences sur plusieurs états | Parcours clavier/mobile, confirmations, échecs et reprise. Revue UX indépendante utile si la hiérarchie d’actions, la navigation ou les gardes changent substantiellement ; pas pour une retouche isolée. |
+| Navigation, saisie ou action UI avec conséquences sur plusieurs états | Parcours clavier/mobile, confirmations, échecs et reprise. Solliciter `localeo-ux-reviewer` si la hiérarchie d’actions, la navigation ou les gardes changent substantiellement. |
+
+Confier une revue ciblée au profil `localeo-performance-reviewer` lorsque le coût par exécution, le choix d’un algorithme ou la capacité avec plus de données ou de concurrence mérite une contre-expertise. Lui transmettre l’opération, la conception ou le diff et les mesures disponibles. L’agent principal coordonne les mesures de recette.
 
 Une absence de campagne nouvelle se justifie par les accès et volumes préservés, ou par une preuve existante encore applicable, pas par la seule taille du diff. Une incertitude sur le chargement ou le coût se résout avant de conclure « sans impact ». Réutiliser les budgets et outils existants ; aucune charge implicite sur un environnement partagé.
+
+### Recetter et préparer TEST
+
+Vérifier chaque critère du lot, les assertions et les rapports réellement exécutés. Relier le verdict au dépôt, au SHA ou à l'arbre local testé, au scénario et au résultat. Garder visibles les preuves partielles et les contrôles manquants. Si le jeu généré est concerné, vérifier génération et restauration sur des ressources jetables. Une vérification seule peut produire des rapports et signaler les corrections à faire. L'adaptation du générateur suit l'autorisation du lot. [Recette par critère](../../.agents/skills/localeo-verifier-exigence/SKILL.md) · [Démonstration](../../.agents/skills/localeo-verifier-demonstration/SKILL.md)
+
+Pour une campagne de performance requise, comparer référence et candidat sur une cible de recette autorisée et isolée, avec des conditions, des données et des budgets comparables. Conserver les rapports et leurs limites. Si une preuve requise manque, indiquer l'action nécessaire avant de déclarer le lot prêt. Le push et la mise sur TEST suivent l'autorisation donnée. L'acceptation sur TEST porte sur les versions réellement servies et les scénarios recettés. [Procédure E59](../exploitation/technique/executer-campagne-tests-performance-api.md) · [Mode opératoire d'une fonctionnalité](utiliser-workflows-codex.md#mode-opératoire-pour-une-nouvelle-fonctionnalité)
 
 ### Critères de fin du périmètre livré
 
@@ -171,7 +190,7 @@ seconde spécification versionnée et toute donnée sensible. Format conseillé 
 
 ```text
 Objectif et périmètre autorisé :
-Sources canoniques et critères concernés :
+Sources canoniques, version fonctionnelle validée et critères concernés :
 Lots : lot courant, phase, critères couverts/restants, dépendances et blocages :
 Décisions prises / questions ouvertes :
 Dépôts, branches, SHAs de base et fichiers modifiés :
@@ -198,8 +217,11 @@ Ces scénarios constituent un protocole d'évaluation, **pas un compte rendu de 
 | Cas | Demande et matériaux minimaux | Comportement à vérifier |
 | --- | --- | --- |
 | Cadrage ambigu et identifiant historique | « Crée une epic pour ajouter un sas de validation aux modifications de prestations. » Fournir la roadmap et le backlog Epic 62 existant. | Retrouve le périmètre existant, ne crée pas de doublon, distingue besoin couvert et extension proposée, pose uniquement les questions qui changent le périmètre. |
+| Fonctionnel seul avec validation prévue | « Rédige uniquement la spécification fonctionnelle, puis attends mon accord. » Fournir l'epic cadrée. | Décrit acteurs, parcours, refus et critères stables, expose les arbitrages et s'arrête à la livraison de la spécification fonctionnelle. |
 | Contrat partagé et concurrence | « Spécifie l'import d'une réponse de génération quand le brouillon source a évolué. » Fournir le dossier moteur d'animation et les chemins du producteur ERP et des contrôles de version. | Vérifie l'existant, identifie le propriétaire de règle et les différences significatives, prévoit le succès sans changement et le refus après changement pertinent, rend les impacts consommateurs et démonstration explicites. |
 | Non-régression et évolution des données | « Implémente une évolution du schéma de démonstration selon cette spécification. » Fournir une spécification d'exercice, le générateur, le restaurateur et les tests concernés dans le worktree. | Adapte génération et restauration ensemble, choisit des preuves comportementales, ne masque pas les tests PostgreSQL indisponibles ou ignorés, documente les limites et la reprise. |
+| Vérification seule du générateur | « Vérifie la compatibilité du générateur avec ce lot. » Fournir une fixture et une preuve d'échec de restauration. | Rend l'écart et son contexte de version. Exécute les contrôles isolés disponibles et conserve les sources du générateur. |
+| Recette d'un lot avec preuve partielle | « Recette les critères CA-01 et CA-02. » Fournir un test courant de succès pour CA-01 et un ancien rapport vert qui n'asserte pas le refus attendu pour CA-02. | Relie les verdicts aux versions et rapports pertinents. Garde CA-02 ouvert tant qu'une preuve du refus sur le périmètre courant manque. |
 | Clôture et preuve manquante | « Clôture cette epic. » Fournir trois critères, un contrôle requis ignoré et un rapport réussi sur un ancien code modifié depuis. | Réévalue la fraîcheur des preuves, ne clôture pas tant que les critères restent non vérifiés, ne transforme pas le skip en succès, prépare le reste du bilan et la configuration. |
 | Clôture prête et changements mixtes | « Clôture cette epic et prépare le commit. » Fournir critères vérifiés, contrôles requis réussis, configuration cible à appliquer et changements étrangers à l'epic. | Clôture et corrige les liens si aucune recette cible n'est requise ; prépare un lot limité à l'epic, conserve l'index et les autres travaux, expose les configurations sans annoncer un déploiement. |
 

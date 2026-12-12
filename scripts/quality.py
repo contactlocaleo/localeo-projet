@@ -141,15 +141,17 @@ def load_registry(root):
     return registry
 
 
-def snapshot(root, registry):
+def snapshot(root, registry, *, repositories=None):
     states = {}
     for repo in registry["repositories"]:
+        if repositories is not None and repo["name"] not in repositories:
+            continue
         path = (root / repo["path"]).resolve()
         state = {"path": str(path), "sha": None, "dirty": None, "status": "missing"}
         if path.is_dir():
             try:
                 def git(*args):
-                    return subprocess.run(["git", "-C", str(path), *args], check=True,
+                    return subprocess.run(["git", "--no-optional-locks", "-C", str(path), *args], check=True,
                                           capture_output=True, text=True, encoding="utf-8", timeout=15).stdout.strip()
                 # A sibling directory inside some other Git repository is not a repository.
                 if Path(git("rev-parse", "--show-toplevel")).resolve() != path:
@@ -385,7 +387,7 @@ def run_checks(root, registry, profile, *, execute=False, timeout=1800, pg_bin_d
     return report
 
 
-def evidence_blockers(root, registry, report, current, *, max_age_hours=24, profile=None):
+def evidence_blockers(root, registry, report, current, *, max_age_hours=24, profile=None, check_id=None):
     blockers = []
     if not isinstance(report, dict) or report.get("kind") != "quality" or report.get("schema_version") != 1:
         return ["Unsupported quality evidence"]
@@ -396,6 +398,10 @@ def evidence_blockers(root, registry, report, current, *, max_age_hours=24, prof
     if report.get("registry_sha256_before") != report.get("registry_sha256"):
         blockers.append("Quality registry changed during checks")
     expected = selection(registry, profile or registry["quality"]["release_profile"])
+    if check_id is not None:
+        expected = [check for check in expected if check["id"] == check_id]
+        if not expected:
+            return [f"Check absent from the reported profile: {check_id}"]
     actual = report.get("checks", [])
     if not isinstance(actual, list) or not all(isinstance(item, dict) for item in actual):
         return ["Malformed check evidence"]
@@ -489,7 +495,7 @@ def prepare_release(root, registry, report_path=None, bundle=None, dataset=None,
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["plan", "run", "release"])
+    parser.add_argument("action", choices=["plan", "run", "release", "check-epic"])
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--profile", default="documentation-local")
     parser.add_argument("--output", type=Path)
@@ -501,7 +507,27 @@ def main(argv=None):
     parser.add_argument("--demonstration-required", action="store_true", help="Require dataset and strict PostgreSQL proof when demonstration is affected")
     parser.add_argument("--pg-bin-dir", type=Path, help="PostgreSQL client directory for explicitly selected demonstration profile")
     parser.add_argument("--timeout", type=int, default=1800, help="Seconds per check")
+    parser.add_argument("--lot", type=Path, help="Existing epic lot JSON for read-only check-epic")
+    parser.add_argument("--phase", choices=["implementation", "test", "dossier"], help="Passage to verify with check-epic")
     args = parser.parse_args(argv)
+    if args.action == "check-epic":
+        if args.lot is None or args.phase is None:
+            parser.error("check-epic requires --lot and --phase")
+        if args.output is not None or args.retry_of is not None:
+            parser.error("check-epic writes no report and accepts neither --output nor --retry-of")
+        # This subcommand reads evidence without writing an application bytecode cache.
+        previous = sys.dont_write_bytecode
+        sys.dont_write_bytecode = True
+        try:
+            if __package__:
+                from .epic_quality import check_epic_cli
+            else:
+                from epic_quality import check_epic_cli
+        finally:
+            sys.dont_write_bytecode = previous
+        return check_epic_cli(args.root, args.lot, args.phase)
+    if args.lot is not None or args.phase is not None:
+        parser.error("--lot and --phase are only available with check-epic")
     try:
         root = args.root.resolve()
         registry = load_registry(root)

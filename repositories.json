@@ -204,7 +204,7 @@
           "-s",
           "tests",
           "-p",
-          "test_quality.py"
+          "test_*quality.py"
         ]
       },
       "codex-workflows": {

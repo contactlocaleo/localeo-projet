@@ -67,6 +67,19 @@ class WorkflowValidationTests(unittest.TestCase):
         self.skill.write_text('---\nname: example\ndescription: [not, a, string]\n---\nWorkflow.')
         self.assertEqual(len(validate(self.root)), 2)
 
+    def test_validates_the_whole_discovery_block(self):
+        skill = '---\nname: example\ndescription: "Phase: verification"\n---\nWorkflow.'
+        self.skill.write_text(skill, encoding='utf-8')
+        self.assertEqual(validate(self.root), [])
+        for invalid in (
+            skill.replace('---\nWorkflow', 'broken: [unfinished\n---\nWorkflow'),
+            skill.replace('"Phase: verification"', 'Phase: verification'),
+            skill.replace('"Phase: verification"', '"unterminated'),
+        ):
+            with self.subTest(invalid=invalid):
+                self.skill.write_text(invalid, encoding='utf-8')
+                self.assertTrue(any('frontmatter invalide' in error for error in validate(self.root)))
+
     def deployment_metadata(self):
         skill = self.root / '.agents/skills/localeo-deployer/SKILL.md'
         skill.parent.mkdir(parents=True)
@@ -148,9 +161,49 @@ class WorkflowValidationTests(unittest.TestCase):
                 self.assertTrue(any('SessionStart' in error for error in validate(self.root)))
 
     def test_accepts_arbitrary_profile_count_and_a_worker_with_write_access(self):
-        for name in ('one-reviewer', 'two-reviewer', 'three-reviewer', 'example-worker'):
+        for name in ('one-worker', 'two-worker', 'three-worker', 'example-worker'):
             (self.profile.parent / f'{name}.toml').write_text(f'name = "{name}"\ndescription = "Scoped task"\ndeveloper_instructions = "Handle the assigned files."\nsandbox_mode = "workspace-write"\n')
         self.assertEqual(validate(self.root), [])
+
+    def test_existing_and_new_reviewers_require_read_only_mode(self):
+        names = ('localeo-performance-reviewer', 'localeo-security-reviewer', 'new-reviewer')
+        template = self.profile.read_text(encoding='utf-8')
+        for name in names:
+            reviewer = self.profile.with_name(f'{name}.toml')
+            reviewer.write_text(template.replace(self.profile.stem, name), encoding='utf-8')
+        self.assertEqual(validate(self.root), [])
+
+        for name in names:
+            reviewer = self.profile.with_name(f'{name}.toml')
+            content = reviewer.read_text(encoding='utf-8')
+            reviewer.write_text(content.replace('read-only', 'workspace-write'), encoding='utf-8')
+        self.assertEqual(validate(self.root), [
+            f'{name}: le profil de revue local doit rester en lecture seule' for name in names
+        ])
+
+    def test_guide_references_require_the_staged_profile(self):
+        guide = self.root / 'docs/organisation/codex.md'
+        guide.parent.mkdir(parents=True)
+        relative = self.profile.relative_to(self.root).as_posix()
+        guide.write_text(f'[Relecteur](../../{relative})\n', encoding='utf-8')
+        self.stage()
+        self.assertEqual(validate(self.root, staged=True), [])
+        self.git('rm', '--cached', relative)
+        self.assertEqual(validate(self.root), [])
+        self.assertTrue(any('configuration referencee absente' in item for item in validate(self.root, staged=True)))
+
+    def test_workflow_anchors_use_the_same_snapshot_as_the_source(self):
+        target = self.root / 'target.md'
+        target.write_text('# Revue\n\n## Sécurité — preuves\n', encoding='utf-8')
+        self.skill.write_text(self.skill.read_text(encoding='utf-8') + '\n[Preuve](../../../target.md#sécurité--preuves)\n',
+                              encoding='utf-8')
+        self.stage()
+        self.assertEqual(validate(self.root, staged=True), [])
+        target.write_text('# Revue\n\n## Nouvelle section\n', encoding='utf-8')
+        self.assertEqual(validate(self.root, staged=True), [])
+        self.assertTrue(any('ancre absente' in item for item in validate(self.root)))
+        self.git('add', 'target.md')
+        self.assertTrue(any('ancre absente' in item for item in validate(self.root, staged=True)))
 
     def test_rejects_malformed_and_incomplete_profiles(self):
         for content in ('[', 'name = "other"', 'name = "localeo-ux-reviewer"\ndescription = 42\ndeveloper_instructions = " "'):

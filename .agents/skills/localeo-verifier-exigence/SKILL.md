@@ -1,6 +1,6 @@
 ---
 name: localeo-verifier-exigence
-description: Vérifier la prise en compte d'une exigence Localeo dans les spécifications, l'implémentation et les preuves de comportement, avec traçabilité et écarts entre dépôts. Utiliser pour une demande de conformité ou de couverture ciblée, même sans identifiant d'epic. Ne déclenche pas à elle seule une correction ni une évolution produit.
+description: Vérifier une exigence ou les critères d'un lot Localeo dans les spécifications, le code et les preuves exécutées. Rendre un verdict par critère avec les écarts et les limites.
 ---
 
 # Vérifier une exigence Localeo
@@ -11,6 +11,8 @@ Lire le [guide transverse](../../../AGENTS.md), les sources utiles dans l’[ind
 
 Reprendre exigence, source, version applicable et ID lorsqu’ils existent. Décomposer en résultats observables (acteur, préconditions, déclencheur, succès, refus et effets interdits). Garder les IDs ; de simples repères locaux suffisent sans epic. La demande explicite peut être examinée même si sa source est introuvable. Une epic terminée ne prouve pas une évolution ultérieure.
 
+Pour un lot, relever le périmètre retenu, la version de la spécification et les critères associés. Réutiliser la matrice existante et couvrir chaque critère du lot, y compris les refus et comportements à préserver qui conditionnent son verdict.
+
 Distinguer demande, spécification et observation. Une divergence n’autorise pas à redéfinir l’exigence ; une ambiguïté qui change le verdict doit être clarifiée, en poursuivant les parties indépendantes. Délimiter la conclusion : documentaire si demandé, sinon code et preuves locales ; cible déployée seulement si identifiée et accessible.
 
 Suivre chaque critère jusqu’aux fichiers et appels effectifs : propriétaire domaine et entrées pour une règle ; producteur, source canonique, générateur, copie et consommateurs pour un contrat ; données, projection et rendu pour un parcours. Une recherche de mots-clés localise mais ne prouve ni conformité ni absence. Utiliser [localeo-invariants](../localeo-invariants/SKILL.md) si la règle, transition ou frontière exige cette revue ciblée.
@@ -18,6 +20,8 @@ Suivre chaque critère jusqu’aux fichiers et appels effectifs : propriétaire 
 ## Preuves et portée des actions
 
 Appliquer le [noyau des preuves](../../../docs/organisation/cycle-epic.md#documenter-les-preuves-et-préparer-la-livraison) et les [seuils proportionnés](../../../docs/organisation/cycle-epic.md#choisir-les-contrôles-et-la-revue-selon-le-risque) : assertions et résultats sur l’arbre courant, fraîcheur des rapports, impacts et absences justifiées. Un prompt ne garantit pas sa sortie ; examiner le résultat réel sans inventer de nouveau refus serveur. Si une preuve manque, donner le scénario discriminant et ses prérequis.
+
+Vérifier que l'assertion prouve le résultat métier ou le refus attendu, avec le bon acteur et les effets observables. Pour chaque preuve, relever le dépôt, le SHA ou l'arbre local testé, le scénario, la commande ou le rapport, le résultat et l'environnement s'il importe. Réutiliser une preuve d'une autre révision seulement si son applicabilité au périmètre courant est démontrée. Distinguer un échec, un contrôle ignoré ou interrompu et un succès sur un scénario partiel.
 
 La vérification seule conserve code applicatif et statuts ; les sorties temporaires restent possibles. Écrire dans le suivi canonique seulement si demandé. Si correction ou évolution est déjà autorisée, poursuivre avec [corriger](../localeo-corriger/SKILL.md) ou [faire évoluer](../localeo-faire-evoluer-epic/SKILL.md), puis revérifier ; sinon recommander les suites sans les implémenter.
 
@@ -35,4 +39,4 @@ Présenter d’abord les écarts bloquants, leur effet observable et leur preuve
 - **Non vérifiable en l’état** : preuve, accès ou arbitrage insuffisant ; préciser la condition pour conclure.
 - **Sans objet** : hors périmètre applicable, avec raison.
 
-Le verdict global garde tous les critères ouverts visibles. Distinguer réussites, échecs et non-exécutions, ainsi que dépôt absent ou non examiné. Ni statut d’epic, ni mention documentaire, ni total de tests verts ne prouve seul une exigence entière. Une preuve locale n’atteste pas un déploiement.
+Le bilan du lot garde les verdicts, les rapports et les preuves manquantes visibles par critère. Un lot est vérifié quand tous ses critères applicables sont vérifiés avec des preuves pertinentes. Distinguer la recette locale de celle d'un environnement déployé. Exposer les limites d'accès aux dépôts et les écarts avant de conclure.
