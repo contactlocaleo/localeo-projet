@@ -32,6 +32,20 @@ après deux clôtures, le ciblage du bouton d’actualisation des notifications,
 la couleur du lien de tirage à trois largeurs et le sélecteur de progression
 du Passeport à 390 px.
 
+Sur la base Marketplace `9faa6c9`, **Mes lots** attend le premier suivi avant
+d’afficher un tirage de la même participation. Un résultat déjà publié prend
+directement sa place. Les gains et les tirages indépendants restent disponibles
+pendant cette lecture.
+
+Les deux scénarios de `live-lots-first-read.spec.cjs` retardent le suivi avec
+et sans résultat publié. La section apparaissait trop tôt dans les deux cas
+sur la base `9faa6c9` (`2026-12-12T13-01-26-550Z-u1faPn`). La recette du
+correctif passe 19 scénarios Chromium à partir de cette base
+(`2026-12-12T13-02-43-245Z-sQbnAj)) et 31 tests Node ciblés. Le correctif
+concerne la présentation habitant. Les guides **Animation** et **Commerçant**
+décrivent respectivement le suivi des tirages par l’organisateur et la remise
+à partir du bon confirmé.
+
 ## E73-EVO-LIVE-DIMENSION-LIVE
 
 [Critères DL-01 à DL-05](localeo-live-entree-unique.md#e73-evo-live-dimension-live)
