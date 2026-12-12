@@ -68,6 +68,8 @@ Les services de Localeo Tâches restent responsables de l’éligibilité des re
 
 Pour les nettoyages annexes de vendabilité, le dépôt connaît les lignes modifiées au moment de l’opération. Remonter les références par lot depuis cette écriture. Ne dériver aucune activité individuelle des seuls totaux existants. Pour le classement CRM, intégrer au calcul de l’ordre les entrées dont l’échéance est effectivement traitée. En collecte de coûts, une observation de stockage constitue un fait à son niveau de mesure. Les lectures de données de dimension servant à rattacher le coût restent techniques. [Effets et purges de vendabilité](../../../../localeo-backend/app/application/commercialisation/services/batch_vendabilite.py) · [Classement CRM](../../../../localeo-backend/app/infrastructure/persistence/priorite.py) · [Sources de coûts](../../../../localeo-backend/app/infrastructure/exploitation/sources_couts.py)
 
+Pour la recette des suivis e-mail et SMS, relire un rebond `hardBounces` ou `softBounces`, puis tester un message qui porte déjà cet événement quand la consultation ne retrouve plus de résultat. La File de traitement présente le refus ou le report de livraison sous la référence de l’envoi original. [Qualification des retours Brevo](../../exploitation/batchs/reprendre-notifications-sortantes.md#qualifier-les-retours-de-livraison-brevo)
+
 ## Calendriers
 
 Ces 13 planifications couvrent 12 batchs. **Paris** désigne le fuseau IANA `Europe/Paris`. L’identité de l’occurrence inclut son instant UTC, ce qui permet de conserver les deux passages d’une heure locale répétée. Les profils Stripe ont chacun leur progression, et tous deux prennent le verrou du code `gestion_reversement.payouts.rattraper`.
