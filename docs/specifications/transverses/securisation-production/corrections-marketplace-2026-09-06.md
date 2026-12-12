@@ -149,7 +149,7 @@ bloque tous les boutons de paiement ; la validation serveur reste obligatoire.
 
 Contrat OpenAPI des routes concernees, extrait le 7 septembre 2026 : [OpenAPI](../../corrections-marketplace-2026-09-06.openapi.json).
 
-[Formation, procedure de livraison et recette](../../../comptes-rendus/migrations/marketplace/guide-corrections-marketplace-2026-09-06.md). Les corrections locales ne constituent pas une preuve de deploiement.
-
-Le [complément de recette issu de la Marketplace](../../../exploitation/deploiement/marketplace/guide-corrections-marketplace-2026-09-06.md)
-conserve la provenance des vérifications côté interface.
+Le [guide de formation, de livraison et de recette](../../../exploitation/deploiement/marketplace/guide-corrections-marketplace-2026-09-06.md)
+rassemble les consignes opérateur et les vérifications côté interface. Le
+[compte rendu historique](../../../comptes-rendus/migrations/marketplace/guide-corrections-marketplace-2026-09-06.md)
+documente les preuves de la première campagne et leur périmètre.

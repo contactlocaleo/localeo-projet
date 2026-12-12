@@ -116,15 +116,12 @@ implémentés**, migration TEST v313 appliquée ; preuves locales et limites AP-
 [bilan](verification-livraison.md#évolution--e73-evo-animation-productivite-12-novembre-2026).
 Clôture historique et évolution de clôture automatique conservées séparément.
 
-**Mise à jour du 18 novembre :** volet de clôture automatique retiré des travaux futurs selon E73-WA-DEC-03 ; report/rapport indépendants à recadrer. Les mentions de réalisation à faire ci-dessous décrivent le plan antérieur, conservé pour traçabilité.
-
-Évolution du **12 novembre 2026 — E73-EVO-CLOTURE-AUTO** : clôture automatique
-à la date de fin, option active par défaut pour les nouvelles animations,
-rapport e-mail aux responsables actifs et report avant clôture avec notification
-Live/WebPush. Les choix utilisateur sont confirmés. La
-[spécification canonique et les 12 critères CAF](fin-animation-archives.md#évolution-du-12-novembre-2026--clôture-automatique-et-report-de-fin)
-décrivent règles, refus, contrats, concurrence, migration et trois lots.
-Spécification seule, sans implémentation ; clôture historique E73 conservée.
+**Clôture programmée — arbitrage du 18 novembre 2026.** E73-WA-DEC-03 retire
+l’automatisation à la date de fin des travaux futurs. Le report de fin et le
+rapport aux responsables restent deux sujets distincts à recadrer. La
+[conception historique](archives/cloture-programmee-caf.md) conserve les douze
+critères CAF et les trois lots spécifiés le 12 novembre. Les
+[règles de clôture et d’archivage](fin-animation-archives.md) décrivent le périmètre actuel.
 
 Évolution du **11 novembre 2026 — E73-EVO-GAINS-SMS** : notification de lot
 complétée par SMS si un téléphone est renseigné, avec un lien court vers la

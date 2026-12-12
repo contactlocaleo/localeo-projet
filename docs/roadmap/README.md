@@ -1,5 +1,14 @@
 # Roadmap par etat
 
+Les index [À faire](a-faire/README.md), [En cours](en-cours/README.md),
+[Terminées](terminees/README.md), [Abandonnées](abandonnees/README.md) et les décisions de classement ci-dessous
+portent l’état produit. Les backlogs dédiés définissent les critères
+d’acceptation.
+
+## Chronologie des évolutions
+
+Chaque entrée datée décrit la situation à sa date.
+
 **6 décembre 2026 — EPIC 89, À faire.** Onboard guide le gestionnaire en cinq
 étapes, avec un écran par action. Le titulaire dépose sa convention dans Pro
 et peut proposer une prestation avant ou après l’ouverture de Coffrets.
@@ -220,13 +229,10 @@ Sept lots implémentés ; preuves fonctionnelles locales et migration TEST v313 
 [bilan](../specifications/epic-73-animation-et-ou-coffrets/verification-livraison.md#évolution--e73-evo-animation-productivite-12-novembre-2026).
 AP-22 reste partiellement vérifié (capacité complète et recette humaine). Statut historique E73 et compteurs inchangés.
 
-**Mise à jour du 18 novembre :** volet de clôture automatique retiré des travaux futurs selon E73-WA-DEC-03 ; report/rapport indépendants à recadrer. Les mentions de réalisation à faire ci-dessous décrivent le plan antérieur, conservé pour traçabilité.
-
-**12 novembre 2026 — E73-EVO-CLOTURE-AUTO** : clôture à échéance, rapport
-e-mail aux responsables et report de fin notifié dans Live/WebPush.
-[Spécification et critères CAF-01 à CAF-12](../specifications/epic-73-animation-et-ou-coffrets/fin-animation-archives.md#évolution-du-12-novembre-2026--clôture-automatique-et-report-de-fin).
-Trois choix utilisateur confirmés ; spécification seule, réalisation à faire.
-Clôture historique E73 et compteurs inchangés.
+**18 novembre 2026 — E73-WA-DEC-03.** L’arbitrage retire la clôture automatique
+à échéance du programme. Le report de date et le rapport aux responsables
+restent à recadrer séparément. La conception du 12 novembre et ses douze critères
+documentent le plan initial. [Archive E73-EVO-CLOTURE-AUTO](../specifications/epic-73-animation-et-ou-coffrets/archives/cloture-programmee-caf.md)
 
 **11 novembre 2026 — E73-EVO-GAINS-SMS** : notification de lot par SMS en
 complément des canaux existants si le téléphone est renseigné.
@@ -320,7 +326,10 @@ avant activation, rendez-vous en quatre phases et guide ERP. La
 [spécification V1.2 du 3 octobre](../specifications/epic-68-preparation-onboarding/README.md)
 trace ses 31 critères, les contrats et les tests attendus ; guide et supports sont
 rédigés. Seul le dépôt de pièces commerçant est différé ; l'espace de préparation
-est conservé, avec sept étapes et une prochaine action visible. Les paramètres ont été validés le 3 octobre et l'implémentation V1.2 est en cours. L'approbation éditoriale des supports et la recette déployée restent distinctes.
+est conservé, avec sept étapes et une prochaine action visible. Au 3 octobre,
+les paramètres avaient été validés et l’implémentation V1.2 était en cours.
+Le [bilan de clôture du 30 novembre](../specifications/epic-68-preparation-onboarding/verification-livraison.md#clôture-forcée-du-30-novembre-2026)
+consigne l’approbation des supports et les recettes restant à effectuer.
 Le 3 octobre, le parcours précise le contrat téléchargeable avant J, signé le
 jour J puis déposé par Localeo, ainsi qu'une confirmation explicite du gestionnaire
 avant chaque séquence d'envoi : pack mail/SMS validé ensemble, rappel et correctifs

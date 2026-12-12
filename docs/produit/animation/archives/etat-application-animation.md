@@ -1,18 +1,23 @@
-# Spécification produit et technique — Localeo Animation
+# Synthèse historique — Localeo Animation
 
-> Synthèse historique conservée : les tarifs et statuts peuvent différer des textes juridiques et de la roadmap ultérieurs. Voir [les écarts à arbitrer](../../../comptes-rendus/migrations/2026-09-18/compte-rendu-reorganisation-2026-09-18.md#points-conservés-à-arbitrer).
+> Les spécifications et les règles en vigueur sont accessibles depuis les
+> dossiers [EPIC 41](../../../specifications/epic-41-api/README.md) et
+> [EPIC 73](../../../specifications/epic-73-animation-et-ou-coffrets/README.md).
+> Les tarifs et statuts de cette archive sont à rapprocher des textes juridiques
+> et de la roadmap ultérieurs. Voir [les écarts à arbitrer](../../../comptes-rendus/migrations/2026-09-18/compte-rendu-reorganisation-2026-09-18.md#points-conservés-à-arbitrer)
+> et la [provenance des variantes](#provenance-et-variantes).
 
 ## Identification du document
 
 | Propriété | Valeur |
 | --- | --- |
 | Produit | Localeo Animation |
-| Nature | Spécification fonctionnelle et technique de référence |
+| Nature | Synthèse fonctionnelle et technique historique |
 | Version | 1.0 |
-| Date | 4 septembre 2026 |
+| Date du document d’origine | 4 septembre 2026 |
 | Périmètre | MVP partenaire, administration Localeo et intégrations associées |
 | Domaine principal | `animation_locale` |
-| Statut | Socle intégré ; souscription EPIC 47 à recetter avec Stripe Test |
+| Statut à la rédaction | Socle intégré. Souscription EPIC 47 à recetter avec Stripe Test. |
 
 Ce document décrit l'application **Localeo Animation** dans son ensemble. Les
 spécifications détaillées par EPIC restent les sources de vérité pour les
@@ -534,3 +539,32 @@ La procédure détaillée est disponible dans
 - [Tombola locale](../../../specifications/epic-53-tombola-locale/README.md)
 - [Participation des commerçants](../../../specifications/epic-56-validation-participation-commercants-animation/README.md)
 - [Spécification BUM pour Localeo Animation](../../../specifications/epic-50-conformite-fiscale-bum/localeo-animation.md)
+
+## Provenance et variantes
+
+Cette synthèse réunit les fichiers `etat-application-animation.md` et
+`etat-application-backend.md` tels qu’ils figurent dans `localeo-projet` à la
+révision `db102ab`. Le corps reprend le socle commun et les précisions de la
+variante Animation.
+
+- **Tirages.** La variante Backend regroupait la population éligible, le
+  tirage et l’envoi sous **Tirages et gains**. Elle décrivait des vues
+  Participants, Validations, Tirages/Gains, Flyers et Bilans filtrées côté
+  serveur, avec `page/page_size` pour les listes stables et un curseur pour
+  les flux live et l’audit. La variante Animation décrit la séparation des
+  tirages et des remises et précise la lecture par curseur des tirages à partir
+  du 15 novembre 2026. [Suivi en direct](#13-suivi-en-direct)
+- **Session.** Les précisions incombant au frontend dans la section historique
+  viennent de la variante Animation, notamment le Bearer en mémoire et le
+  retrait de `localeo_session`. La variante Backend décrit le jeton opaque et
+  la session serveur d’une durée nominale de huit heures. Le fonctionnement
+  courant par cookie est décrit dans la référence de session navigateur.
+  [Session historique](#6-authentification-et-contexte) · [Session navigateur actuelle](../../../specifications/transverses/identite-acces/session-animation.md)
+
+### Chargement BUM groupé (F10)
+
+Dans la variante Backend, le catalogue lit la politique active une fois par
+requête et charge les coffrets et qualifications de la page en deux lectures
+groupées. Le nombre de lectures BUM ne croît pas avec le nombre de coffrets de
+la page. Les motifs de blocage restent identiques au contrôle unitaire et
+aucun cache global ne retarde une requalification. [Spécification BUM](../../../specifications/epic-50-conformite-fiscale-bum/localeo-animation.md)

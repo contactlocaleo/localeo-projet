@@ -1,4 +1,4 @@
-# Variantes à harmoniser
+# Écarts documentaires historiques
 
 Mise à jour du 18 septembre 2026 : les 19 variantes des spécifications ont été fusionnées après comparaison de leur contenu. Les apports propres aux interfaces et les divergences historiques restent dans les documents canoniques. Voir le [bilan](../comptes-rendus/migrations/2026-09-18/reorganisation-specifications-2026-09-18.md) et le [manifeste des sources et destinations](../comptes-rendus/migrations/2026-09-18/reorganisation-specifications-2026-09-18.json).
 

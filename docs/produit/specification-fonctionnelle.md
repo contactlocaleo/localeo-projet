@@ -6,8 +6,10 @@
 
 Ce document decrit les fonctions metier actuellement portees par `localeo-backend`.
 
-La spécification fonctionnelle et technique propre au portail partenaire est
-disponible dans [Localeo Animation](animation/archives/etat-application-backend.md).
+Le [dossier du portail partenaire](../specifications/epic-41-api/README.md)
+présente le socle de Localeo Animation. Les évolutions et leurs critères sont
+documentés dans [Animation et/ou Coffrets](../specifications/epic-73-animation-et-ou-coffrets/README.md)
+et le [parcours organisateur](../specifications/epic-85-parcours-organisateur/README.md).
 
 Le backend couvre une marketplace locale de coffrets digitaux multi-prestations :
 

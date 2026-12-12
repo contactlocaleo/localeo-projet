@@ -1,6 +1,8 @@
 # Architecture applicative EPIC 41 - Domaine animation locale
 
-> Réorganisation du 18 septembre 2026 : une variante applicative distincte existe ; consulter [les versions et écarts conservés](../../organisation/variantes-a-harmoniser.md). Ce classement ne tranche pas leurs divergences.
+> Historique documentaire. La copie Animation identique à cette conception a
+> été retirée le 17 novembre 2026. Les formulations divergentes sur les flyers
+> gardent leur provenance dans le [registre des écarts](../../organisation/variantes-a-harmoniser.md).
 
 ## Statut
 

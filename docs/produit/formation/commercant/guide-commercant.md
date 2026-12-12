@@ -4,7 +4,9 @@ Pour l’onboarding et l’usage quotidien, remettre le guide pédagogique illus
 
 ## Connexion
 
-Connectez-vous avec votre login et votre mot de passe, ou utilisez votre carte QR. Une session expirée demande une nouvelle connexion. La déconnexion quitte immédiatement le compte sur cet appareil ; si le réseau empêche la révocation distante, un message le précise. Ne partagez ni carte QR ni lien de mot de passe.
+Saisissez votre adresse email et votre mot de passe, puis choisissez **Se connecter**. Si vous avez déjà créé une clé d’accès et que le bouton apparaît, choisissez **Se connecter avec une clé d’accès** et confirmez sur votre appareil. [Créer et utiliser une clé d’accès](guide-quotidien-commercant.md#2--créer-une-clé-daccès-et-vous-connecter)
+
+Reconnectez-vous si votre session expire. La déconnexion ferme immédiatement votre session sur cet appareil. Si le réseau empêche la révocation distante, un message vous en informe. Gardez pour vous vos liens de réinitialisation de mot de passe.
 
 ## Fonctions ouvertes pour votre commerce
 

@@ -1,7 +1,9 @@
-# Guide de formation — corrections de préproduction Animation
+# Localeo Animation — Gestes avancés et recette
 
-Ce guide accompagne les correctifs ANIM-001 à ANIM-014. Les états affichés
-proviennent du backend; le navigateur ne confirme pas un paiement ou un tirage.
+Ce guide complète le [guide quotidien](guide-quotidien-animation.md) avec les
+gestes avancés et les scénarios de recette, dont ceux des correctifs ANIM-001
+à ANIM-014. Pour vérifier le résultat d’un paiement ou d’un tirage, appuyez-vous
+sur l’état renvoyé par le serveur.
 
 ## Répondre aux habitants depuis une animation ou la boîte globale
 

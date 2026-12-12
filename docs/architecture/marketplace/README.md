@@ -1,7 +1,6 @@
 # Architecture de Marketplace et Localeo Live
 
-- [Architecture du frontend](frontend-architecture-marketplace.md)
-- [Spécification technique de Marketplace](specification-technique-marketplace.md)
+- [Architecture et fonctionnement technique du frontend](frontend-architecture-marketplace.md)
 - [Architecture CSS](css-architecture.md)
 - [Lectures du catalogue](catalogue-reads-performance.md)
 

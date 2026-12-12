@@ -139,13 +139,16 @@ Responsabilites :
 - fournir les value objects ;
 - definir les contrats de repositories.
 
-Principe DDD cible :
+Classement par domaine :
 
-- `app/domaine/entities` contient les entites metier, avec une classe par entite et un nom explicite ;
+- `app/domaine/<domaine>/` regroupe les règles, entités, ports et objets-valeur
+  du domaine. Les catégories `entities/`, `value_objects/`, `repositories/`
+  et `exceptions/` se trouvent dans le dossier du domaine qui les utilise ;
+- `app/domaine/shared/` rassemble les primitives métier partagées ;
+- chaque entite metier occupe un fichier dedie au nom explicite ;
 - les enums et statuts fortement rattaches a une entite restent dans le fichier de cette entite au debut ;
-- `app/domaine/value_objects` contient les value objects, avec une classe par value object ;
-- `app/domaine/repositories` contient les ports repositories, avec une classe ou un protocole par repository ;
-- `app/domaine/exceptions` contient les exceptions metier, avec une classe par exception ;
+- les objets-valeur, ports de repository et exceptions métier utilisent
+  chacun leur fichier dédié ;
 - les anciens modules domaine larges ne doivent pas rester comme facades de compatibilite durables apres la migration ;
 - les renommages publics du domaine sont acceptes pendant la migration one-shot si les imports consommateurs sont migres immediatement ;
 - tout renommage public doit etre applique dans tous les imports consommateurs dans la meme passe ;
@@ -157,6 +160,9 @@ Principe DDD cible :
 - toute nouvelle Epic identifie ses agregats, invariants et transitions avant ses services applicatifs et API ;
 - toute regle existante modifiee dans `app/application` doit etre replacee dans le domaine lorsque sa nature
   metier le permet, conformement a l'[ADR domaine d'abord](../general/adr/ADR-2026-08-28-domaine-avant-services-applicatifs.md).
+
+Voir la [cartographie des domaines](domaines-fonctionnels.md) pour leurs
+responsabilités.
 
 ### Couche Infrastructure
 
@@ -284,21 +290,19 @@ Back-office -> reprise Stripe idempotente si necessaire
 - Signature Stripe.
 - Session admin SQLAdmin.
 - Protection middleware des routes `/internal/*`.
+- Contrôle des hôtes, en-têtes de sécurité et garde d’origine CSRF.
+- Documentation OpenAPI publique filtrée et accès administrateur pour les
+  autres surfaces.
 - Audit metier persistant.
 - Documents prives servis via backend uniquement, sans exposition directe des URLs de stockage.
 - Cloisonnement applicatif des documents prives commercants : un commercant authentifie ne peut consulter que les documents rattaches a son propre compte.
 
-### A durcir avant production
+### Vérifications de sécurité
 
-- fermer les endpoints publics d'ecriture non publics ;
-- proteger upload image ;
-- ajouter CSRF back-office ;
-- rediger query strings et tokens dans les logs ;
-- supprimer les tokens sensibles des URLs ou les isoler derriere liens courts/echange POST ;
-- desactiver ou proteger OpenAPI en production ;
-- ajouter TrustedHost/security headers ;
-- sortir les secrets des fichiers suivis Git ;
-- formaliser retention RGPD et purge des donnees sensibles.
+Le [suivi des vérifications dans la spécification technique](specification-technique.md#72-suivi-des-vérifications-de-sécurité)
+relie l’état historique de préproduction aux protections présentes dans le
+code. Les [conventions de sécurité](../general/conventions-securite.md)
+définissent les contrôles à préserver sur les parcours modifiés.
 
 ## 9. Back-office
 

@@ -1,6 +1,6 @@
 # Architecture de Localeo Animation
 
-- [Configuration par environnement](env.md)
+- [Configuration de l’API en développement](../../../../localeo-animation/README.md#installation-et-développement) et [configuration requise au build](../../../../localeo-animation/README.md#vérifications)
 - [Session navigateur](session-navigateur.md)
 - [Adaptation mobile](mobile.md)
 

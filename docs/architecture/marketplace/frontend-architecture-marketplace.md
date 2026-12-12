@@ -1,528 +1,193 @@
-# Architecture Frontend Marketplace
+# Architecture frontend de Marketplace et Localeo Live
 
 ## Objectif
 
-Ce document dÃ©crit l'architecture frontend actuelle de la marketplace Localeo, ses responsabilitÃ©s, ses flux principaux, ses choix techniques et les points de vigilance pour les Ã©volutions futures.
+Le dépôt `localeo-marketplace` porte la découverte des commerces et des
+coffrets, les parcours d’achat et de consultation, ainsi que l’expérience
+habitant de Localeo Live. Marketplace et Live partagent le même build public
+`COFFRETS`. Le portail organisateur appartient à `localeo-animation`.
 
-Le pÃ©rimÃ¨tre couvre :
-
-- l'application React/Vite
-- le routage et les pages mÃ©tier
-- la gestion des donnÃ©es et de l'Ã©tat
-- la configuration runtime
-- le mode de dÃ©ploiement statique et Render Web Service
-
-## Vue d'ensemble
-
-La marketplace est une SPA React construite avec Vite. Elle expose un parcours principal court :
-
-1. recherche d'une ville
-2. consultation des coffrets disponibles
-3. dÃ©tail d'un coffret
-4. paiement ou parcours pro
-
-L'application est organisÃ©e autour de quatre axes :
-
-- `pages` pour les Ã©crans mÃ©tier
-- `components` pour les composants de prÃ©sentation rÃ©utilisables
-- `services` pour les accÃ¨s API, la configuration et les helpers mÃ©tier
-- `store` pour la persistance lÃ©gÃ¨re de contexte en session
+Le frontend présente les faits reçus et orchestre la navigation. Le backend
+décide des droits, de la disponibilité de l’offre, de l’état du paiement et des
+règles de participation. [Parcours publics Marketplace](../../specifications/epic-81-parcours-ux-marketplace/README.md)
+· [Contrats Localeo Live](../../specifications/epic-42-localeo-live/README.md)
 
 ## Stack technique
 
-- React 18
-- React Router DOM
-- TanStack Query
-- Vite
-- CSS global maison sans design system externe
-
-EntrÃ©e principale : [main.jsx](../../../../localeo-marketplace/src/main.jsx)
+Le [package de l’application](../../../../localeo-marketplace/package.json)
+déclare React 18, React Router DOM 7, TanStack Query 5 et Vite 8.
+Le [README applicatif](../../../../localeo-marketplace/README.md) porte les
+prérequis Node et les commandes de démarrage, de build et de vérification.
 
 ## Architecture applicative
 
-### Composition gÃ©nÃ©rale
-
-Le frontend suit une architecture simple de type :
-
-- `App` = composition du layout global et des routes
-- `pages` = orchestration de l'Ã©cran, chargement des donnÃ©es, navigation
-- `components` = rendu rÃ©utilisable, skeletons, feedback, breadcrumb, blocs de valeur
-- `services` = couche d'accÃ¨s aux API et logique transverse
-- `store` = persistance temporaire via `sessionStorage`
-
-Cette architecture est adaptÃ©e Ã  un produit de taille petite Ã  moyenne, avec un nombre de flux encore limitÃ©.
+| Emplacement | Responsabilité |
+| --- | --- |
+| [`src/App.jsx`](../../../../localeo-marketplace/src/App.jsx) | Composer le cadre de la surface, les routes, les redirections de compatibilité et les conditions d’entrée liées aux flags. |
+| [`src/pages/`](../../../../localeo-marketplace/src/pages) et [`src/live/`](../../../../localeo-marketplace/src/live) | Orchestrer les écrans Marketplace et Live, le chargement, la navigation et les interactions. |
+| [`src/components/`](../../../../localeo-marketplace/src/components) | Fournir les composants de présentation réutilisables, les squelettes et les retours visibles. |
+| [`src/services/`](../../../../localeo-marketplace/src/services) | Centraliser les accès API, la configuration et les transformations partagées. |
+| [`src/store/`](../../../../localeo-marketplace/src/store) | Conserver le contexte de session nécessaire aux parcours Marketplace. |
 
 ## Rendu et bootstrap
 
-Point d'entrÃ©e : [main.jsx](../../../../localeo-marketplace/src/main.jsx)
-
-ResponsabilitÃ©s :
-
-- crÃ©ation du `QueryClient`
-- montage React
-- activation de `BrowserRouter`
-- chargement des feuilles CSS globales
-
-DÃ©cisions structurantes :
-
-- le routeur utilise `BrowserRouter`
-- la politique React Query est dÃ©finie globalement
-- les styles sont chargÃ©s globalement, sans CSS modules
-
-Implication :
-
-- les URLs doivent Ãªtre compatibles avec la stratÃ©gie hash
-- les liens absolus applicatifs doivent intÃ©grer cette contrainte
+[main.jsx](../../../../localeo-marketplace/src/main.jsx) monte React avec
+`BrowserRouter`, configure le `QueryClient` et charge les feuilles de style
+communes. Les pages sont chargées avec `React.lazy`. Le fallback sous
+`Suspense` s’adapte à la surface ouverte.
 
 ## Routage
 
-DÃ©finition des routes : [App.jsx](../../../../localeo-marketplace/src/App.jsx)
+[App.jsx](../../../../localeo-marketplace/src/App.jsx) est la référence pour les
+routes et leurs flags. Les liens entrants utilisent le chemin navigateur
+normal et l’hébergement sert le shell SPA pour ces chemins.
 
-Pages principales :
+| Parcours | Entrées |
+| --- | --- |
+| Découverte Marketplace | `/accueil`, `/recherche`, `/city`, `/commercant`, `/coffrets` et `/coffret`. L’ancienne entrée `/search` redirige vers la recherche courante. |
+| Paiement particulier | `/retour-paiement`, `/confirmation` et `/echec-paiement` affichent les étapes et résultats du retour d’achat. |
+| Commande et activation professionnelles | `/commande-pro`, `/confirmation-pro`, `/mes-coffrets-pro`, `/achat/:achatId`, `/activer-coffret` et `/activation-confirmee`. |
+| Consultation et services liés au coffret | `/consulter-detail-coffret`, `/afficher-resume-coffret`, `/qr-impression` et `/coffret/:instanceId/facturation`. |
+| Localeo Live | `/live/*` monte [LiveApp](../../../../localeo-marketplace/src/live/LiveApp.jsx). Les entrées historiques de participation conservent leurs redirections ou leurs lecteurs dédiés. |
+| Documents juridiques | `/juridique` et `/live/juridique` disposent de vues par surface, avec lecture des versions et de leur historique. Les alias publics sont définis dans App. [Intégration juridique Marketplace et Live](../../juridique/publication/marketplace.md) |
 
-- `/search`
-- `/city`
-- `/coffrets`
-- `/coffret`
-- `/confirmation`
-- `/commande-pro`
-- `/confirmation-pro`
-- `/mes-coffrets-pro`
-- `/activer-coffret`
-- `/activation-confirmee`
-- `/retour-paiement`
-- `/echec-paiement`
+La racine Marketplace rejoint `/accueil`. Sur l’origine dédiée à Live,
+l’entrée redirige vers le carnet selon la configuration publique. Live
+dispose de son propre cadre de navigation. Les routes juridiques sous
+`/live/juridique` conservent leur lecteur et leur cadre dédiés à la lecture
+documentaire. [Entrées par domaine et compatibilité](../../exploitation/environnements/configurer-epic-73.md)
 
-Le chargement des pages est lazy via `React.lazy`, avec `Suspense`.
+## Découpage par domaines fonctionnels
 
-ResponsabilitÃ© de `App.jsx` :
+- **Découverte.** La [recherche](../../../../localeo-marketplace/src/pages/SearchResultsPage.jsx)
+  et la [page commune](../../../../localeo-marketplace/src/pages/CityPage.jsx)
+  orientent vers les commerces et les coffrets. Les lectures de liste
+  respectent leurs contrats de pagination.
+- **Achat.** La [fiche coffret](../../../../localeo-marketplace/src/pages/CoffretPage.jsx)
+  présente l’offre et initie le paiement. Le
+  [retour de paiement](../../../../localeo-marketplace/src/pages/RetourPaiementPage.jsx)
+  restitue le résultat d’après l’état confirmé par le backend.
+- **Gestion de commande.** La
+  [commande pro](../../../../localeo-marketplace/src/pages/CommandeProPage.jsx)
+  et la [gestion des coffrets](../../../../localeo-marketplace/src/pages/MesCoffretsProPage.jsx)
+  couvrent l’achat multiple, la consultation, l’activation et l’envoi de liens.
+- **Consultation et impression.** La
+  [consultation d’instance](../../../../localeo-marketplace/src/pages/CoffretInstancePage.jsx)
+  charge le coffret et ses prestations au moyen du droit de lecture prévu.
+  [QrPrintPage](../../../../localeo-marketplace/src/pages/QrPrintPage.jsx) gère
+  le chargement et l’impression du QR pour le parcours prévu.
+- **Participations et carnet.** [LiveApp](../../../../localeo-marketplace/src/live/LiveApp.jsx)
+  oriente les parcours par moteur et par version. Le carnet conserve ses
+  entrées et ses accès personnels selon les règles de
+  [Localeo Live](../../specifications/epic-42-localeo-live/README.md).
 
-- fournir le layout global
-- filtrer certaines routes via feature flags
-- maintenir une navigation de haut niveau simple
-
-## DÃ©coupage par domaines fonctionnels
-
-### 1. DÃ©couverte
-
-Pages :
-
-- [SearchCityPage.jsx](d:/OneDrive/Bureau/Documents/GitHub/localeo-marketplace/src/pages/SearchCityPage.jsx)
-- [CityPage.jsx](../../../../localeo-marketplace/src/pages/CityPage.jsx)
-- [CoffretsPage.jsx](../../../../localeo-marketplace/src/pages/CoffretsPage.jsx)
-
-ResponsabilitÃ©s :
-
-- recherche de ville
-- affichage de la sÃ©lection locale
-- navigation vers le dÃ©tail d'un coffret
-
-### 2. Produit / conversion
-
-Pages :
-
-- [CoffretPage.jsx](../../../../localeo-marketplace/src/pages/CoffretPage.jsx)
-- [ConfirmationPage.jsx](../../../../localeo-marketplace/src/pages/ConfirmationPage.jsx)
-- [RetourPaiementPage.jsx](../../../../localeo-marketplace/src/pages/RetourPaiementPage.jsx)
-- [StatutPaiementPage.jsx](../../../../localeo-marketplace/src/pages/StatutPaiementPage.jsx)
-
-ResponsabilitÃ©s :
-
-- chargement du dÃ©tail coffret
-- enrichissement avec les commerÃ§ants associÃ©s
-- initialisation du paiement
-- suivi de retour de paiement
-
-### 3. Parcours pro / gestion
-
-Pages :
-
-- [CommandeProPage.jsx](../../../../localeo-marketplace/src/pages/CommandeProPage.jsx)
-- [ConfirmationProPage.jsx](../../../../localeo-marketplace/src/pages/ConfirmationProPage.jsx)
-- [MesCoffretsProPage.jsx](../../../../localeo-marketplace/src/pages/MesCoffretsProPage.jsx)
-- [ActiverCoffretPage.jsx](../../../../localeo-marketplace/src/pages/ActiverCoffretPage.jsx)
-- [ActivationConfirmeePage.jsx](../../../../localeo-marketplace/src/pages/ActivationConfirmeePage.jsx)
-
-ResponsabilitÃ©s :
-
-- commande multi-coffrets
-- consultation d'achat
-- activation et envoi de liens
-- affichage de statuts mÃ©tier
-
-## Gestion des donnÃ©es
+## Gestion des données
 
 ### Couche API
 
-Fichier principal : [api.js](../../../../localeo-marketplace/src/services/api.js)
+[api.js](../../../../localeo-marketplace/src/services/api.js) construit les
+requêtes à partir de la base configurée, interprète les réponses et propage
+l’identifiant de requête dans les erreurs lorsqu’il est disponible. La couche
+HTTP transmet les autorisations, signaux d’annulation et clés d’idempotence
+attendus par chaque contrat.
 
-RÃ´le :
-
-- centraliser les appels HTTP
-- construire les URLs Ã  partir de la base API
-- parser et uniformiser les erreurs
-- gÃ©rer les en-tÃªtes de gestion pour les parcours pro
-
-Points importants :
-
-- la base API vient de `LOCALEO_API_BASE_URL`
-- en production, un warning console est Ã©mis si la base API reste relative
-- certains tokens sont lus depuis l'URL puis persistÃ©s en session
-
-API exposÃ©es :
-
-- villes
-- coffrets
-- commerÃ§ants
-- paiements
-- achats
-- activation
+Le catalogue public et les lectures personnelles utilisent leurs contrats
+respectifs. La consultation consommateur réunit l’instance, ses prestations et
+les informations publiques du coffret source lorsqu’il est disponible. Les
+règles de lecture, dont le contrôle territorial et la pagination, sont
+détaillées dans les [lectures du catalogue](catalogue-reads-performance.md) et
+dans les [spécifications par parcours](../../specifications/INDEX.md).
 
 ### React Query
 
-TanStack Query est la couche standard de rÃ©cupÃ©ration et cache.
+Les réglages par défaut sont définis dans
+[main.jsx](../../../../localeo-marketplace/src/main.jsx). La fraîcheur est de
+60 secondes, la collecte du cache de 10 minutes et une relance est prévue en
+cas d’échec. La reprise au focus de la fenêtre est désactivée par défaut.
 
-RÃ¨gles globales dÃ©finies dans [main.jsx](../../../../localeo-marketplace/src/main.jsx) :
+La [recherche multiscope](../../../../localeo-marketplace/src/components/MarketplaceMultiScopeSearch.jsx)
+attend 400 ms avant la recherche et utilise une fenêtre de fraîcheur de
+30 secondes. Son signal d’annulation est transmis de la requête React Query au
+client HTTP. L’annulation concerne le transport du navigateur.
 
-- `staleTime = 60s`
-- `gcTime = 10 min`
-- `retry = 1`
-- pas de refetch au focus fenÃªtre
+### État local de session
 
-Usage observÃ© :
+[sessionStore.js](../../../../localeo-marketplace/src/store/sessionStore.js)
+conserve le contexte Marketplace de l’onglet dans `sessionStorage` sous la
+clé `localeo-marketplace`. Les mises à jour fusionnent le contexte dans un
+objet JSON. Les pages gardent localement les états de saisie, de chargement
+et de retour d’action.
 
-- `useQuery` pour les vues simples
-- `useQueries` pour charger plusieurs entitÃ©s liÃ©es
-- `prefetchQuery` pour accÃ©lÃ©rer le parcours
-
-### Ã‰tat local de session
-
-Fichier : [sessionStore.js](../../../../localeo-marketplace/src/store/sessionStore.js)
-
-Le store session sert Ã  conserver :
-
-- la ville sÃ©lectionnÃ©e
-- le coffret sÃ©lectionnÃ©
-- certains rÃ©sultats dÃ©jÃ  chargÃ©s
-- des jetons utiles au parcours pro
-
-Choix architectural :
-
-- stockage minimal
-- sÃ©rialisation JSON simple
-- pas de state manager global dÃ©diÃ©
-
-Ce choix reste adaptÃ© tant que :
-
-- le nombre de flows transverses reste limitÃ©
-- les dÃ©pendances entre Ã©crans restent simples
+Le [carnet Live](../../../../localeo-marketplace/src/live/liveLibrary.js)
+utilise IndexedDB pour ses entrées propres à l’origine courante. Les
+autorisations de lecture ou de gestion suivent les contrats de chaque
+parcours. Les liens d’accès personnels relèvent des
+[conventions de sécurité](../general/conventions-securite.md).
 
 ## Configuration et feature flags
 
 ### Runtime config
 
-Fichier : [runtimeConfig.js](../../../../localeo-marketplace/src/services/runtimeConfig.js)
-
-Le frontend lit `window.__APP_CONFIG__` via :
-
-- [public/app-config.js](../../../../localeo-marketplace/public/app-config.js) pour le mode statique
-- [server.cjs](../../../../localeo-marketplace/server.cjs) pour le mode Render Web Service
-
-Variables principales :
-
-- `LOCALEO_API_BASE_URL`
-- `LOCALEO_FEATURE_PAYMENT_ENABLED`
-- `LOCALEO_FEATURE_PRO_ORDERS_ENABLED`
-- `LOCALEO_FEATURE_HOME_DISCOVERY_TILES_ENABLED`
+[runtimeConfig.js](../../../../localeo-marketplace/src/services/runtimeConfig.js)
+lit la configuration publique de `window.__APP_CONFIG__` avec un repli sur
+les valeurs injectées au build. Les clés autorisées sont déclarées dans
+[public-config.cjs](../../../../localeo-marketplace/scripts/public-config.cjs).
+Les commandes et valeurs d’exemple sont dans la
+[configuration du README](../../../../localeo-marketplace/README.md#configuration-et-build).
 
 ### Feature flags
 
-Fichier : [featureFlags.js](../../../../localeo-marketplace/src/services/featureFlags.js)
+[featureFlags.js](../../../../localeo-marketplace/src/services/featureFlags.js)
+expose les flags lus par le routage et les parcours. La commande pro exige
+à la fois le paiement standard et le flag de commande pro. Les demandes de
+facture et le crédit entreprise utilisent leurs propres flags.
 
-RÃ´le :
+## Ressources visuelles et styles
 
-- transformer des chaÃ®nes de config en boolÃ©ens
-- fournir une API mÃ©tier simple au reste de l'application
+[shared.js](../../../../localeo-marketplace/src/services/shared.js) porte le
+formatage des prix, les libellés de coffrets, la résolution d’images et la
+sélection des visuels de repli. Les choix de composition, de chargement et de
+classes partagées sont décrits dans l’[architecture CSS](css-architecture.md).
 
-Flags actuels :
-
-- activation du paiement standard
-- activation du parcours pro
-- activation des vignettes de dÃ©couverte home
-
-## Ressources visuelles et helpers mÃ©tier
-
-Fichier : [shared.js](../../../../localeo-marketplace/src/services/shared.js)
-
-ResponsabilitÃ©s :
-
-- libellÃ©s mÃ©tiers de types de coffret
-- formatage de prix
-- sÃ©lection des images fallback
-- normalisation de `image_uri`
-- enrichissement d'un coffret avec ses commerÃ§ants
-
-Point important :
-
-`resolveImageUri` normalise les chemins relatifs du contrat API en `/api/...`, y compris les images `/public/images/...`, tout en prÃ©servant les assets statiques.
-
-## Styles
-
-Fichiers :
-
-- [site-base.css](../../../../localeo-marketplace/src/styles/site-base.css)
-- [marketplace.css](../../../../localeo-marketplace/src/styles/marketplace.css)
-- [marketplace-digital.css](../../../../localeo-marketplace/src/styles/marketplace-digital.css)
-
-StratÃ©gie actuelle :
-
-- styles globaux
-- convention de classes structurÃ©e mais non encapsulÃ©e
-- forte densitÃ© fonctionnelle dans `marketplace.css`
-
-Avantages :
-
-- rapiditÃ© d'itÃ©ration
-- faible coÃ»t d'entrÃ©e
-- styles faciles Ã  appliquer transversalement
-
-Limites :
-
-- risque de rÃ©gression CSS croisÃ©e
-- difficultÃ© croissante de maintenance
-- responsabilitÃ© trop concentrÃ©e dans un seul fichier
-
-## DÃ©ploiement
+## Déploiement
 
 ### 1. Mode statique
 
-Build :
-
-- Vite gÃ©nÃ¨re `dist`
-- un script gÃ©nÃ¨re aussi `app-config.js` Ã  partir des `.env*`
-
-Contrainte :
-
-- pas de proxy Vite en production
-- l'API doit Ãªtre adressÃ©e via `LOCALEO_API_BASE_URL`
+Le build Vite produit `dist/`. Le script de build y écrit la configuration
+publique du mode choisi et les règles de robots. L’hébergement statique
+dessert les chemins Marketplace et Live avec un fallback SPA.
 
 ### 2. Mode Render Web Service
 
-Serveur : [server.cjs](../../../../localeo-marketplace/server.cjs)
+[server.cjs](../../../../localeo-marketplace/server.cjs) sert le bundle et
+produit `/app-config.js` à partir de son environnement serveur. Il sert
+`index.html` sur les routes applicatives. Les ressources absentes sous
+`/assets/` ou `/legal/` reçoivent un 404.
 
-RÃ´le :
-
-- servir les fichiers statiques de `dist`
-- gÃ©nÃ©rer `/app-config.js` dynamiquement depuis `process.env`
-- fournir un fallback SPA vers `index.html`
-
-Implication :
-
-- la configuration dÃ©ployÃ©e peut Ãªtre changÃ©e via variables d'environnement Render
-- un redÃ©marrage ou redeploy reste nÃ©cessaire pour relire `process.env`
-
-## Flux principaux
-
-### Flux 1 - DÃ©couverte d'un coffret
-
-1. l'utilisateur arrive sur `/search`
-2. il recherche une ville
-3. la ville est persistÃ©e dans `sessionStorage`
-4. la page `/coffrets` charge ville, coffrets et commerÃ§ants
-5. le clic sur un coffret envoie vers `/coffret`
-6. la page coffret recharge le dÃ©tail et enrichit les prestations
-
-### Flux 2 - Achat standard
-
-1. la page coffret collecte email et tÃ©lÃ©phone
-2. le frontend appelle `/paiements/initialiser`
-3. le backend renvoie `checkout_url`
-4. le navigateur est redirigÃ©
-5. les pages de retour/confirmation clÃ´turent le parcours
-
-### Flux 3 - Parcours pro
-
-1. commande entreprise
-2. rÃ©cupÃ©ration de l'achat et des coffret instances
-3. activation ou envoi de lien bÃ©nÃ©ficiaire
-4. gestion des statuts via API d'achats/activation
-
-## Forces de l'architecture actuelle
-
-- architecture simple et lisible
-- faible coÃ»t de maintenance Ã  court terme
-- sÃ©paration correcte entre pages, composants et services
-- configuration runtime dÃ©jÃ  en place
-- intÃ©gration Render compatible avec pilotage par variables d'environnement
-
-## Faiblesses et risques
-
-### 1. CSS monolithique
-
-Le fichier [marketplace.css](../../../../localeo-marketplace/src/styles/marketplace.css) concentre une grande partie de la dette de maintenance frontend.
-
-Risque :
-
-- les Ã©volutions UI deviennent coÃ»teuses
-- les rÃ©gressions visuelles deviennent difficiles Ã  anticiper
-
-### 2. Couplage fort page <-> logique de chargement
-
-Les pages portent Ã  la fois :
-
-- le chargement des donnÃ©es
-- une partie de la logique mÃ©tier
-- la composition visuelle
-
-Risque :
-
-- augmentation de la taille des composants Ã©cran
-- difficultÃ© Ã  rÃ©utiliser ou tester la logique
-
-### 3. Session store trop libre
-
-Le store session accepte n'importe quel patch JSON sans contrat strict.
-
-Risque :
-
-- dÃ©rive de schÃ©ma
-- dette de cohÃ©rence entre pages
-
-### 4. Encodage / qualitÃ© de contenu
-
-Le code contient encore certains textes historiques mal encodÃ©s ou ASCII-only.
-
-Risque :
-
-- dette de qualitÃ© perÃ§ue
-- difficultÃ© de maintenance Ã©ditoriale
-
-### 5. Faible encapsulation du domaine
-
-Les concepts mÃ©tier `ville`, `coffret`, `prestation`, `achat`, `coffret instance` ne sont pas modÃ©lisÃ©s par modules dÃ©diÃ©s.
-
-Risque :
-
-- duplication des conventions
-- dÃ©pendance implicite Ã  la forme brute des rÃ©ponses API
-
-## Recommandations d'Ã©volution
-
-### Court terme
-
-- stabiliser le contrat des variables d'environnement
-- normaliser dÃ©finitivement les textes et encodages
-- documenter les conventions de navigation et de session
-- regrouper les helpers mÃ©tier par domaine
-
-### Moyen terme
-
-- introduire des hooks mÃ©tier :
-  - `useVille`
-  - `usePacks`
-  - `usePackDetail`
-  - `useProOrder`
-- sortir les sous-sections volumineuses des pages dans des composants dÃ©diÃ©s
-- segmenter `marketplace.css` par domaine ou Ã©cran
-
-### Long terme
-
-- introduire une architecture frontend par domaines fonctionnels
-- typer les contrats si migration vers TypeScript
-- isoler un design system minimal
-- ajouter des tests UI / intÃ©gration sur les flux critiques
-
-## Dossier source - responsabilitÃ©s recommandÃ©es
-
-### `src/pages`
-
-Doit contenir :
-
-- orchestration d'Ã©cran
-- composition de sections
-- navigation et branchements de flux
-
-Ne devrait pas concentrer :
-
-- helpers mÃ©tier longs
-- transformation de donnÃ©es complexe
-- logique UI rÃ©utilisable
-
-### `src/components`
-
-Doit contenir :
-
-- composants rÃ©utilisables
-- sections d'Ã©cran isolables
-- composants de feedback et skeleton
-
-### `src/services`
-
-Doit contenir :
-
-- accÃ¨s API
-- configuration
-- helpers mÃ©tier transverses
-- conventions de transformation de donnÃ©es
-
-### `src/store`
-
-Doit contenir :
-
-- persistance lÃ©gÃ¨re et clairement bornÃ©e
-
-Ne devrait pas devenir :
-
-- un state manager global informel
-
-## DÃ©cisions architecturales actuelles
+## Décisions architecturales actuelles
 
 ### ADR-001 - Utiliser `BrowserRouter`
 
-Motif :
+Les liens utilisent des chemins directs compatibles avec les accès entrants
+et le scope PWA `/live/`. Le service Node et l’hébergement statique doivent
+desservir ces chemins avec le fallback SPA prévu.
 
-- URLs directes compatibles avec les liens entrants et le scope `/live/` de la PWA
+### ADR-002 - Utiliser TanStack Query comme couche standard de récupération
 
-ConsÃ©quence :
-
-- les routes applicatives absentes du disque reçoivent le shell SPA ; les fichiers `/assets/*` absents renvoient 404
-- les liens utilisent le chemin normal, sans préfixe `#` ; configurer ce fallback sur tout hébergement statique alternatif
-
-### ADR-002 - Utiliser TanStack Query comme couche standard de rÃ©cupÃ©ration
-
-Motif :
-
-- Ã©viter une couche custom de cache et de synchronisation
-
-ConsÃ©quence :
-
-- les pages dÃ©pendent des `queryKeys` et du dÃ©coupage API existant
+Les lectures réutilisent TanStack Query pour leur cycle de vie, leurs clés
+de cache et leur annulation. Les contrats HTTP restent dans les services API.
 
 ### ADR-003 - Utiliser `window.__APP_CONFIG__` pour la configuration runtime
 
-Motif :
-
-- permettre le pilotage de l'URL API et des feature flags sans rebuild strict du bundle
-
-ConsÃ©quence :
-
-- le comportement diffÃ¨re entre build statique et service Node runtime
+L’URL API et les flags publics passent par la même interface navigateur. Le
+mode statique obtient sa configuration au build. Le serveur Node peut la
+fournir au démarrage depuis son environnement.
 
 ### ADR-004 - Conserver un store session minimal
 
-Motif :
+Le store porte le contexte nécessaire aux transitions entre écrans.
+L’état d’interface reste dans les pages et le cache de lecture dans TanStack
+Query. Le carnet Live garde son stockage propre.
 
-- Ã©viter la complexitÃ© d'un state manager global complet
-
-ConsÃ©quence :
-
-- la discipline de schÃ©ma doit Ãªtre maintenue par convention
-
-## Sujets Ã  traiter ensuite
-
-1. formaliser les contrats de session
-2. modulariser la couche CSS
-3. extraire des hooks mÃ©tier
-4. clarifier les conventions d'encodage et de contenu
-5. documenter plus finement le parcours pro
-
+Les correctifs MARKET du 6 septembre 2026 et leurs preuves historiques
+sont retracés dans la [spécification de sécurisation Marketplace](../../specifications/transverses/securisation-production/corrections-marketplace-2026-09-06.md).

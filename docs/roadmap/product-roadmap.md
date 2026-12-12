@@ -1,5 +1,12 @@
 # Roadmap produit
 
+La [roadmap commune](README.md) porte les états produit. Les backlogs dédiés
+portent les critères d’acceptation.
+
+## Chronologie des évolutions
+
+Les états et périmètres de cette chronologie correspondent à la date de chaque entrée.
+
 **6 décembre 2026 — EPIC 89, À faire.** Refonte de l’onboarding commerçant
 pour les Coffrets dans Onboard et Pro. [Cadrage](a-faire/epic-89-onboarding-commercant-coffrets-backlog.md).
 
@@ -62,9 +69,9 @@ Le total consolidé est de **92 identifiants, dont 70 terminés, 11 à faire, 8 
 2 abandonnés et 1 fusionné**. L'ancien numéro local Marketplace 53 (pagination)
 est rattaché à l'EPIC 57, sans ajouter d'identifiant ni le confondre avec la tombola.
 
-En cas d'ecart avec un statut historique plus detaille, cette synthese et le
-[suivi backlog](suivi-backlog.md) font foi. Les recettes d'environnement et
-actions d'exploitation residuelles ne rouvrent pas une epic terminee.
+Pour l’état courant, consulter les [décisions de classement](README.md#decisions-de-classement).
+Les bilans des epics terminées détaillent les recettes d’environnement et les
+actions d’exploitation encore ouvertes.
 Le classement du 15 septembre corrige les anciens libelles globaux des Epics
 5 et 12 d'apres leurs decisions explicites. L'Epic 47 est terminee selon
 la confirmation produit de l'utilisateur le 15 septembre 2026.
@@ -96,14 +103,14 @@ Derniere evolution suivie :
 - [EPIC 76 — Impersonification support Pro et Animation](en-cours/epic-76-impersonification-support-pro-animation-backlog.md).
   La [spécification](../specifications/epic-76-impersonification-support-pro-animation/README.md) fixe l’accès depuis l’ERP et Localeo Support,
   les interventions autorisées, l’import de commerçants comme recette transverse et
-  l’historique lisible par le compte représenté. État En cours, 18 critères.
+  l’historique lisible par le compte représenté. État En cours, 19 critères.
 
 - [EPIC 75 — Mots croisés assistés par l’IA](a-faire/epic-75-mots-croises-assistes-ia-backlog.md) :
   cadrage du 22 octobre, 8 US et 18 critères cibles ; nouveau jeu payant sur le modèle
   de la chasse, préparation assistée, contrôle de grille et expérience mobile ;
   décisions du 23 octobre : indices chez les commerçants, préparation Localeo
   validée par l’organisateur, grille correcte obligatoire pour le tirage.
-  Offre et modalités restantes à arbitrer. État À faire, sans implémentation.
+  Neuf groupes d’arbitrages résolus pour la V1. État À faire, sans implémentation.
 - [EPIC 74 — Tombola publique sans commerçant](terminees/epic-74-tombola-publique-backlog.md) :
   cadrage du 22 octobre, 8 US et 16 critères cibles ; animation standard accessible
   par QR public, notamment sur un stand, sans achat ni validation commerçante.

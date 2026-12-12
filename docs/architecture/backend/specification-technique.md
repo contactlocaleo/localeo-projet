@@ -84,19 +84,24 @@ Contient :
 - value objects (`Email`, `NumeroTelephone`, `CodePostal`, `MontantEuroCentimes`) ;
 - contrats de repositories.
 
-Organisation DDD cible :
+Les fichiers sont regroupés par domaine fonctionnel. Au sein d'un domaine
+structuré comme `gestion_achats`, les catégories matérialisent les
+responsabilités des objets.
 
 ```text
 app/domaine/
-  entities/
-    une_classe_par_entite.py
-  value_objects/
-    une_classe_par_value_object.py
-  repositories/
-    une_classe_ou_protocole_par_repository.py
-  exceptions/
-    une_classe_par_exception_metier.py
+  gestion_achats/
+    entities/
+    services/
+    ports/
+    repositories/
+    exceptions/
+  shared/
+    value_objects/
 ```
+
+La [cartographie des domaines](domaines-fonctionnels.md) indique les
+responsabilités de chacun.
 
 Regles :
 
@@ -114,9 +119,7 @@ Regles :
   applicatifs et les routes ;
 - chaque repository domaine est un port, pas une implementation SQLAlchemy ;
 - chaque exception metier doit exprimer une intention metier precise ;
-- les anciens modules `modeles.py`, `value_objects.py` et `exceptions.py` ne doivent pas rester comme facades de compatibilite durables apres la migration ;
-- la migration doit etre one-shot et sans changement fonctionnel ;
-- le package cible des value objects est `value_objects`, pas `value_objets`.
+- le package des objets-valeur est `value_objects`.
 
 Gestion des imports et noms publics :
 
@@ -339,22 +342,32 @@ Regles :
 - Rate limit applicatif pour login et reset password commercant.
 - Webhook Stripe signe.
 - Middleware de protection des routes `/internal/*`.
+- Contrôle des hôtes autorisés, en-têtes de sécurité et garde d’origine CSRF
+  pour les échanges qui utilisent une session navigateur.
+- Documentation OpenAPI complète, protégée et interne réservée à une session
+  administrateur. La vue publique expose la surface publique.
 - Validation runtime des secrets critiques.
 - Erreurs HTTP globales avec `correlationId` canonique et alias deprecie
   `request_id` portant strictement la meme valeur.
 
-### 7.2 Points techniques a corriger avant production
+### 7.2 Suivi des vérifications de sécurité
 
-- Des endpoints publics d'ecriture existent et doivent etre proteges ou justifies.
-- L'upload image public doit etre protege.
-- Les SVG sont acceptes par l'API image ; cela doit etre interdit ou sanitise.
-- Les tokens sont construits dans des URLs front et risquent de fuiter via logs/referrers.
-- Les logs HTTP n'enregistrent que les noms des parametres de query string ; les
-  valeurs restent exclues.
-- SQLAdmin utilise une session cookie ; les actions POST doivent etre protegees contre CSRF.
-- Les docs OpenAPI sont exposees par defaut ; elles doivent etre fermees ou protegees en production.
-- `TrustedHostMiddleware` et headers de securite applicatifs ne sont pas visibles.
-- Les secrets `.env.local` et `.env.test` sont suivis Git dans l'etat observe ; ils doivent etre retires et les secrets rotes.
+L'[audit du 5 septembre 2026](../../comptes-rendus/audits/backend/2026-09-05-audit-application.md)
+consigne l’état observé en préproduction. Depuis, `app/main.py` désactive les
+routes de documentation automatiques de FastAPI et déclare les routes OpenAPI
+par surface. Il installe `TrustedHostMiddleware`, `SecurityHeadersMiddleware`
+et `CsrfOriginMiddleware`. [Initialisation FastAPI](../../../../localeo-backend/app/main.py#L207)
+· [Middlewares HTTP](../../../../localeo-backend/app/main.py#L499)
+· [Routes OpenAPI](../../../../localeo-backend/app/main.py#L1121)
+
+`.env.example` est le modèle suivi dans le dépôt. La configuration renseignée
+appartient à l’environnement d’exécution. La [procédure de configuration](../../exploitation/environnements/configurer-un-environnement.md)
+décrit sa préparation.
+
+Les [conventions de sécurité](../general/conventions-securite.md) guident la
+revue des écritures publiques, des fichiers téléversés et des actions en
+session. Les jetons d’accès restent des données sensibles. Les logs HTTP
+conservent les noms des paramètres d’URL en excluant leurs valeurs.
 
 ### 7.3 RGPD et donnees sensibles
 
@@ -461,13 +474,19 @@ SQLAdmin expose :
 
 Routes documentation :
 
-- `/internal/docs/backoffice` redirige vers le viewer Markdown de la base de
-  connaissance `docs/ops` : exploitation, technique, formation et recette.
-- `/internal/docs/knowledge/{document_path}` publie un document Markdown situé
-  sous `docs/ops`, sans autoriser de sortie de ce répertoire.
-- `/internal/docs/procedures` génère le catalogue des procédures depuis
-  `docs/ops/technique/` et `docs/ops/exploitation/`.
-- `/internal/docs/reversements` lit [docs/ops/exploitation/piloter-reversements-stripe-connect.md](../../exploitation/operations-metier/stripe/piloter-reversements-stripe-connect.md).
+- `/internal/docs/backoffice` redirige vers l’index de la base de connaissances
+  dans `/internal/docs/knowledge`.
+- `/internal/docs/knowledge/{document_path}` sert le document Markdown autorisé
+  par le manifeste d’export. Le champ `path` préserve les alias ERP
+  `docs/ops/…` et `source_path` localise le fichier canonique.
+- `/internal/docs/procedures` construit son catalogue d’après les catégories
+  `technique` et `exploitation` des alias.
+- `/internal/docs/reversements` redirige vers le
+  [guide du pilotage des reversements Stripe Connect](../../exploitation/operations-metier/stripe/piloter-reversements-stripe-connect.md)
+  dans le lecteur Markdown.
+
+La [documentation centralisée](../../exploitation/deploiement/reference-documentation-centralisee.md)
+décrit la résolution de la racine documentaire et la préparation du bundle.
 
 ## 11. Integrations
 

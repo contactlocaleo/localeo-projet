@@ -838,4 +838,4 @@ les cas d'usage et les contrats API.
 
 ## Suivi du rapport Marketplace du 6 septembre 2026
 
-MARKET-002, MARKET-003, MARKET-009 et MARKET-010 sont implementes et couverts par les tests locaux. Le [guide de livraison et recette](../../comptes-rendus/migrations/marketplace/guide-corrections-marketplace-2026-09-06.md) precise les controles encore requis sur la cible avant activation du credit. Cette mise a jour ne clot pas les autres lots de l'epic.
+MARKET-002, MARKET-003, MARKET-009 et MARKET-010 sont implementes et couverts par les tests locaux. Le [guide de livraison et recette](../../exploitation/deploiement/marketplace/guide-corrections-marketplace-2026-09-06.md) precise les controles encore requis sur la cible avant activation du credit. Cette mise a jour ne clot pas les autres lots de l'epic.

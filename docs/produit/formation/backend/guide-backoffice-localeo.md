@@ -1160,4 +1160,4 @@ Un retour en attente ou impossible a verifier ne signifie pas un echec. Verifier
 
 ## Formation aux correctifs Marketplace MARKET-001 a MARKET-010
 
-Les consignes de diagnostic, reprise de paiement et inscription, conditions Pro, continuite participant et livraison sont rassemblees dans le [guide de formation et recette Marketplace](../../../comptes-rendus/migrations/marketplace/guide-corrections-marketplace-2026-09-06.md). Ne pas demander un nouveau paiement lorsqu'un retour est seulement impossible a verifier.
+Les consignes de diagnostic, de reprise de paiement et d’inscription, de conditions Pro, de continuité participant et de livraison sont rassemblées dans le [guide de formation et de recette Marketplace](../../../exploitation/deploiement/marketplace/guide-corrections-marketplace-2026-09-06.md). En cas de retour de paiement incertain, vérifier l’achat existant avant toute nouvelle demande de paiement.

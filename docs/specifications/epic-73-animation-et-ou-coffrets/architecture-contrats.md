@@ -18,16 +18,11 @@ pas ajouter son option activée par défaut ni le déclenchement automatique.
 Report de date et rapport aux responsables, indépendants, restent à recadrer
 dans les contrats existants. Voir le [cadrage courant](../../roadmap/terminees/epic-73-animation-et-ou-coffrets-backlog.md#workshop-ux-20261118).
 
-Complément du **12 novembre 2026 — E73-EVO-CLOTURE-AUTO**, **anciens contrats cibles
-non implémentés** : la [conception canonique](fin-animation-archives.md#évolution-du-12-novembre-2026--clôture-automatique-et-report-de-fin)
-étend le noyau de clôture et la commande existante de paramètres publiés.
-Le domaine Animation reste propriétaire de la période et du gel ; API, ERP
-et batch partagent la coordination, l’événement unique et les intentions durables.
-Les nouveaux réglages/lectures de clôture, le rapport organisateur et le message
-Live de report devront être reflétés dans les OpenAPI canoniques et contrats
-embarqués lors de l’implémentation. Les contrats déployés ne sont pas modifiés
-par cette phase documentaire. Critères CAF-01 à CAF-12, versions attendues,
-idempotence et bornes sont définis dans la source liée.
+La [conception historique E73-EVO-CLOTURE-AUTO du 12 novembre](archives/cloture-programmee-caf.md)
+conserve les anciens contrats cibles CAF-01 à CAF-12, leurs bornes, leurs
+versions attendues et les intentions durables prévues. Le domaine Animation
+porte la période et le gel. Les futurs contrats du report de fin et du rapport
+aux responsables seront définis avec leurs périmètres respectifs.
 
 Complément du **1er novembre 2026 — E73-EVO-ONBOARDING-ANIMATION-SIMPLE** :
 les critères OA-01 à OA-04 des [périmètres commerçants](perimetres-parcours-saas.md)

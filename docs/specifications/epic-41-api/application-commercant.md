@@ -1,5 +1,9 @@
 # Epic 41 — Évolutions de l’application commerçant
 
+Ce document porte le détail du socle Commerçant de l’EPIC 41. Les évolutions
+ultérieures des invitations, décisions et consentements sont suivies dans
+[E56 — Participation des commerces](../epic-56-validation-participation-commercants-animation/README.md).
+
 ## 1. Objet
 
 Cette spécification décrit les évolutions à apporter à l’application commerçant Localeo pour prendre en charge les animations locales, sans modifier le parcours historique de validation des coffrets.
@@ -640,7 +644,10 @@ Mesurer taux de résolution, taux de succès, délais, erreurs par version d’a
 4. vérifier télémétrie, erreurs et non-régression Coffret ;
 5. généraliser progressivement.
 
-L’application n’étant pas encore déployée, la première version publiée embarque directement les parcours Coffret et Animation. Aucun fallback ni contrôle de version minimale n’est requis.
+Le cadrage de la première livraison prévoyait d’embarquer simultanément les parcours
+Coffret et Animation. Le fallback et le contrôle de version minimale étaient hors
+périmètre de ce plan initial. Les preuves ultérieures d’ouverture depuis l’appareil
+photo figurent dans le [bilan E82 sur TEST](../epic-82-scan-qr-externe-localeo-pro/README.md#clôture-sur-test-le-24-novembre-2026).
 
 ## 17. Découpage proposé
 

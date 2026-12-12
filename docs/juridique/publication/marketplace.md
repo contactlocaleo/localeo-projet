@@ -1,9 +1,11 @@
-# Publication juridique centralisee
+# Publication juridique centralisée
 
-Les PDF de reference du depot backend sont l'unique source editoriale. Le backend
-prepare les blocs de lecture et l'HTML depuis ces PDF, puis publie une edition
-coherente. La Marketplace et Localeo Live consultent ce catalogue a l'execution :
-une nouvelle edition ne demande plus de reconstruire leur bundle.
+Les PDF de référence de `localeo-projet/docs/juridique/` constituent la source
+éditoriale. Le [catalogue](catalogue.json) associe leur version et leur périmètre
+de publication. Le backend prépare les blocs de lecture et le HTML à partir
+des PDF, puis publie une édition cohérente selon la
+[procédure de publication](../../exploitation/deploiement/publier-documents-juridiques.md).
+Marketplace et Localeo Live consultent le catalogue à l’exécution.
 
 ## Contrat public
 

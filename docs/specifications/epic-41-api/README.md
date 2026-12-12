@@ -1,4 +1,4 @@
-# Specifications techniques API - EPIC 41 Animation locale
+# Dossier de référence EPIC 41 — Animation locale
 
 Évolution UI du 29 septembre 2026 : [installation et mise à jour PWA](../transverses/installation-mise-a-jour-pwa.md), commune à Animation et six autres applications ; aucun contrat métier ni état historique de l'EPIC modifié.
 
@@ -8,9 +8,12 @@
 
 ## Objet
 
-Ce dossier porte les contrats techniques des APIs necessaires a la plateforme Localeo Animation. Il devient le point d'entree des travaux de specification API de l'EPIC 41.
+Ce dossier réunit les parcours, les contrats API et les arbitrages du socle
+Animation locale. Il donne accès aux compléments propres au portail partenaire,
+à Localeo Pro et à Localeo Live.
 
-La source UX courante est la [maquette V2](maquettes/localeo-animation-maquette-v2.zip).
+La [maquette V2](maquettes/localeo-animation-maquette-v2.zip) est la référence
+UX du cadrage initial de l’EPIC 41.
 
 ## État documentaire et applications concernées
 
@@ -36,7 +39,9 @@ L’EPIC 41 est classée terminée dans la [roadmap commune](../../roadmap/termi
 - [Catalogue des APIs](catalogue-api.md) : inventaire classe en APIs a reutiliser, a faire evoluer et a implementer.
 - [Conventions et contrats communs](conventions-contrats.md) : exposition, authentification, tenant, pagination, erreurs, idempotence et traitements asynchrones.
 - [Registre des arbitrages](registre-arbitrages.md) : decisions `ARB-01` a `ARB-69`, criteres de recette et de production, et formulations sources contradictoires des flyers.
-- [Contrat OpenAPI implémenté](openapi.json) : contrat généré hors ligne depuis le code backend le 18 septembre 2026. Il remplace les anciens instantanés cible et de test ; il décrit les routes et méthodes réellement implémentées, avec les annotations utiles à la maquette. Cette génération ne prouve pas que le même code est déjà déployé.
+- Le contrat est généré hors ligne depuis le code backend. Le champ `info.version`
+  indique la révision du backend utilisée pour cet instantané. Vérifier la révision
+  déployée sur la cible lors de la recette. [Contrat OpenAPI implémenté](openapi.json)
 - [Rapport Figma des APIs manquantes](rapport-apis-manquantes.md) : retour du branchement mock et reconciliation avec les chemins canoniques Localeo.
 
 ## Documents amont

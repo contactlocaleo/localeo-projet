@@ -6,7 +6,7 @@ Le backend Localeo est organise autour de domaines fonctionnels visibles dans `a
 
 La couche `app/infrastructure` reste transverse : elle porte les adaptateurs SQLAlchemy, SQLAdmin, Stripe, Brevo, stockage objet, email, SMS et autres integrations techniques.
 
-## Domaines cibles
+## Domaines du backend
 
 | Domaine | Responsabilite applicative |
 | --- | --- |
@@ -23,6 +23,12 @@ La couche `app/infrastructure` reste transverse : elle porte les adaptateurs SQL
 | `identite_acces` | Authentification, sessions, tokens, API keys, rate limit et autorisations. |
 | `taches` | Tâches de l’équipe, affectations, échéances, pièces jointes privées et éligibilité des alertes. |
 | `animation_locale` | Enveloppe du domaine animation locale, plateforme partenaire, inscriptions, tirages et suivi. |
+| `prospection` | Prospects, qualification, dossiers commerciaux, rendez-vous et rappels du [CRM](../../specifications/epic-71-crm-prospection/README.md). |
+| `conformite_fiscale_bum` | Qualification BUM, préparation de l’onboarding, conformité de la facturation et requalification de l’offre. [EPIC 50](../../specifications/epic-50-conformite-fiscale-bum/README.md) |
+
+`app/domaine/shared` réunit les primitives communes, par exemple les
+objets-valeur d’adresse électronique, de numéro de téléphone et de montant.
+Les règles propres à un parcours sont rangées dans son domaine métier.
 
 ## Regles de classement
 
@@ -53,6 +59,10 @@ flowchart LR
     App --> ID[identite_acces]
     App --> DOC[documentaire]
     App --> DAM[dam]
+    App --> PRO[profils]
     App --> ANI[animation_locale]
+    App --> CRM[prospection]
+    App --> BUM[conformite_fiscale_bum]
+    App --> TAC[taches]
 ```
 

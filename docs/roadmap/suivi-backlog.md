@@ -1,5 +1,12 @@
 # Suivi backlog
 
+La [roadmap commune](README.md) porte les états produit. Les backlogs dédiés
+portent les critères d’acceptation.
+
+## Chronologie des évolutions
+
+Les entrées datées retracent le périmètre et l’état à la date indiquée.
+
 **6 décembre 2026 — EPIC 89, À faire.** Six critères couvrent la progression
 dans Onboard, le dépôt de convention dans Pro, l’activation et le suivi des
 propositions jusqu’au catalogue. [Backlog](a-faire/epic-89-onboarding-commercant-coffrets-backlog.md).
@@ -8,7 +15,7 @@ propositions jusqu’au catalogue. [Backlog](a-faire/epic-89-onboarding-commerca
 
 **29 novembre 2026 — EPIC 88, En cours.** Douze critères couvrent les accès, la collaboration, les pièces jointes et les notifications WebPush et e-mail. [Backlog](terminees/epic-88-localeo-taches-backlog.md) · [Recette et livraison](../specifications/epic-88-localeo-taches/recette-livraison.md)
 
-**27 novembre 2026 — EPIC 87, À faire.** Les treize critères couvrent les trois modes de déclenchement, les pannes, la supervision quotidienne de tous les éléments par batch, type et état dans Ops, et la bascule par environnement. [Backlog](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md)
+**27 novembre 2026 — EPIC 87, À faire.** Le cadrage initial couvre les trois modes de déclenchement, les pannes, la supervision quotidienne de tous les éléments par batch, type et état dans Ops, et la bascule par environnement. Le [backlog](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) couvre aussi l’entretien de l’historique des exécutions, au critère CA-14.
 
 **26 novembre 2026 — EPIC 86, À faire.** Neuf critères portent sur l’accès support autonome, la lecture seule du menu client, la révocation, l’audit et la charge globale. [Backlog](a-faire/epic-86-support-autonome-lecture-seule-backlog.md)
 
@@ -50,12 +57,11 @@ Le classement courant est dans la [roadmap commune](README.md). Le suivi des EPI
 - EPICs fusionnees : 1 (EPIC-61 vers EPIC-60).
 - 70 EPIC terminées, dont 68 du tronc commun et 2 applicatives. Deux EPIC abandonnées.
 - US / PRD detaillees dans le tableau historique : 415, jusqu'a `EPIC-45`.
-- Source prioritaire : fichier backlog dedie quand disponible, sinon `product-roadmap.md`.
+- Critères : consulter le backlog dédié ou le cadrage historique associé depuis la [roadmap commune](README.md).
 - Référence de pilotage · [EPIC à faire](a-faire/README.md), [EPIC en cours](en-cours/README.md) et [EPIC terminées](terminees/README.md).
 - Classement et motifs : [index de la roadmap](README.md).
-- Le tableau detaille des US ci-dessous reste un historique consolide. Pour les
-  epics 46 à 89, les backlogs dédiés portent le détail et le tableau `Sources
-  consolidees` porte l'etat global courant.
+- Le tableau détaillé des US ci-dessous conserve l’historique. Pour les epics
+  46 à 89, le tableau `Sources consolidees` permet de retrouver les backlogs dédiés.
 
 ### Repartition des EPICs par etat retenu
 
@@ -100,7 +106,7 @@ seuil de commerces réussis donnant accès au tirage. Passages paramétrables ;
 quatre arbitrages résolus : tolérance commune, résultat immédiat puis prix après
 clôture, deux ordres de passage et forfait standard. Implémentation locale et vérification ; activation distincte.
 
-En cours — [EPIC-76 — Impersonification support Pro et Animation](en-cours/epic-76-impersonification-support-pro-animation-backlog.md). Les 18 critères et le bilan local sont suivis dans la spécification.
+En cours — [EPIC-76 — Impersonification support Pro et Animation](en-cours/epic-76-impersonification-support-pro-animation-backlog.md). Les 19 critères et le bilan local sont suivis dans la spécification.
 
 Terminée le 1er novembre 2026 selon E73-DEC-CLOTURE-TESTS : [EPIC-73 — Animation et/ou Coffrets](terminees/epic-73-animation-et-ou-coffrets-backlog.md),
 cadrage des 14–15 octobre, 38 US et 63 critères ; dotation libre, animations standard/à la carte,
@@ -145,9 +151,9 @@ des PRD-251 à PRD-260 de l'EPIC 35 ne couvre pas cette nouvelle epic.
 
 | Epic | Objet | Niveau de preparation |
 | --- | --- | --- |
-| EPIC-76 | Impersonification support Pro et Animation | [Spécification](../specifications/epic-76-impersonification-support-pro-animation/README.md), 18 critères. Accès ERP et Localeo Support, import de commerçants comme recette transverse et historique client. |
+| EPIC-76 | Impersonification support Pro et Animation | [Spécification](../specifications/epic-76-impersonification-support-pro-animation/README.md), 19 critères. Accès ERP et Localeo Support, import de commerçants comme recette transverse et historique client. |
 | EPIC-54 | Calendrier de l'Avent local | Arbitrages et conception technique a finaliser |
-| EPIC-55 | Chasse au tresor commercante | Arbitrages et conception technique a finaliser |
+| EPIC-55 | Chasse au trésor commerçante | Correctifs et contrats implémentés localement. [Capacité, conversion sur cible et pilote à qualifier](en-cours/epic-55-chasse-tresor-commercante-backlog.md#suivi). |
 | EPIC-58 | Filtre annuel global Animation | Cadrage et conception disponibles ; arbitrages a valider |
 | EPIC-62 | Validation des modifications de prestations, BUM et Localeo Support | Cadrage initial ; perimetre multi-copies et habilitations a confirmer |
 | EPIC-64 | Parcours de retractation en ligne depuis le site | Critique ; cadrage initial, exigences legales, parcours et 10 stories a developper |
@@ -695,8 +701,8 @@ anciennes US restent historiques.
 | EPIC-72 | Terminée | [backlog](terminees/epic-72-acces-salaries-validation-localeo-pro-backlog.md) |
 | EPIC-73 | Terminée | [backlog](terminees/epic-73-animation-et-ou-coffrets-backlog.md) ; 38 US, 63 critères, dix-huit arbitrages résolus, aucun ouvert recensé ; lots libres externes/numériques, modules (import, chasse, Web Push) et compléments SaaS (autonomie, accompagnement, valeur/coûts, réversibilité/reprise), cadrage des 14–15 octobre 2026 |
 | EPIC-74 | Terminée | [Tombola publique](terminees/epic-74-tombola-publique-backlog.md) · [Clôture forcée du 30 novembre](../specifications/epic-74-tombola-publique/verification.md#clôture-forcée-du-30-novembre-2026) |
-| EPIC-75 | A faire | [backlog](a-faire/epic-75-mots-croises-assistes-ia-backlog.md) ; mots croisés assistés par l’IA, jeu payant sur le modèle de la chasse ; 8 US, 18 critères cibles, neuf groupes d’arbitrages dont un résolu ; décisions du 23 octobre : indices chez les commerçants, préparation Localeo validée par l’organisateur, grille correcte obligatoire pour le tirage |
-| EPIC-76 | En cours | [Backlog](en-cours/epic-76-impersonification-support-pro-animation-backlog.md) et [spécification](../specifications/epic-76-impersonification-support-pro-animation/README.md). Session temporaire en consultation puis intervention explicite, 18 critères, réalisation et recette locales en cours. |
+| EPIC-75 | A faire | [backlog](a-faire/epic-75-mots-croises-assistes-ia-backlog.md) ; mots croisés assistés par l’IA, jeu payant sur le modèle de la chasse ; 8 US, 18 critères cibles, neuf groupes d’arbitrages résolus pour la V1 ; indices chez les commerçants, préparation Localeo validée par l’organisateur, grille correcte obligatoire pour le tirage |
+| EPIC-76 | En cours | [Backlog](en-cours/epic-76-impersonification-support-pro-animation-backlog.md) et [spécification](../specifications/epic-76-impersonification-support-pro-animation/README.md). Session temporaire en consultation puis intervention explicite, 19 critères, réalisation et recette locales en cours. |
 | EPIC-77 | En cours | [backlog](en-cours/epic-77-juste-prix-local-backlog.md), [spécification V1 du 13 novembre](../specifications/epic-77-juste-prix-local/README.md) ; 8 US et 20 critères cibles, proposition Pro et approbation, estimation unique, tolérance commune, seuil pour le tirage et passages paramétrables ; quatre arbitrages résolus, forfait standard ; implémentation locale, preuves et réserves au bilan |
 | EPIC-78 | En cours | [backlog](en-cours/epic-78-jeu-des-vitrines-backlog.md) ; Le jeu des vitrines, 6 US et 16 critères cibles ; intrus dans les vitrines, Noël/Pâques et autres thèmes, préparation et Live mobile ; sept arbitrages résolus ; implémentation locale, modèle inactif |
 | EPIC-79 | A faire | [backlog](a-faire/epic-79-escape-game-assiste-ia-backlog.md) ; Escape Game assisté par l’IA, 7 US et 18 critères cibles ; préparation IA et validation selon la chasse E55, terrain avec Live et un téléphone confirmés ; quatre arbitrages résolus et quatre ouverts |
@@ -707,6 +713,6 @@ anciennes US restent historiques.
 | EPIC-84 | Terminée | [Adhérents hors commune dans Localeo Animation](terminees/epic-84-adherents-hors-commune-animation-backlog.md) · [Clôture forcée du 30 novembre](../specifications/epic-84-adherents-hors-commune-animation/README.md#clôture-forcée-du-30-novembre-2026) |
 | EPIC-85 | En cours | [Parcours organisateur et maquettes](en-cours/epic-85-parcours-organisateur-backlog.md), critères E85-CA-01 à E85-CA-12. |
 | EPIC-86 | A faire | [Support autonome en lecture seule dans Animation et Pro](a-faire/epic-86-support-autonome-lecture-seule-backlog.md), critères E86-CA-01 à E86-CA-09. |
-| EPIC-87 | A faire | Ordonnancement PostgreSQL et supervision dans Localeo Ops, critères E87-CA-01 à E87-CA-13. [Backlog](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) |
+| EPIC-87 | A faire | Ordonnancement PostgreSQL, supervision et entretien de l’historique dans Localeo Ops, critères E87-CA-01 à E87-CA-14. [Backlog](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) |
 | EPIC-88 | Terminée | [Localeo Tâches](terminees/epic-88-localeo-taches-backlog.md) · [Clôture forcée du 30 novembre](../specifications/epic-88-localeo-taches/recette-livraison.md#clôture-forcée-du-30-novembre-2026) |
 | EPIC-89 | À faire | [Refonte de l’onboarding commerçant pour les Coffrets](a-faire/epic-89-onboarding-commercant-coffrets-backlog.md) · Cinq étapes dans Onboard et suivi de la convention et des prestations dans Pro. |

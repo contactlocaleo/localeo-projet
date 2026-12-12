@@ -258,7 +258,17 @@ Le stockage durable Live est un arbitrage explicite. Les capacités restent acce
 
 ## 10. Conformité ADR / architecture
 
-Référentiel examiné : [architecture frontend](../../../architecture/marketplace/frontend-architecture-marketplace.md), [conventions CSS](../../../architecture/marketplace/css-architecture.md), [spécification fonctionnelle](../../../produit/marketplace/specification-fonctionnelle-marketplace.md), [spécification technique](../../../architecture/marketplace/specification-technique-marketplace.md), [sécurisation](../../../specifications/transverses/securisation-production/ouverture-marketplace.md), [arbitrages animations](../../../specifications/epic-49-animations-marketplace/registre-arbitrages.md), [arbitrages Live](../../../specifications/epic-42-localeo-live/registre-arbitrages.md), [Epic 50](../../../specifications/epic-50-conformite-fiscale-bum/localeo-marketplace.md), [accueil géolocalisé](../../../specifications/epic-52-accueil-marketplace-geolocalise/parcours-utilisateur.md), contrats OpenAPI et [conventions sécurité backend](../../../architecture/general/conventions-securite.md).
+Référentiel examiné : architecture frontend, ancienne spécification technique
+`specification-technique-marketplace.md`, [conventions CSS](../../../architecture/marketplace/css-architecture.md),
+[spécification fonctionnelle](../../../produit/marketplace/specification-fonctionnelle-marketplace.md),
+[sécurisation](../../../specifications/transverses/securisation-production/ouverture-marketplace.md),
+[arbitrages animations](../../../specifications/epic-49-animations-marketplace/registre-arbitrages.md),
+[arbitrages Live](../../../specifications/epic-42-localeo-live/registre-arbitrages.md),
+[Epic 50](../../../specifications/epic-50-conformite-fiscale-bum/localeo-marketplace.md),
+[accueil géolocalisé](../../../specifications/epic-52-accueil-marketplace-geolocalise/parcours-utilisateur.md),
+contrats OpenAPI et [conventions sécurité backend](../../../architecture/general/conventions-securite.md).
+L’[architecture frontend consolidée](../../../architecture/marketplace/frontend-architecture-marketplace.md)
+donne accès à la description actuelle.
 
 Les écarts majeurs concernent la confidentialité Analytics, les confirmations financières, la continuité des participations, l'idempotence et l'alignement API. Les incohérences documentaires de routage et écarts CSS ne sont pas des bloqueurs.
 

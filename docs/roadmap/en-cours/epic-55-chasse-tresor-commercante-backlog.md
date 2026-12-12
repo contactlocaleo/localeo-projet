@@ -3,7 +3,7 @@
 ## Suivi
 
 - Criticite : `Moyenne`.
-- Statut : `En cours - bilans T1–T6 conservés ; évolution issue de l'audit du 13 novembre 2026 à implémenter ; conversion sur cible, pilote et ouverture à mener`.
+- Statut : **En cours**. Les correctifs et contrats issus de l’audit du 13 novembre 2026 sont implémentés localement. Les bilans T1–T6 sont disponibles. La capacité et la conversion sur cible, le pilote et l’ouverture restent à qualifier. [Bilan de l’évolution](../../specifications/epic-55-moteur-animation/suivi-implementation.md#e55-audit-20261113-implementation)
 - Catalogue V1 : `PASSEPORT_COMMERCANT`, `TOMBOLA_LOCALE`, `CHASSE_TRESOR_COMMERCANTE`.
 - Dependances : Epics 41, 42, 46, 47 et 49.
 
