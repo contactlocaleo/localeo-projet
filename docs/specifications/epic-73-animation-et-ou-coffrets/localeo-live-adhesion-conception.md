@@ -473,16 +473,23 @@ actualisation. Ne pas présenter le résultat comme un instantané d’export.
 Curseur altéré, mal formé ou lié à d’autres filtres : 422 `CURSEUR_INVALIDE`.
 Version différente ou âge > 30 minutes : 409 `RECHERCHE_A_RECOMMENCER` ; conserver
 les filtres et demander explicitement de recharger la première page. Date fenêtre
-ancienne conservée dans le libellé jusqu’au rechargement. Indisponibilité : 503
-selon l’erreur de catalogue existante ; surcharge : 429 avec `Retry-After`, sans
-requêtes répétées en boucle. Réponse publique sans donnée personnelle, cache HTTP
-`no-store` pour éviter une ancienne visibilité servie après retrait.
+ancienne conservée dans le libellé jusqu’au rechargement. En cas d’indisponibilité
+du catalogue, le serveur répond 503. Lorsque le nombre de recherches en cours
+atteint la capacité du pool SQL du processus, la route renvoie
+`429 RECHERCHE_SATUREE` avec `Retry-After: 3` avant de solliciter un thread ou
+une connexion. Live propose une nouvelle tentative manuelle. Réponse publique
+sans donnée personnelle, cache HTTP `no-store` pour éviter de servir une ancienne
+visibilité après retrait.
 
-La page SQL réutilise `_requete_base` et `_requete_visible`, sélectionne
-`limit + 1` et enrichit uniquement cette page. La lecture demandant le total
-ajoute un comptage SQL avec ces mêmes prédicats, sans chargement des objets.
-Le curseur signé conserve cette valeur pour les pages suivantes. Une
-actualisation depuis le début reprend le comptage et la visibilité des cartes.
+La page SQL réutilise `_requete_base` et `_requete_visible` pour sélectionner les
+clés des animations, puis hydrate au plus `limit + 1` lignes. Sur la première
+page avec total, une fenêtre SQL compte les candidats visibles avant la limite,
+dans la même lecture que les clés de la page. Le curseur signé conserve ce
+total. Si le total est demandé pour la première fois en cours de navigation,
+le comptage reprend les filtres avant la borne du curseur, y compris si cette
+page est devenue vide. Sans demande de total, aucun comptage global n’est
+exécuté. Une actualisation reprend la visibilité courante des cartes et calcule
+à nouveau le total demandé.
 Réutiliser `nom_recherche` et les index B-tree/trigrammes de v276,
 pas le `nom ILIKE` non normalisé du chemin historique. Aucun nouveau moteur de
 recherche. Tester plans sur dates effectives/surcharges et filtres communaux ;
@@ -1063,7 +1070,7 @@ annoncer une fonction absente. Préfixes : catalogue
 | `CarteAnimationLiveV1` | `id`, `nom`, `commune:{id,nom}`, `date_debut`, `date_fin`, `statut_public`, `modele_code`, `visuel_url` nullable, `regles_participation:{nombre_validations_requises}` nullable selon moteur, `dynamique:{nombre_lots_a_gagner,nombre_participants}` avec valeurs réelles ou null si inconnues. Types et sens reprennent le DTO actuel. Pas de description complète, règlement, liste commerçants/lots/coffrets ni données privées. Zéro est une valeur connue ; absence n’est pas zéro. La promesse tombola/chasse reste déterminée par son moteur. |
 | `GET /configuration` : `capacites.messagerie_legere=1` | Promet les deux options de messagerie suivantes. Ancien frontend : comportement identique ; nouveau frontend sans capacité : API actuelle, sans présumer un total nullable. |
 | `GET /installations/{id}/messages?inclure_total=true` | Défaut actuel : `unread_count` entier exact. Opt-in `false` : `unread_count=null`, page et curseur inchangés, aucun comptage global. Ne pas remplacer le total par le nombre non lu de la page. Les branches NOTIFICATION/ORGANISATEUR et leurs droits restent celles du service courant. |
-| `GET /installations/{id}/messages/indicateur` : `animation_id` devient facultatif | Avec UUID : même réponse qu’actuellement, même périmètre animation. Sans UUID : indicateur global autorisé de l’installation, réponse `{animation_id:null,has_unread:boolean,generated_at:UTC}`. Au plus deux EXISTS pour les deux branches de messages, aucune liste ni total. Secret toujours requis, `no-store`. Un autre UUID ne donne aucun accès supplémentaire. |
+| `GET /installations/{id}/messages/indicateur` : `animation_id` devient facultatif | Avec UUID : même réponse et même périmètre animation. Sans UUID : indicateur global de l’installation, réponse `{animation_id:null,has_unread:boolean,unread_count_borne:0..10,generated_at:UTC}`. Un agrégat SQL limité à dix identifiants autorisés couvre campagnes, notifications et avis d’échange. Dix signifie « plus de 9 » pour la cloche. Secret toujours requis, `no-store`. Un autre UUID ne donne aucun accès supplémentaire. |
 
 La liste historique conserve sa politique actuelle : les messages ORGANISATEUR
 exigent une preuve personnelle valide ; les notifications NOTIFICATION restent
@@ -1075,6 +1082,12 @@ permet d’ouvrir une destination privée avec un accès révoqué.
 Les notifications historiques sans `animation_id` restent incluses dans le badge
 global et leur liste selon l’installation, sans leur inventer de preuve d’animation.
 Le global n’est donc pas l’union des indicateurs contextualisés de participation.
+
+La cloche lit l’indicateur global hors de la messagerie pour une installation
+déjà présente. Une visite publique sans installation ne déclenche aucune création.
+À dix ou plus, le libellé accessible annonce « plus de 9 non lues » et la
+cloche est actualisée après un acquittement ou un retrait. La messagerie
+ouverte continue à lire la liste et son total exact.
 
 Le mapper commun `src/services/publicAnimations.js` doit conserver `total:null`
 au lieu de le remplacer par `items.length`. Les compteurs de `CityPage`,
@@ -1145,6 +1158,17 @@ pour cette autorisation. Visibilité négative : même réponse de refus, aucune
 lecture publique de contenu. La mesure de la fiche inclut partenaires et lots
 réels du jeu synthétique, pas uniquement un détail vide.
 
+Live demande un aperçu de trois lots Coffrets sur la fiche publique et la
+fiche contextualisée. La même projection conserve le total des références et
+le total des unités prévues. La requête de page lit les références Coffrets
+dans la configuration publiée, les trie par ordre et position d’origine,
+puis borne la réponse en SQL. Le total est calculé pour la fiche et la
+continuation s’appuie sur une ligne supplémentaire. Les pages de lots ne
+reçoivent que les colonnes d’autorisation requises avant cette lecture.
+Le contrôle BUM en SQL couvre toutes les références et suit la même règle
+d’espaces que la promesse garantie validée par le domaine.
+[Contrat de lecture](../epic-42-localeo-live/backend-api.md#fiche-danimation-et-pages-de-coffrets--10-décembre-2026).
+
 **Personnel.** Chaque GET dashboard/récompenses/tirages utilise une seule UoW
 et le contrôle courant secret/installation avant sa projection. L’activité
 technique n’est mise à jour que si son timestamp est plus ancien que 60 s :
@@ -1176,10 +1200,20 @@ Le périmètre `participation_id` reste appliqué en stockage avant pagination.
 
 **Plafond d’inscriptions.** Qualifier le sous-plan corrélé avec/sans plafond,
 y compris les valeurs NULL et 0, inscriptions annulées et suppressions selon
-la sémantique actuelle. V1 privilégie une requête/index adaptés sans nouveau
-compteur métier. Si les budgets échouent, une projection de comptage ne peut
-être adoptée qu’avec invariant documenté d’égalité au décompte courant, reprise
-historique et maintenance dans la même transaction de chaque insertion,
+la sémantique actuelle. La carte, la fiche et le filtre d’ouverture utilisent
+le même test SQL. Un plafond absent laisse passer la condition de capacité,
+un plafond inférieur ou égal à zéro la ferme. Pour une jauge de 1 à 1 000,
+la lecture indexée s’arrête au rang du plafond. Au-delà, le décompte permet
+de regrouper les accès aux pages récemment écrites. Toutes les inscriptions
+encore présentes sont prises en compte, y compris les lignes anonymisées.
+La dernière surcharge de la configuration publiée peut retirer le plafond
+ou la date de fermeture. Les commandes d’inscription utilisent le décompte
+autoritaire courant sous coordination, dans la transaction.
+
+La lecture s’appuie sur les index existants. Si les budgets échouent, une
+projection de comptage ne peut être adoptée qu’avec invariant documenté
+d’égalité au décompte courant, reprise historique et maintenance dans la même
+transaction de chaque insertion,
 suppression et modification pertinente. Tous les producteurs API/ERP/import/batch
 doivent alors être recensés et testés avant activation. Pas de compteur différé
 utilisé pour ouvrir une inscription ; un échec de budget maintient LP-07 ouvert.
@@ -1190,6 +1224,25 @@ La migration d’un index éventuel utilise exactement l’expression normalisé
 les filtres servis, après comparaison `EXPLAIN (ANALYZE,BUFFERS)` N/10N.
 Ne pas ajouter un trigram redondant par principe, forcer un index sur une petite
 table, ni transformer le rattachement organisateur en filtre d’adresse postale.
+
+La lecture ensembliste de l’annuaire développe les références des animations
+publiques autorisées une fois dans la requête. Elle compare ces références à
+la forme canonique des identifiants des commerces candidats. Le retrait est
+vérifié pour chaque paire animation–commerce. Pour une recherche par nom hors
+animation, un sondage borné à treize candidats permet de choisir le contrôle
+direct quand douze commerces au plus correspondent au nom et au périmètre.
+Le sondage choisit le plan de lecture et les résultats sont filtrés dans la
+requête de page. Le tri et `limit + 1` sélectionnent les clés avant le
+chargement du type, de l’adresse et du profil public des commerces de la page.
+
+Pour la liste communale lue par ce plan ensembliste, l’annuaire prend le
+début effectif dans la projection v304 après le contrôle courant. La jointure
+porte sur l’animation, sa configuration publiée et sa commune de pilotage.
+Les participations peuvent rendre visibles des animations pilotées ailleurs.
+Une ligne de projection absente ou rattachée à une ancienne configuration
+ou commune déclenche le calcul historique pour l’animation. Une date projetée
+nulle conserve son sens dans le filtre d’horizon. Quand la projection est
+indisponible, la liste utilise la requête historique pour la demande entière.
 
 **Readiness.** Mesurer le contrôle de catalogue système séparément ; la capture
 de l’audit indique environ 0,5 ms d’exécution locale, sans preuve qu’il est le
@@ -1231,23 +1284,42 @@ d’exécuter une commande. Les clés privées incluent installation, participat
 et version locale d’accès ; la mutualisation par animation est limitée à la
 fiche publique ou à sa contextualisation pour la même installation.
 
-**Lots et liaisons.** Les GET récompenses et tirages des suivis existants partent
-immédiatement ; leurs réponses ne s’attendent pas mutuellement. Chaque résultat
-valide vérifie encore identité/contexte avant application. La liaison normale
-est faite une fois lors de l’ajout confirmé d’un accès au carnet, avec les
-credentials existants, puis reçue et rattachée à l’installation concernée.
-Un reçu local évite un POST systématique au remontage mais n’accorde aucun droit.
+Marketplace lit la clé exacte dans IndexedDB. L’identifiant d’animation
+conservé dans le carnet permet de lancer la lecture contextualisée en même
+temps que la lecture personnelle. La réponse personnelle confirme
+l’identifiant et fournit l’état initial du moteur, y compris le contact
+d’inscription. La fiche contextualisée fournit le contenu publié après retrait
+des champs propres à l’installation. Si elle est indisponible ou correspond à
+un ancien identifiant, la fiche publique de l’animation confirmée sert de
+repli. Les boutons d’actualisation, la présentation du QR et les commandes
+conservent leurs lectures ou validations serveur.
 
-Pour un ancien carnet non lié ou une nouvelle installation, conserver les bons
-locaux en état à vérifier et afficher la couverture partielle. Proposer
-« Synchroniser mes accès » : **au plus 5 accès par action, concurrence 2**,
-progression explicite et suite demandée par l’utilisateur ; pas de boucle
-automatique des 50 accès avant consultation. Une fois des liaisons confirmées,
-revalider les pages concernées une fois. Échec isolé : conserver la liste des
-accès restants, sans doublonner inscription, accord ou participation. La
-révocation serveur prévaut toujours ; perte de réponse traitée selon les
-garanties de répétition du contrat de liaison existant, sans créer de nouvelle
-commande de participation.
+Le lien e-mail qui identifie la participation transmet sa réponse personnelle
+à la fiche en mémoire, après enregistrement de l’accès exact. L’historique
+contient uniquement la référence à usage unique du passage entre écrans.
+L’ancien lien qui identifie l’animation passe par la résolution du token,
+puis par la lecture personnelle exacte. Le départ de la fiche, le remplacement
+de l’installation et la mutation des accès invalident les lectures en cours.
+La création de la première installation peut se terminer pendant la lecture
+personnelle, qui reste autorisée par le lien de la participation.
+
+**Lots et liaisons.** Mes lots ouvre la lecture groupée des récompenses et des
+tirages à partir de l’installation courante. Il publie la première page et la
+partage avec le badge dès que son contexte d’accès a été contrôlé. Le suivi
+des participations est lu en parallèle. Si les tirages exigent une lecture
+séparée, chaque source réussie est affichée dès sa propre réponse. Une vue
+vide attend la vérification des sources dont elle dépend. La liaison normale
+reste déclenchée lors de l’ajout confirmé d’un accès au carnet.
+
+Pour un accès enregistré dont la liaison reste à vérifier, **Synchroniser
+mes accès** engage jusqu’à **50 preuves dans un seul POST**. Les reçus récents
+pour l’installation courante et les participations visibles dans une lecture
+autorisée permettent d’écarter des rattachements redondants. L’absence d’un
+résultat laisse la liaison indéterminée. Un succès déclenche une relecture
+de la première fenêtre, avec le filtre exact dans une vue ciblée. Le lien
+de retrait et les instructions restent régis par la preuve propre au lot.
+Un refus d’installation retire les projections de cette installation, et un
+refus unitaire concerne la preuve de rattachement soumise. [Contrat de lecture et de liaison](../epic-42-localeo-live/backend-api.md#lectures-groupées-du-carnet-et-des-lots--28-novembre-2026).
 
 **Priorités.** Garder le plafond **3 GET Live actifs, 40 en attente maximum**.
 Priorité 1 : configuration initiale nécessaire, navigation demandée, détail et
@@ -1277,9 +1349,11 @@ clé origine API et version de contrat. Erreur sans dernier résultat valide :
 état/repli ancien explicite, aucune capacité positive inventée. Ne pas prolonger
 une capacité expirée par un cache service worker.
 
-Le shell utilise l’indicateur global, la page messages seule charge les corps.
-`has_unread=true` produit une pastille nommée « Des nouvelles à lire », jamais
-un faux nombre 1 ; `false` n’annonce l’absence que dans le périmètre lu.
+Le shell utilise l’indicateur global. Les corps sont chargés par la messagerie
+ouverte ou ses aperçus visibles. La cloche affiche `unread_count_borne` de 1 à 9
+puis `9+`, libellé « plus de 9 non lues ». `has_unread=false` confirme
+l’absence dans le périmètre lu. Après un reçu de lecture ou un retrait,
+le shell actualise l’indicateur avant de réduire une valeur saturée.
 Polling visible existant au plus toutes les 60 s, focus/visibility mutualisés
 selon LH ; pas de polling des messages complets à chaque vue. Les indicateurs
 ne demandent pas de permission push et ne marquent rien lu.
@@ -1288,6 +1362,25 @@ Fenêtres publiques et annuaire restent bornées et remplacées atomiquement sel
 §7.3 : la priorité ne permet pas d’afficher une combinaison de pages anciennes
 et nouvelles. Leur contenu reste visible pendant la revalidation, même si
 plusieurs pages doivent être relues. Pas de parallélisation aveugle de curseurs.
+
+Au premier accès au programme mono-commune, la recherche partitionnée peut
+afficher **En cours** et **En attente de clôture** ensemble pendant la lecture
+d’**À venir**. Cette publication demande une carte en cours et des partitions
+lisibles sans doublon. Le programme vide et la journée calme attendent la lecture
+complète. Les retours, changements de filtre et revalidations gardent un
+remplacement atomique. Le programme moderne sans filtre omet `inclure_total`.
+Le raccourci d’une période affiche le total quand la lecture couvre la période
+entière et le nombre de cartes chargées quand il reste une suite. Les recherches
+filtrées gardent la demande de total exact.
+
+Après cinq pages de douze cartes d’une période, **Voir les animations suivantes**
+ouvre une nouvelle fenêtre. Le contrôle automatique de défilement s’arrête à
+cette borne. La lecture revient au titre de la période après le changement et
+le retour depuis une fiche conserve le curseur de la fenêtre ouverte. L’index
+IndexedDB existant `type` sert à lire les participations pour les repères
+d’inscription et les bons ou lots externes pour leur indicateur. Un carnet plus
+ancien dépourvu de cet index reste lisible. Les entrées anciennes qui exigent un
+nettoyage sont relues dans une transaction d’écriture ciblée.
 
 ### 8.5 Cartes, images et mémoire — LP-10/11/18
 
@@ -1477,6 +1570,43 @@ empêche de déclarer la capacité vérifiée, sans bloquer les corrections ind�
 La fin exige **18 critères vérifiés**, consommateurs et migrations cohérents,
 et aucun budget échoué présenté comme réussi. Les résultats et limites restent
 au [bilan E73](verification-livraison.md), distincts de la clôture historique.
+
+### 8.10 Baromètre communal journalier
+
+Le contrat public conserve les sept jours civils clos de Paris et le seuil
+de 10 appliqué à chaque total après la somme. La migration additive `v361`
+installe les tables et leurs déclencheurs. Le batch prépare des volumes
+journaliers par animation pour les inscriptions classiques et les preuves
+confirmées, par couple commerce et animation pour les passages et par commerce
+pour les prestations. La lecture applique le modèle et la
+visibilité courants de l’animation, le statut et le rattachement actuels du
+commerce, et la publication de la commune. Le catalogue reste propriétaire de
+la visibilité. Un passage chez un commerce local peut venir d’une animation
+publique d’une autre commune.
+
+Les quatre tables de faits écrivent dans leur transaction un marqueur par jour
+touché et par transaction, associé au démarrage PostgreSQL pour distinguer les
+identifiants de transaction après restauration. Le jour courant est suivi pour
+couvrir une écriture qui se termine après minuit. Une bascule d’anonymisation
+invalide toutes les journées suivies, car la preuve de tombola peut dater d’un
+autre jour. Un jour est certifié même quand ses compteurs sont à zéro. Le passage
+de réconciliation prépare au plus un jour clos par transaction, sous un verrou
+consultatif, avec les bornes UTC demi-ouvertes calculées à partir de Paris.
+Les compteurs, la couverture et le retrait des marqueurs vus sont publiés ensemble. Une
+écriture commise après cet instantané laisse son marqueur et déclenche un
+recalcul. Le traitement purge un jour de compteurs et au plus 5 000 marqueurs
+obsolètes par passage.
+
+La lecture utilise les agrégats si les déclencheurs sont actifs et les sept
+dates couvertes sur le serveur PostgreSQL courant. Elle vérifie les marqueurs
+et lit les volumes dans un seul instantané SQL. Une date manquante ou invalidée
+déclenche la requête exacte sur toute la fenêtre. La reprise reste exacte lors
+de l’amorce, d’une correction, d’un redémarrage ou d’un chargement de données.
+Le parcours habitant, les autres périmètres et les contrats HTTP reposent sur
+leurs règles actuelles. La cible de recette est un p95 HTTP inférieur à 500 ms
+à dix lecteurs sur le jeu synthétique 10N avec les sept jours prêts. Le repli
+est mesuré séparément, de même que le coût de préparation et des écritures.
+[Préparation et supervision](../../exploitation/technique/configurer-epic-73.md#baromètre-communal).
 
 ## 9. Fiche animation immersive — E73-EVO-LIVE-FICHE
 
@@ -1701,10 +1831,10 @@ nature et quantité connues ; état de couverture partielle si nécessaire.
 Conserver les mentions « fictif/de formation ». Bouton « Voir les lots » ouvrant
 le détail de section, **pages de 25**, navigation explicite. Pour lots externes
 et bons numériques, utiliser le curseur et la sous-ressource serveur existants.
-Pour coffrets, le contrat actuel embarque une liste sans curseur : pagination
-de présentation sur la liste déjà reçue, aucun appel `/lots` de lots libres pour
-la compléter. Son coût de transfert/hydratation demeure la réserve LP-02, pas
-une pagination serveur prétendument acquise. Pas de collecte automatique ni de nombre total déduit
+Pour les coffrets, la fiche avec l’aperçu paginé charge la suite sur action
+de l’habitant. Elle restaure par curseur la page et le focus lors du retour
+d’un coffret. Avec une fiche qui embarque la dotation entière, Live continue
+de paginer la liste reçue. Pas de collecte automatique ni de nombre total déduit
 d’un aperçu. Le bloc ne marque aucun lot personnel consulté et ne promet ni
 qualification ni attribution. Absence, panne et dotation inconnue restent
 trois états distincts ; les autres sections demeurent utilisables.
@@ -2060,6 +2190,34 @@ résultat exploitable, ne pas déduire la fin d’une animation du nombre de tam
 
 Résultats et limites au bilan après exécution ; cette conception ne remplace
 pas les preuves de rendu ni la recette du service déployé.
+
+### Chargement des listes habitant — 10 décembre 2026
+
+Mon carnet et Mes participations affichent les entrées de cet appareil après
+lecture de la bibliothèque et des masques locaux. La première fenêtre contient
+jusqu’à douze cartes. Une lecture du tableau de bord demande uniquement les
+identifiants de participation de cette fenêtre, par groupe de douze au maximum.
+Le détail personnel est chargé à l’ouverture ou à la demande sur une carte. Les
+états de progression, de tirage et les actions sensibles attendent les preuves
+adaptées à chaque écran. Un résultat absent laisse l’accès local à vérifier.
+Le retrait confirmé par l’organisateur efface l’accès correspondant après
+vérification de la preuve enregistrée. [Contrat de lecture Live](../epic-42-localeo-live/backend-api.md#lectures-groupées-du-carnet-et-des-lots--28-novembre-2026).
+
+Mon carnet publie les résumés confirmés avant de rattacher les accès manquants
+de la fenêtre. Une liaison réussie déclenche la relecture des seules cartes
+concernées. L’actualisation relit les cartes chargées. Le bouton de reprise
+des accès suivants étend volontairement cette recherche par lot de cinquante
+au maximum. Mes participations propose le rattachement de la fenêtre sur
+demande. Les suivis connus de l’installation sans accès local utilisent
+une pagination distincte. Leur première page s’ouvre sur demande s’il existe
+des cartes locales visibles. Une entrée déjà présente sur cet appareil garde
+sa place dans la liste locale.
+
+Les vérifications reprennent CN-04, CN-05, CN-15, CN-16 et CB03. Elles couvrent
+la fenêtre initiale, la suite volontaire, les réponses retardées, le refus, le
+retrait et la reprise du focus. Les vues utilisent les modèles et les droits
+existants du backend. Le changement porte sur l’orchestration Marketplace et
+la documentation du parcours habitant.
 
 ## 13. Parcours mobiles — E73-EVO-LIVE-PARCOURS-MOBILE
 

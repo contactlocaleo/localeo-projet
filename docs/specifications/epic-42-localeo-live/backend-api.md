@@ -36,6 +36,43 @@ secret d’installation et les contrôles de lecture existants. La projection
 commerce publique peut signaler `itineraire_disponible` à partir d’une adresse
 postale complète.
 
+## Fiche d’animation et pages de coffrets — 10 décembre 2026
+
+Les fiches `GET /public/animation-locale/animations/{animation_id}` et
+`GET /public/localeo-live/installations/{installation_id}/animations/{animation_id}`
+acceptent `apercu_lots=true`. Pour une dotation qui référence des coffrets,
+la réponse annonce
+`lots_coffrets_pagines: true`, inclut jusqu’à trois lignes dans `lots` et
+renseigne `lots_has_more` et `lots_next_cursor`. Les compteurs de lignes
+`nombre_lots` et d’unités `dynamique.nombre_lots_a_gagner` décrivent
+la dotation complète. Le mode par défaut livre la liste historique et les
+dotations libres conservent leur pagination existante.
+
+Au clic sur **Voir tous les lots**, Live demande
+`GET /public/animation-locale/animations/{animation_id}/lots?inclure_coffrets=true&limit=25`
+si l’aperçu est partiel. La première page complète se lit sans curseur.
+Les pages suivantes utilisent leur propre `next_cursor`. La requête renvoie
+au plus `limit + 1` lignes au service pour déterminer la suite, avec un maximum
+de 100 lignes par page. L’ordre suit l’ordre publié et la position d’origine
+pour départager les égalités. Le curseur est propre à l’animation et à la
+configuration publiée. Un curseur périmé ou associé à une autre cible renvoie un
+`400 CURSEUR_INVALIDE` et Live propose de reprendre au début.
+
+Le serveur vérifie la visibilité de l’animation et de sa dotation entière,
+ainsi que la compatibilité moteur, avant de servir la page de lots. Le GET
+contextualisé vérifie également le secret d’installation. La réponse
+contextualisée et les pages Coffrets demandées par Live prescrivent
+`no-store`. Un backend antérieur renvoie la liste embarquée. Live détecte
+alors ce format à la lecture de la réponse. [Conception du chargement](../epic-73-animation-et-ou-coffrets/localeo-live-adhesion-conception.md#83-lectures-backend-bornées--lp-01-à-09).
+
+## Recherche publique sous charge — 11 décembre 2026
+
+`GET /public/animation-locale/animations/recherche` peut répondre
+`429 RECHERCHE_SATUREE` avec `Retry-After: 3` lorsque les places de recherche
+sont occupées. Le refus intervient avant l’ouverture d’une transaction.
+Live conserve les filtres et les résultats affichés et propose de réessayer.
+Le détail du contrat figure dans l’[OpenAPI Live](openapi.json).
+
 ## Communication communale — 22 novembre 2026
 
 `categories_activees.COMMUNICATION_COMMUNALE` correspond à **Infos de mes
@@ -93,7 +130,7 @@ conserve son TTL de 24 heures et sa programmation propre ; voir la
 
 « Mon carnet » et « Mes lots » envoient un `POST` à
 `/public/localeo-live/installations/{installation_id}/participations-personnelles/lot`
-pour lier de 1 à 50 participations par actualisation. L’en-tête
+pour lier de 1 à 50 participations par requête. L’en-tête
 `X-Localeo-Live-Secret` authentifie l’installation active. Le corps JSON
 `participations` contient un `participant_id` distinct et son `token` personnel
 par entrée. La requête accepte jusqu’à 24 Kio, avec des jetons de 256 caractères
@@ -107,6 +144,12 @@ individuellement. Une définition publiée indisponible donne `INDISPONIBLE`.
 Le secret ou l’installation refusés donnent un `401` pour la requête entière.
 Les accès manquants restent signalés par Live et la personne peut actualiser
 les suivants. Les jetons sont transmis dans le corps, hors URL et hors réponse.
+
+Mes lots lit les récompenses déjà accessibles dès l’ouverture. L’action
+**Synchroniser mes accès** envoie le lot de preuves au moment choisi par
+l’habitant. Une liaison confirmée relit la première page des récompenses et des
+tirages. La vue globale emploie la lecture groupée de l’installation. Une vue
+ciblée conserve son `participation_id`.
 
 Un résultat `REFUSE` peut porter `motif: SUPPRESSION_ORGANISATEUR` si
 l'installation a précédemment lié cet identifiant et que l'audit confirme la

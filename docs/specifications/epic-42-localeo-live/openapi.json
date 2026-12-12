@@ -1761,6 +1761,18 @@
             }
           },
           {
+            "name": "apercu_lots",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Demande un aperçu d'au plus trois lots Coffrets.",
+              "default": false,
+              "title": "Apercu Lots"
+            },
+            "description": "Demande un aperçu d'au plus trois lots Coffrets."
+          },
+          {
             "name": "x-localeo-live-secret",
             "in": "header",
             "required": false,
@@ -4289,7 +4301,15 @@
             }
           },
           "429": {
-            "description": "Fréquence dépassée",
+            "description": "Recherche momentanément saturée.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai conseillé avant de réessayer, en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -4854,6 +4874,18 @@
               ],
               "title": "Moteurs Supportes"
             }
+          },
+          {
+            "name": "apercu_lots",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Demande un aperçu d'au plus trois lots Coffrets.",
+              "default": false,
+              "title": "Apercu Lots"
+            },
+            "description": "Demande un aperçu d'au plus trois lots Coffrets."
           }
         ],
         "responses": {
@@ -5061,6 +5093,18 @@
               ],
               "title": "Moteurs Supportes"
             }
+          },
+          {
+            "name": "inclure_coffrets",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Pagine la dotation Coffrets selon l'ordre publié.",
+              "default": false,
+              "title": "Inclure Coffrets"
+            },
+            "description": "Pagine la dotation Coffrets selon l'ordre publié."
           }
         ],
         "responses": {
@@ -5070,6 +5114,26 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LotsPublicsAnimationPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Curseur Coffrets invalide pour cette configuration publiée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Animation publique indisponible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -8034,6 +8098,16 @@
             }
           },
           {
+            "name": "inclure_total",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Inclure Total"
+            }
+          },
+          {
             "name": "x-localeo-live-secret",
             "in": "header",
             "required": false,
@@ -8056,7 +8130,15 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PageMessagesPayload"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/PageMessagesPayload"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PageMessagesSansTotalPayload"
+                    }
+                  ],
+                  "title": "Response Lister Messages Public Localeo Live Installations  Installation Id  Messages Get"
                 }
               }
             }
@@ -8180,6 +8262,7 @@
           "Messages organisateur"
         ],
         "summary": "Indicateur Messages",
+        "description": "Lit les non-lus de cette installation, globalement ou sur une animation liée.",
         "operationId": "consulter_indicateur_messages_animation_live",
         "parameters": [
           {
@@ -8195,10 +8278,17 @@
           {
             "name": "animation_id",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
-              "format": "uuid",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
               "title": "Animation Id"
             }
           },
@@ -8225,7 +8315,15 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/IndicateurMessagesPayload"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/IndicateurMessagesPayload"
+                    },
+                    {
+                      "$ref": "#/components/schemas/IndicateurMessagesGlobalPayload"
+                    }
+                  ],
+                  "title": "Response Consulter Indicateur Messages Animation Live"
                 }
               }
             }
@@ -15677,6 +15775,19 @@
             "type": "boolean",
             "title": "Lots Has More",
             "default": false
+          },
+          "lots_coffrets_pagines": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "const": true
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lots Coffrets Pagines",
+            "description": "Présent pour l'aperçu Coffrets demandé. La liste complète se lit dans /lots avec inclure_coffrets=true."
           },
           "regles": {
             "additionalProperties": true,
@@ -46649,6 +46760,38 @@
         ],
         "title": "IndicateurAnimationDTO"
       },
+      "IndicateurMessagesGlobalPayload": {
+        "properties": {
+          "animation_id": {
+            "type": "null",
+            "title": "Animation Id"
+          },
+          "has_unread": {
+            "type": "boolean",
+            "title": "Has Unread"
+          },
+          "unread_count_borne": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Unread Count Borne",
+            "description": "Nombre de non-lus autorisés, limité à 10. La valeur 10 signifie 10 ou plus."
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "animation_id",
+          "has_unread",
+          "unread_count_borne",
+          "generated_at"
+        ],
+        "title": "IndicateurMessagesGlobalPayload"
+      },
       "IndicateurMessagesPayload": {
         "properties": {
           "animation_id": {
@@ -59192,6 +59335,46 @@
           "unread_count"
         ],
         "title": "PageMessagesPayload"
+      },
+      "PageMessagesSansTotalPayload": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MessagePayload"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "unread_count": {
+            "type": "null",
+            "title": "Unread Count",
+            "description": "Aucun total demandé avec inclure_total=false."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "next_cursor",
+          "has_more",
+          "unread_count"
+        ],
+        "title": "PageMessagesSansTotalPayload"
       },
       "PageMessagesSupport": {
         "properties": {

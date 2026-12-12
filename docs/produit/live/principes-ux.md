@@ -512,9 +512,12 @@ lien direct propose un retour explicite. Les métadonnées de navigation ne
 contiennent ni accès personnel ni projection métier.
 
 Conserver l’en-tête, la navigation et les données déjà affichées lors d’un filtre
-local ou d’une actualisation. Au premier chargement, présenter une ossature
-non interactive et une annonce courte, sans faux vide ni succession d’actions
-provisoires. Éviter l’insertion tardive d’un bloc au-dessus d’une action disponible
+local ou d’une actualisation. Présenter une ossature non interactive et une
+annonce courte le temps de lire la première source. Mon carnet et Mes
+participations peuvent ensuite présenter les liens enregistrés visibles sur
+l’appareil, avec un état à vérifier jusqu’à la réponse du tableau de bord.
+Afficher l’état vide après vérification de la source concernée. Éviter
+l’insertion tardive d’un bloc au-dessus d’une action disponible
 et les translations d’entrée sur une simple consultation. Tester avec réponses
 retardées, erreur, retour clavier et texte agrandi, pas seulement une page chargée.
 Un refus confirmé reste prioritaire sur la conservation visuelle des données.

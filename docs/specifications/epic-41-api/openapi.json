@@ -30970,8 +30970,41 @@
                   "type": "null"
                 }
               ],
+              "description": "Curseur opaque d’une lecture avec les mêmes filtres et le même ordre.",
               "title": "Cursor"
-            }
+            },
+            "description": "Curseur opaque d’une lecture avec les mêmes filtres et le même ordre."
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Sous-chaîne du nom, sans distinction de casse ni d'accents.",
+              "title": "Q"
+            },
+            "description": "Sous-chaîne du nom, sans distinction de casse ni d'accents."
+          },
+          {
+            "name": "apercu",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Inclut deux prestations au plus et borne l'examen des candidats. Prioritaire sur avec_prestations.",
+              "default": false,
+              "title": "Apercu"
+            },
+            "description": "Inclut deux prestations au plus et borne l'examen des candidats. Prioritaire sur avec_prestations."
           }
         ],
         "responses": {
@@ -30980,7 +31013,25 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CoffretsPagePayload"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/CoffretsPageApercuPayload"
+                    },
+                    {
+                      "$ref": "#/components/schemas/CoffretsPagePayload"
+                    }
+                  ],
+                  "title": "Response Paginer Coffrets Public Commercialisation Coffrets Page Get"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Curseur invalide ou incompatible avec les filtres.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -30995,7 +31046,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Liste vivante des coffrets vendables, triée par nom puis identifiant."
       }
     },
     "/public/commercialisation/coffrets": {
@@ -32913,6 +32965,18 @@
               ],
               "title": "Moteurs Supportes"
             }
+          },
+          {
+            "name": "apercu_lots",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Demande un aperçu d'au plus trois lots Coffrets.",
+              "default": false,
+              "title": "Apercu Lots"
+            },
+            "description": "Demande un aperçu d'au plus trois lots Coffrets."
           },
           {
             "name": "x-localeo-live-secret",
@@ -36353,7 +36417,15 @@
             }
           },
           "429": {
-            "description": "Fréquence dépassée",
+            "description": "Recherche momentanément saturée.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai conseillé avant de réessayer, en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
@@ -36993,6 +37065,18 @@
               ],
               "title": "Moteurs Supportes"
             }
+          },
+          {
+            "name": "apercu_lots",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Demande un aperçu d'au plus trois lots Coffrets.",
+              "default": false,
+              "title": "Apercu Lots"
+            },
+            "description": "Demande un aperçu d'au plus trois lots Coffrets."
           }
         ],
         "responses": {
@@ -37200,6 +37284,18 @@
               ],
               "title": "Moteurs Supportes"
             }
+          },
+          {
+            "name": "inclure_coffrets",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Pagine la dotation Coffrets selon l'ordre publié.",
+              "default": false,
+              "title": "Inclure Coffrets"
+            },
+            "description": "Pagine la dotation Coffrets selon l'ordre publié."
           }
         ],
         "responses": {
@@ -37209,6 +37305,26 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LotsPublicsAnimationPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Curseur Coffrets invalide pour cette configuration publiée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Animation publique indisponible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorResponse"
                 }
               }
             }
@@ -93588,6 +93704,16 @@
             }
           },
           {
+            "name": "inclure_total",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Inclure Total"
+            }
+          },
+          {
             "name": "x-localeo-live-secret",
             "in": "header",
             "required": false,
@@ -93610,7 +93736,15 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PageMessagesPayload"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/PageMessagesPayload"
+                    },
+                    {
+                      "$ref": "#/components/schemas/PageMessagesSansTotalPayload"
+                    }
+                  ],
+                  "title": "Response Lister Messages Public Localeo Live Installations  Installation Id  Messages Get"
                 }
               }
             }
@@ -93734,6 +93868,7 @@
           "Messages organisateur"
         ],
         "summary": "Indicateur Messages",
+        "description": "Lit les non-lus de cette installation, globalement ou sur une animation liée.",
         "operationId": "consulter_indicateur_messages_animation_live",
         "parameters": [
           {
@@ -93749,10 +93884,17 @@
           {
             "name": "animation_id",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
-              "type": "string",
-              "format": "uuid",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
               "title": "Animation Id"
             }
           },
@@ -93779,7 +93921,15 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/IndicateurMessagesPayload"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/IndicateurMessagesPayload"
+                    },
+                    {
+                      "$ref": "#/components/schemas/IndicateurMessagesGlobalPayload"
+                    }
+                  ],
+                  "title": "Response Consulter Indicateur Messages Animation Live"
                 }
               }
             }
@@ -155998,6 +156148,19 @@
             "title": "Lots Has More",
             "default": false
           },
+          "lots_coffrets_pagines": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "const": true
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lots Coffrets Pagines",
+            "description": "Présent pour l'aperçu Coffrets demandé. La liste complète se lit dans /lots avec inclure_coffrets=true."
+          },
           "regles": {
             "additionalProperties": true,
             "type": "object",
@@ -162381,6 +162544,187 @@
         ],
         "title": "CoffretCommande"
       },
+      "CoffretApercuPayload": {
+        "properties": {
+          "accroche": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 160
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accroche"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "image_alt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 180
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Alt"
+          },
+          "promesse_garantie": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Promesse Garantie"
+          },
+          "contenu_indicatif": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contenu Indicatif"
+          },
+          "nature_contenu_prestations": {
+            "type": "string",
+            "title": "Nature Contenu Prestations",
+            "default": "INDICATIVE"
+          },
+          "mention_avant_achat": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mention Avant Achat"
+          },
+          "mention_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mention Version"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Identifiant unique du coffret."
+          },
+          "nom": {
+            "type": "string",
+            "title": "Nom",
+            "description": "Nom commercial du coffret."
+          },
+          "type_coffret": {
+            "type": "string",
+            "title": "Type Coffret",
+            "description": "Code du type de coffret."
+          },
+          "statut": {
+            "type": "string",
+            "title": "Statut",
+            "description": "Statut courant du coffret."
+          },
+          "ville_id": {
+            "type": "string",
+            "title": "Ville Id",
+            "description": "Identifiant de la ville associée au coffret."
+          },
+          "image_uri": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Uri",
+            "description": "URI interne de l'image source du coffret."
+          },
+          "vignette_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vignette Url",
+            "description": "URL publique de la vignette du coffret."
+          },
+          "prix": {
+            "type": "number",
+            "title": "Prix",
+            "description": "Prix du coffret en euros."
+          },
+          "duree_validite_jours": {
+            "type": "integer",
+            "title": "Duree Validite Jours",
+            "description": "Durée de validité du coffret après activation, en jours."
+          },
+          "nombre_prestations": {
+            "type": "integer",
+            "title": "Nombre Prestations",
+            "description": "Nombre de prestations actives rattachées au coffret."
+          },
+          "nombre_commercants": {
+            "type": "integer",
+            "title": "Nombre Commercants",
+            "description": "Nombre de commerces distincts parmi les prestations actives."
+          },
+          "prestations": {
+            "items": {
+              "$ref": "#/components/schemas/CoffretPrestationApercuPayload"
+            },
+            "type": "array",
+            "maxItems": 2,
+            "title": "Prestations",
+            "description": "Aperçu de la composition active."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nom",
+          "type_coffret",
+          "statut",
+          "ville_id",
+          "prix",
+          "duree_validite_jours",
+          "nombre_prestations",
+          "nombre_commercants",
+          "prestations"
+        ],
+        "title": "CoffretApercuPayload"
+      },
       "CoffretDetailPayload": {
         "properties": {
           "accroche": {
@@ -163191,6 +163535,40 @@
         ],
         "title": "CoffretLotPublicPayload"
       },
+      "CoffretPrestationApercuPayload": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "libelle": {
+            "type": "string",
+            "title": "Libelle"
+          },
+          "commercant_id": {
+            "type": "string",
+            "title": "Commercant Id"
+          },
+          "ordre_presentation": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ordre Presentation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "libelle",
+          "commercant_id"
+        ],
+        "title": "CoffretPrestationApercuPayload"
+      },
       "CoffretPrestationPayload": {
         "properties": {
           "ordre_presentation": {
@@ -163494,6 +163872,55 @@
           "nombre_prestations"
         ],
         "title": "CoffretSummaryPayload"
+      },
+      "CoffretsPageApercuPayload": {
+        "properties": {
+          "apercu": {
+            "type": "boolean",
+            "const": true,
+            "title": "Apercu"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CoffretApercuPayload"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "partielle": {
+            "type": "boolean",
+            "title": "Partielle",
+            "description": "La limite d'examen des candidats est atteinte. Utiliser le curseur pour poursuivre."
+          }
+        },
+        "type": "object",
+        "required": [
+          "apercu",
+          "items",
+          "page_size",
+          "has_more",
+          "partielle"
+        ],
+        "title": "CoffretsPageApercuPayload"
       },
       "CoffretsPagePayload": {
         "properties": {
@@ -188989,6 +189416,38 @@
         ],
         "title": "IndicateurAnimationDTO"
       },
+      "IndicateurMessagesGlobalPayload": {
+        "properties": {
+          "animation_id": {
+            "type": "null",
+            "title": "Animation Id"
+          },
+          "has_unread": {
+            "type": "boolean",
+            "title": "Has Unread"
+          },
+          "unread_count_borne": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Unread Count Borne",
+            "description": "Nombre de non-lus autorisés, limité à 10. La valeur 10 signifie 10 ou plus."
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "animation_id",
+          "has_unread",
+          "unread_count_borne",
+          "generated_at"
+        ],
+        "title": "IndicateurMessagesGlobalPayload"
+      },
       "IndicateurMessagesPayload": {
         "properties": {
           "animation_id": {
@@ -202471,6 +202930,46 @@
           "unread_count"
         ],
         "title": "PageMessagesPayload"
+      },
+      "PageMessagesSansTotalPayload": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MessagePayload"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "unread_count": {
+            "type": "null",
+            "title": "Unread Count",
+            "description": "Aucun total demandé avec inclure_total=false."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "next_cursor",
+          "has_more",
+          "unread_count"
+        ],
+        "title": "PageMessagesSansTotalPayload"
       },
       "PageMessagesSupport": {
         "properties": {

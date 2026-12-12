@@ -7256,3 +7256,824 @@ décision automatique. Les 43 pages ont été rendues et relues, et les 42 liens
 du sommaire contrôlés. Le PDF servi correspond au canonique sur ordinateur et
 mobile. Le guide Commerçant conserve ses gestes de validation des lots.
 [Guide Animation](../../../livrables/formation/animation/guide-quotidien-localeo-animation.pdf)
+
+## Optimisations des lectures Live · 9 décembre 2026
+
+| Parcours | Résultat et périmètre de la mesure |
+| --- | --- |
+| Découvrir et Mon carnet | Sur Chromium à cache froid, les fichiers JS/CSS effectivement demandés passent d’environ 470 à 421 ko gzip recalculés. Mesure sur les builds de production avant/après, API simulées et service worker neutralisé pour ce contrôle. Le catalogue mono-commune visiteur envoie 5 requêtes au lieu de 8. La recette retarde **À venir** et vérifie que la première carte en cours est déjà visible. |
+| PWA | Le manifeste précache 43 ressources au lieu de 111, environ 715 ko gzip contre 877 ko sur les fichiers correspondants. Le jeu reste dans les dépendances hors ligne de Live et est chargé à l’ouverture d’une participation lors d’une consultation en ligne. Les tests incluent l’échec d’une installation de mise à jour et la disponibilité du carnet installé. |
+| Coffrets Live | Sur 600 offres dont 100 vendables en PostgreSQL, la première lecture de la recherche fournit les mêmes 12 premiers identifiants que le filtre de référence. Elle passe de 86 113 à 9 357 octets JSON et de 36 à 7 `SELECT`. La variante avec aperçu borne les candidats examinés à 400 et permet la poursuite. [Contrat de lecture](../epic-57-bornage-pagination-api-marketplace/catalogue-coffrets.md) |
+| Fenêtre de lecture, messages et lots | Le programme borne chaque période à cinq pages de douze, avec reprise au curseur de la fenêtre lors d’un retour. La cloche lit un compteur borné après le contrôle d’accès. Sur 20 000 messages et notifications synthétiques, le plan s’arrête à 10 entrées lisibles et le chemin utilise deux `SELECT` avec l’authentification, contre cinq pour la liste complète. Les lots restent filtrés par installation et par appareil, avec arrêt dès que `99+` est établi et reprise si les filtres locaux changent. |
+| Baromètre communal | Le regroupement des visites permet de vérifier la visibilité par référence d’animation. Sur PostgreSQL migré avec les gardes BUM et Stripe, au volume cible de 100 000 faits, la médiane dans le dépôt passe de 440 à 361 ms et les blocs en cache parcourus diminuent de 80 403 à 15 230 dans le plan mesuré. Le scénario de croissance étrangère au périmètre passe de 140 à 185 ms. Le regroupement testé pour le commerce augmente le coût dans plusieurs scénarios, ce qui conduit à limiter le changement à la commune. |
+| Inscriptions sans jauge | Le parcours classique évite le comptage de capacité quand la jauge est absente. La lecture de la date, la première inscription, le verrou transactionnel et le rejeu sont vérifiés sur la base de test migrée. |
+
+Déployer le backend compatible avant le frontend pour servir la nouvelle
+recherche Coffrets. Les contrats par défaut couvrent les lectures d’un ancien
+frontend. Les changements visibles concernent l’espace habitant. Les guides
+Commerçant et Animation couvrent les fonctions de gestion et de validation,
+dont les gestes de remise et de présentation du QR. Les jeux de démonstration
+utilisent les règles et le schéma courants.
+
+Les mesures navigateur sont consignées dans le dossier ignoré
+`localeo-marketplace/test-results/visual-runs/` et les comparatifs PostgreSQL
+dans `localeo-backend/.artifacts/`. Les captures locales ne donnent pas un p95
+HTTP en hébergement ni un temps de rendu sur un réseau mobile réel.
+Sur le jeu cible avec dix lecteurs et quarante mesures par périmètre, le
+baromètre communal atteint un p95 de 4,27 s pour la garde et la lecture du
+dépôt, dont 4,15 s cumulées en SQL. Le p95 d’attente d’une connexion par la
+garde est de 97 ms. La qualification de capacité dépend d’un banc HTTP et
+d’une charge représentative du déploiement.
+
+Les 847 contrôles backend d’architecture et de couverture métier réussissent.
+Les recettes ciblées vérifient également les contrats HTTP, les motifs de refus,
+le retour depuis une fiche du programme et le repli si un module de jeu manque.
+Les campagnes élargies ont rencontré des délais de montage, des sélecteurs
+visuels se référant à d’anciens libellés et des seuils SQL dépassés dans les
+mesures historiques. Le détail reste dans les rapports de chaque tentative.
+
+## Préparation journalière du baromètre communal · 9 décembre 2026
+
+La migration v361 ajoute la couverture journalière, les agrégats et le journal
+d’invalidation. Les cinq tables dérivées sont classées techniques pour DEMO.
+Le lecteur public applique la même visibilité, les mêmes sept jours de Paris
+et le même seuil de publication. Les tests PostgreSQL comparent les lectures
+brutes et préparées, y compris au changement d’heure, après une correction ou
+un retrait, et pour une transaction qui se termine après la préparation.
+Le cycle de réconciliation E87 prépare un jour clos par passage.
+[Conception](localeo-live-adhesion-conception.md#810-baromètre-communal-journalier) ·
+[Exploitation](../../exploitation/technique/configurer-epic-73.md#baromètre-communal).
+
+Les cinq cas PostgreSQL de projection, les 26 contrôles ciblés des lectures
+publiques et les 848 contrôles d’architecture et de couverture métier passent.
+Les 14 scénarios de compatibilité DEMO réussissent sur deux bases PostgreSQL
+jetables, génération complète, instantané, restauration et reprise comprises.
+Le rapport `tmp/demo-barometre-communal-20261209/results.xml` contient aussi
+13 avertissements de réflexion SQLAlchemy.
+Le contrôle exhaustif des profils E87 échoue aussi sur les modules de `HEAD`
+avec 48 profils observés pour 49 attendus. La campagne élargie du registre
+retrouve également cinq index ORM attendus avant ce lot.
+
+Sur PostgreSQL 18 migré, le banc HTTP local utilise la garde de restauration,
+le pool 5 + 5 et un client TCP dans un processus distinct. Le jeu 10N inclut
+360 000 participants, 60 000 confirmations de tombola, 300 000 passages et
+300 000 prestations répartis entre activité récente, historique et étrangère.
+Les 300 réponses ont le même contenu et gardent `Cache-Control: no-store`.
+
+| Lecteurs | Appels par version | p50 HTTP brut → préparé | p95 HTTP brut → préparé |
+| --- | ---: | ---: | ---: |
+| 1 | 30 | 384 → 42 ms | 511 → 50 ms |
+| 10 | 120 | 1 254 → 369 ms | 2 056 → 707 ms |
+
+À dix lecteurs, le débit passe de 6,25 à 23,61 réponses par seconde et le
+p95 SQL de 1 998 à 306 ms. La lecture préparée exécute quatre requêtes SQL
+avec la garde et évite l’agrégation des tables sources. L’amorce des sept
+jours a demandé 2,74 s cumulés. Le repli sans couverture restitue les mêmes
+chiffres dans les 40 réponses vérifiées. La première série concurrente
+dépasse le budget de 500 ms au p95 HTTP.
+
+Après la recette DEMO, trois blocs successifs de 120 appels à dix lecteurs
+donnent le tableau suivant sur le même jeu, sans autre campagne en parallèle.
+Les 360 réponses ont le même contenu et gardent `Cache-Control: no-store`.
+
+| Bloc | p50 HTTP | p95 HTTP | Réponses par seconde | p95 SQL |
+| --- | ---: | ---: | ---: | ---: |
+| Préparé | 205 ms | 387 ms | 41,77 | 150 ms |
+| Brut | 966 ms | 1 275 ms | 9,07 | 1 199 ms |
+| Préparé | 224 ms | 505 ms | 35,53 | 226 ms |
+
+Le gain se reproduit sur les deux blocs préparés. Le budget de 500 ms
+est tenu sur un bloc. L’acquisition des connexions, garde comprise, atteint
+respectivement 137, 26 et 184 ms au p95. Ces percentiles sont calculés séparément.
+
+Sur `animation_participants`, trois blocs de 80 insertions en transactions
+annulées donnent une médiane SQL de 2,129 ms avec le déclencheur, 1,162 ms
+déclencheur désactivé et 1,335 ms avec le déclencheur rétabli. L’écart médian
+observé est de 0,17 à 0,97 ms. La variation entre les lots de 1 000 lignes
+ne permet pas d’isoler un coût reproductible de lot. Le banc confirme un
+marqueur par jour et par transaction, y compris pour deux insertions le même
+jour. Les mesures d’écriture excluent le `COMMIT` et la charge mixte.
+
+Artefacts dans `localeo-backend/.artifacts/localeo-live-perf-http-20261209/`
+pour le banc et `.artifacts/barometre-communal-journalier/` pour la parité.
+Les chiffres relèvent du poste et du jeu locaux. Les optimisations concernent
+la lecture habitant. Les gestes couverts par les guides Animation et
+Commerçant restent des opérations de gestion, de validation et de remise.
+
+## Démarrage mobile et chargement par écran · 10 décembre 2026
+
+Découvrir et Mon carnet téléchargent la vue demandée en parallèle de la coque
+sur un accès direct. Les fiches, les notifications, les lots et la récupération
+du carnet ont leurs modules différés. L’en-tête, les badges et la navigation
+accompagnent le chargement ou le repli d’une vue. Le découpage conserve la même
+vue entre les volets de Découvrir pour laisser en place ses filtres et son
+contexte de lecture. [Chargement et PWA](../epic-42-localeo-live/frontend-pwa.md#6-exigences-pwa).
+
+Les mesures comparent les deux builds de production isolés sur Chromium 151,
+à 390 × 844 px et à cache froid. Le banc mobile sert les fichiers compressés
+directement sur une boucle locale et simule les API. Il effectue trois
+ouvertures par écran et par version en alternant l’ordre des builds, avec
+1,6 Mbit/s en réception, 0,75 Mbit/s en émission, 120 ms de latence et un CPU
+ralenti quatre fois. Le service worker est bloqué pendant cette mesure. Le
+délai s’arrête quand le contenu de la première carte est visible.
+
+| Écran | JS/CSS gzip avant → après | Fichiers JS/CSS avant → après | Délai médian avant → après |
+| --- | ---: | ---: | ---: |
+| Découvrir | 421 485 → 303 489 octets | 28 → 57 | 7 517 → 6 914 ms |
+| Mon carnet avec une participation | 421 485 → 274 191 octets | 28 → 47 | 6 390 → 5 826 ms |
+
+Le nombre d’appels API observés est de cinq pour Découvrir et trois pour le
+carnet dans les deux builds. Sur ce profil, la première carte apparaît environ
+0,6 s plus tôt dans les deux écrans. Les premières séries avec interception des
+requêtes locales ont donné des délais plus variables. L’installation prépare
+davantage de fichiers publics. Son précache
+passe de 43 à 145 ressources et de 715 347 à 783 618 octets gzip recalculés. La
+recette installée vérifie le carnet local et l’ouverture hors ligne de
+Découvrir et de la reprise du carnet quand ces deux écrans n’ont jamais été
+visités. Le contrôle de panne vérifie que la navigation permet de quitter un
+écran dont le téléchargement a échoué.
+Un échec de chargement des notifications ouvertes en modale conserve aussi
+l’écran de récupération du carnet. Fermer la modale rend le focus à la cloche.
+
+La recette de continuité vérifie le suivi des six moteurs, le retour au
+carnet, la messagerie et l’accès direct aux fiches. Le style de masquage
+accessible est chargé par la coque et les styles de règlement et d’inscription
+suivent leurs composants. Les contrôles ciblés du Passeport à 390 px, du
+règlement et de la confirmation de tombola vérifient ces accès directs.
+Neuf échecs de la campagne élargie se reproduisent sur le build de référence
+avec les mêmes assertions du programme, du carnet ou des participations.
+Les dix derniers scénarios ciblés passent dans la reprise du lanceur.
+
+Les rapports locaux `test-results/demarrage-live-20261210-octets.json` et
+`test-results/demarrage-live-20261210-mobile-direct.json` détaillent les
+ressources et les mesures. Le lot porte sur les modules et la navigation habitant dans
+Marketplace. Les écrans différés utilisent les contrats et validations
+habituels. Les guides Animation et Commerçant concernent les parcours de
+gestion, de validation et de remise.
+
+## Installation et mise à jour de la PWA · 10 décembre 2026
+
+Le service worker prépare jusqu’à six ressources simultanément à priorité
+basse. Il reprend les fichiers compilés à empreinte par URL exacte depuis le
+cache public versionné précédent. Le cache HTTP peut fournir les fichiers à
+empreinte qui manquent à ce cache. Le réseau fournit les huit URL fixes.
+En cas d’échec, le worker annule les transferts de la version candidate et
+attend les écritures en cours avant de supprimer son cache. [Exigences PWA](../epic-42-localeo-live/frontend-pwa.md#6-exigences-pwa).
+
+Sur trois premières visites de Découvrir dans Chromium avec le cache HTTP
+actif, le serveur local partage 1,6 Mbit/s et 120 ms de latence entre la page
+et le worker. Le contenu métier est simulé. Le précache passe de 145 à 86
+requêtes ayant atteint le serveur et de 784 037 à 415 128 octets transférés.
+Les 145 ressources sont présentes dans Cache Storage à l’activation. Le
+contrôle du worker intervient en médiane à 9,73 s avec l’optimisation et
+13,24 s sur la référence. La première carte est visible à 5,91 et 6,04 s
+respectivement. Ces délais mesurent un scénario local sans installation
+préalable. La série observe une demande de ressources de précache avant
+l’affichage de la carte. Le délai de la carte reste du même ordre que celui
+des témoins avec le worker bloqué.
+
+La simulation d’une mise à jour change une ressource à empreinte de la
+version installée. Les 137 fichiers versionnés identiques sont repris dans
+la version candidate. Le précache passe de 146 à 9 requêtes réseau et de
+784 083 à 88 759 octets transférés. Les neuf requêtes chargent la nouvelle
+ressource et les huit URL fixes. Les deux versions préparent chacune leurs
+146 ressources. La durée du cycle de détection est distincte du transfert.
+
+Les rapports locaux `test-results/pwa-precache-comparatif-http.json` et
+`test-results/pwa-precache-mises-a-jour.json` détaillent les requêtes, les
+octets et les temps. Les 413 tests Node, les 22 tests serveur et les trois
+scénarios navigateur ciblés passent. La recette ouvre des vues jamais visitées
+hors ligne et confirme la reprise après une mise à jour interrompue, la reprise
+du fichier versionné et l’activation explicite entre deux onglets. Le lot
+concerne le transfert des fichiers publics de
+la PWA habitant. Les guides Animation et Commerçant portent sur les gestes
+de publication, de validation et de remise qui utilisent les accès métier
+existants.
+
+## Première page du carnet et des participations · 10 décembre 2026
+
+Mon carnet et Mes participations présentent jusqu’à douze cartes locales
+pendant la lecture des suivis. Une lecture groupée enrichit la fenêtre depuis
+le tableau de bord. Mon carnet publie les résumés disponibles avant les
+rattachements manquants et relit les cartes nouvellement rattachées. Mes
+participations ouvre le détail personnel à la demande et pagine séparément
+les inscriptions à retrouver. [Conception du chargement](localeo-live-adhesion-conception.md#chargement-des-listes-habitant--10-décembre-2026).
+
+Le comparatif charge 1, 50 et 200 accès fictifs déjà rattachés, sur Chromium
+mobile 390 × 844 avec une API locale à 40 ms de latence nominale. Trois
+répétitions alternent la référence et le candidat, soit 36 navigations. Les nombres
+ci-dessous comptent les requêtes à l’API avant stabilisation de la première
+page, y compris les lectures communes de l’application. Le service worker est
+bloqué pendant l’essai. Les écarts de charge du poste rendent les durées
+d’affichage moins comparables que les nombres de requêtes.
+
+| Accès locaux | Mon carnet, référence → candidat | Mes participations, référence → candidat |
+| --- | --- | --- |
+| 1 | 4 GET + 1 POST → 4 GET | 6 GET → 4 GET |
+| 50 | 4 GET + 1 POST → 4 GET | 85 à 88 GET → 4 GET |
+| 200 | 4 GET + 1 POST → 4 GET | 86 GET → 4 GET |
+
+L’ancien Carnet engageait un rattachement de cinquante accès à 50 et à 200
+entrées avant la lecture des résumés. Dans l’ancienne liste Mes participations,
+la file saturait et 158 cartes sur 200 signalaient une actualisation indisponible.
+Le candidat affiche douze cartes à 50 et 200 entrées, sans avertissement, et
+effectue une lecture de tableau de bord pour cette fenêtre. La première carte
+locale précède la réponse de cette lecture. Les quatre sentinelles ouvrent une
+participation exacte, reviennent à sa carte et vérifient une carte clôturée.
+Le rapport `test-results/comparatif-carnet-volume.json` détaille les mesures.
+
+Le test de 200 accès suspend la lecture puis le rattachement et vérifie que les
+cartes locales sont déjà visibles, que les résumés confirmés arrivent pendant
+le rattachement et que sa confirmation déclenche une seule relecture ciblée.
+Le test de 50 accès confirme que l’actualisation relit la fenêtre sans relancer
+de rattachement. Les scénarios de refus, de retrait et de renouvellement borné
+utilisent les décisions du backend simulé. Les 414 tests Node, les 22 tests
+serveur et les 13 tests du lanceur navigateur passent. Le lot concerne le
+chargement de la Marketplace habitant. Les guides Animation et Commerçant
+portent sur les gestes de gestion, de validation et de remise.
+
+La recette du carnet et des moteurs compte 34 succès sur 37 au premier
+passage. La Chasse au trésor à 393 px passe à la reprise isolée après un délai
+de chargement dépassé. La campagne couvre les six moteurs de suivi, les quatre
+pages de parcours à 1280 px et le parcours Passeport commerçant à 390 px.
+Le décalage de défilement de 41 px lors d’une actualisation à deux pages et
+l’alignement du chevron pendant un échec de masquage à 200 % se reproduisent
+aux mêmes valeurs sur le build de référence. Les résultats se trouvent dans
+les exécutions `5Tp4wA` et `CUa2lK` du lanceur isolé.
+
+La recette de Mes participations vérifie les trois volumes, la suppression
+attestée, le refus, la reprise de l’inscription à distance et la pagination
+d’une page de cinquante doublons. Elle ouvre la participation choisie,
+conserve la page distante à son retour et vérifie la progression mise à jour
+après le jeu par les deux chemins de retour. Le refus de présenter un QR et
+l’arrivée tardive d’un QR restent couverts. Le premier passage `YJOGGi`
+compte 29 succès sur 31. Les deux reprises à 320 et 390 px passent dans
+`wPWHHR` après un délai de préparation dépassé et la vérification de la
+position visible du bouton de retour.
+
+## Première lecture de Mes lots · 10 décembre 2026
+
+La lecture groupée publie les gains et tirages, puis partage la première page
+des récompenses avec le badge. Le tableau de suivi peut encore attendre.
+Avec un ancien serveur ou après un `503` de la lecture groupée, les lectures
+séparées publient chaque source dès son succès. [Conception du chargement](localeo-live-adhesion-conception.md#84-chargement-live-et-ordonnancement--lp-12-à-15).
+
+Sur Chromium mobile à 390 × 844 et avec des accès synthétiques, le banc
+suspend la réponse du tableau de bord. Le gain confirmé, le tirage et le
+badge sont visibles pendant cette attente.
+
+| Accès enregistrés | GET groupé récompenses et tirages | GET de suivi en parallèle | POST de rattachement à l’ouverture |
+| ---: | ---: | ---: | ---: |
+| 1 | 1 | 1 | 0 |
+| 50 | 1 | 1 | 0 |
+| 200 | 1 | 1 | 0 |
+
+Le test de rattachement part de 52 accès et d’un gain déjà visible. Le clic
+envoie jusqu’à 50 preuves exactes en une requête. Le gain reste ouvert pendant
+l’attente. Une liaison confirmée provoque une nouvelle lecture groupée de la
+première page et rend le lien exact du nouveau gain. La recette vérifie aussi
+la reprise avec une nouvelle installation, l’arrivée tardive d’un refus et le
+retour depuis un gain avec une page de suivi supplémentaire.
+
+Les 416 tests Node et les 22 tests serveur passent. Les 17 scénarios ciblés
+passent sur le build final, dont la reprise isolée de la confirmation
+« Marquer comme vu » après un délai de remontage dépassé. La campagne plus
+large donne 27 succès sur 31. Les quatre écarts se reproduisent sur la
+référence `YJOGGi`, pour la couleur du lien de participation aux trois
+largeurs et le sélecteur d’état d’animation dans le carnet. Les rapports
+navigateur sont dans les exécutions `PlBZLV`, `NY1jDJ` et `GXmckS` du
+lanceur isolé, et `test-results/reference-lots-results.json` pour la référence.
+
+Le lot porte sur les écrans habitant de Marketplace et les contrats de lecture
+et de rattachement existants. Les guides Animation et Commerçant décrivent les
+gestes de gestion, de validation et de remise. Les mesures caractérisent les
+appels déclenchés dans un navigateur local avec une API simulée.
+
+## Ouverture d’une participation · 10 décembre 2026
+
+Le même lien enregistré vers un Passeport commerçant est ouvert dans Chromium
+à 393 × 844 avec une API simulée et une installation déjà présente. Comparaison
+de la référence `NY1jDJ` et du build final `hkK2Ww`. [Règles de chargement](localeo-live-adhesion-conception.md#84-chargement-live-et-ordonnancement--lp-12-à-15).
+
+| Lecture à l’ouverture | Avant | Après |
+| --- | ---: | ---: |
+| Participation exacte | 2 | 1 |
+| Fiche contextualisée | 1 | 1 |
+| Fiche publique supplémentaire | 1 | 0 |
+| **Total participation et fiche** | **4** | **2** |
+
+Le tableau de bord reste hors du chemin d’un lien personnel. Dans le test
+depuis la liste, la fiche contextualisée démarre pendant que la réponse
+personnelle est suspendue. La recette couvre aussi un ancien carnet sans
+identifiant d’animation, un identifiant devenu incorrect, la création de la
+première installation pendant la lecture et deux inscriptions à une même
+animation. Le retour annule la lecture précédente et restaure le focus.
+Une nouvelle ouverture ou une actualisation explicite relit l’état du serveur.
+Le rapport est dans `test-results/comparatif-ouverture-participation.json`.
+
+Le lien e-mail actuel aboutit avec une lecture exacte, y compris le contact.
+L’ancien format par identifiant d’animation conserve la résolution du token
+suivie d’une lecture exacte. Le rechargement relit la participation depuis son
+propre accès. La recette vérifie l’adresse du participant, l’historique de
+navigation et le repli si l’adresse est absente.
+
+Les 416 tests Node et les 22 tests serveur passent. La campagne
+`LitOz8` couvre les six moteurs à 393 px, quatre détails de parcours à
+1280 px et le parcours Passeport commerçant à 390 px. Elle compte 37 succès
+sur 39. Les deux tests qui attendent un lien de gain Coffret ou Bon numérique
+dans la participation échouent aux mêmes assertions sur la référence
+`NY1jDJ`. Deux anciens scénarios de récupération attendent également la classe
+et le libellé de boutons que la référence affiche déjà différemment.
+Les échecs de référence sont consignés dans
+`test-results/reference-opening-results.json`.
+
+Les treize scénarios ciblés sont validés dans `hkK2Ww` et dans la reprise
+`BInD7v`. Le scénario d’échanges sélectionne désormais la seconde inscription
+par son identifiant, les deux cartes portant le titre de la même animation.
+La réponse tardive de la première inscription reste isolée du nouvel échange.
+
+Marketplace réutilise les contrats de lecture existants et les données de
+démonstration courantes. La revue des guides Animation et Commerçant a porté
+sur le suivi organisateur, la validation des passages et la remise des lots.
+Le changement de cadence intervient à l’ouverture du parcours habitant.
+
+## Fiche d’animation et pagination des coffrets · 10 décembre 2026
+
+Live demande trois coffrets au plus sur la fiche publique et sur la fiche
+contextualisée. **Voir tous les lots** charge la première page complète
+quand l’aperçu est partiel. La recette ouvre le dernier coffret de la seconde
+page, puis retrouve cette page et son focus dans les deux parcours. Elle
+couvre aussi la liste embarquée des anciens serveurs, les lots libres,
+le refus, l’annulation de la lecture et la reprise après un curseur périmé.
+[Contrat de lecture](../epic-42-localeo-live/backend-api.md#fiche-danimation-et-pages-de-coffrets--10-décembre-2026).
+
+Le banc `test_live_animation_detail_performance.py` utilise PostgreSQL 18
+jetable et exécute les routes HTTP via ASGI, sérialisation incluse. Il mesure
+des fiches avec 1, 10 et 50 partenaires et coffrets synthétiques, garde BUM
+active et inscription de test sur la route contextualisée.
+
+| Lecture avec 50 coffrets | Instructions SQL avant → après | Objets ORM Coffret avant → après | JSON avant → après |
+| --- | ---: | ---: | ---: |
+| Fiche publique | 13 → 9 | 100 → 0 | 14 318 → 8 853 octets |
+| Fiche contextualisée | 17 → 13 | 100 → 0 | 14 522 → 9 057 octets |
+| Page de 25 lots Coffrets | 3 par page | 0 par page | 3 181 octets |
+
+À dix lecteurs, le dernier banc donne un p95 de **611, 490 et 613 ms** pour
+l’aperçu public à 1, 10 et 50 coffrets. À 50, deux passages avec l’aperçu ont
+mesuré **380 et 613 ms** côté public et **719 et 791 ms** côté contextualisé.
+La référence donne respectivement **465 et 685 ms** au même volume.
+La page de 25 lots atteint **262 ms** au p95 au dernier passage à dix lecteurs.
+Le plafond de 12 instructions SQL est vérifié sur l’aperçu public. L’objectif
+HTTP de 500 ms reste dépassé selon les scénarios. Les mesures ASGI utilisent
+un pool local et la qualification de capacité hébergée reste ouverte.
+Les distributions et temps SQL sont dans
+`.artifacts/live-animation-detail-lp02/{reference,candidate,candidate-final}.json`.
+
+La fiche complète historique conserve la pagination existante des lots
+libres et la dotation embarquée des coffrets. Le producteur réutilise la garde
+SQL sur toutes les références et les résultats des lectures bornées. Le
+contrôle de parité porte notamment sur une promesse constituée d’espaces
+Unicode dans un coffret situé au-delà de l’aperçu. Le backend refuse aussi
+les curseurs d’une autre animation ou d’une autre configuration publiée.
+
+Les 41 tests Python ciblés et les 848 contrôles d’architecture réussissent.
+Le dernier passage PostgreSQL valide quatre scénarios ciblés, dont
+les identifiants historiques, la reprise des lots libres et la visibilité
+de la dotation entière. La campagne Playwright `BaDjfa` valide 27 scénarios,
+dont les six moteurs et les quatre pages de parcours. La reprise `9XFx9a`
+valide 17 scénarios ciblés, dont le retour à l’ancien serveur entre la
+lecture de la fiche et l’ouverture de la page des lots. Les 418 tests Node
+et 22 tests serveur Marketplace réussissent.
+
+Les contrats E41 et E42 intègrent les paramètres optionnels. Les données
+s’appuient sur les configurations publiées déjà stockées. Les guides
+Animation et Commerçant ont été revus sur la préparation de la dotation,
+la publication et la remise. Le changement de chargement intervient dans
+la consultation habitant.
+
+## Recherche d’animations de Découvrir · 10 décembre 2026
+
+La première page avec total lit ensemble les clés de page et l’effectif du
+périmètre visible. PostgreSQL compte avant la limite et hydrate au plus
+`page_size + 1` animations. La recherche sans total s’appuie sur la même
+sélection SQL et les pages suivantes réemploient le total porté par le curseur.
+Lors d’une première demande de total en cours de navigation, le périmètre est
+compté avant la borne du curseur, même quand la page est devenue vide. Les
+tests PostgreSQL vérifient ces deux cas ainsi que l’exclusion d’une animation
+du total et de la page dès qu’un de ses coffrets est bloqué par la garde BUM.
+[Règles de la recherche](localeo-live-adhesion-conception.md#31-capacité-et-recherche-publique--la-05).
+
+Le banc utilise les routes FastAPI réelles via Uvicorn local, PostgreSQL 18.3
+jetable, un pool de dix connexions, les index v276/v304, la garde BUM active et
+des pages de douze cartes. Une commune publiée contient 1 000 puis 10 000
+animations synthétiques, sans dotations ni médias. Chaque série comprend
+40 réponses après chauffe, à un ou dix lecteurs, sur les animations en cours
+dont la fin prévue reste à venir. Les recherches avec texte demandent le total
+comme Découvrir, sauf pour la comparaison dédiée sans total.
+
+| Scénario | 1 000, 1 lecteur | 1 000, 10 lecteurs | 10 000, 1 lecteur | 10 000, 10 lecteurs | SQL avant → après |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Nom fréquent, avec total | 103/112 → 89/97 | 644/695 → 602/643 | 464/581 → 271/388 | 993/1 098 → 487/538 | 9 → 8 |
+| Nom rare, avec total | 56/157 → 51/55 | 876/942 → 493/890 | 83/211 → 53/71 | 475/554 → 776/1 202 | 9 → 8 |
+| Nom absent, avec total | 36/41 → 38/40 | 300/337 → 319/403 | 28/36 → 35/112 | 386/481 → 342/520 | 5 → 4 |
+| Chargement sans texte | 72/74 → 55/69 | 814/832 → 705/729 | 188/243 → 132/154 | 965/1 012 → 501/524 | 7 → 7 |
+| Nom fréquent, sans total | 91/248 → 59/59 | 655/1 006 → 709/835 | 227/230 → 242/362 | 659/761 → 797/872 | 8 → 8 |
+
+Les cellules indiquent les p95/p99 HTTP en millisecondes. À 10 000 animations,
+pour le nom fréquent avec total, les plans PostgreSQL cumulent **222 597 →
+60 443 accès aux blocs en cache**, pour treize lignes de page avec la sentinelle.
+À dix lecteurs, le p95 SQL cumulé passe de 894 à 347 ms. Le p95 d’acquisition
+reste inférieur à 0,1 ms et celui de l’encodage JSON inférieur à 1 ms. Sur la
+recherche rare, le plan de sélection et comptage utilise 49 blocs au lieu de
+160 cumulés, avec un p95 HTTP plus élevé dans ce passage. Six plans alternés
+sur le même corpus de 10 000 confirment la baisse du travail SQL pour le nom
+fréquent sans total, de 114 221 à 60 441 accès de blocs en cache en médiane.
+Le slot vide des animations en attente de clôture lit 7 puis 4 blocs sur
+le même corpus de 10 000 animations. Le travail de comptage exact continue
+de croître avec le périmètre de résultats visibles.
+
+La répétition avec instrumentation de la projection mesure pour le nom
+fréquent avec total à 10 000 animations et dix lecteurs un p95/p99 HTTP de
+627/703 ms. Le p95 de projection est de 114 ms, SQL d’enrichissement inclus.
+Le p95 de chargement sans texte est de 607 ms sur cette répétition. Celui
+du nom fréquent sans total est de 645 ms.
+
+La charge mixte répète 90 recherches fréquentes et 30 lectures de fiche avec
+dix lecteurs. Une écriture locale de configuration publiée est tentée toutes
+les demi-secondes après la précédente, et active le producteur de planning
+dans la même transaction. Pour la recherche, le p95/p99 passe de **1 457/1 650
+à 987/1 084 ms**. Le p95 des fiches passe de 304 à 555 ms. Celui des écritures
+passe de 112 à 362 ms, pour 20 puis 9 écritures sur des séries de durée
+différente. La répétition relève 1 089/1 230 ms pour la recherche, un p95
+de 635 ms pour les fiches et de 372 ms pour onze écritures. La variabilité du
+banc partagé et l’absence du middleware de production limitent la comparaison
+des latences. Le seuil de dix SQL est
+respecté sur les pages mesurées. Les seuils de 500 ms au p95 et 1 s au p99
+restent dépassés selon les scénarios. La qualification LA-16 reste ouverte,
+avec la tenue sur cinq minutes, les paliers 20/40 et les données de
+participation, messages et dotations représentatives à mesurer.
+
+Rejouer depuis le backend avec la base locale jetable indiquée par
+`--postgres-test-url`. Le banc utilise le port HTTP local 8128 et enregistre
+les distributions, volumes JSON et `EXPLAIN ANALYZE BUFFERS` dans
+`.artifacts/live-search-http/`. Les rapports de comparaison se nomment
+`reference.json`, `candidate-finale.json`, `reference-mixte.json` et
+`candidate-projection.json`.
+
+```powershell
+$env:LOCALEO_LIVE_SEARCH_MIXTE = '1'
+py -3.14 scripts/validation/test_isolated.py --postgres-test-url 'postgresql+psycopg://audit_test@127.0.0.1:55402/localeo_audit_test' tests/performance/test_live_search_http_performance.py -q
+```
+
+La livraison porte sur le backend et les preuves E73. Les guides Animation
+et Commerçant ont été revus sur la publication et la visibilité. Le changement
+intervient dans la lecture de Découvrir, avec les filtres, cartes et règles
+visibles actuels. Les contrôles et les données réutilisent le schéma et les
+producteurs v276/v304 existants.
+
+Les 860 contrôles API et d’architecture et les huit tests PostgreSQL ciblés
+réussissent. La suite PostgreSQL étendue a reproduit sur la référence un échec
+de lieu courant et un échec de publication chez un adhérent. Le test de parité
+de recherche couvre désormais séparément une animation encore publiée dont la
+fin prévue est dépassée et une animation à l’état `TERMINEE`.
+
+## Inscriptions avec jauge · 10 décembre 2026
+
+Le prédicat d’ouverture des cartes de Découvrir, de la fiche publique et du
+filtre historique cherche si la ligne située au rang du plafond existe, pour
+les jauges de 1 à 1 000. Le parcours ordonné suit l’index existant sur
+l’animation, la date d’inscription et l’UUID. Pour une jauge de trois places,
+la troisième ligne établit que la jauge est atteinte. Pour les jauges
+supérieures à 1 000, PostgreSQL peut regrouper les accès aux pages récemment
+écrites en comptant les inscriptions de l’animation. Le seuil de 1 000 est
+un choix de lecture SQL issu de la comparaison des plans à 1 000 et 10 000
+inscrits. Le nombre d’inscriptions retenu pour la commande est calculé dans
+sa transaction sous coordination.
+
+Les huit tests PostgreSQL ciblés vérifient le plafond absent, le zéro historique,
+le comptage d’une inscription conservée après anonymisation et la place libérée
+par une suppression. Les tests de dernière place couvrent le parcours classique,
+la tombola avec vérification d’adresse et l’inscription directe à la tombola.
+Ils vérifient également la réouverture et la fermeture après attente d’un verrou.
+
+Le banc utilise PostgreSQL 18 jetable et les routes FastAPI réelles via Uvicorn
+local, avec les compteurs d’activité v283, la garde BUM active et un pool de dix
+connexions. Chaque groupe comprend trois animations de la même commune, chacune
+avec 0, 1 000 ou 10 000 inscriptions selon le groupe. Les scénarios couvrent
+une jauge absente, une jauge à 3 et un plafond supérieur d’une place à l’effectif.
+Le banc mesure les trois cartes ensemble et chaque fiche séparément, sur vingt
+réponses après chauffe à un et dix lecteurs. Les écritures du scénario mixte
+sont des insertions SQL isolées, avec un verrou de ligne pour les deux tentatives
+de dernière place.
+Les commandes réelles d’inscription sont vérifiées dans les tests PostgreSQL
+métier. [Banc HTTP](../../../../localeo-backend/tests/performance/test_live_registration_capacity_performance.py).
+
+Une première variante avec une limite seule a parcouru 33 000 lignes pour
+une fiche sans inscription. L’ordre indexé ramène ce cas à zéro ligne
+participante examinée. Pour la dernière place après 10 000 insertions,
+le rejeu sur le même schéma mesure 265 blocs en cache avec le comptage et
+10 065 avec le parcours ordonné, dont 10 000 vérifications de visibilité
+dans la table. Après `VACUUM`, ces vérifications retombent à zéro et le
+parcours ordonné utilise 104 blocs. La branche de comptage pour les grandes
+jauges préserve le plan du décompte sur les données fraîchement écrites.
+
+Les mesures finales à dix lecteurs donnent les p95/p99 HTTP suivants, en
+millisecondes. La colonne des lignes examinées concerne la seule lecture de
+jauge dans les plans PostgreSQL.
+
+| Lecture | Inscrits par animation | Lignes examinées avant → après | p95/p99 avant → après |
+| --- | ---: | ---: | ---: |
+| Recherche, trois cartes | 0 | 0 → 0 | 605/741 → 725/906 |
+| Recherche, trois cartes | 1 000 | 2 000 → 1 003 | 550/782 → 455/515 |
+| Recherche, trois cartes | 10 000 | 20 000 → 10 003 | 883/1 118 → 575/685 |
+| Fiche, sans jauge | 10 000 | 0 → 0 | 409/410 → 374/435 |
+| Fiche, jauge de trois places | 10 000 | 10 000 → 3 | 598/663 → 441/461 |
+| Fiche, une place disponible | 10 000 | 10 000 → 10 000 | 423/444 → 374/486 |
+
+Sur la fiche avec jauge de trois places, le plan passe de 261 à 10 blocs en
+cache et de 4,355 à 0,506 ms d’exécution. Sur la fiche à 10 001 places, le
+plan de comptage visite 265 blocs en cache sur les deux versions. Le banc
+vérifie huit instructions SQL par recherche et sept par fiche.
+
+La charge mixte à dix lecteurs exécute 75 recherches et 25 lectures de fiche.
+Le p95 recherche passe de 863 à 759 ms et celui de la fiche de 798 à 744 ms.
+Les deux tentatives simultanées accordent exactement une inscription et le
+total final atteint 10 001. La comparaison HTTP reste sensible à la charge du
+poste partagé et porte sur des séries courtes. L’objectif de 500 ms au p95
+reste dépassé dans certains cas. La qualification de capacité LA-16 reste
+ouverte.
+
+Rejouer depuis le backend sur une base locale jetable. Les rapports et plans
+`EXPLAIN ANALYZE BUFFERS` sont conservés dans
+`.artifacts/live-registration-capacity/`, notamment dans `reference.json`,
+`candidate-final.json` et `rejeu-jauge-10k.json`.
+
+```powershell
+$env:LOCALEO_LIVE_REGISTRATION_RAPPORT = 'candidate-final'
+py -3.14 scripts/validation/test_isolated.py --postgres-test-url 'postgresql+psycopg://audit_test@127.0.0.1:55402/localeo_audit_test' tests/performance/test_live_registration_capacity_performance.py -q
+```
+
+La livraison porte sur l’adaptateur PostgreSQL et les preuves E73. Les guides
+Animation et Commerçant ont été relus sur la gestion du plafond, la suppression
+d’une inscription et la validation commerçante. Le changement intervient dans
+la lecture publique de la disponibilité. Le banc emploie les schémas et index
+existants, avec des inscriptions synthétiques distinctes des données de
+démonstration.
+
+Les 873 tests de domaine, d’API et d’architecture réussissent.
+
+## Recherche dans l’annuaire public · 10 décembre 2026
+
+L’annuaire sélectionne les partenaires à partir des configurations publiées
+des animations autorisées. Les deux tableaux de références suivent les règles
+du catalogue. Le tableau historique s’ajoute au tableau courant uniquement
+en l’absence de la clé `participation_migree`. La jointure retrouve les UUID
+canoniques des commerces et le retrait s’applique à chaque paire
+animation–commerce. Le curseur conserve l’ordre par nom et UUID.
+
+La recette PostgreSQL couvre les doublons, les références mal formées et
+non canoniques, le marqueur présent à `null` ou `false`, le retrait d’un
+partenaire d’une seule animation, la garde BUM, les chasses et les partenaires
+hors commune. La fiche de commerce relit le profil publié et son
+rattachement par identifiant.
+
+Le banc utilise PostgreSQL jetable et les routes FastAPI réelles via Uvicorn
+sur boucle locale. Il compare 1 000 et 10 000 commerces avec les index v177,
+v274 et v327. À 10 000, le jeu comprend huit communes, 282 animations et
+6 760 partenaires visibles. Les séries couvrent la page de douze cartes,
+le nom courant, rare ou absent, les filtres par commune et animation et
+une page communale atteinte par curseur. Le banc relève le p95/p99 HTTP à
+un ou dix lecteurs et le plan `EXPLAIN ANALYZE BUFFERS`. Le délai SQL du
+banc vaut deux secondes pour limiter les séries en surcharge.
+[Banc HTTP](../../../../localeo-backend/tests/performance/test_live_merchants_http_performance.py).
+
+À 10 000 commerces, l’ancien plan de recherche globale rejette 1 755 872
+paires animation–commerce et dure 6 504 ms lors de l’`EXPLAIN`. Pour un nom
+courant, le même plan dure 1 649 ms et le filtre de nom seul prend 5,18 ms.
+Le coût principal observé se trouve dans la recherche d’associations.
+
+Le jeu intermédiaire de références contient l’identifiant d’animation, son
+modèle et la référence textuelle. Sa matérialisation empêche le plan de
+relire la table des commerces à chaque expansion JSON. Un rejeu sur le même
+corpus mesure 6–10 ms en contrôle direct pour deux commerces candidats et
+28–30 ms en lecture groupée. À 21 candidats, les plans sont proches. À 222
+candidats, ils mesurent respectivement 140–166 et 31–37 ms. Le sondage de
+treize candidats privilégie le contrôle direct jusqu’à douze correspondances.
+
+Le tri borne la page avant les jointures du type de commerce et du profil
+publié. L’essai groupé sans cette borne intermédiaire exécutait chacune de
+ces jointures 6 760 fois pour produire une page de douze cartes.
+
+| Lecture à 10 000 commerces | EXPLAIN SQL avant → après, ms | p95/p99 HTTP avant, ms | p95/p99 après, ms | p95/p99 au rejeu seul, ms |
+| --- | ---: | ---: | ---: | ---: |
+| Globale | 6 504 → 74 | 10 délais SQL sur 10 | 863/949 | 394/443 |
+| Nom courant | 1 649 → 62 | 10 délais SQL sur 10 | 753/811 | 371/386 |
+| Nom rare | 4 → 8 | 184/196 | 447/482 | 193/198 |
+| Nom absent | 4 → 10 | 263/279 | 460/476 | 302/327 |
+| Commune | 73 → 19 | 578/578 | 531/560 | 256/271 |
+| Commune et nom | 79 → 17 | 399/413 | 480/522 | 237/251 |
+| Animation | 102 → 20 | 942/958 | 473/512 | 206/220 |
+| Animation et nom | 64 → 35 | 432/433 | 377/379 | 366/397 |
+| Animation et commune extérieure | 16 → 16 | 339/358 | 205/215 | 428/448 |
+| Page communale au rang 576 | 45 → 28 | 367/391 | 285/321 | 408/421 |
+
+Les percentiles HTTP portent sur dix lecteurs. Le temps `EXPLAIN` indique
+l’instruction de page à un lecteur, sur le premier passage. Le plan global
+touche 5 214 blocs au lieu de 43 375 et limite la page à treize clés,
+sentinelle incluse. L’index du type de commerce passe de 6 760 à une lecture
+grâce à la réutilisation du type. La lecture du profil passe de 6 760 à treize.
+
+Le rejeu du même code et du même protocole, sans autre contrôle en parallèle,
+mesure 30,15 ms pour le plan global, avec les mêmes 5 214 blocs. Pour le nom
+rare, le sondage prend 3,82 ms et l’instruction de page 4,29 ms. Les dix
+scénarios à dix lecteurs atteignent alors les cibles de 500 ms au p95 et
+1 s au p99. Le premier passage dépasse encore 500 ms dans plusieurs cas.
+La qualification de capacité LA-16 reste ouverte.
+
+Les pages comparables ont les mêmes identifiants dans le même ordre, y
+compris les pages profondes aux rangs 72 et 576. Pour la recherche globale
+à 10 000, le premier GET de référence dépasse le délai et la réponse
+candidate est contrôlée par la liste attendue du jeu synthétique. Le banc
+mesure deux SQL par page, ou trois avec le sondage du nom, et utilise des
+profils vides avec configurations sans lots. Il passe par le routeur HTTP
+local, avec la garde fiscale active.
+
+Les **15 tests PostgreSQL ciblés** et les **865 contrôles d’API, de domaine
+et d’architecture** réussissent. Les guides Animation et Commerçant ont été
+revus sur la visibilité du profil et les parcours de gestion. Le changement
+intervient dans la lecture de l’annuaire habitant. Les données synthétiques
+du banc utilisent les schémas et index existants.
+
+Rejouer depuis le backend sur une base jetable locale. Les rapports
+`reference-{1000,10000}.json`, `candidate-final-{1000,10000}.json`,
+`candidate-final-rejeu-10000.json` et le rejeu des sélectivités sont dans
+`.artifacts/live-merchants-http/`.
+
+```powershell
+$env:LOCALEO_LIVE_MERCHANTS_RAPPORT = 'candidate-final'
+py -3.14 scripts/validation/test_isolated.py --postgres-test-url 'postgresql+psycopg://audit_test@127.0.0.1:55402/localeo_audit_test' tests/performance/test_live_merchants_http_performance.py -q
+```
+
+### LA-16 et LP-16 — recherche publique en charge mixte, 11 décembre 2026
+
+La recherche moderne contrôle l’existence d’un abonnement actif avec une
+jointure latérale limitée à une ligne. Le planning est joint par identifiant
+d’animation et sa ligne doit correspondre à la configuration publiée. Cette
+forme évite de traiter les deux identifiants corrélés comme des clés de
+jointure indépendantes. Les filtres de visibilité, l’ordre, le curseur et
+le total exact sont évalués sur les mêmes faits. Le correctif utilise les
+index existants et ne nécessite aucune reprise des données.
+
+Le banc utilise l’application FastAPI et son middleware sur HTTP local,
+Python 3.14.3 et PostgreSQL 18.3 sur le même poste Windows. Le pool partagé
+par les lectures et les écritures compte dix connexions sans débordement,
+avec une connexion d’observation séparée. Le jeu comprend 8 000 animations
+dans la commune lue, 2 000 dans une autre commune, 100 000 participants et
+1 000 commerces. La fiche de référence comporte dix partenaires et dix
+lots. Le mélange inclut 40 % de recherches avec texte et total, 30 % de
+recherches sans texte sans total, 20 % de fiches et 10 % d’annuaire communal.
+Le générateur alterne inscriptions et validations à raison de deux
+transactions par seconde et simule le traitement de la notification en base.
+Les écritures passent directement par SQL. Le banc exerce les contraintes
+et déclencheurs d’origine, notamment la maintenance des compteurs.
+
+| Lecture, latences HTTP en ms | Référence p50 / p95 / p99 | Candidate p50 / p95 / p99 |
+| --- | ---: | ---: |
+| Recherche fréquente avec total | 865 / 1 856 / 2 763 | 543 / 981 / 1 415 |
+| Recherche sans texte ni total | 888 / 1 905 / 2 945 | 540 / 997 / 1 360 |
+| Fiche publique | 586 / 1 156 / 1 687 | 439 / 779 / 1 282 |
+| Annuaire communal | 1 564 / 3 566 / 4 507 | 856 / 1 527 / 1 941 |
+
+Sur cinq minutes à dix lecteurs, le débit passe de 2 932 à 4 822 réponses
+HTTP 200 (+64 %). Les deux exécutions valident chacune 300 inscriptions
+et 300 validations dans la fenêtre. Le p95 de ces transactions passe
+respectivement de 598 à 351 ms et de 499 à 332 ms. Le p95 d’acquisition
+d’une connexion passe de 88–123 à 54–59 ms selon la route. Aucun verrou
+PostgreSQL n’apparaît dans les observations toutes les 0,5 s.
+
+La sélection de la page avec total passe de 885 à 233 ms au p95 au niveau
+du pilote SQL. Sur le corpus mixte, `EXPLAIN ANALYZE BUFFERS` confirme
+45 408 → 18 748 blocs partagés et 68,0 → 47,5 ms pour cette instruction.
+Sur un corpus distinct de 10 000 animations de la même commune, le plan
+passe de 60 454 à 1 019 blocs et sa durée médiane de 76,8 à 38,8 ms.
+Le temps HTTP couvre aussi les autres lectures, la projection, la
+validation de la réponse et l’ordonnancement. L’annuaire reste le chemin
+le plus lent. Son plan consulte 120 433 blocs dans les deux versions.
+Il relit les paramètres de date pour chacune des 8 000 animations locales.
+Le banc compte 9 instructions applicatives pour la recherche avec texte,
+8 sans texte, 9 pour la fiche et 2 pour l’annuaire. Le sondage de connexion
+du pool est mesuré dans l’acquisition et peut ajouter un `SELECT 1`.
+
+À 20 lecteurs, le banc relève 225 réponses 200 et termine les 30 écritures
+du palier. À 40 lecteurs, il relève 223 réponses 200, 13 réponses
+`429 RECHERCHE_SATUREE` avec `Retry-After: 3` et une erreur de transport
+`ReadError`. Aucun HTTP 500 ne survient. Le refus le plus lent est observé
+à 5,87 s côté client. L’admission sans attente borne les demandes de
+recherche actives par processus. Les autres routes et les écritures continuent
+de partager le pool. Les délais de pool, SQL et verrou de toutes ces routes
+restent à qualifier ensemble.
+
+À dix lecteurs après le second palier, les 136 réponses de la première
+fenêtre de dix secondes et les 975 réponses de la minute sont des HTTP 200.
+Cette mesure commence après 3,68 s de vidange du palier. Le banc vérifie
+les compteurs et les notifications après les 780 écritures candidates.
+Le p95 de 500 ms et le p99 de 1 s sont dépassés en charge mixte et aucune
+fenêtre de reprise n’atteint les deux seuils pour toutes les routes.
+La qualification LA-16 et LP-16 reste ouverte. Le client et l’API
+partagent le même processus Python. Son CPU moyen est de 0,98 puis
+1,03 cœur et son pic de mémoire résidente de 700 puis 705 Mio, données
+et instrumentation du banc comprises. Le profil de référence avec
+2 vCPU/4 Gio pour chacune des deux instances reste à mesurer.
+
+Le lot concerne la recherche publique Live, en dehors des gestes de
+publication et de gestion couverts par les guides Animation et Commerçant
+revus pour cette livraison. Les 20 tests PostgreSQL ciblés vérifient les
+droits, la configuration publiée, les totaux et la pagination à 1 000 et
+10 000 animations. Les 910 contrôles d’API, d’application et d’architecture
+réussissent, dont le refus HTTP avant l’unité de travail et la réutilisation
+de la place après la requête. Les opérations de recherche des deux
+contrats OpenAPI documentaires correspondent à la génération hors ligne.
+
+Rejouer les cinq minutes depuis le backend sur une base
+`localeo_audit_test` jetable et dédiée. La variante candidate ajoute deux
+paliers de 15 secondes à 20 et 40 lecteurs, puis 60 secondes à dix lecteurs.
+Les rapports locaux `reference.json` et `candidate.json` sont produits dans
+`.artifacts/live-mixed-capacity/`. Ils comprennent les plans SQL, les
+statuts et durées HTTP, les écritures, l’acquisition des connexions et
+l’échantillonnage des attentes PostgreSQL. Pour la référence, lancer la
+version précédente avec `LOCALEO_LIVE_MIXED_RAPPORT=reference` et les
+paliers désactivés.
+
+```powershell
+$env:LOCALEO_LIVE_MIXED_RAPPORT = 'candidate'
+$env:LOCALEO_LIVE_MIXED_SATURATION = '1'
+py -3.14 scripts/validation/test_isolated.py --postgres-test-url 'postgresql+psycopg://audit_test@127.0.0.1:55402/localeo_audit_test' tests/performance/test_live_mixed_capacity.py -q
+```
+
+### LP-08 et LP-16 — dates de l’annuaire communal, 12 décembre 2026
+
+La liste communale ensembliste de l’annuaire lit les dates préparées par
+v304. Le catalogue rattache chaque ligne à l’animation, à la configuration
+publiée et à la commune de pilotage. Quand la ligne courante manque, la
+requête reprend le calcul historique pour cette animation. Si la projection
+échoue au contrôle des index, contraintes ou déclencheurs, l’annuaire utilise
+la requête historique pour la demande entière. Les dates nulles, les droits
+d’accès et les associations par territoire gardent leur sens. Le lot
+réutilise le schéma et les index existants.
+
+La comparaison rejoue deux fenêtres de cinq minutes à dix lecteurs avec
+10 000 animations et deux écritures SQL par seconde. Elle utilise le même
+banc HTTP local, le même pool de dix connexions et le même scénario
+que la phase mixte du 11 décembre. Le client et l’API partagent un processus
+Python sur le même poste que PostgreSQL. Les rapports
+`annuaire-dates-reference.json` et `annuaire-dates-candidate.json` sont dans
+`.artifacts/live-mixed-capacity/`. Les mesures de ce lot portent sur la
+charge mixte à dix lecteurs.
+
+| Mesure de l’annuaire | Référence | Projection |
+| --- | ---: | ---: |
+| HTTP p50 / p95 / p99 | 817 / 1 434 / 2 779 ms | 610 / 1 231 / 1 716 ms |
+| SQL cumulé au p95, mesuré au pilote | 954 ms | 737 ms |
+| Acquisition de connexion au p95 | 53 ms | 53 ms |
+| `EXPLAIN ANALYZE BUFFERS` de la page, durée | 343,0 ms | 177,0 ms |
+| Blocs partagés consultés par ce plan | 120 433 | 48 460 |
+| Exécutions des sous-plans des paramètres de date | 48 000 | 0 |
+
+Le contrôle de disponibilité porte le nombre d’instructions applicatives
+de deux à trois par page dans ce banc avec la garde fiscale active.
+Son plan isolé prend 0,56 ms et consulte 45 blocs. Le sondage de connexion
+reste compté dans l’acquisition. Les deux passages ne montrent aucun verrou
+dans les échantillons PostgreSQL espacés de 0,5 s.
+
+Les deux passages terminent les 600 transactions prévues dans la fenêtre
+et retrouvent les compteurs et notifications attendus. Le débit global
+passe de 4 854 à 4 596 réponses HTTP 200. Le p95 des inscriptions monte de
+323 à 504 ms, tandis que celui des validations passe de 314 à 313 ms.
+Les trois autres routes ont aussi un p95 HTTP plus élevé. Ce rejeu laisse
+ouverte la qualification de la latence des écritures et du débit global.
+L’annuaire dépasse encore 500 ms au p95 et 1 s au p99. La qualification de
+capacité sur le profil de référence reste ouverte.
+
+Le diagnostic séparé compare les deux plans sur le même corpus de chaque
+taille, avec trois répétitions par requête. Pour la première page, il
+mesure 12 214 → 2 627 blocs à 1 000 animations et 120 475 → 48 476 blocs à
+10 000. Dans les deux cas, la première page, le filtre par nom courant et
+la page suivante donnent des réponses et des curseurs identiques. Les
+plans sont conservés dans
+`.artifacts/live-mixed-functional/annuaire-planning-n-{1000,10000}.json`.
+
+Les 21 tests PostgreSQL ciblés passent, dont la pagination, la relecture
+après changement de configuration, le repli sur ligne manquante et
+producteur désactivé, la garde fiscale et les droits intercommunaux.
+Les 864 tests d’architecture, de domaine, d’application et de contrat
+passent également. Les guides Animation et Commerçant ont été revus sur
+leurs gestes de gestion et de publication. Le changement de ce lot porte
+sur la requête de l’annuaire habitant. Les producteurs de v304 et le
+générateur de démonstration utilisent les mêmes contrats.
+
+Rejouer les deux versions du backend avec le banc
+`tests/performance/test_live_mixed_capacity.py` et la base locale jetable
+indiquée dans la section précédente. Utiliser
+`LOCALEO_LIVE_MIXED_RAPPORT=annuaire-dates-reference` puis
+`LOCALEO_LIVE_MIXED_RAPPORT=annuaire-dates-candidate` et garder
+`LOCALEO_LIVE_MIXED_SATURATION=0` pour ces deux fenêtres.

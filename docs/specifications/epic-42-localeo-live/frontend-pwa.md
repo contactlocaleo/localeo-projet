@@ -350,6 +350,23 @@ L'evolution post-MVP de persistance, partage entre appareils et recuperation du 
 - aucune dependance frontend ou stack nouvelle n'est actee dans ce document.
 - module autonome sous `/live` dans `localeo-marketplace`, avec bundle, manifeste et service worker dedies ;
 - service worker limite au scope `/live/` et cache versionne distinct de la marketplace ;
+- sur une première visite, installation automatique du service worker après le premier affichage du shell. L’activation volontaire du Push peut préparer immédiatement le service worker ;
+- précache construit à partir des dépendances de l’entrée HTML et des modules Live, jeu inclus. Les vues réservées à la Marketplace restent hors du précache Live. Si le module de jeu manque à l’ouverture d’une participation, l’écran garde une action de retour et propose de recharger ;
+- les accès directs à **Découvrir** et **Mon carnet** lancent le téléchargement
+  de la vue demandée en parallèle de la coque Live. La coque porte l’en-tête,
+  les badges et la navigation. Les modules des fiches, des notifications et
+  de la récupération du carnet sont demandés à l’ouverture de leur écran.
+  En cas d’échec de chargement, l’écran présente l’actualisation dans la coque.
+  Le précache inclut les dépendances statiques des vues différées pour leur
+  première ouverture après installation, y compris hors ligne ;
+- lors d’une mise à jour, les fichiers de compilation à nom versionné sont
+  repris par URL exacte dans le cache de la version précédente s’ils sont
+  toujours utilisables. Le téléchargement d’un fichier versionné peut aussi
+  utiliser le cache HTTP. Les fichiers à adresse fixe sont relus sur le réseau.
+  Le worker demande une priorité basse et prépare jusqu’à six ressources en
+  parallèle. La version candidate attend la totalité du précache avant de
+  pouvoir être activée. Un échec interrompt les téléchargements de la
+  candidate et retire son cache incomplet.
 - IndexedDB versionnee pour la bibliotheque, l'installation, son secret et l'acquittement de l'aide iOS ;
 - support des deux dernieres versions majeures de Chrome, Edge et Firefox, de Safari iOS 16.4+ pour WebPush, avec fonctionnement sans Push ailleurs ;
 - aide iOS affichee uniquement apres action sur `Installer` ;
