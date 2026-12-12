@@ -1,13 +1,12 @@
 # Livrables
 
-## Guides et supports commerciaux
+## Guides et procédures
 
 | Livrable | Fichiers |
 | --- | --- |
 | Guide quotidien Localeo Pro | [PDF](produit/formation/commercant/guide-quotidien-localeo-commercant.pdf) · [Source et captures](produit/formation/commercant/) · [Éditions antérieures](produit/formation/commercant/archives/) |
 | Guide quotidien Localeo Animation | [PDF](produit/formation/animation/guide-quotidien-localeo-animation.pdf) · [Source et captures](produit/formation/animation/) |
 | Guides et procédures ERP | [PDF d’exploitation et sources associées](exploitation/guides-pdf/README.md) |
-| Plaquette Localeo et présentation commerciale | [Fichiers, aperçus et sources de la communication](produit/communication/README.md) |
 
 ## Prototypes et visuels
 

@@ -16,8 +16,7 @@
 
 [Maintenance des guides utilisateurs](../organisation/maintenance-guides-utilisateurs.md)
 
-## Design et communication
+## Design
 
 - [Pictogrammes communs](design/communs/localeo-pictogrammes/), [identité visuelle Marketplace](design/marketplace/identite-visuelle/), [compositions](design/marketplace/hero-compositions/README.md) et [variantes visuelles](design/marketplace/hero-variantes/README.md)
 - [Maquette Animation — EPIC 41](../specifications/epic-41-api/analyse-api-maquette.md) et [maquettes du parcours organisateur — EPIC 85](../specifications/epic-85-parcours-organisateur/README.md)
-- [Plaquettes et présentation commerciale](communication/README.md)
