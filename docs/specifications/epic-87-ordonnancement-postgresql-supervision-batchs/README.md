@@ -46,6 +46,8 @@ Le leader utilise une connexion Psycopg dédiée, en autocommit, directe ou via 
 
 Le coordinateur calcule le prochain créneau à partir d’une période et d’une phase fixes. Les statuts SMS passent aux minutes paires et les emails aux minutes impaires. Après un arrêt, une lecture de l’état courant peut couvrir plusieurs créneaux manqués. Le passage conserve le premier et le dernier créneau couverts. Si le service crée du travail par période métier, comme les collectes de coûts SaaS, son propre curseur parcourt les périodes attendues.
 
+Pour le suivi de livraison des e-mails et des SMS, le coordinateur regroupe aussi les créneaux déjà inscrits et échus qui n’ont jamais été réservés. Chaque groupe conserve le même profil et les mêmes paramètres. Le dernier créneau porte les bornes du rattrapage. Les autres créneaux gardent leurs propres bornes dans l’historique avec le motif `CRENEAU_REGROUPE`.
+
 ```mermaid
 flowchart LR
     A["Période et phase du profil"] --> C["Coordinateur"]
@@ -87,7 +89,9 @@ Un **élément** est le travail métier, par exemple une diffusion à une destin
 
 **Admission HTTP.** Le backend conserve les routes et use cases existants, ainsi que leur clé serveur `internal:batch`. Le coordinateur envoie l’identifiant d’occurrence, la tentative, le jeton et la corrélation. Le serveur vérifie la concordance du profil, du code et des paramètres enregistrés avant l’admission. Une retransmission de la même tentative retrouve son reçu. Si la réponse HTTP se perd, le coordinateur consulte PostgreSQL avant toute décision de reprise. Une réponse au transport, l’acquisition d’un verrou et la réussite métier ont des preuves distinctes. [Client HTTP actuel](../../../../localeo-backend/app/infrastructure/scheduler/http_client.py) · [Verrou et exécutions](../../../../localeo-backend/app/application/exploitation/services/batchs.py)
 
-Les paramètres d’une occurrence restent ceux du créneau matérialisé. La modification d’un profil s’applique aux nouvelles occurrences. Une réservation qui expire avant admission peut être reprise. Après admission, le runner suit l’issue persistée. Un traitement qui atteste un échec avant effet ou un point de reprise durable peut être relancé avec un délai et un plafond de trois tentatives. Une perte de preuve après admission reste **À rapprocher**.
+Les paramètres d’une occurrence restent ceux du créneau matérialisé. La modification d’un profil s’applique aux nouvelles occurrences. Une réservation qui expire avant admission peut être reprise. Après admission, le runner suit l’issue persistée. Un traitement qui atteste un échec avant effet ou un point de reprise durable peut être relancé avec un délai et un plafond de trois tentatives. Lorsque l’effet métier d’un passage reste incertain, le passage reste **À rapprocher**.
+
+Les suivis de livraison `emails.synchroniser_statuts` et `sms.synchroniser_statuts` repartent d’une consultation de l’état courant chez le fournisseur. En mode PostgreSQL, une interruption enregistrée ou un bail expiré déclenche une reprise après 30 secondes, dans la limite de trois tentatives admises. À l’épuisement du budget, le passage se clôt en échec et le créneau suivant peut démarrer. Les anciens passages de ces deux suivis classés **À rapprocher** pour une interruption ou un bail expiré utilisent le même budget si l’échec de la tentative est enregistré. [Preuves de reprise PostgreSQL](../../../../localeo-backend/tests/integration/test_ordonnancement_e87_postgres.py)
 
 Une confirmation d’import ou de suppression rend sa projection même si son premier passage est différé par le verrou du batch. Une poursuite de clôture Vitrines ou Juste Prix renvoie `BATCH_DEJA_EN_COURS` en cas de contention. Le lecteur relit la progression locale. Une reprise de génération de lots retrouve d’abord son reçu idempotent après vérification des droits courants.
 
