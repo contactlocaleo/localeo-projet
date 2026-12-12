@@ -18,8 +18,8 @@
   révocation ; contexte transactionnel et parcours client à implémenter.
 - Phase : clôture technique sur tests du 2 novembre ; mise en service distincte, résultats et configuration dans le bilan de livraison.
 - [Spécification canonique](../../specifications/epic-70-validation-pin/README.md), [architecture et contrats](../../specifications/epic-70-validation-pin/architecture-contrats.md), [matrice des preuves](../../specifications/epic-70-validation-pin/verification-livraison.md).
-- [Roadmap](../README.md), [validation actuelle](../../specifications/validation-prestations/README.md),
-  [contrats de validation](../../specifications/validation-prestations/contrats-api.md).
+- [Roadmap](../README.md), [validation actuelle](../../specifications/transverses/validation-prestations/README.md),
+  [contrats de validation](../../specifications/transverses/validation-prestations/contrats-api.md).
 
 Le besoin initial demandait une sécurité équivalente au parcours courant. Après
 comparaison, l'utilisateur retient un compromis fondé sur des **droits strictement
@@ -69,9 +69,9 @@ La revue initiale du code local, sans test ni connexion à un environnement, a r
 - [Secours](../../../../localeo-backend/app/application/exploitation/use_cases/traiter_validation_secours.py) :
   procédure opérateur avec motif et décision, pas un libre-service client.
 
-Le [code lisible du QR](../../specifications/validation-prestations/identifiant-qr.md)
+Le [code lisible du QR](../../specifications/transverses/validation-prestations/identifiant-qr.md)
 identifie le coffret dans son parcours existant ; il n'authentifie pas le commerçant.
-Le [référentiel commerçant](../../specifications/espace-commercant/README.md) confirme
+Le [référentiel commerçant](../../specifications/transverses/espace-commercant/README.md) confirme
 l'abandon de l'ancienne carte QR commerçant.
 
 Réutiliser les règles de consommation et de reversement ; ne pas créer un second
@@ -353,4 +353,4 @@ prochaine phase implémente ces comportements ; le rattachement des nouveaux jou
 et demandes aux durées existantes reste un prérequis de purge/mise en service.
 Aucun compte réel, migration appliquée, commit, push ou déploiement réalisé.
 
-Rattachement documentaire de conservation établi le **7 octobre 2026** sur l’Annexe A : voir les [catégories, dates et preuves communes E70/E72](../../specifications/identite-acces/conservation-validations-acces.md). La limite de source est levée ; migrations 256/257 et traitement E70 testés localement le 7 octobre. Ordonnancement et recette cible restent préalables à la mise en service.
+Rattachement documentaire de conservation établi le **7 octobre 2026** sur l’Annexe A : voir les [catégories, dates et preuves communes E70/E72](../../specifications/transverses/identite-acces/conservation-validations-acces.md). La limite de source est levée ; migrations 256/257 et traitement E70 testés localement le 7 octobre. Ordonnancement et recette cible restent préalables à la mise en service.

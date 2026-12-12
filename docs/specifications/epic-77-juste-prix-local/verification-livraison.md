@@ -171,16 +171,16 @@ PostgreSQL jetable, et parcours dans chaque frontend concerné.
 
 Les guides fonctionnels canoniques
 [Animation](../epic-55-moteur-animation/exploitation-moteur.md),
-[espace commerçant](../espace-commercant/README.md),
+[espace commerçant](../transverses/espace-commercant/README.md),
 [Live](../epic-42-localeo-live/README.md) et les procédures
-[E73](../../exploitation/technique/configurer-epic-73.md) seront actualisés avec
+[E73](../../exploitation/environnements/configurer-epic-73.md) seront actualisés avec
 les libellés effectivement livrés. Ne pas décrire dès maintenant des écrans
 disponibles aux utilisateurs. Le règlement type doit accueillir tolérance,
 réponse définitive, passages, révélation et incident avant publication réelle.
 
 ## Performance et volumétrie
 
-Appliquer la [convention transverse](../../architecture/transverse/performance-volumetrie.md)
+Appliquer la [convention transverse](../../architecture/general/performance-volumetrie.md)
 et [E59](../epic-59-tests-performance-api/README.md). Les chiffres suivants sont
 des **budgets de conception à mesurer**, jamais des résultats acquis.
 

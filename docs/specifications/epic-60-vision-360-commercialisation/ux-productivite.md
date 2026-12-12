@@ -1,7 +1,7 @@
 # E60-EVOL-UX-20261112 — UX quotidienne et productivité de Localeo ERP
 
 Conception et implémentation locale du **12 novembre 2026**, issues de
-[l'audit ERP](../../audits/backend/localeo-erp-ux-productivite-2026-11-12.md).
+[l'audit ERP](../../comptes-rendus/audits/backend/localeo-erp-ux-productivite-2026-11-12.md).
 L'audit et la spécification ont été suivis de la demande d'implémentation. L'
 [EPIC 60](../../roadmap/terminees/epic-60-vision-360-commercialisation-backlog.md)
 reste **Terminée** pour son périmètre historique. Les six lots de cette évolution
@@ -230,7 +230,7 @@ de ses données devra être vérifiée avant recette, sans génération implicit
 | Retour et onglets | Un panneau interactif ; état d'origine borné à la navigation de l'onglet, aucune collection métier stockée | Réponses inversées, mémoire/DOM après 50 changements, purge à l'expiration ; charge mixte de lecture/écriture sur base jetable. |
 | Enregistrement et reprise | Une intention préparée par formulaire ; le shell bloque toute intention contradictoire dans la page tant qu'une commande est incertaine. Pas de retry en boucle ; délais serveur conservés | Reprise après commit, doublon réseau, 409 et 429 ; pas de nouvelle transaction ou concurrence financière. |
 
-Appliquer la [convention performance](../../architecture/transverse/performance-volumetrie.md).
+Appliquer la [convention performance](../../architecture/general/performance-volumetrie.md).
 Les budgets de capacité/concurrence et mesures E59 sont à renseigner avant
 activation ; ils ne sont pas déduits de la lecture du code ni remplacés par les
 contrôles de liens. Une évolution ultérieure des files ou agrégats exigerait
@@ -362,7 +362,7 @@ succès. Ces contrôles ne remplacent pas les scénarios applicatifs ci-dessus.
 
 ## Évolution du 13 novembre — E60-EVOL-GESTION-20261113
 
-La demande d’implémentation reprend le [rapport des pages ERP](../../audits/backend/localeo-erp-ux-pages-gestion-2026-11-13.md). Les trente constats sont intégrés au périmètre ; le rapport reste une photographie avant changement. Les règles et confirmations métier existantes sont conservées. La clôture historique E60 et le bilan du 12 novembre restent distincts de cette réalisation.
+La demande d’implémentation reprend le [rapport des pages ERP](../../comptes-rendus/audits/backend/localeo-erp-ux-pages-gestion-2026-11-13.md). Les trente constats sont intégrés au périmètre ; le rapport reste une photographie avant changement. Les règles et confirmations métier existantes sont conservées. La clôture historique E60 et le bilan du 12 novembre restent distincts de cette réalisation.
 
 ### Conception retenue
 

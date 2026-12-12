@@ -5,7 +5,7 @@
 ## Évolution UX du 12 novembre 2026
 
 [E60-EVOL-UX-20261112 — UX quotidienne et productivité](ux-productivite.md)
-relie l'[audit ERP](../../audits/backend/localeo-erp-ux-productivite-2026-11-12.md)
+relie l'[audit ERP](../../comptes-rendus/audits/backend/localeo-erp-ux-productivite-2026-11-12.md)
 à six lots implémentés : continuité, reprise, enregistrement, accueil, catalogue
 et navigation accessible. Les preuves locales et limites sont suivies dans le
 bilan d'acceptation de cette spécification. L'audit reste la photographie avant

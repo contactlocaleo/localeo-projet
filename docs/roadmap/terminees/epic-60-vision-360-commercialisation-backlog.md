@@ -2,7 +2,7 @@
 
 ## Évolution du 12 novembre 2026 — UX quotidienne et productivité
 
-Référence **E60-EVOL-UX-20261112** : [audit ERP](../../audits/backend/localeo-erp-ux-productivite-2026-11-12.md)
+Référence **E60-EVOL-UX-20261112** : [audit ERP](../../comptes-rendus/audits/backend/localeo-erp-ux-productivite-2026-11-12.md)
 et [spécification des six lots](../../specifications/epic-60-vision-360-commercialisation/ux-productivite.md).
 L'audit de code/documentation a été suivi d'une demande d'implémentation.
 Les six lots sont réalisés dans le backend et vérifiés localement sur fixtures

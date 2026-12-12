@@ -22,7 +22,7 @@ qui garde le statut **À faire**. [Critères de l’EPIC 87](../docs/roadmap/a-f
   profil en cas d’écart. **Appliquer les cadences chargées** permet à un
   administrateur de confirmer les changements de période et de phase
   d’intervalles avec un coordinateur compatible, après les traitements engagés.
-  [Guide de recette Ops](../docs/exploitation/exploitation/localeo-ops.md#lire-le-contrôle-de-cohérence)
+  [Guide de recette Ops](../docs/exploitation/operations-metier/localeo-ops.md#lire-le-contrôle-de-cohérence)
 
 ## Configuration et schéma
 

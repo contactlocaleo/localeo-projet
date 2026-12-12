@@ -7,7 +7,7 @@
 - **19 novembre 2026 — E71-CADRAGE-AUDIT-20261118 :** [analyse et cadrage des suites de l’audit CRM](#audit-crm-20261118). Cinq orientations validées et réalisées localement, seuils UX02 à 30/60 jours ; [conception](../../specifications/epic-71-crm-prospection/workshop-crm-20261118.md) et [preuves](../../specifications/epic-71-crm-prospection/verification-livraison.md#workshop-crm-20261118).
 - Cadrage initial : 2 octobre 2026 ; décisions/imports E71-EVOL-01 et E71-EVOL-02 du 9 octobre ; **recadrage du 3 novembre 2026** à la demande utilisateur.
 - [Spécification canonique V1.6](../../specifications/epic-71-crm-prospection/README.md), [format d'import et gabarit](../../specifications/epic-71-crm-prospection/import-carte.md).
-- **E71-EVOL-10, 12 novembre 2026 :** [audit UX et productivité](../../audits/backend/localeo-crm-ux-productivite-2026-11-12.md), [six lots spécifiés et implémentés](../../specifications/epic-71-crm-prospection/ux-productivite.md), preuves locales et réserves dans le bilan. CA-78 à 84 ajoutés : **84 identifiants, 83 actifs, CA-24 reporté**. Les écarts aux critères existants restent des corrections, pas des règles remplacées.
+- **E71-EVOL-10, 12 novembre 2026 :** [audit UX et productivité](../../comptes-rendus/audits/backend/localeo-crm-ux-productivite-2026-11-12.md), [six lots spécifiés et implémentés](../../specifications/epic-71-crm-prospection/ux-productivite.md), preuves locales et réserves dans le bilan. CA-78 à 84 ajoutés : **84 identifiants, 83 actifs, CA-24 reporté**. Les écarts aux critères existants restent des corrections, pas des règles remplacées.
 - Socle : implémentation locale du CRM, migrations v290–v293 et vérification sur données synthétiques. Extension E71-EVOL-04 du 4 novembre : qualification structurée et import 2 implémentés localement, tests et limites dans le bilan. Aucun déploiement ou import réel dans cette phase.
 - **E71-EVOL-05, 5 novembre 2026 :** demande d’actualisation de qualification à la demande ; [spécification détaillée du 6 novembre](../../specifications/epic-71-crm-prospection/actualisation-qualification.md). Neuf critères ajoutés ; six blocs dès la première livraison confirmés le 6 novembre, méthode de proximité/SIRET confirmée, implémentation et tests locaux réalisés ; activation réelle non effectuée.
 - **E71-EVOL-06, 5 novembre 2026 :** [niveau de qualification commerciale](../../specifications/epic-71-crm-prospection/niveau-qualification.md), entrée de menu, calcul sur recherche et carte colorée/filtrable. Choix utilisateur : combiner potentiel, maturité du projet et fiabilité. Dix critères ajoutés ; priorité au fort potentiel même sans projet confirmée le 6 novembre, barème pondéré remplacé, seuils 5/10 et 20/50 confirmés ; menu/calcul/carte implémentés localement, capacité restant à vérifier.
@@ -218,7 +218,7 @@ La matrice des tests prévus et les impacts sont dans le cadrage canonique.
 ## E71-EVOL-10 — UX quotidienne et productivité, 12 novembre 2026
 
 Demande : auditer l’utilisation quotidienne du CRM puis spécifier les axes
-d’optimisation. [Audit](../../audits/backend/localeo-crm-ux-productivite-2026-11-12.md)
+d’optimisation. [Audit](../../comptes-rendus/audits/backend/localeo-crm-ux-productivite-2026-11-12.md)
 sur TEST en lecture seule et code backend `25224e0` ;
 [conception V1.6](../../specifications/epic-71-crm-prospection/ux-productivite.md).
 Les six lots ont ensuite été implémentés à la demande de l’utilisateur ;
@@ -417,8 +417,8 @@ Invariants à préserver : responsabilités indépendantes ; une tâche couvre s
 contexte explicite ; aucune tâche/envoi/réaffectation implicite ; droits relus
 sur les commandes ; rappels internes selon préférences ; compteurs issus de la
 même population que les listes. Les routes et vues ne réimplémentent pas ces
-règles. Appliquer la [préservation du contexte](../../architecture/transverse/conventions-backoffice.md#recherche-et-actualisation-ciblée-des-résultats)
-et sélectionner les preuves via la [matrice d’architecture](../../architecture/transverse/controle-architecture.md).
+règles. Appliquer la [préservation du contexte](../../architecture/general/conventions-backoffice.md#recherche-et-actualisation-ciblée-des-résultats)
+et sélectionner les preuves via la [matrice d’architecture](../../architecture/general/controle-architecture.md).
 
 ### Décisions complémentaires et réalisation
 

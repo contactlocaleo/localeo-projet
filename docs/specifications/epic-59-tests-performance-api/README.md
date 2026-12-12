@@ -10,7 +10,7 @@ plateforme sous charge, identifier ses premiers points de saturation et fournir
 des resultats comparables entre deux versions du backend.
 
 Elle concretise l'action `ASP-ACT-036` du rapport
-[`audit-securite-performance-2026-08-29.md`](../../audits/backend/audit-securite-performance-2026-08-29.md).
+[`audit-securite-performance-2026-08-29.md`](../../comptes-rendus/audits/backend/audit-securite-performance-2026-08-29.md).
 Cette action ne pourra passer a `CORRIGE`, puis a `VALIDE`, qu'apres livraison du
 socle et execution concluante d'une campagne de reference.
 
@@ -19,7 +19,7 @@ socle et execution concluante d'une campagne de reference.
 - [Backlog](../../roadmap/terminees/epic-59-tests-performance-api-backlog.md)
 - [Conception technique](conception-technique.md)
 - [Registre des arbitrages](registre-arbitrages.md)
-- [Procédure complète d'exécution d'une campagne](../../exploitation/technique/executer-campagne-tests-performance-api.md)
+- [Procédure complète d'exécution d'une campagne](../../exploitation/recette/executer-campagne-tests-performance-api.md)
 
 ## Resultats attendus
 

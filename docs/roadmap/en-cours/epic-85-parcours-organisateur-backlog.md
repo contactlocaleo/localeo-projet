@@ -6,7 +6,7 @@ selon les droits et la validité de l’accès (E85-EI-01 à E85-EI-03).
 
 **En cours · Cadrage du 25 novembre 2026 · Localeo Animation**
 
-[Roadmap commune](../README.md) · [Spécification de l’epic](../../specifications/epic-85-parcours-organisateur/README.md) · [Maquette des parcours par modèle](../../../livrables/design/animation/epic-85-parcours-organisateur/parcours.html) · [Maquette détaillée de la fiche](../../../livrables/design/animation/epic-85-parcours-organisateur/fiche.html)
+[Roadmap commune](../README.md) · [Spécification de l’epic](../../specifications/epic-85-parcours-organisateur/README.md) · [Maquette des parcours par modèle](../../specifications/epic-85-parcours-organisateur/maquettes/parcours.html) · [Maquette détaillée de la fiche](../../specifications/epic-85-parcours-organisateur/maquettes/fiche.html)
 
 ## Principe directeur de la refonte
 
@@ -28,19 +28,19 @@ Le parcours commence par le choix du modèle dans le catalogue. Une création ou
 
 | Pour examiner… | Ouvrir et essayer |
 | --- | --- |
-| Le parcours commun jusqu’à l’archivage | [Maquettes du parcours en six étapes](../../../livrables/design/animation/epic-85-parcours-organisateur/parcours-six-etapes/index.html). Comparer les modèles et les droits en retrouvant les contenus depuis Vue d’ensemble, la rubrique de travail et Dossier. |
-| Le travail après publication | [Accès direct au déroulement, à la clôture, au tirage et aux dossiers de gains](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/exploitation.html). Choisir un modèle et ouvrir l’une des quatre vues. Pour comparer les parcours sur papier ou à l’écran, consulter les [planches par modèle](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/planches/index.html). |
-| La création d’une édition jusqu’à sa clôture | [Neuf maquettes détaillées, une par modèle](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/index.html). Saisir le nom et la période, définir la présentation, traiter les préparatifs du modèle, publier, suivre la participation, vérifier la population de fin et confirmer la clôture applicable. Les situations alternatives s’explorent dans l’étape concernée. |
-| L’enchaînement pour un modèle | [Parcours interactifs](../../../livrables/design/animation/epic-85-parcours-organisateur/parcours.html). Ouvrir « Tombola locale », puis « Tirage ». Préparer, annuler, confirmer et suivre la fin après résolution des dossiers. Faire ensuite le même trajet sur un autre modèle. |
-| Le travail quotidien dans la fiche large | [Fiche interactive](../../../livrables/design/animation/epic-85-parcours-organisateur/fiche.html). Ouvrir « Passeport commerçant », filtrer les participants, consulter un dossier et revenir à la liste. Passer au format téléphone et retrouver l’étape en cours. |
+| Le parcours commun jusqu’à l’archivage | [Maquettes du parcours en six étapes](../../specifications/epic-85-parcours-organisateur/maquettes/parcours-six-etapes/index.html). Comparer les modèles et les droits en retrouvant les contenus depuis Vue d’ensemble, la rubrique de travail et Dossier. |
+| Le travail après publication | [Accès direct au déroulement, à la clôture, au tirage et aux dossiers de gains](../../specifications/epic-85-parcours-organisateur/maquettes/creation-cloture/exploitation.html). Choisir un modèle et ouvrir l’une des quatre vues. Pour comparer les parcours sur papier ou à l’écran, consulter les [planches par modèle](../../specifications/epic-85-parcours-organisateur/maquettes/creation-cloture/planches/index.html). |
+| La création d’une édition jusqu’à sa clôture | [Neuf maquettes détaillées, une par modèle](../../specifications/epic-85-parcours-organisateur/maquettes/creation-cloture/index.html). Saisir le nom et la période, définir la présentation, traiter les préparatifs du modèle, publier, suivre la participation, vérifier la population de fin et confirmer la clôture applicable. Les situations alternatives s’explorent dans l’étape concernée. |
+| L’enchaînement pour un modèle | [Parcours interactifs](../../specifications/epic-85-parcours-organisateur/maquettes/parcours.html). Ouvrir « Tombola locale », puis « Tirage ». Préparer, annuler, confirmer et suivre la fin après résolution des dossiers. Faire ensuite le même trajet sur un autre modèle. |
+| Le travail quotidien dans la fiche large | [Fiche interactive](../../specifications/epic-85-parcours-organisateur/maquettes/fiche.html). Ouvrir « Passeport commerçant », filtrer les participants, consulter un dossier et revenir à la liste. Passer au format téléphone et retrouver l’étape en cours. |
 
 **Le tirage sur ordinateur**
 
-![Maquette de la tombola locale sur ordinateur, avec l’entrée Tirage, les éligibles, les coffrets réservés et l’action de préparation.](../../../livrables/design/animation/epic-85-parcours-organisateur/tirage-bureau.png)
+![Maquette de la tombola locale sur ordinateur, avec l’entrée Tirage, les éligibles, les coffrets réservés et l’action de préparation.](../../specifications/epic-85-parcours-organisateur/maquettes/tirage-bureau.png)
 
 **Le même tirage sur téléphone**
 
-![Maquette mobile du même tirage avec les lots, les libellés de chaque valeur et la même action principale.](../../../livrables/design/animation/epic-85-parcours-organisateur/tirage-mobile.png)
+![Maquette mobile du même tirage avec les lots, les libellés de chaque valeur et la même action principale.](../../specifications/epic-85-parcours-organisateur/maquettes/tirage-mobile.png)
 
 Les fichiers HTML s’ouvrent localement dans un navigateur avec des données et commandes simulées. Les boutons de suite suivent une même édition et conservent son résultat d’un écran au suivant. Dans le portail, la situation réelle de l’édition détermine les actions autorisées.
 
@@ -63,19 +63,19 @@ Cette évolution précise les critères E85-CA-02 à 06, 09 et 10. L’interface
 
 ### Accès direct aux maquettes de création à clôture
 
-Dans la Chasse au trésor, l’organisateur commence par une demande accompagnée puis retrouve le récit et les missions commerçantes. [Aperçu de la préparation sur ordinateur](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/chasse-preparation-bureau.png) · [Même étape sur téléphone](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/chasse-preparation-mobile.png)
+Dans la Chasse au trésor, l’organisateur commence par une demande accompagnée puis retrouve le récit et les missions commerçantes. [Aperçu de la préparation sur ordinateur](../../specifications/epic-85-parcours-organisateur/maquettes/creation-cloture/chasse-preparation-bureau.png) · [Même étape sur téléphone](../../specifications/epic-85-parcours-organisateur/maquettes/creation-cloture/chasse-preparation-mobile.png)
 
 | Modèle | Situation que le gestionnaire peut examiner |
 | --- | --- |
-| [Passeport commerçant](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/passeport.html) | Seuil, condition d’achat, accords et décompte des commerces distincts à la clôture. |
-| [Tombola locale](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/tombola-locale.html) | Consigne de caisse, financement des Coffrets, première validation qualifiante et population figée. |
-| [Tombola publique](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/tombola-publique.html) | Inscription sur place, support et code du jour, gestion des anciennes demandes et fermeture du formulaire. |
-| [Chasse au trésor commerçante](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/chasse.html) | Demande accompagnée, récit à relire, missions acceptées, supports publics facultatifs et preuves de passage à la clôture. |
-| [Juste Prix Local](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/prix.html) | Produits proposés, références acceptées, tolérance, passages, qualification et ouverture du corrigé. |
-| [Jeu des vitrines](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/vitrines.html) | Défis approuvés, installations contrôlées, suspension, reprise en période et traitement du cas encore suspendu à l’échéance. |
-| [Mots croisés assistés par l’IA](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/mots-croises.html) | Projet E75. Brief, version de grille, fiches commerçants et double condition de qualification avant fermeture. |
-| [Calendrier de l’Avent local](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/avent.html) | Projet E54. Programmation des cases, suivi du jour puis revue du calendrier entier après la dernière case. La règle de clôture de l’édition parente reste à préciser. |
-| [Escape Game assisté par l’IA](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/escape-game.html) | Projet E79. Brief, contrôle du scénario et des énigmes, suivi des parties et revue des réussites à l’échéance. Les conséquences sur les récompenses restent à arbitrer. |
+| [Passeport commerçant](../../specifications/epic-85-parcours-organisateur/maquettes/creation-cloture/passeport.html) | Seuil, condition d’achat, accords et décompte des commerces distincts à la clôture. |
+| [Tombola locale](../../specifications/epic-85-parcours-organisateur/maquettes/creation-cloture/tombola-locale.html) | Consigne de caisse, financement des Coffrets, première validation qualifiante et population figée. |
+| [Tombola publique](../../specifications/epic-85-parcours-organisateur/maquettes/creation-cloture/tombola-publique.html) | Inscription sur place, support et code du jour, gestion des anciennes demandes et fermeture du formulaire. |
+| [Chasse au trésor commerçante](../../specifications/epic-85-parcours-organisateur/maquettes/creation-cloture/chasse.html) | Demande accompagnée, récit à relire, missions acceptées, supports publics facultatifs et preuves de passage à la clôture. |
+| [Juste Prix Local](../../specifications/epic-85-parcours-organisateur/maquettes/creation-cloture/prix.html) | Produits proposés, références acceptées, tolérance, passages, qualification et ouverture du corrigé. |
+| [Jeu des vitrines](../../specifications/epic-85-parcours-organisateur/maquettes/creation-cloture/vitrines.html) | Défis approuvés, installations contrôlées, suspension, reprise en période et traitement du cas encore suspendu à l’échéance. |
+| [Mots croisés assistés par l’IA](../../specifications/epic-85-parcours-organisateur/maquettes/creation-cloture/mots-croises.html) | Projet E75. Brief, version de grille, fiches commerçants et double condition de qualification avant fermeture. |
+| [Calendrier de l’Avent local](../../specifications/epic-85-parcours-organisateur/maquettes/creation-cloture/avent.html) | Projet E54. Programmation des cases, suivi du jour puis revue du calendrier entier après la dernière case. La règle de clôture de l’édition parente reste à préciser. |
+| [Escape Game assisté par l’IA](../../specifications/epic-85-parcours-organisateur/maquettes/creation-cloture/escape-game.html) | Projet E79. Brief, contrôle du scénario et des énigmes, suivi des parties et revue des réussites à l’échéance. Les conséquences sur les récompenses restent à arbitrer. |
 
 ## Organisation de la fiche et de ses onglets
 
@@ -183,7 +183,7 @@ Les maquettes remplacent la page de réglages empilés par **Dates**, **Contacts
 
 ### E85-EVO-PARCOURS-SIX-ETAPES · 1er décembre 2026
 
-La fiche affichait des groupes différents avant et après clôture. L’accès aux dossiers de fin dépendait de la présence du tirage et la publication partageait ses rubriques avec le déroulement. Le parcours validé rend chacune des six étapes identifiable, avec une place stable pour le prochain geste et le dossier. Les vues complètes restent joignables depuis la tâche, le dossier ou un lien direct. Cette évolution complète **E85-CA-09, 13, 18, 19 et 31**. Les regroupements précédents d’E85-EVO-01, E85-EVO-02 et E85-EVO-EXPLOITATION constituent les repères historiques de la fiche. [Spécification et inventaire](../../specifications/epic-85-parcours-organisateur/README.md#retrouver-les-rubriques-actuelles) · [Maquettes](../../../livrables/design/animation/epic-85-parcours-organisateur/parcours-six-etapes/index.html)
+La fiche affichait des groupes différents avant et après clôture. L’accès aux dossiers de fin dépendait de la présence du tirage et la publication partageait ses rubriques avec le déroulement. Le parcours validé rend chacune des six étapes identifiable, avec une place stable pour le prochain geste et le dossier. Les vues complètes restent joignables depuis la tâche, le dossier ou un lien direct. Cette évolution complète **E85-CA-09, 13, 18, 19 et 31**. Les regroupements précédents d’E85-EVO-01, E85-EVO-02 et E85-EVO-EXPLOITATION constituent les repères historiques de la fiche. [Spécification et inventaire](../../specifications/epic-85-parcours-organisateur/README.md#retrouver-les-rubriques-actuelles) · [Maquettes](../../specifications/epic-85-parcours-organisateur/maquettes/parcours-six-etapes/index.html)
 
 Localeo Animation réutilise les vues, les réponses et les droits existants. La recette vérifie les accès et leur reprise sur les six modèles, les situations de gel, d’absence de tirage et de lecture seule, les liens historiques et les confirmations. Les fixtures d’interface servent cette recette. Les règles métier, les API, les migrations et le générateur de démonstration sont hors du périmètre de cette évolution de navigation. Le guide Animation doit suivre les parcours livrés. Le guide Commerçant décrit les gestes dans Pro, qui restent compatibles avec les mêmes contrats. [Matrice de recette](../../specifications/epic-85-parcours-organisateur/recette.md) · [Maintenance des guides](../../organisation/maintenance-guides-utilisateurs.md)
 
@@ -226,7 +226,7 @@ doit confirmer une réouverture. Ce parcours précise **E85-CA-19**.
 
 | Sujet | Impact initial |
 | --- | --- |
-| Localeo Animation | Application concernée. Cartographier les 18 rubriques actuelles, les recommandations, les liens entrants, la protection de saisie et les composants de gestion réutilisables. [Conventions de recherche et d’actualisation](../../architecture/transverse/conventions-backoffice.md) |
+| Localeo Animation | Application concernée. Cartographier les 18 rubriques actuelles, les recommandations, les liens entrants, la protection de saisie et les composants de gestion réutilisables. [Conventions de recherche et d’actualisation](../../architecture/general/conventions-backoffice.md) |
 | Backend, API et données | La recommandation serveur « Lancer le tirage » est consommée par plusieurs entrées. Vérifier son libellé et sa destination sur chacune. Le domaine décide des transitions, droits, éligibilités, tirages et remises. Examiner les états de commande disponibles pour chaque dotation. Aucune migration identifiée au cadrage. [Règles de recommandation](../../../../localeo-backend/app/domaine/animation_locale/services/recommandation_animation.py) |
 | Localeo Pro, Live et ERP | Vérifier la continuité aux frontières concernées, notamment accord commerçant, validation de passage, accès au corrigé et remise du lot. L’interface à refondre est celle de l’organisateur. |
 | Générateur et fixtures | Réutiliser les éditions de démonstration représentatives. Vérifier la disponibilité des cas suspendu, population vide, résultat incertain, dossier à résoudre et édition archivée. Compléter les fixtures nécessaires à la recette. |

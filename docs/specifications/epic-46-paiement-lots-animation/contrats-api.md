@@ -209,4 +209,4 @@ Le contrat serveur reste `8 <= len(Idempotency-Key) <= 128`.
 
 ## Correctifs de préproduction
 
-Consulter les [contrats corrigés ANIM](../securisation-production/contrats-animation.md) pour les seuils, dates, crédit, rejeu et suivi des opérations.
+Consulter les [contrats corrigés ANIM](../transverses/securisation-production/contrats-animation.md) pour les seuils, dates, crédit, rejeu et suivi des opérations.

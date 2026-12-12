@@ -10,7 +10,7 @@ Utiliser une conversation par epic ou intervention cohérente. Charger le backlo
 
 ## Cadrer
 
-Utiliser [localeo-creer-epic](../../.agents/skills/localeo-creer-epic/SKILL.md) et le [modèle de cadrage](../architecture/templates/epic-cadrage-template.md).
+Utiliser [localeo-creer-epic](../../.agents/skills/localeo-creer-epic/SKILL.md) et le [modèle de cadrage](../templates/epic-cadrage-template.md).
 
 1. Rechercher une epic existante et ses arbitrages. Vérifier les identifiants communs et applicatifs, les fusions et abandons avant de créer un fichier.
 2. Décrire problème, acteurs, résultat observable, périmètre, exclusions et dépendances. Distinguer faits vérifiés, hypothèses et propositions.
@@ -33,17 +33,17 @@ Décrire l'existant vérifié, les acteurs, les parcours, les résultats attendu
 
 ### Conception détaillée
 
-La conception rapproche le comportement existant vérifié et le comportement cible. Identifier les invariants et leur propriétaire selon la [matrice d'architecture](../architecture/transverse/controle-architecture.md), puis les entrées API, ERP, batch et interfaces réellement affectées. Décrire les transitions autorisées et refusées, les permissions et les effets secondaires. Examiner concurrence, répétition, reprise après échec et audit selon le risque.
+La conception rapproche le comportement existant vérifié et le comportement cible. Identifier les invariants et leur propriétaire selon la [matrice d'architecture](../architecture/general/controle-architecture.md), puis les entrées API, ERP, batch et interfaces réellement affectées. Décrire les transitions autorisées et refusées, les permissions et les effets secondaires. Examiner concurrence, répétition, reprise après échec et audit selon le risque.
 
-Un contrat partagé indique son producteur, sa source canonique, ses générateurs et consommateurs. Pour chaque changement de données, identifier le schéma de départ, les données héritées, les couples code–schéma utilisés pendant la bascule, l'ordre de migration et la reprise en cas d'échec. Prévoir des preuves sur PostgreSQL jetable pour les couples et les données qui conditionnent la livraison. Préciser les impacts sur le générateur, la restauration et les lecteurs, ou justifier leur absence. [Modèle d'architecture](../architecture/templates/epic-architecture-template.md) · [Déploiement du schéma](../exploitation/deploiement/deployer-et-verifier-schema.md)
+Un contrat partagé indique son producteur, sa source canonique, ses générateurs et consommateurs. Pour chaque changement de données, identifier le schéma de départ, les données héritées, les couples code–schéma utilisés pendant la bascule, l'ordre de migration et la reprise en cas d'échec. Prévoir des preuves sur PostgreSQL jetable pour les couples et les données qui conditionnent la livraison. Préciser les impacts sur le générateur, la restauration et les lecteurs, ou justifier leur absence. [Modèle d'architecture](../templates/epic-architecture-template.md) · [Déploiement du schéma](../exploitation/deploiement/deployer-et-verifier-schema.md)
 
-Évaluer le coût par exécution, la volumétrie et la concurrence pour les chemins affectés. Fixer les budgets et les preuves attendues avant les mesures. Examiner notamment les effets d'une jointure, d'un chargement paresseux ou d'une requête supplémentaire. Une projection enrichie depuis les mêmes faits déjà chargés peut justifier une preuve existante. [Convention performance et volumétrie](../architecture/transverse/performance-volumetrie.md)
+Évaluer le coût par exécution, la volumétrie et la concurrence pour les chemins affectés. Fixer les budgets et les preuves attendues avant les mesures. Examiner notamment les effets d'une jointure, d'un chargement paresseux ou d'une requête supplémentaire. Une projection enrichie depuis les mêmes faits déjà chargés peut justifier une preuve existante. [Convention performance et volumétrie](../architecture/general/performance-volumetrie.md)
 
 Choisir les revues nécessaires avant le code selon les [risques du lot](#choisir-les-contrôles-et-la-revue-selon-le-risque). Donner à chaque profil une question, le périmètre autorisé, la version de conception ou la révision du diff et les sources minimales. Demander les sources réellement lues, la nature des preuves, les constats et leurs limites. Pour la sécurité, transmettre les flux, droits et données pour distinguer protections prévues et contrôles vérifiés ensuite. Pour la performance, transmettre le parcours, les budgets et les mesures disponibles. L'agent principal intègre les constats et trace les actions restantes. [Profils de revue](codex.md#profils-de-revue)
 
 ### Matrice de traçabilité
 
-Pour un écran ou parcours ERP, appliquer les [règles UX des pages de gestion](../architecture/transverse/conventions-backoffice.md#ux-des-pages-de-gestion-erp).
+Pour un écran ou parcours ERP, appliquer les [règles UX des pages de gestion](../architecture/general/conventions-backoffice.md#ux-des-pages-de-gestion-erp).
 Identifier acteur, tâche, modèle de page, contexte et portée des actions ; relier
 les règles pertinentes `ERP-UX-01` à `ERP-UX-12` aux critères et preuves prévus.
 Lors de l’implémentation et de la revue, utiliser leur checklist sur le parcours
@@ -89,7 +89,7 @@ Une absence de campagne nouvelle se justifie par les accès et volumes préserv�
 
 Vérifier chaque critère du lot, les assertions et les rapports réellement exécutés. Relier le verdict au dépôt, au SHA ou à l'arbre local testé, au scénario et au résultat. Garder visibles les preuves partielles et les contrôles manquants. Si le jeu généré est concerné, vérifier génération et restauration sur des ressources jetables. Une vérification seule peut produire des rapports et signaler les corrections à faire. L'adaptation du générateur suit l'autorisation du lot. [Recette par critère](../../.agents/skills/localeo-verifier-exigence/SKILL.md) · [Démonstration](../../.agents/skills/localeo-verifier-demonstration/SKILL.md)
 
-Pour une campagne de performance requise, comparer référence et candidat sur une cible de recette autorisée et isolée, avec des conditions, des données et des budgets comparables. Conserver les rapports et leurs limites. Si une preuve requise manque, indiquer l'action nécessaire avant de déclarer le lot prêt. Le push et la mise sur TEST suivent l'autorisation donnée. L'acceptation sur TEST porte sur les versions réellement servies et les scénarios recettés. [Procédure E59](../exploitation/technique/executer-campagne-tests-performance-api.md) · [Mode opératoire d'une fonctionnalité](utiliser-workflows-codex.md#mode-opératoire-pour-une-nouvelle-fonctionnalité)
+Pour une campagne de performance requise, comparer référence et candidat sur une cible de recette autorisée et isolée, avec des conditions, des données et des budgets comparables. Conserver les rapports et leurs limites. Si une preuve requise manque, indiquer l'action nécessaire avant de déclarer le lot prêt. Le push et la mise sur TEST suivent l'autorisation donnée. L'acceptation sur TEST porte sur les versions réellement servies et les scénarios recettés. [Procédure E59](../exploitation/recette/executer-campagne-tests-performance-api.md) · [Mode opératoire d'une fonctionnalité](utiliser-workflows-codex.md#mode-opératoire-pour-une-nouvelle-fonctionnalité)
 
 ### Critères de fin du périmètre livré
 

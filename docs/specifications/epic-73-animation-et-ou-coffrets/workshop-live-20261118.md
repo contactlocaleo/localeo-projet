@@ -5,12 +5,12 @@
 Spécification du 18 novembre 2026, après adoption des six orientations puis
 demande explicite des phases spécification et implémentation.
 [Cadrage et 18 critères WL](../../roadmap/terminees/epic-73-animation-et-ou-coffrets-backlog.md#workshop-live-20261118),
-[audit](../../audits/marketplace/localeo-live-workshop-arbitrages-2026-11-18.md),
+[audit](../../comptes-rendus/reunions/marketplace/localeo-live-workshop-arbitrages-2026-11-18.md),
 [décision utilisateur](../../../ateliers/ux-workshops/localeo-live/2026-11-18/validation/decisions.md).
 État produit : E73 historiquement terminée ; extension suivie séparément.
 B1/C1/D1/E1 P1 ; A1/F1 P2. Ni compteurs ni clôture historique modifiés.
 
-Les [principes UX](../../produit/live/principes-ux.md) et les
+Les [principes UX](../../produit/design/marketplace/live/principes-ux.md) et les
 [correctifs LIVE-COR du 18 novembre](localeo-live-entree-unique.md#correctifs-du-18-novembre-2026--carnet-découverte-et-notification)
 restent applicables. Les 14 planches illustrent les orientations sans remplacer
 la référence graphique validée : conserver en-tête/outils, trois onglets,

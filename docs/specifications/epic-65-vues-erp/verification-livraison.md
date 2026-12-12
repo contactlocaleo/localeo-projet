@@ -18,7 +18,7 @@ rubriques fonctionnelles repliables et quatre sous-rubriques Animation.
 Ouverture automatique de tous les parents de la page active. Sur mobile, le
 bouton du menu reste accessible pendant son défilement. Les styles sont
 modifiés à leur source commune ; aucun habillage par page n’est ajouté.
-La [convention canonique](../../architecture/transverse/conventions-backoffice.md#lisibilité-du-menu-erp--1er-novembre-2026)
+La [convention canonique](../../architecture/general/conventions-backoffice.md#lisibilité-du-menu-erp--1er-novembre-2026)
 décrit le comportement attendu.
 
 Preuves locales exécutées :
@@ -55,7 +55,7 @@ commit, push ou déploiement réalisé pour ce correctif.
 Demande utilisateur : homogénéiser menu, en-tête, actions et liens de retour
 des IHMs ERP. Base backend **586a51f** et travaux locaux précédents conservés ;
 aucune modification du statut terminé d'E65 ou des règles financières.
-Le [gabarit canonique](../../architecture/transverse/conventions-backoffice.md#gabarit-des-pages-localeo-erp)
+Le [gabarit canonique](../../architecture/general/conventions-backoffice.md#gabarit-des-pages-localeo-erp)
 précise la structure commune et les frontières des applications.
 
 Causes reproduites : deux constructeurs d'en-tête, styles `nav` globaux,
@@ -533,7 +533,7 @@ fichier de profils privé n’est copié dans la documentation.
 La présente spécification est la référence de conception. À l’implémentation :
 
 - mettre à jour le [guide de formation back-office](../../produit/formation/backend/guide-backoffice-localeo.md)
-  et le [guide d’exploitation back-office](../../exploitation/exploitation/reference-guide-backoffice.md)
+  et le [guide d’exploitation back-office](../../exploitation/operations-metier/reference-guide-backoffice.md)
   avec les nouvelles destinations, sens des dates et distinction Transfer/virement ;
 - compléter la [recette back-office](../../exploitation/recette/recette-backoffice-preproduction.md)
   avec les scénarios E65, sans les marquer réussis avant exécution ;

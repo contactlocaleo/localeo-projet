@@ -12,16 +12,10 @@ Ouvrir [localeo.code-workspace](localeo.code-workspace) dans VS Code, avec les c
 | localeo-commercant | Application et PWA commerçant | [README](../localeo-commercant/README.md) |
 | localeo-animation | Interface des partenaires d’animation | [README](../localeo-animation/README.md) |
 
-- [Produit](docs/produit/INDEX.md)
-- [Architecture](docs/architecture/INDEX.md) et [conventions transverses](docs/architecture/transverse/README.md)
-- [Spécifications par fonctionnalité](docs/specifications/INDEX.md), [moteur d’animation](docs/specifications/epic-55-moteur-animation/localeo_animation_engine_spec.md)
-- [Roadmap commune](docs/roadmap/README.md) et [anomalies](docs/roadmap/anomalies)
-- [Exploitation](docs/exploitation/INDEX.md), [juridique](docs/juridique/INDEX.md), [audits](docs/audits/INDEX.md)
-- [Profils et jeux installés en test et démo](docs/exploitation/demonstration/environnements.md)
-- [Livrables](livrables/INDEX.md) et [releases](releases/INDEX.md)
-- [Compte rendu de réorganisation](docs/organisation/compte-rendu-reorganisation-2026-09-18.md)
-- [Travailler avec Codex](docs/organisation/codex.md) : contexte ciblé, invariants, skills, hooks et sous-agents.
-- [Mode opératoire Codex pour une nouvelle fonctionnalité](docs/organisation/utiliser-workflows-codex.md#mode-opératoire-pour-une-nouvelle-fonctionnalité) et [autres workflows Codex](docs/organisation/utiliser-workflows-codex.md).
+- [Sommaire de la documentation](docs/README.md) et [livrables](docs/livrables.md)
+- [Roadmap commune](docs/roadmap/README.md) et [spécifications](docs/specifications/INDEX.md)
+- [Exploitation](docs/exploitation/INDEX.md) et [releases](releases/INDEX.md)
+- [Travailler avec Codex](docs/organisation/codex.md) et [utiliser les workflows Codex](docs/organisation/utiliser-workflows-codex.md)
 
 ## Modifier la documentation
 

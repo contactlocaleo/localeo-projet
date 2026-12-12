@@ -305,7 +305,7 @@ Pas d'édition des tables techniques pour contourner les commandes métier.
 | LIVE-UX-01 à 06 | Mon carnet/Mes lots/Découvrir, prix trouvé et passage distincts, compteur confirmé, aucune récompense simulée ; animation brève seulement sur nouveau reçu |
 | LIVE-UX-07 à 10 | 320/390 px, cibles 44 px, clavier/focus/texte 200 %, mouvement réduit, retour au carnet et annuaire, chargement stable et pictogrammes libellés |
 
-Les [conventions ERP](../../architecture/transverse/conventions-backoffice.md#ux-des-pages-de-gestion-erp)
-et [principes Live](../../produit/live/principes-ux.md) s'appliquent sans dérogation.
+Les [conventions ERP](../../architecture/general/conventions-backoffice.md#ux-des-pages-de-gestion-erp)
+et [principes Live](../../produit/design/marketplace/live/principes-ux.md) s'appliquent sans dérogation.
 La recette couvre aussi attente réseau, réponse tardive d'un autre participant,
 expiration, changement de commune et carnet rempli avec coffret et lot disponible.

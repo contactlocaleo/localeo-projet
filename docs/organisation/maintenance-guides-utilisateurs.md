@@ -11,8 +11,8 @@ guide n’est affecté, en donner la raison dans le bilan du changement.
 
 | Guide | Source canonique dans Projet | Livrable canonique dans Projet | Copie livrée par l’application |
 | --- | --- | --- | --- |
-| Commerçant | [Source éditable](../produit/formation/commercant/guide-quotidien-commercant.md) | [PDF Commerçant](../../livrables/formation/commercant/guide-quotidien-localeo-commercant.pdf) | `localeo-commercant/public/guides/guide-quotidien-localeo-commercant.pdf` |
-| Animation | [Source éditable](../produit/formation/animation/guide-quotidien-animation.md) | [PDF Animation](../../livrables/formation/animation/guide-quotidien-localeo-animation.pdf) | `localeo-animation/public/guides/guide-quotidien-localeo-animation.pdf` |
+| Commerçant | [Source éditable](../produit/formation/commercant/guide-quotidien-commercant.md) | [PDF Commerçant](../produit/formation/commercant/guide-quotidien-localeo-commercant.pdf) | `localeo-commercant/public/guides/guide-quotidien-localeo-commercant.pdf` |
+| Animation | [Source éditable](../produit/formation/animation/guide-quotidien-animation.md) | [PDF Animation](../produit/formation/animation/guide-quotidien-localeo-animation.pdf) | `localeo-animation/public/guides/guide-quotidien-localeo-animation.pdf` |
 
 Les sources et illustrations restent dans Projet. Les générateurs, outils de
 capture, synchroniseurs et tests restent dans leur dépôt applicatif. La copie

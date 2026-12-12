@@ -7,7 +7,7 @@ complète les contrats V1 ci-dessous. La nouvelle `answerPolicy` est
 et la qualification au seuil suivent la même règle que Juste Prix.
 
 Conception du 15 novembre 2026 selon le
-[modèle transverse](../../architecture/templates/epic-architecture-template.md).
+[modèle transverse](../../templates/epic-architecture-template.md).
 Lire les [parcours](parcours-regles.md) et les [preuves prévues](verification-livraison.md).
 Cette architecture a cadré les contrats, objets et migrations E78 le 15 novembre.
 L’[implémentation locale du 16 novembre](bilan-realisation.md) renseigne les fichiers
@@ -44,7 +44,7 @@ demande de l'utilisateur ; les autres choix E78 sont consignés séparément.
 ## 2. Domaine propriétaire et invariants
 
 Le domaine `animation_locale` porte les règles conformément à l'
-[ADR domaine d'abord](../../architecture/decisions/ADR-2026-08-28-domaine-avant-services-applicatifs.md).
+[ADR domaine d'abord](../../architecture/general/adr/ADR-2026-08-28-domaine-avant-services-applicatifs.md).
 Les noms E78 suivants sont des choix de conception à créer, pas des classes
 déjà disponibles. Aucune règle de correction ou d'éligibilité dans les routes,
 composants, SQL de projection ou tâches.

@@ -217,14 +217,14 @@ reste ouverte et la clôture historique ne vaut pas validation de cette extensio
 
 ### Références et décisions
 
-- [Audit des arbitrages et recouvrements](../../audits/marketplace/localeo-live-workshop-arbitrages-2026-11-18.md).
+- [Audit des arbitrages et recouvrements](../../comptes-rendus/reunions/marketplace/localeo-live-workshop-arbitrages-2026-11-18.md).
 - [Workshop Live / Bouliac](../../../ateliers/ux-workshops/localeo-live/2026-11-18/README.md),
   [orientations](../../../ateliers/ux-workshops/localeo-live/2026-11-18/workshop/backlog-ux.md),
   [registre utilisateur](../../../ateliers/ux-workshops/localeo-live/2026-11-18/validation/decisions.md).
 - [Spécification canonique Live](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md) :
   LM-01 à LM-11, correctifs LIVE-COR-01 à LIVE-COR-07 et preuves existantes.
-- [Principes UX et maquettes obligatoires](../../produit/live/principes-ux.md),
-  [convention des dates](../../architecture/transverse/affichage-dates.md).
+- [Principes UX et maquettes obligatoires](../../produit/design/marketplace/live/principes-ux.md),
+  [convention des dates](../../architecture/general/affichage-dates.md).
 
 **E73-WL-DEC-01** : adoption utilisateur des six orientations pour leur cadrage,
 avec A1/F1 P2. Les 144 votes antérieurs sont simulés et restent distincts de
@@ -563,7 +563,7 @@ ci-dessous restent des propositions ; cette décision ne les adopte pas implicit
 
 ## Audit du 17 novembre 2026 — utilisabilité et pilotage
 
-**E73-AUDIT-UX-PILOTAGE-20261117** : [audit de l’interface organisateur](../../audits/animation/localeo-animation-utilisabilite-pilotage-2026-11-17.md),
+**E73-AUDIT-UX-PILOTAGE-20261117** : [audit de l’interface organisateur](../../comptes-rendus/audits/animation/localeo-animation-utilisabilite-pilotage-2026-11-17.md),
 avec 12 constats locaux, en complément des lots AP déjà implémentés.
 **Contre-audit du même jour, à la demande de l’utilisateur :** priorité renforcée
 au parcours complet de gestion d’une animation, décliné en R01 à R06 : entrée
@@ -656,7 +656,7 @@ La clôture historique E73 et les travaux de clôture automatique sont conservé
 ## Évolution du 12 novembre 2026 — productivité de l’organisateur
 
 **E73-EVO-ANIMATION-PRODUCTIVITE** reprend les 13 constats de l’
-[audit UX Animation](../../audits/animation/localeo-animation-ux-productivite-2026-11-12.md).
+[audit UX Animation](../../comptes-rendus/audits/animation/localeo-animation-ux-productivite-2026-11-12.md).
 La [spécification canonique](../../specifications/epic-73-animation-et-ou-coffrets/ux-productivite-organisateur.md)
 ajoute **AP-01 à AP-22**, sans modifier les IDs historiques : L1 accueil fiable,
 L2 saisies et contexte, L3 listes/recherche bornées, L4 clavier/mobile,
@@ -821,7 +821,7 @@ et les identifiants antérieurs sont conservés ; cette évolution ne les requal
 ## Évolution du 10 novembre 2026 — iconographie et respiration
 
 **E73-EVO-LIVE-ICONOGRAPHIE** : évolution, spécification et implémentation des
-dix recommandations de l'[audit IA](../../audits/marketplace/localeo-live-iconographie-aeration-mobile-2026-11-10.md)
+dix recommandations de l'[audit IA](../../comptes-rendus/audits/marketplace/localeo-live-iconographie-aeration-mobile-2026-11-10.md)
 explicitement demandées. [Critères E73-IA-01 à 10](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#évolution-du-10-novembre-2026--iconographie-et-respiration-e73-evo-live-iconographie)
 et [conception §14](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-adhesion-conception.md#14-iconographie-et-respiration--e73-evo-live-iconographie) :
 icônes sémantiques, cartes pleine largeur, QR, progression sans répétition,
@@ -834,7 +834,7 @@ ni clôture de ces réserves déduit de l'évolution graphique.
 ## Évolution du 10 novembre 2026 — parcours mobiles
 
 **E73-EVO-LIVE-PARCOURS-MOBILE** rattache les résultats du
-[rapport participation, lots et découverte](../../audits/marketplace/localeo-live-mobile-participation-lots-decouverte-2026-11-10.md)
+[rapport participation, lots et découverte](../../comptes-rendus/audits/marketplace/localeo-live-mobile-participation-lots-decouverte-2026-11-10.md)
 à **neuf critères PM-01 à PM-09** : continuité de participation, chargements,
 fraîcheur et accès aux lots, retours bornés, découverte, actions et référence
 visuelle Pro. [Critères et décisions](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#évolution-du-10-novembre-2026--parcours-mobiles-e73-evo-live-parcours-mobile),
@@ -874,7 +874,7 @@ gain ni droit métier. Statut historique conservé, preuves propres au
 ## Évolution du 9 novembre 2026 — carnet personnel unifié
 
 **E73-EVO-LIVE-CARNET** intègre les cinq sections du
-[PDF du 9 novembre](../../audits/marketplace/20261109-Audit%20Localeo%20Live.pdf) :
+[PDF du 9 novembre](../../comptes-rendus/audits/marketplace/20261109-Audit%20Localeo%20Live.pdf) :
 Mon carnet unifié animations/coffrets/lots, découverte distincte, états et actions,
 allègement mobile, iconographie, inscription et récupération sur autre appareil.
 Les **17 critères E73-CN-01 à E73-CN-17** sont définis dans la
@@ -891,7 +891,7 @@ IDs précédents et réserves LA-16/LP conservés ; preuves propres au
 ## Évolution du 9 novembre 2026 — fiche animation immersive
 
 **E73-EVO-LIVE-FICHE** reprend les douze axes FD-01 à FD-12 de l’
-[audit visuel de la fiche publique](../../audits/marketplace/localeo-live-fiche-animation-ux-ui-2026-11-08.md) :
+[audit visuel de la fiche publique](../../comptes-rendus/audits/marketplace/localeo-live-fiche-animation-ux-ui-2026-11-08.md) :
 défi et conditions avant inscription, composition commune à l’accueil, accès
 personnel ciblé, indicateurs, lots, partenaires, ancres, récupération, flyer,
 retours/actualisation, statuts et identité des lectures.
@@ -906,7 +906,7 @@ LA/LH/LP, leurs réserves et la clôture historique restent inchangés.
 ## Évolution du 8 novembre 2026 — performance des lectures Live
 
 **E73-EVO-LIVE-PERFORMANCE**, spécification demandée à la suite de l’
-[audit des API Live](../../audits/backend/audit-performance-api-localeo-live-2026-11-08.md) :
+[audit des API Live](../../comptes-rendus/audits/backend/audit-performance-api-localeo-live-2026-11-08.md) :
 coût du catalogue historique, fiche, lectures personnelles, messages, lots,
 plafonds, annuaire, readiness, cartes/visuels et orchestration du carnet.
 Les **18 critères E73-LP-01 à E73-LP-18** sont définis une seule fois dans la
@@ -923,7 +923,7 @@ n’est ajouté aux conditions de vérification technique.
 ## Évolution du 8 novembre 2026 — hiérarchie et fluidité Live
 
 **E73-EVO-LIVE-HIERARCHIE** : les huit recommandations R01–R08 du
-[rapport après déploiement](../../audits/marketplace/localeo-live-hierarchie-fluidite-2026-11-08.md)
+[rapport après déploiement](../../comptes-rendus/audits/marketplace/localeo-live-hierarchie-fluidite-2026-11-08.md)
 sont spécifiées en **12 critères E73-LH-01 à E73-LH-12** dans la
 [spécification canonique Live](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#évolution-du-8-novembre-2026--hiérarchie-et-fluidité-e73-evo-live-hierarchie).
 La [conception §7](../../specifications/epic-73-animation-et-ou-coffrets/localeo-live-adhesion-conception.md#7-hiérarchie-et-fluidité--e73-evo-live-hierarchie)
@@ -937,7 +937,7 @@ Les essais habitants ne deviennent pas une condition de clôture technique.
 ## Évolution du 7 novembre 2026 — adhésion à Localeo Live
 
 **E73-EVO-LIVE-ADHESION** intègre les 13 recommandations A01–A13 du
-[rapport d’audit habitant](../../audits/marketplace/localeo-live-adhesion-ux-ui-2026-11-07.md).
+[rapport d’audit habitant](../../comptes-rendus/audits/marketplace/localeo-live-adhesion-ux-ui-2026-11-07.md).
 Objectif : un compagnon de sortie locale qui accompagne la prochaine action,
 valorise les progrès et donne une raison utile de revenir.
 
@@ -1064,7 +1064,7 @@ initiaux. Preuves locales : [suivi](../../specifications/epic-73-animation-et-ou
 | [E41 — Portail Animation](../terminees/epic-41-plateforme-animation-locale-mvp-backlog.md), [E45 — Vision Animation](../terminees/epic-45-vision-360-animation-backend-backlog.md) | Création, publication, suivi, tirage, gagnants et bilans à rendre indépendants des coffrets en dotation libre |
 | [E46 — Achat des lots](../terminees/epic-46-paiement-lots-animation.md), [E47 — Souscription Animation](../terminees/epic-47-souscription-abonnement-partenaire-animation-backlog.md) | Préserver la distinction abonnement de plateforme / achat des lots ; compléter les droits d’offre et conserver intégralement le parcours de lots coffrets |
 | [Spécification E47](../../specifications/epic-47-souscription-abonnement-partenaire-animation/README.md), [import CRM E71](../../specifications/epic-71-crm-prospection/import-carte.md) | Étendre le socle de droits/souscriptions aux modules ; reprendre les principes d’aperçu, rapprochement et deltas sans confondre import opérationnel de commerçants et import de prospects CRM |
-| [Actualités et notifications Live E41](../../specifications/epic-41-api/actualites-localeo-live.md), [transport Web Push](../../specifications/securisation-production/f03-webpush.md) | Réutiliser préférences, abonnements navigateur et transport pour les messages organisateur optionnels ; audience de participants distincte du suivi territorial existant, notifications automatiques existantes préservées |
+| [Actualités et notifications Live E41](../../specifications/epic-41-api/actualites-localeo-live.md), [transport Web Push](../../specifications/transverses/securisation-production/f03-webpush.md) | Réutiliser préférences, abonnements navigateur et transport pour les messages organisateur optionnels ; audience de participants distincte du suivi territorial existant, notifications automatiques existantes préservées |
 | [E55 — Moteur commun](../en-cours/epic-55-chasse-tresor-commercante-backlog.md), [spécification moteur](../../specifications/epic-55-moteur-animation/README.md) | Conserver les règles des jeux, qualifications, clôture et gel de population ; le mode de dotation ne crée pas un nouveau moteur |
 | [E56 — Participation des commerçants](../terminees/epic-56-validation-participation-commercants-animation-backlog.md), [E68 — Onboarding](../terminees/epic-68-parcours-commercant-preparation-onboarding-backlog.md) | Distinguer périmètre produit, préparation du compte et accord pour chaque animation ; adapter étapes, pièces, contrats et communications |
 | [E70 — PIN](../terminees/epic-70-validation-prestation-telephone-client-backlog.md), [E72 — Salariés](../terminees/epic-72-acces-salaries-validation-localeo-pro-backlog.md) | Étendre le parcours PIN E70 aux bons de lots libres selon DEC-41 ; scan/PIN/historique et salariés respectent les droits du commerce, sans élargissement implicite des rôles |

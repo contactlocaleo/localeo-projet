@@ -39,7 +39,7 @@ Backend, Marketplace et Live, puis Animation dans le même lancement.
 
 Après vérification des versions livrées, contrôler la reprise des opérations
 déjà préparées et rouvrir les commandes avec les workers compatibles.
-[Bascule des tirages](../docs/exploitation/exploitation/gerer-tirages-libres-animation.md#bascule-vers-la-validation-individuelle)
+[Bascule des tirages](../docs/exploitation/operations-metier/animation/gerer-tirages-libres-animation.md#bascule-vers-la-validation-individuelle)
 
 La comparaison des sources ne relève aucune nouvelle clé de configuration
 sur ces trois services en DEMO. Conserver les valeurs de la cible, notamment
@@ -65,7 +65,7 @@ revue de l’isolation PROD. [Installation et publication](../docs/exploitation/
 2. Dans le même run, confirmer le drainage de la version précédente, de l’ancien
    ordonnanceur et de la purge Live. Constater la suspension des tirages libres
    et Coffrets, de leurs traitements et le drainage de leurs transactions.
-   [Retrait du limiteur Live](../docs/exploitation/deploiement/deployer-localeo-github-actions.md#retrait-du-limiteur-de-lectures-live) · [Pause des tirages](../docs/exploitation/exploitation/gerer-tirages-libres-animation.md#bascule-vers-la-validation-individuelle)
+   [Retrait du limiteur Live](../docs/exploitation/deploiement/deployer-localeo-github-actions.md#retrait-du-limiteur-de-lectures-live) · [Pause des tirages](../docs/exploitation/operations-metier/animation/gerer-tirages-libres-animation.md#bascule-vers-la-validation-individuelle)
 3. Le workflow applique **v355** depuis le checkout du Backend compatible, puis
    **v356 à v359** depuis celui du Backend final. Il livre les quatre révisions
    finales et contrôle leurs reçus. La recette précède la réouverture des tirages.
@@ -79,7 +79,7 @@ retracent la préparation antérieure.
 Pour PROD, vérifier la politique de l'ordonnanceur E87 lors de la bascule. Au relevé,
 le mode PostgreSQL n'est pas activé dans la configuration propre du service.
 Les clés de connexion `LISTEN`, de déclenchement et d'identité de purge sont à
-examiner pour les seules capacités retenues en PROD. [Configuration et bascule E87](../docs/exploitation/technique/planifier-et-superviser-batchs.md#bascule-groupée-vers-postgresql)
+examiner pour les seules capacités retenues en PROD. [Configuration et bascule E87](../docs/exploitation/batchs/planifier-et-superviser-batchs.md#bascule-groupée-vers-postgresql)
 
 ## Preuves et décisions
 

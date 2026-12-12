@@ -1,6 +1,6 @@
 # Epic - Animer / modifier le contenu de mes prestations
 
-> État de classement : **Terminée**. Identifiant conservé : `EPIC-PRES-CONTENU-001`. Le parcours d’édition directe existe dans la [spécification de la version actuelle](../../specifications/espace-commercant/README.md) et dans le [constat de l’EPIC 62](../a-faire/epic-62-validation-modifications-prestations-backlog.md) ; le futur sas de validation reste porté par cette dernière.
+> État de classement : **Terminée**. Identifiant conservé : `EPIC-PRES-CONTENU-001`. Le parcours d’édition directe existe dans la [spécification de la version actuelle](../../specifications/transverses/espace-commercant/README.md) et dans le [constat de l’EPIC 62](../a-faire/epic-62-validation-modifications-prestations-backlog.md) ; le futur sas de validation reste porté par cette dernière.
 
 ## Epic
 

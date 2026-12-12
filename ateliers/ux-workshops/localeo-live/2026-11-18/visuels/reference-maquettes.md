@@ -12,7 +12,7 @@ Conserver le carnet Live : fond clair, encre bleu foncé, action verte, symbole 
 
 La galerie porte les annotations hors des images. Elle change instantanément d’orientation et d’état ; sur mobile elle bascule entre les versions. Aucun mouvement décoratif. Le focus reste sur la commande de sélection.
 
-Le symbole est copié sans modification depuis `localeo-marketplace/public/img/header-mark.svg`. Les couleurs et proportions s’appuient sur les captures réelles et les composants existants ; ce dossier ne remplace pas les [principes UX canoniques](../../../../../docs/produit/live/principes-ux.md).
+Le symbole est copié sans modification depuis `localeo-marketplace/public/img/header-mark.svg`. Les couleurs et proportions s’appuient sur les captures réelles et les composants existants ; ce dossier ne remplace pas les [principes UX canoniques](../../../../../docs/produit/design/marketplace/live/principes-ux.md).
 
 ## Mode d’emploi
 

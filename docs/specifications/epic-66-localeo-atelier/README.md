@@ -1,6 +1,6 @@
 # EPIC 66 — Localeo Atelier
 
-Évolution complémentaire du 29 septembre 2026 : [installation et mise à jour explicite des PWA](../installation-mise-a-jour-pwa.md), commune à Atelier et six autres applications. Le header remplace les commandes d'installation/mise à jour auparavant situées dans le contenu. Les protections de session et de saisie de la V1.2 sont conservées.
+Évolution complémentaire du 29 septembre 2026 : [installation et mise à jour explicite des PWA](../transverses/installation-mise-a-jour-pwa.md), commune à Atelier et six autres applications. Le header remplace les commandes d'installation/mise à jour auparavant situées dans le contenu. Les protections de session et de saisie de la V1.2 sont conservées.
 
 ## Statut et sources
 
@@ -49,7 +49,7 @@ tests V1.1 ni par les contrôles documentaires.
 - [OpenAPI des routes Atelier implémentées](openapi.json).
 - [Exemple fictif conforme](reponse-ia.exemple.json).
 - [Traçabilité, tests et livraison](verification-livraison.md).
-- [Guide opérateur, activation et conservation](../../exploitation/technique/localeo-atelier.md).
+- [Guide opérateur, activation et conservation](../../exploitation/operations-metier/localeo-atelier.md).
 
 Applications concernées : **backend**, qui sert l'ERP et le DAM, et **Marketplace**,
 qui doit afficher les nouveaux contenus après publication. Commerçant, Animation

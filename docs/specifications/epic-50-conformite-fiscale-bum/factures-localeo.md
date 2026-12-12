@@ -95,7 +95,7 @@ La référence du paiement et la clé d'idempotence restent stables entre format
 les nouveaux emplacements des champs Stripe ne changent ni le numéro fiscal ni
 le snapshot déjà émis. Les montants fiscaux incomplets doivent être refusés
 avant émission, sans supposer une TVA nulle. Voir la
-[migration Stripe Clover](../../architecture/backend/epics/epic-39-stripe-connect-architecture.md#migration-stripe-clover-du-27-septembre-2026)
+[migration Stripe Clover](../epic-39-stripe-connect/README.md#migration-stripe-clover-du-27-septembre-2026)
 pour le mapping, les preuves et l'ordre de livraison.
 
 La facture remplace la simple preuve de paiement comme document fiscal, tout en

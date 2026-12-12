@@ -12,7 +12,7 @@ La livraison porte sur les lots externes dans Backend, Marketplace et Live, et A
 
 - Dans **Animation**, les organisateurs habilités peuvent publier la dotation externe avec les modalités de remise à compléter. Pendant la période effective de jeu, ils peuvent ajouter un lot ou des exemplaires. Les ajouts prolongent l’ordre du tirage et les quantités sont regroupées par lot à l’écran.
 - Le gestionnaire peut renseigner le responsable et les consignes après le tirage, jusqu’au gel terminal. Dans **Mes lots** sur Live, le bénéficiaire d’un lot encore à remettre retrouve les modalités à jour lors de sa prochaine lecture.
-- Le tableau de pilotage Animation affiche **Qualification** comme intitulé de colonne. Le guide de l’organisateur décrit les ajouts et la remise. [Spécification des lots externes](../docs/specifications/epic-73-animation-et-ou-coffrets/dotation-lots.md#e73-evo-dotation-externe) · [Guide Animation](../livrables/formation/animation/guide-quotidien-localeo-animation.pdf)
+- Le tableau de pilotage Animation affiche **Qualification** comme intitulé de colonne. Le guide de l’organisateur décrit les ajouts et la remise. [Spécification des lots externes](../docs/specifications/epic-73-animation-et-ou-coffrets/dotation-lots.md#e73-evo-dotation-externe) · [Guide Animation](../docs/produit/formation/animation/guide-quotidien-localeo-animation.pdf)
 
 ## Configuration et migration
 

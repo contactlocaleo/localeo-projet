@@ -514,7 +514,7 @@ Les tests backend passent par `scripts/validation/test_isolated.py`, sans `.env`
 
 Ce socle n’active pas encore un parcours de chasse. Les registres frontend seront raccordés aux projections versionnées en T4 ; aucun fallback sur les anciens DTO n’a été ajouté. Le décodage des WebP, le contrôle du document complet et le stockage privé appartiennent à T2 ; les engagements et le compilateur de publication à T3 ; les projections filtrées et la persistance du jeu à T4.
 
-Les deux contrôles de recensement de tests ont une [dette identifiée avant cette évolution](../../architecture/transverse/controle-architecture.md#validation-du-18-septembre-2026). Aucune exclusion ni assertion affaiblie n’est ajoutée. La génération historique de flyer pendant la publication sera sortie de la transaction dans le raccordement T3 ; T1 assure son verrouillage et son reçu, pas encore cette séparation.
+Les deux contrôles de recensement de tests ont une [dette identifiée avant cette évolution](../../architecture/general/controle-architecture.md#validation-du-18-septembre-2026). Aucune exclusion ni assertion affaiblie n’est ajoutée. La génération historique de flyer pendant la publication sera sortie de la transaction dans le raccordement T3 ; T1 assure son verrouillage et son reçu, pas encore cette séparation.
 
 ## T2 — Générer et préparer
 
@@ -810,7 +810,7 @@ Contrats vérifiés : 97 DTO identiques dans chacun des trois consommateurs ; ex
 ## Évolution transverse — Adresse postale du commerce (20 septembre 2026)
 
 La demande utilisateur est implémentée selon la [spécification commune de
-l’adresse](../espace-commercant/adresse-postale.md). Les décisions de périmètre
+l’adresse](../transverses/espace-commercant/adresse-postale.md). Les décisions de périmètre
 sont tracées : France, adresse de l’établissement distincte de l’adresse fiscale,
 absence historique conservée sans valeur inventée, pas de validation externe de
 l’existence du lieu ni de révocation des comptes actifs.
@@ -1872,7 +1872,7 @@ Les anciennes préparations accompagnées gardent calendrier, compléments et
 historique, avec un lien visible **Traiter la demande**. Le dossier peut être
 rouvert par `operation_id`, sans parcourir toute la file. Le retour des consoles
 terrain vérifie origine, identité, droits, cible et entrée de navigation réelle.
-Les [guides opérateur](../../exploitation/exploitation/preparer-chasse-accompagnee.md)
+Les [guides opérateur](../../exploitation/operations-metier/animation/preparer-chasse-accompagnee.md)
 et [prise en main ERP](../../produit/formation/backend/guide-prise-en-main-erp.md)
 décrivent le même parcours.
 

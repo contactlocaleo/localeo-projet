@@ -103,7 +103,7 @@ simulation de l'API, le flag d'écriture, les verrous métier, les curseurs,
 le secret de préparation et la confirmation atomique restent autoritaires.
 La configuration hébergée et le traitement des opérations déjà engagées sont
 à contrôler après livraison selon le
-[guide d'exploitation](../../exploitation/exploitation/gerer-tirages-libres-animation.md).
+[guide d'exploitation](../../exploitation/operations-metier/animation/gerer-tirages-libres-animation.md).
 
 Le lanceur `python -m scripts.exploitation.traiter_tirages_libres --limit 25` simule par défaut depuis la racine du backend. L'application effective demande à la fois `--apply` et `LOCALEO_ANIMATION_TIRAGES_LIBRES_APPLY=true`. Le point d'entrée interne `POST /internal/animation-locale/tirages-libres/traiter` suit la même garde et exige une clé de portée `internal:batch` ; son corps contient `simulation` (vrai par défaut) et `limit` (1 à 100). Chaque phase peut reprendre la même opération après interruption. Le lot 04 initial ne raccordait pas l'ordonnanceur ; le correctif du 11 novembre ajoute cette planification sans modifier un environnement ni appeler de fournisseur réel lors de sa vérification locale.
 

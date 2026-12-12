@@ -21,7 +21,7 @@ aucune disponibilité sur une cible déployée n’est annoncée.
 
 ## 2. Propriétaires et objets de domaine
 
-Application de l'[ADR domaine d'abord](../../architecture/decisions/ADR-2026-08-28-domaine-avant-services-applicatifs.md).
+Application de l'[ADR domaine d'abord](../../architecture/general/adr/ADR-2026-08-28-domaine-avant-services-applicatifs.md).
 
 | Objet cible | Domaine et responsabilité pure |
 | --- | --- |
@@ -165,7 +165,7 @@ la consommation. Cette reprise est explicite ; aucun nouvel ordonnanceur n'est
 ajouté. Le traitement des autres familles d'audit reste inchangé.
 
 Producteur : backend. Source de conception : ce document. Les nouvelles routes
-suivent les [conventions](../../architecture/transverse/conventions-api-openapi.md).
+suivent les [conventions](../../architecture/general/conventions-api-openapi.md).
 Les noms actuels sont conservés : cette epic ne renomme pas les routes existantes.
 
 | Méthode et chemin cible | Autorisation / entrée | Sortie et erreurs spécifiques |
@@ -274,7 +274,7 @@ outbox ou empreinte d'idempotence. Le code n'est présent en clair que dans la
 réponse de génération et la saisie transitoire. Inclure `pin`, `pin_hash`,
 `pin_verifier`, `mot_de_passe` et headers sensibles aux tests de non-divulgation.
 
-Le [rattachement commun de conservation](../identite-acces/conservation-validations-acces.md), vérifié le 7 octobre sur l'Annexe A, définit les catégories et leurs points de départ : journaux de sécurité ordinaires au maximum 12 mois, preuves nécessaires de consommation Coffret 5 ans selon l'événement qualifié, habilitations selon la fin de relation, secrets supprimés dès inutiles. Notifications et reçus Animation restent distincts. Les copies SQL/JSONL, gels, liens comptables et marqueurs anti-rejeu doivent être traités ensemble. L'expiration des droits s'applique indépendamment de la conservation. Les traitements de conservation et leurs tests locaux sont implémentés, selon le [bilan de vérification](verification-livraison.md). Leur ordonnancement, la surveillance et la vérification des copies externes sur la cible restent à réaliser avant mise en service ; les tests locaux ne prouvent pas cette activation.
+Le [rattachement commun de conservation](../transverses/identite-acces/conservation-validations-acces.md), vérifié le 7 octobre sur l'Annexe A, définit les catégories et leurs points de départ : journaux de sécurité ordinaires au maximum 12 mois, preuves nécessaires de consommation Coffret 5 ans selon l'événement qualifié, habilitations selon la fin de relation, secrets supprimés dès inutiles. Notifications et reçus Animation restent distincts. Les copies SQL/JSONL, gels, liens comptables et marqueurs anti-rejeu doivent être traités ensemble. L'expiration des droits s'applique indépendamment de la conservation. Les traitements de conservation et leurs tests locaux sont implémentés, selon le [bilan de vérification](verification-livraison.md). Leur ordonnancement, la surveillance et la vérification des copies externes sur la cible restent à réaliser avant mise en service ; les tests locaux ne prouvent pas cette activation.
 
 ## 7. Migration et compatibilité
 

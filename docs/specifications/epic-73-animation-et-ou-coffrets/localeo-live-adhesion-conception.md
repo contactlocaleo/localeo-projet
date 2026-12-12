@@ -266,7 +266,7 @@ par un agent. Déploiement TEST et capacité hébergée restent distincts des co
 
 **7 novembre 2026 — E73-EVO-LIVE-ADHESION.** Complément technique et recette des
 [17 critères canoniques](localeo-live-entree-unique.md#évolution-du-7-novembre-2026--adhésion-habitant-e73-evo-live-adhesion),
-issus des 13 recommandations du [rapport](../../audits/marketplace/localeo-live-adhesion-ux-ui-2026-11-07.md).
+issus des 13 recommandations du [rapport](../../comptes-rendus/audits/marketplace/localeo-live-adhesion-ux-ui-2026-11-07.md).
 Les critères ne sont pas dupliqués ici. Ce document fixe les choix précédemment
 laissés ouverts. Leur implémentation locale a été demandée ensuite le même jour ;
 le [bilan de réalisation](verification-livraison.md) consigne les preuves effectives,
@@ -1032,7 +1032,7 @@ pilote n’est ajouté aux conditions de clôture technique.
 ## 8. Performance des lectures — E73-EVO-LIVE-PERFORMANCE
 
 **Conception du 8 novembre 2026, non implémentée à cette phase.** Source :
-[audit performance API](../../audits/backend/audit-performance-api-localeo-live-2026-11-08.md).
+[audit performance API](../../comptes-rendus/audits/backend/audit-performance-api-localeo-live-2026-11-08.md).
 Les [18 critères LP](localeo-live-entree-unique.md#évolution-du-8-novembre-2026--performance-des-lectures-live-e73-evo-live-performance)
 sont canoniques dans la spécification fonctionnelle. Ce chapitre précise leur
 réalisation et remplace, pour ces chemins, les choix antérieurs incompatibles :
@@ -1531,9 +1531,9 @@ un cache ou une optimisation. Aucun réglage TEST/production n’est appliqué p
 cette spécification.
 
 Sources à actualiser lors de la réalisation :
-[campagne performance E59](../../exploitation/technique/executer-campagne-tests-performance-api.md),
-[configuration E73](../../exploitation/technique/configurer-epic-73.md),
-[communication participants](../../exploitation/exploitation/communiquer-participants-animation.md),
+[campagne performance E59](../../exploitation/recette/executer-campagne-tests-performance-api.md),
+[configuration E73](../../exploitation/environnements/configurer-epic-73.md),
+[communication participants](../../exploitation/operations-metier/animation/communiquer-participants-animation.md),
 [flyers](flyers-contextualises.md) et guides Live du dossier E42.
 Leur mise à jour décrira les fonctions effectivement livrées ; aucun guide
 d’exploitation ne doit présenter les capacités cibles comme déjà disponibles.
@@ -1606,13 +1606,13 @@ Le parcours habitant, les autres périmètres et les contrats HTTP reposent sur
 leurs règles actuelles. La cible de recette est un p95 HTTP inférieur à 500 ms
 à dix lecteurs sur le jeu synthétique 10N avec les sept jours prêts. Le repli
 est mesuré séparément, de même que le coût de préparation et des écritures.
-[Préparation et supervision](../../exploitation/technique/configurer-epic-73.md#baromètre-communal).
+[Préparation et supervision](../../exploitation/environnements/configurer-epic-73.md#baromètre-communal).
 
 ## 9. Fiche animation immersive — E73-EVO-LIVE-FICHE
 
 **9 novembre 2026 — réalisation locale Marketplace/Live.** Complément des
 [12 critères E73-FD](localeo-live-entree-unique.md#évolution-du-9-novembre-2026--fiche-animation-immersive-e73-evo-live-fiche),
-issus du [rapport visuel](../../audits/marketplace/localeo-live-fiche-animation-ux-ui-2026-11-08.md).
+issus du [rapport visuel](../../comptes-rendus/audits/marketplace/localeo-live-fiche-animation-ux-ui-2026-11-08.md).
 Ce chapitre remplace les choix de composition de fiche publique incompatibles
 avec cette cible, sans modifier les règles de jeu ni les décisions LA/LH/LP
 sur les droits, la fraîcheur, les lots, les contrats et les bornes.
@@ -2223,7 +2223,7 @@ la documentation du parcours habitant.
 
 Consolidation du 10 novembre 2026, après le commit Marketplace `b9fb30d`.
 [Critères PM-01 à PM-09](localeo-live-entree-unique.md#évolution-du-10-novembre-2026--parcours-mobiles-e73-evo-live-parcours-mobile),
-[audit source](../../audits/marketplace/localeo-live-mobile-participation-lots-decouverte-2026-11-10.md)
+[audit source](../../comptes-rendus/audits/marketplace/localeo-live-mobile-participation-lots-decouverte-2026-11-10.md)
 et [matrice de preuves](verification-livraison.md#évolution--e73-evo-live-parcours-mobile-10-novembre-2026).
 Ce complément précise les §7/9/10/11/12 sans changer leurs contrats métier.
 
@@ -2232,7 +2232,7 @@ Ce complément précise les §7/9/10/11/12 sans changer leurs contrats métier.
 Le frontend présente les états confirmés par les domaines backend existants
 Animation, Lots et Coffrets ; il ne décide ni qualification, ni gain, ni remise.
 La prochaine action précède les informations secondaires. La référence visuelle
-est [LIVE-UX-09](../../produit/live/principes-ux.md#live-ux-09--partager-la-marque-marketplace-avec-une-composition-compacte),
+est [LIVE-UX-09](../../produit/design/marketplace/live/principes-ux.md#live-ux-09--partager-la-marque-marketplace-avec-une-composition-compacte),
 avec les marqueurs du carnet et les gratifications sur reçu confirmé conservés.
 
 | État | Présentation et comportement |
@@ -2342,7 +2342,7 @@ Référence : [E73-IP-01 à IP-06](localeo-live-entree-unique.md#e73-evo-live-ic
 
 **Adoption de la planche commune, 28 novembre 2026.** Les composants de
 présentation associent les noms des glyphes de Live et Marketplace aux
-symboles [Localeo Pictogrammes](../../architecture/transverse/identite-entetes-applications.md#pictogrammes-communs--28-novembre-2026).
+symboles [Localeo Pictogrammes](../../architecture/general/identite-entetes-applications.md#pictogrammes-communs--28-novembre-2026).
 Le trait compact accompagne les commandes et les états. Les emplacements
 illustratifs reçoivent la variante couleur à partir de 24 px. La taille
 du cadre et les conditions du rendu de chaque état appartiennent au parcours.
@@ -2471,7 +2471,7 @@ Les interactions gardent leurs retours et transitions existants, sans mouvement 
   Le feuillet sans date utilise le calendrier neutre.
 
 Les actions principales des participations et des vignettes lots/découverte
-suivent la palette commune de [LIVE-UX-09](../../produit/live/principes-ux.md#live-ux-09--partager-la-marque-marketplace-avec-une-composition-compacte).
+suivent la palette commune de [LIVE-UX-09](../../produit/design/marketplace/live/principes-ux.md#live-ux-09--partager-la-marque-marketplace-avec-une-composition-compacte).
 Depuis le 22 novembre, elles utilisent le bleu Localeo à texte blanc, comme
 les actions principales des coffrets.
 

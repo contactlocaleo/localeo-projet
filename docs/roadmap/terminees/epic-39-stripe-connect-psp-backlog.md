@@ -40,25 +40,25 @@ documentation `696d487`, avant les modifications locales de cette évolution.
 | `E39-CLOVER-05` | L'ordre de livraison, les deux destinations webhook, les droits de lecture Stripe supplémentaires et la recette en environnement test sont documentés ; aucune activation de production n'est implicite. |
 
 Spécification, matrice de preuves et procédure :
-[migration Clover](../../architecture/backend/epics/epic-39-stripe-connect-architecture.md#migration-stripe-clover-du-27-septembre-2026).
+[migration Clover](../../specifications/epic-39-stripe-connect/README.md#migration-stripe-clover-du-27-septembre-2026).
 Les critères historiques `PRD-309` à `PRD-311` et les invariants d'exécution
 financière restent à préserver. La facturation relève aussi de
 [l'EPIC 50](../../specifications/epic-50-conformite-fiscale-bum/factures-localeo.md).
 
 Les résultats locaux et leurs limites sont consignés dans la
-[validation de la migration](../../architecture/backend/epics/epic-39-stripe-connect-architecture.md#validation-locale).
+[validation de la migration](../../specifications/epic-39-stripe-connect/README.md#validation-locale).
 Reste à faire propre à l'évolution : réaliser la recette Stripe test avant
 toute bascule réelle.
 La préparation du code ne vaut ni déploiement ni validation des flux réels.
 
 ## Documents d'architecture
 
-- [Architecture applicative EPIC 39 - Delegation des flux financiers a Stripe Connect](../../architecture/backend/epics/epic-39-stripe-connect-architecture.md)
-- [ADR-2026-07-09 - Decisions d'implementation EPIC 39 Stripe Connect](../../architecture/decisions/ADR-2026-07-09-epic-39-stripe-connect-implementation.md)
+- [Architecture applicative EPIC 39 - Delegation des flux financiers a Stripe Connect](../../specifications/epic-39-stripe-connect/README.md)
+- [ADR-2026-07-09 - Decisions d'implementation EPIC 39 Stripe Connect](../../architecture/backend/adr/ADR-2026-07-09-epic-39-stripe-connect-implementation.md)
 
 ## Documents juridiques et contractuels
 
-- Annexe contractuelle - Flux financiers Stripe Connect — source historique non retrouvée (`annexe-flux-financiers-stripe-connect.md` ; voir [le registre des sources absentes](../../organisation/sources-historiques-absentes.md))
+- Annexe contractuelle - Flux financiers Stripe Connect — source historique non retrouvée (`annexe-flux-financiers-stripe-connect.md` ; voir [le registre des sources absentes](../../comptes-rendus/migrations/2026-09-18/sources-historiques-absentes.md))
 
 ## Decisions d'implementation actees
 
@@ -204,7 +204,7 @@ Permettre a Localeo de vendre un coffret, d'initialiser le paiement client via S
    - Resultat attendu : un commercant non eligible est visible comme bloque dans le pilotage finance.
    - Resultat attendu : une documentation detaillee du processus d'onboarding commercant est produite et maintenue.
    - Resultat attendu : la documentation couvre les pre-requis, les etapes Stripe, les responsabilites Localeo/commercant/Stripe, les donnees collectees, les statuts, les blocages, les reprises et les impacts sur les reversements.
-   - Implementation : `2026-07-14` - synchronisation API et webhook `account.updated`, action back-office de synchronisation, procedure operationnelle [docs/ops/exploitation/onboarder-commercant-stripe-connect.md](../../exploitation/exploitation/onboarder-commercant-stripe-connect.md).
+   - Implementation : `2026-07-14` - synchronisation API et webhook `account.updated`, action back-office de synchronisation, procedure operationnelle [docs/ops/exploitation/onboarder-commercant-stripe-connect.md](../../exploitation/operations-metier/stripe/onboarder-commercant-stripe-connect.md).
 
 2B. `PRD-308B` En tant que responsable commercialisation, je veux bloquer la vente d'un coffret contenant une prestation d'un commercant non eligible Stripe Connect afin d'eviter de vendre des prestations non reversables.
    - Statut : `Termine`

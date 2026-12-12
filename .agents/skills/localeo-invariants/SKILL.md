@@ -5,7 +5,7 @@ description: Concevoir, modifier ou revoir une règle métier Localeo, une trans
 
 # Invariants et contrats Localeo
 
-Lire le [guide transverse](../../../AGENTS.md), les instructions du dépôt touché et seulement la spécification pertinente. Consulter la [matrice des preuves](../../../docs/architecture/transverse/controle-architecture.md) ; ne pas charger tous les epics.
+Lire le [guide transverse](../../../AGENTS.md), les instructions du dépôt touché et seulement la spécification pertinente. Consulter la [matrice des preuves](../../../docs/architecture/general/controle-architecture.md) ; ne pas charger tous les epics.
 
 1. Formuler l'invariant et son déclencheur observable : « dans tel état et avec ces droits, cette opération doit réussir/refuser, même si elle est répétée ». Identifier l'agrégat ou objet-valeur propriétaire avant de choisir la route ou le service. Distinguer état métier, projection de lecture et contrôle technique.
 2. Tracer les entrées réellement concernées : API, SQLAdmin, batch, webhook, interface. Lire les imports et appels concrets, pas seulement les noms de fichiers. Le domaine décide ; l'application orchestre transaction et ports ; les adaptateurs traduisent ; l'interface présente. Une dette voisine ne justifie pas sa propagation.

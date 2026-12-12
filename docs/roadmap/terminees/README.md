@@ -99,6 +99,6 @@ Les clôtures forcées du 30 novembre 2026 conservent les réserves datées dans
 
 ## Conception complémentaire
 
-- [EPIC 41 — Expression de besoin UX de la plateforme partenaire](../../produit/animation/epic-41-expression-besoin-plateforme-partenaire-figma.md).
+- [EPIC 41 — Expression de besoin UX de la plateforme partenaire](../../specifications/epic-41-api/epic-41-expression-besoin-plateforme-partenaire-figma.md).
 
 - [EPIC 70 — Validation par PIN sur le téléphone client](epic-70-validation-prestation-telephone-client-backlog.md) : terminée le 2 novembre 2026 selon E70-DEC-CLOTURE-TESTS, 34 critères vérifiés ; [preuves et livraison](../../specifications/epic-70-validation-pin/verification-livraison.md).

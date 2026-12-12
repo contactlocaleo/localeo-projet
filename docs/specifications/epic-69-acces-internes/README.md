@@ -39,7 +39,7 @@ au Backoffice de BUM, activation à zéro et annulation impayée non active.
   critères, jeux isolés, migrations et recette.
 - [Guide backoffice](guide-backoffice.md) : parcours opérateur et libellés vérifiés
   dans l'interface ; export ERP configuré, publication en cible à vérifier.
-- [Configuration d'environnement](../../exploitation/technique/reference-configuration-environnement.md#comptes-internes-erp--epic-69) :
+- [Configuration d'environnement](../../exploitation/environnements/reference-configuration-environnement.md#comptes-internes-erp--epic-69) :
   valeur de `LOCALEO_ERP_URL` et limites des invitations.
 
 ## Évolution E69-SCOPES-GLOBAUX-20261002

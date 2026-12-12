@@ -111,7 +111,7 @@ conservent leurs commandes de diagnostic et de reprise des emails.
   ont été rendues et relues. `pnpm guide:check` et
   `node tests/browser/animation-guide.mjs --access-only` confirment l’identité
   du PDF servi avec le PDF canonique et les accès par le menu du compte et par
-  **Aide et support**. [Guide Animation illustré](../../../livrables/formation/animation/guide-quotidien-localeo-animation.pdf)
+  **Aide et support**. [Guide Animation illustré](../../produit/formation/animation/guide-quotidien-localeo-animation.pdf)
 
 ## Vocabulaire
 

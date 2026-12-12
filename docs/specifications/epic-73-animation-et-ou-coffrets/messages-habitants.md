@@ -132,12 +132,12 @@ collectif ajouté. Répondre constitue le traitement demandé.
 
 ### Présentation et accessibilité
 
-Appliquer [LIVE-UX-01/02/05/07/08/09](../../produit/live/principes-ux.md) :
+Appliquer [LIVE-UX-01/02/05/07/08/09](../../produit/design/marketplace/live/principes-ux.md) :
 accès secondaire depuis la participation, progression principale conservée,
 retour au bon objet, badge textuel accessible et aucun nouvel onglet de navigation
 basse. Préserver un en-tête stable pendant chargement/actualisation.
 
-Animation applique les [règles de gestion](../../architecture/transverse/conventions-backoffice.md#ux-des-pages-de-gestion-erp)
+Animation applique les [règles de gestion](../../architecture/general/conventions-backoffice.md#ux-des-pages-de-gestion-erp)
 ERP-UX-01/02/04/05/07/08/09/10/11/12 : liste comparable, fiche puis action,
 lecture seule explicite, résultat confirmé/incertain, filtres conservés et
 protection des saisies. Prévoir 320/390/1280 px, texte 200 %, cibles 44 px,
@@ -226,7 +226,7 @@ anciens clients restent utilisables. Aucun impact Pro ou sur les moteurs de jeu.
 
 ## Coût et capacité
 
-Conformément à la [convention de performance](../../architecture/transverse/performance-volumetrie.md),
+Conformément à la [convention de performance](../../architecture/general/performance-volumetrie.md),
 les budgets ci-dessous sont des objectifs à mesurer, pas des performances acquises.
 
 | Opération | Bornes et accès | Budget initial / preuve |
@@ -300,9 +300,9 @@ Animation : `ResidentMessagesWorkspace.tsx` est commun aux deux entrées ;
 `LiveResidentConversations.jsx` est intégré à la participation commune aux
 moteurs, avec transport personnel et marqueur de lecture explicite.
 
-Les [consignes de traitement](../../exploitation/exploitation/traiter-messages-habitants-animation.md),
+Les [consignes de traitement](../../exploitation/operations-metier/animation/traiter-messages-habitants-animation.md),
 le [guide de formation Animation](../../produit/formation/animation/guide-animation-preproduction.md#répondre-aux-habitants-depuis-une-animation-ou-la-boîte-globale)
-et la [configuration E73](../../exploitation/technique/configurer-epic-73.md#messages-habitants--évolution-du-15-novembre-2026)
+et la [configuration E73](../../exploitation/environnements/configurer-epic-73.md#messages-habitants--évolution-du-15-novembre-2026)
 sont actualisés. Le guide opérateur fait partie du manifeste des sources
 exportées ; aucun bundle de déploiement n'est versionné dans le backend.
 

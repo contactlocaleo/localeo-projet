@@ -1,5 +1,11 @@
 # Spécifications
 
+Le dossier de chaque epic réunit les règles fonctionnelles, la conception technique, les contrats et les arbitrages. Son nom commence par l’identifiant complet de l’epic. [Convention de nommage](../organisation/cycle-epic.md#spécifier)
+
+[Spécifications par epic](#spécifications-par-epic) · [Conceptions historiques](conceptions-historiques.md) · [Parcours transverses](transverses/README.md) · [Roadmap commune](../roadmap/README.md)
+
+## Évolutions récentes
+
 - **E73 — Book UX Localeo Live V2.** [Conception du 8 décembre et critères](epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-ux-v2).
 
 - **E73 — Retrouver mes coffrets.** **Mon carnet** distingue les coffrets d’animation et ouvre directement la vue **Utilisés**. [Critères MC-01 à MC-05](epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-mes-coffrets).
@@ -31,12 +37,6 @@
 - **Réalisation E73 — 18 novembre 2026 : suites du workshop Animation**, [E73-EVO-WORKSHOP-UX-20261118](../roadmap/terminees/epic-73-animation-et-ou-coffrets-backlog.md#workshop-ux-20261118) : 11 orientations, 18 critères WA, spécification et implémentation locales ; [preuves et limites](epic-73-animation-et-ou-coffrets/verification-livraison.md#workshop-ux-20261118). Atelier prioritaire : PO-13 révisé et automatisation CAF retirée des travaux futurs. Recette humaine et déploiement non réalisés. Clôture historique conservée.
 
 - **Extension E78 — 17 novembre 2026 : préparation guidée**, [E78-EVO-PREPARATION-UX](epic-78-jeu-des-vitrines/parcours-regles.md#évolution-du-17-novembre-2026--préparation-guidée) : section Pro et parcours en quatre étapes, attentes commerçant/organisateur explicites, contrôles Animation regroupés ; PU-01 à PU-08, contrats métier existants conservés. Résultats dans le bilan E78, état En cours conservé.
-
-Mise à jour : **18 septembre 2026**. Les documents sont regroupés par fonctionnalité et EPIC ; les contributions backend et interfaces partagent le même dossier.
-
-Commencer par le README du sujet, puis consulter ses règles, contrats et arbitrages. Les états ci-dessous reprennent le classement de la [roadmap commune](../roadmap/README.md). Les bilans datés et les anciennes tâches à réaliser restent des éléments historiques : ce rangement ne vaut pas nouvelle recette ni nouveau développement.
-
-Les dossiers dédiés portent l’identifiant complet de leur epic en préfixe. Voir la [convention de nommage du cycle d’epic](../organisation/cycle-epic.md#spécifier).
 
 ## Priorités en cours et à cadrer
 
@@ -99,15 +99,11 @@ Les dossiers dédiés portent l’identifiant complet de leur epic en préfixe. 
 
 ## Parcours transverses
 
-| Dossier | Contenu | Applications |
-| --- | --- | --- |
-| [Installation et mise à jour PWA](installation-mise-a-jour-pwa.md) | Évolution PWA-20260929 : boutons header, aide iOS/Android, mise à jour explicite | Live, Animation, Commerçant, Ops, Atelier, Support, OnBoard |
-| [Identité et accès](identite-acces/README.md) | Authentification, sessions, activation, accès aux coffrets | Backend, Animation, Commerçant, Marketplace |
-| [Validation des prestations](validation-prestations/README.md) | Scan client, QR et contrats API | Backend, Commerçant, Marketplace |
-| [Espace commerçant](espace-commercant/README.md) | Vue fonctionnelle, contrats et [adresse postale](espace-commercant/adresse-postale.md) | Backend, Commerçant, Animation, Onboard |
-| [Sécurisation de la production](securisation-production/README.md) | Correctifs d'audit, intégrité, accessibilité et résilience | Backend et trois interfaces |
+Les règles partagées entre plusieurs epics sont accessibles par parcours. [Index des parcours transverses](transverses/README.md)
 
 ## Spécifications par EPIC
+
+Commencer par le README du sujet. Le catalogue des conceptions historiques couvre aussi les premières epics. L’état courant relève de la roadmap commune. [Conceptions historiques](conceptions-historiques.md) · [Roadmap par état](../roadmap/README.md)
 
 | EPIC | Dossier | État produit | Applications concernées |
 | --- | --- | --- | --- |
@@ -154,7 +150,7 @@ Les dossiers dédiés portent l’identifiant complet de leur epic en préfixe. 
 ## Contrats et historique
 
 - [OpenAPI Animation — EPIC 41](epic-41-api/openapi.json), [Live — EPIC 42](epic-42-localeo-live/openapi.json) et [Vision 360 Animation — EPIC 45](epic-45-vision-360-animation/openapi.json).
-- [Contrat des corrections Marketplace du 6 septembre](corrections-marketplace-2026-09-06.openapi.json), lié à la [spécification consolidée](securisation-production/corrections-marketplace-2026-09-06.md). Les chemins des quatre contrats JSON sont conservés pour leurs consommateurs.
-- [Spécifications historiques](archives/README.md), [bilan de consolidation](../organisation/reorganisation-specifications-2026-09-18.md) et [provenance des fichiers](../organisation/reorganisation-specifications-2026-09-18.json).
+- [Contrat des corrections Marketplace du 6 septembre](corrections-marketplace-2026-09-06.openapi.json), lié à la [spécification consolidée](transverses/securisation-production/corrections-marketplace-2026-09-06.md). Les chemins des quatre contrats JSON sont conservés pour leurs consommateurs.
+- Archives et provenance de la consolidation documentaire du 18 septembre 2026. [Archives des spécifications](archives/README.md) · [Bilan de consolidation](../comptes-rendus/migrations/2026-09-18/reorganisation-specifications-2026-09-18.md) · [Provenance des fichiers](../comptes-rendus/migrations/2026-09-18/reorganisation-specifications-2026-09-18.json)
 
 Pour une évolution, modifier le document canonique et ses arbitrages, mettre à jour les liens et conserver les bilans datés. Les scripts exécutables et générateurs restent dans les applications.

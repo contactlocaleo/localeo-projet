@@ -427,7 +427,7 @@ Lorsque le frontend Animation utilise l’alias backend `test-backoffice`, rense
 `animationApiOrigin: "https://test-backoffice.localeo.city"` dans la configuration
 privée. Cette origine doit correspondre à celle de sa connexion réelle ; par
 défaut, les contrôles utilisent `test-api`. Seuls ces deux hôtes TEST sont admis,
-conformément à la [configuration des origines](../../exploitation/technique/configurer-epic-73.md).
+conformément à la [configuration des origines](../../exploitation/environnements/configurer-epic-73.md).
 Les lectures authentifiées utilisent le transport cookie explicite et les
 écritures récupèrent le CSRF de cette même session. Les accès ERP et Pro gardent
 leurs transports propres. Un cookie obtenu sur un hôte ne doit pas être copié

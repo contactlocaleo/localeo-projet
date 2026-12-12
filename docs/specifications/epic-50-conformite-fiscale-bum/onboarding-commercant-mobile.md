@@ -1,6 +1,6 @@
 # Epic 50 - Onboarding commercant mobile
 
-Évolution du 29 septembre 2026 : [installation et mise à jour PWA](../installation-mise-a-jour-pwa.md), depuis le header OnBoard. Les liens d'entrée historiques et les droits restent conservés ; l'installation utilise le point d'entrée canonique dans le scope de l'application.
+Évolution du 29 septembre 2026 : [installation et mise à jour PWA](../transverses/installation-mise-a-jour-pwa.md), depuis le header OnBoard. Les liens d'entrée historiques et les droits restent conservés ; l'installation utilise le point d'entrée canonique dans le scope de l'application.
 
 ## Complétion du dossier par périmètre — 26 novembre 2026
 
@@ -89,7 +89,7 @@ générateur OnBoard complètent ces scénarios.
 
 ## Adresse du commerce obligatoire — 20 septembre 2026
 
-L’[adresse postale de la fiche commerçant](../espace-commercant/adresse-postale.md)
+L’[adresse postale de la fiche commerçant](../transverses/espace-commercant/adresse-postale.md)
 est saisissable dans Onboard et requise pour valider ou revalider le dossier.
 Le contrôle `POSTAL_ADDRESS_COMPLETE` ne peut pas être remplacé par une adresse
 de facturation ou une commune de rattachement. Les vues ERP et le portail

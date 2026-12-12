@@ -125,7 +125,7 @@ Pour l’administrateur historique, **Supervision technique → Web Push** réun
 les abonnements et l’historique des notifications. Choisis le canal puis ouvre
 une ligne pour consulter ses détails. L’historique indique le suivi de l’envoi,
 pas la lecture sur le téléphone. La révocation d’un abonnement exige un motif
-et une confirmation ; suis le [guide de diagnostic des notifications](../../../exploitation/technique/reprendre-notifications-sortantes.md#console-web-push-dans-lerp)
+et une confirmation ; suis le [guide de diagnostic des notifications](../../../exploitation/batchs/reprendre-notifications-sortantes.md#console-web-push-dans-lerp)
 pour les opérations techniques.
 
 ## 3. Référencer et accompagner un commerçant
@@ -311,7 +311,7 @@ les décisions et leurs motifs.
   et des travaux confiés à Localeo. **Traiter la demande** rejoint sa fiche
   dans Demandes de création. Un complément attendu reste à traiter.
 - **Préparation des chasses** : consulter et vérifier les étapes et contenus
-  du parcours. Le [guide opérateur](../../../exploitation/exploitation/preparer-chasse-accompagnee.md)
+  du parcours. Le [guide opérateur](../../../exploitation/operations-metier/animation/preparer-chasse-accompagnee.md)
   distingue ce contrôle terrain du traitement de la demande.
 - **Animations et lots** : consulter l’animation, ses participations et le suivi
   des gains. L’attribution d’un lot, l’envoi du message et la remise sont distincts.

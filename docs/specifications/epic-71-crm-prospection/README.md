@@ -9,7 +9,7 @@ dans le [bilan](verification-livraison.md#workshop-crm-20261118), sans modificat
 des 84 identifiants CA historiques ni clôture de l’epic entière.
 
 **E71-EVOL-10, 12 novembre 2026 :** [UX quotidienne et productivité](ux-productivite.md),
-issue de l’[audit TEST et code](../../audits/backend/localeo-crm-ux-productivite-2026-11-12.md).
+issue de l’[audit TEST et code](../../comptes-rendus/audits/backend/localeo-crm-ux-productivite-2026-11-12.md).
 Six lots implémentés : continuité/navigation, fiche/journée, agenda, cibles/preuves,
 imports/qualification et carte/recette. Corrections des critères existants
 distinguées des sept ajouts **CA-78 à 84**. [Preuves locales et réserves](verification-livraison.md#e71-evol-10--implémentation-des-six-lots-12-novembre-2026) ;

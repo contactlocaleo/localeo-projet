@@ -31,7 +31,7 @@ par lots bornés avant lecture ; un lot ouvre sa cible précise. La récupérati
 reste limitée aux participations et lots associés, avec coffrets par voie existante.
 
 Toute évolution de l’expérience habitant applique les
-[principes directeurs UX de Localeo Live](../../produit/live/principes-ux.md) :
+[principes directeurs UX de Localeo Live](../../produit/design/marketplace/live/principes-ux.md) :
 carnet de bord digital, progression immersive, objets personnels faciles à
 retrouver et simplicité mobile. Cette référence durable complète les critères
 datés des évolutions ci-dessous.
@@ -102,7 +102,7 @@ Ce dossier cadre `Localeo Live`, la PWA grand public destinee aux clients finaux
 
 ## Documents
 
-- [Évolution installation et mise à jour PWA du 29 septembre 2026](../installation-mise-a-jour-pwa.md)
+- [Évolution installation et mise à jour PWA du 29 septembre 2026](../transverses/installation-mise-a-jour-pwa.md)
 
 - [Specification backend et API](backend-api.md)
 - [Specification frontend PWA](frontend-pwa.md)

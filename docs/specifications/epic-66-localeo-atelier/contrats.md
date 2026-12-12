@@ -418,5 +418,5 @@ Le résultat du traitement contient `preparations`, `medias_purges`,
 `medias_conserves` et `dry_run`. En simulation, le nombre de préparations éligibles
 est calculé ; les compteurs de médias restent à zéro sans simuler chaque suppression.
 L'expiration fonctionnelle à 30 jours ne dépend pas du passage du batch.
-Voir le [guide d'exploitation](../../exploitation/technique/localeo-atelier.md)
+Voir le [guide d'exploitation](../../exploitation/operations-metier/localeo-atelier.md)
 pour activation, reprise et conservation des sentinelles DAM.

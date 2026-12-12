@@ -1,18 +1,25 @@
 # Architecture du backend
 
-Ce répertoire conserve les descriptions et décisions d'architecture du backend Localeo. Les règles et contrats partagés avec les interfaces restent dans les [spécifications canoniques par fonctionnalité](../../specifications/INDEX.md).
-
 ## Repères
 
-- [Architectures par EPIC](epics/README.md) : conceptions et synthèses existantes, avec leur portée historique.
-- [Architecture transverse](../transverse/README.md) : conventions communes, couches, API, back-office et sécurité.
-- [ADR](../decisions/README.md) : décisions structurantes, datées et traçables.
-- [Templates](../templates/README.md) : structures de conception et de décision à utiliser selon le besoin.
+- Vue d’ensemble des couches, de leurs responsabilités et des intégrations. [Architecture solution](architecture-solution.md)
+- Découpage du backend en domaines métier issu de l’EPIC 40. [Domaines fonctionnels](domaines-fonctionnels.md)
+- Périmètre technique du backend et repères pour examiner l’existant. [Spécification technique](specification-technique.md) · [Couverture du code existant](couverture-code-existant.md)
+
+## Back-office
+
+- [Navigation et conventions UX du menu](backoffice/ux-menu-backoffice.md)
+- [Composants des interfaces d’administration spécifiques](backoffice/design-system-interfaces-admin-specifiques.md)
+- [Dashboard commercial](backoffice/dashboard-commercial-backoffice.md)
+- [Pilotage multi-territoires](backoffice/pilotage-multi-territoires-backoffice.md)
+- [Support et navigation transverse](backoffice/support-navigation-transverse-backoffice.md)
+
+## Décisions d’architecture
+
+- [ADR du 9 juillet 2026 — Implémentation de Stripe Connect](adr/ADR-2026-07-09-epic-39-stripe-connect-implementation.md)
 
 ## Faire évoluer la conception
 
-Pour une nouvelle initiative, enrichir d'abord la spécification canonique du sujet : règles, invariants, contrats, applications concernées et preuves attendues. Réutiliser son dossier et ses identifiants d'arbitrage. Ne pas créer systématiquement un document concurrent dans `epics/`.
+Décrire la conception d’une epic dans son dossier de spécification, avec les responsabilités, les invariants, les transitions, les contrats et les preuves attendues. Utiliser les identifiants d’arbitrage existants et lier les références d’architecture applicables. [Spécifications par epic](../../specifications/INDEX.md#spécifications-par-epic) · [Conceptions historiques](../../specifications/conceptions-historiques.md)
 
-Une conception longue déjà présente ici peut rester sa référence d'architecture, avec un lien explicite depuis la spécification. Son ancienneté ne prouve ni le statut produit courant ni le déploiement ; consulter la [roadmap commune](../../roadmap/README.md) pour le suivi.
-
-Les choix applicables à plusieurs sujets relèvent des [conventions transverses](../transverse/README.md). Une décision structurante se trace dans une ADR reliée au sujet. Les documents décrivent responsabilités, objets, transitions et contrats ; ils ne doivent pas recopier un catalogue de classes que le code maintient déjà.
+Rattacher les décisions durables du backend à une ADR dans ce répertoire. Les décisions communes et les gabarits sont accessibles depuis les index dédiés. [Conventions transverses](../general/README.md) · [Décisions communes](../general/adr/README.md) · [Templates](../../templates/README.md)

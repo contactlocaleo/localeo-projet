@@ -9,7 +9,7 @@ batchs Localeo. Elle complète, sans le remplacer, le socle de l'Epic 23.
 
 - [Backlog Epic 48](../../roadmap/terminees/epic-48-apscheduler-ordonnancement-batchs-backlog.md)
 - [Registre des arbitrages](registre-arbitrages.md)
-- [Référence opérationnelle actuelle des batchs](../../exploitation/technique/reference-batchs.md)
+- [Référence opérationnelle actuelle des batchs](../../exploitation/batchs/reference-batchs.md)
 
 ## État de l'existant
 

@@ -64,7 +64,7 @@ Conserver les non-régressions Juste Prix, Passeport, Chasse et Tombolas.
 
 ## Performance et volumétrie
 
-Appliquer la [convention transverse](../../architecture/transverse/performance-volumetrie.md)
+Appliquer la [convention transverse](../../architecture/general/performance-volumetrie.md)
 et [E59](../epic-59-tests-performance-api/README.md). Les valeurs suivantes sont
 des **budgets de conception à mesurer**, pas des résultats ni une capacité acquise.
 
@@ -110,9 +110,9 @@ une correction ou une limite documentée avant activation, sans affaiblir les te
 
 Lors de l'implémentation, actualiser le guide
 [d'exploitation Animation](../epic-55-moteur-animation/exploitation-moteur.md),
-l'[espace commerçant](../espace-commercant/README.md),
+l'[espace commerçant](../transverses/espace-commercant/README.md),
 [Live](../epic-42-localeo-live/README.md), le règlement et les kits, ainsi que les
-[procédures E73](../../exploitation/technique/configurer-epic-73.md).
+[procédures E73](../../exploitation/environnements/configurer-epic-73.md).
 Documenter les libellés réellement livrés, la différence contenu/installation/
 contrôle, la réponse définitive, les deux modes de passage, la révélation et
 l'incident. Cette phase n'annonce aucun écran E78 déjà disponible.

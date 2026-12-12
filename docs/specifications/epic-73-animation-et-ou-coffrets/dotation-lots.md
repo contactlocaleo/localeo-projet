@@ -89,7 +89,7 @@ annonce individuelle et empêche le dépôt automatique. L’organisateur peut
 choisir parmi les autres canaux disponibles. Le même réglage s’applique aux
 renvois historiques qui préparent un e-mail accompagné d’un SMS. Les contrôles
 du numéro et de l’accès du gagnant continuent de s’appliquer.
-[Référence de configuration des parcours](../../exploitation/technique/reference-configuration-environnement.md#activer-les-sms-par-parcours)
+[Référence de configuration des parcours](../../exploitation/environnements/reference-configuration-environnement.md#activer-les-sms-par-parcours)
 
 Le modèle utilise le libellé dynamique du lot et un lien de retrait personnel.
 
@@ -103,7 +103,7 @@ validité. Si aucun texte compatible ne peut être produit, le SMS est
 indisponible et les autres canaux peuvent suivre leur traitement. Le backend
 compte les unités du texte final avant remise. Les SMS historiques en attente
 suivent les règles de la file sortante.
-[Mesure et reprise d’un SMS](../../exploitation/technique/reprendre-notifications-sortantes.md#sms-désactivés-ou-hors-budget)
+[Mesure et reprise d’un SMS](../../exploitation/batchs/reprendre-notifications-sortantes.md#sms-désactivés-ou-hors-budget)
 
 | Critères E73 touchés | Comportement observable | Preuve backend ciblée |
 | --- | --- | --- |

@@ -346,7 +346,7 @@ Les vérificateurs de démonstration attestent permissions et relations, pas seu
 
 - **O1 — Email et assistance** : lien Pro sur origine autorisée, template échappé, email sans mot de passe, expiration à partir de création serveur ; état de remise récupérable, renvoi explicite. Assistance : vérifier l'identité via procédures existantes, orienter vers responsable ; ne jamais lire token ou créer un mot de passe pour le salarié.
 - **O2 — Validation** : surveiller refus d'autorisation, conflits et reçus en attente ; corrélation par IDs sans QR. Une panne ne déclenche pas validation différée. Les règles de scan et finance existantes restent propriétaires de leurs effets.
-- **O3 — Données** : implémenter et tester le [rattachement commun de conservation](../identite-acces/conservation-validations-acces.md), vérifié sur l'Annexe A le 7 octobre. Contrôler les dates qualifiées, archives, gels, secrets, anti-rejeu et toutes les copies SQL/JSONL ; ne pas confondre existence de la règle documentaire et purge livrée.
+- **O3 — Données** : implémenter et tester le [rattachement commun de conservation](../transverses/identite-acces/conservation-validations-acces.md), vérifié sur l'Annexe A le 7 octobre. Contrôler les dates qualifiées, archives, gels, secrets, anti-rejeu et toutes les copies SQL/JSONL ; ne pas confondre existence de la règle documentaire et purge livrée.
 - **O4 — Déploiement** : préflight collisions login, sauvegarde selon procédure existante, migration additive, backend compatible principal, régénération contrat Pro, frontend compatible, recette pilote puis activation ERP. Désactivation globale d'exploitation empêche nouvelles activations si rollback nécessaire ; désactiver les options et sessions salariées avant revenir à un backend ne connaissant pas ces identités. Conserver tables/attributions ; aucun downgrade destructif ni réutilisation de session historique.
 
 À l'implémentation : tests de domaine sans ORM, application avec ports factices, intégration concurrence PostgreSQL isolée et API avec profils ; tests Vitest contrats/session/navigation, Playwright mobile/scanner/acceptation/reset ; runner isolé backend et commandes locales des README. Compléter par contrôles d'architecture concernés, sans présenter build/import comme preuve d'autorisation. Regénérer OpenAPI documentaire et embarqué depuis producteurs effectifs, puis tests des consommateurs.
@@ -581,7 +581,7 @@ réussissent. Aucun fichier de configuration public ou guide PDF généré n'est
 ## Évolution des états du scan Coffret — 9 octobre 2026
 
 **PRO-SCAN-20261009-ETATS**, base Pro `66be333` et changements locaux.
-Le [parcours commun](../validation-prestations/scan-commercant.md#lisibilité-du-résultat-coffret--9-octobre-2026)
+Le [parcours commun](../transverses/validation-prestations/scan-commercant.md#lisibilité-du-résultat-coffret--9-octobre-2026)
 précise E72-CA-07/09/11/18 : disponibilité verte, absence de prestation rouge,
 prestation déjà validée et confirmation serveur bleues, attente et résultat
 incertain explicités. Les deux profils utilisent une présentation commune,
@@ -712,7 +712,7 @@ pas une preuve d’exécution.
   rollback, avec corrélation et absence de jeton/mot de passe/QR. **Non corrigé** :
   correction d’audit transverse à traiter avant clôture, sans réécrire CA-15.
 - **E72-CLOT-20261101-LISTE** — dette technique préexistante au regard de la
-  [convention performance](../../architecture/transverse/performance-volumetrie.md) :
+  [convention performance](../../architecture/general/performance-volumetrie.md) :
   `GestionSalaries.lister` appelle `RepositorySalaries.comptes().all()` puis
   découpe la liste en Python. Pour chaque compte affiché, toutes les invitations
   sont également chargées. La page HTTP bornée ne prouve donc pas une lecture

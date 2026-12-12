@@ -121,7 +121,7 @@ de déclarer le dossier `prepared_for_review`.
 - Reprise : désactiver Atelier, conserver préparations, coffrets et sentinelles ;
   ne pas supprimer v250 ni réactiver les écritures d'un ancien backend sur des
   préparations AUTO sans compatibilité vérifiée. Voir le
-  [guide d'activation et de conservation](../../exploitation/technique/localeo-atelier.md).
+  [guide d'activation et de conservation](../../exploitation/operations-metier/localeo-atelier.md).
 
 ## État des preuves
 
@@ -448,7 +448,7 @@ Limites et contrôles élargis :
   déployée, restauration d'exploitation, commit ou push. La recette produit déployée
   reste distincte de ces validations locales ; l'epic n'est pas déclarée terminée.
 
-Livraison : suivre le [guide d'activation et de conservation](../../exploitation/technique/localeo-atelier.md).
+Livraison : suivre le [guide d'activation et de conservation](../../exploitation/operations-metier/localeo-atelier.md).
 Appliquer `v250_localeo_atelier.sql` avant le backend, livrer les lecteurs Marketplace,
 puis activer `LOCALEO_FEATURE_ATELIER_COFFRETS_ENABLED=true` après recette. La valeur
 par défaut reste `false`. Les migrations futures ajoutant des tables doivent maintenir

@@ -76,7 +76,7 @@ d’enregistrer les commandes exactes dans le bilan de réalisation.
 
 ## Performance : objectifs avant activation
 
-Appliquer la [convention transverse](../../architecture/transverse/performance-volumetrie.md).
+Appliquer la [convention transverse](../../architecture/general/performance-volumetrie.md).
 Ces budgets initiaux sont des **objectifs à mesurer**, pas une capacité acquise.
 Enveloppe de recette : N = 10 000 participations, 10N = 100 000, jusqu’à 10 000
 sur une animation ; faire croître séparément autres communes et historique.

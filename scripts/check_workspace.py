@@ -1,6 +1,7 @@
 """Controle hors reseau du workspace et des destinations de la migration."""
 from __future__ import annotations
 import argparse
+import csv
 import json
 import re
 import subprocess
@@ -29,17 +30,29 @@ def inspect(root, *, historical=False):
 
 def inspect_migration(root):
     failures=[]
-    manifest=json.loads((root/'docs/organisation/migration-2026-09-18.json').read_text(encoding='utf-8'))
+    migrations=root/'docs/comptes-rendus/migrations'
+    manifest=json.loads((migrations/'2026-09-18/migration-2026-09-18.json').read_text(encoding='utf-8'))
+    current_paths={}
+    moves=migrations/'2026-12-12/chemins.csv'
+    if moves.is_file():
+        with moves.open(encoding='utf-8', newline='') as stream:
+            current_paths={row['source']: row['destination'] for row in csv.DictReader(stream)}
     for entry in manifest['files']:
-        target=root.parent/entry['target_repo']/entry['target']
+        repository=root.parent/entry['target_repo']
+        relative=current_paths.get(entry['target'], entry['target']) if repository == root else entry['target']
+        target=repository/relative
         if not target.is_file():
-            failures.append('Destination absente: '+entry['target_repo']+'/'+entry['target'])
+            failures.append('Destination absente: '+entry['target_repo']+'/'+relative)
         if entry['action'] not in {'snapshot-runtime','contrat-genere-conserve','renvoi-local'}:
             old=root.parent/entry['repo']/entry['path']
             if old!=target and old.is_file() and entry['path']!='docs/README.md':
                 failures.append('Copie originale restante: '+entry['repo']+'/'+entry['path'])
-    for file in root.rglob('*.md'):
-        if '.git' in file.parts or 'tmp' in file.relative_to(root).parts:
+    markdown=subprocess.check_output(
+        ['git', '-C', str(root), 'ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', '*.md']
+    ).decode('utf-8').split('\0')
+    for relative in sorted(set(markdown) - {''}):
+        file=root/relative
+        if not file.is_file() or 'tmp' in Path(relative).parts:
             continue
         content=file.read_text(encoding='utf-8')
         if re.search(r'\]\(@localeo-',content):

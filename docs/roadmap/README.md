@@ -72,7 +72,7 @@ installation, lien facultatif et quota commun avec les campagnes d’animation.
 
 **22 novembre 2026 — CHARTE-PRO-ANIMATION-20261122** : déclinaison de gestion
 bleu nuit, orange et papier pour Pro et Animation, avec pictogrammes communs.
-[Critères CPA-01 à CPA-04](../architecture/transverse/identite-entetes-applications.md#déclinaison-pro-et-animation--22-novembre-2026).
+[Critères CPA-01 à CPA-04](../architecture/general/identite-entetes-applications.md#déclinaison-pro-et-animation--22-novembre-2026).
 Implémentation, recettes locales et guides PDF réalisés ; parcours et états
 métier conservés. Aucun déploiement effectué pour ce lot.
 
@@ -134,7 +134,7 @@ Programme compact et complément éditorial ; qualification puis corrections
 conditionnelles de continuité, lots, accessibilité et reprise.
 [Spécification et réalisation locales](../specifications/epic-73-animation-et-ou-coffrets/workshop-live-20261118.md),
 recette humaine encore ouverte ; clôture historique E73 et compteurs conservés.
-[Audit et recouvrements](../audits/marketplace/localeo-live-workshop-arbitrages-2026-11-18.md).
+[Audit et recouvrements](../comptes-rendus/reunions/marketplace/localeo-live-workshop-arbitrages-2026-11-18.md).
 
 **18 novembre 2026 — EPIC 80, En cours** :
 [fiabilité des parcours Animation dans Localeo Pro](en-cours/epic-80-fiabilite-parcours-localeo-pro-backlog.md),
@@ -470,7 +470,7 @@ de capacité incomplètes. Aucune nouvelle activation pendant cette revue.
   existe déjà. Le futur sas de validation reste à faire dans l'EPIC 62.
 
 Les spécifications sont regroupées par fonctionnalité dans leur [index](../specifications/INDEX.md).
-Le [compte rendu de consolidation](../organisation/consolidation-roadmap-2026-09-18.md)
+Le [compte rendu de consolidation](../comptes-rendus/migrations/2026-09-18/consolidation-roadmap-2026-09-18.md)
 précise la provenance et les divergences historiques conservées.
 
 ## Decisions de classement

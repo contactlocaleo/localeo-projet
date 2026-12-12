@@ -24,7 +24,7 @@ Quand le défaut s'y prête, exécuter le test avant le correctif et vérifier q
 
 Si la reproduction exige un service, des données ou un environnement indisponibles, préciser cette limite. Une correction peut s'appuyer sur une cause locale démontrée, mais elle ne prouve pas la résolution sur la version distante. Distinguer faits établis, hypothèses et observations restant à recueillir ; ne pas déclarer une dette préexistante sans comparaison vérifiable.
 
-Suivre la chaîne de responsabilité : producteur, contrat, consommateur, données et points d'entrée. Pour une règle métier, identifier son propriétaire dans le domaine selon la [matrice d'architecture](../architecture/transverse/controle-architecture.md). Un message trompeur peut devoir être amélioré sans être la cause du refus ; retirer une protection de concurrence, d'accès ou de validation n'est pas une correction de sa cause.
+Suivre la chaîne de responsabilité : producteur, contrat, consommateur, données et points d'entrée. Pour une règle métier, identifier son propriétaire dans le domaine selon la [matrice d'architecture](../architecture/general/controle-architecture.md). Un message trompeur peut devoir être amélioré sans être la cause du refus ; retirer une protection de concurrence, d'accès ou de validation n'est pas une correction de sa cause.
 
 ## Corriger le périmètre nécessaire
 

@@ -264,7 +264,7 @@ des sources et des lecteurs ERP via `documentation.exports.json`.
 
 ## 4. Livraison et exploitation prévues
 
-1. Implémenter et tester le [rattachement commun de conservation](../identite-acces/conservation-validations-acces.md) : catégories, dates sourcées, purge SQL/JSONL, archivage minimal, gels et anti-rejeu. Le rattachement à l'Annexe A et le CLI E70 sont livrés ; leur ordonnancement en exploitation reste à configurer.
+1. Implémenter et tester le [rattachement commun de conservation](../transverses/identite-acces/conservation-validations-acces.md) : catégories, dates sourcées, purge SQL/JSONL, archivage minimal, gels et anti-rejeu. Le rattachement à l'Annexe A et le CLI E70 sont livrés ; leur ordonnancement en exploitation reste à configurer.
 2. Migrations additives sur base jetable, contrôle des comptes/mouvements antérieurs,
    sauvegarde/reprise documentées. Réserver les numéros de migration au moment de coder.
 3. Déployer backend avec canal E70 fermé et clé versionnée provisionnée ; valider
@@ -287,7 +287,7 @@ des sources et des lecteurs ERP via `documentation.exports.json`.
 | Liens et diff | Contrôle Node local : 292 liens sur 13 documents, aucune cible manquante ; 34/34 et 22/22 critères présents sans doublon dans les matrices E70/E72 ; `git diff --check` réussi |
 | Tests métier, API, PostgreSQL, navigateur | Non exécutés : fonctionnalité à implémenter |
 | Migrations, emails et déploiement | Non réalisés |
-| Conservation générale | Rattachement documentaire établi le 7 octobre : [rattachement commun de conservation](../identite-acces/conservation-validations-acces.md) ; implémentation et tests des traitements requis avant mise en service |
+| Conservation générale | Rattachement documentaire établi le 7 octobre : [rattachement commun de conservation](../transverses/identite-acces/conservation-validations-acces.md) ; implémentation et tests des traitements requis avant mise en service |
 
 La conception n'accorde ni preuve de présence physique ni garantie d'absence de
 capture sur un appareil client. Les restrictions, révocations et délais décrits

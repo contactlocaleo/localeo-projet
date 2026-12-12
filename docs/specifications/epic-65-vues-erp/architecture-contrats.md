@@ -22,7 +22,7 @@ conservent le contexte initial, avant cette extension.
 | Virement bancaire | `PayoutStripe.statut_public()` et associations persistées | Réutiliser les états canoniques par association ; une présentation ne déduit pas le paiement de tous les reversements du dernier payout reçu. |
 | Pièces et demandes de facturation | Domaines documentaire / facturation existants | Liens de lecture vers les documents réellement rattachés aux achats enfants ; aucune génération ni transition. |
 
-Respecter l’[ADR domaine d’abord](../../architecture/decisions/ADR-2026-08-28-domaine-avant-services-applicatifs.md).
+Respecter l’[ADR domaine d’abord](../../architecture/general/adr/ADR-2026-08-28-domaine-avant-services-applicatifs.md).
 Les nouveaux services applicatifs orchestrent droits, requêtes de projection,
 lecture cohérente, rattachements et DTO. Les requêtes SQL et index appartiennent
 aux adaptateurs ; agrégats descriptifs et pagination ne deviennent pas de fausses
@@ -79,7 +79,7 @@ que le formulaire historique ne possède pas.
 
 Le producteur sera FastAPI/Pydantic dans le backend ; consommateur unique des
 nouveaux contrats : assets ERP servis par ce même backend. Garder les tags de
-domaine et d’exposition des [conventions API](../../architecture/transverse/conventions-api-openapi.md).
+domaine et d’exposition des [conventions API](../../architecture/general/conventions-api-openapi.md).
 
 | GET cible | Réponse et objet |
 | --- | --- |

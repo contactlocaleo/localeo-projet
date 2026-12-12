@@ -418,4 +418,4 @@ Ajouter sur la vue detail `CoffretInstance` :
 
 ## MARKET-002 — Retour de paiement
 
-Acces de statut dedie a duree bornee, distinct des capacites de gestion et consultation. Voir [contrat](../../specifications/securisation-production/corrections-marketplace-2026-09-06.md).
+Acces de statut dedie a duree bornee, distinct des capacites de gestion et consultation. Voir [contrat](../../specifications/transverses/securisation-production/corrections-marketplace-2026-09-06.md).

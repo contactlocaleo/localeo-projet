@@ -20,7 +20,7 @@ embarquées suivent les producteurs. Les sections V1 ci-dessous gardent leur
 portée historique lorsqu'elles imposent une seule réponse.
 
 Conception V1 du 13 novembre 2026, issue du
-[modèle transverse](../../architecture/templates/epic-architecture-template.md).
+[modèle transverse](../../templates/epic-architecture-template.md).
 Voir les [parcours](parcours-regles.md) et [preuves attendues](verification-livraison.md).
 Les objets et champs E77 décrits ci-dessous sont **cibles**, pas des API existantes.
 
@@ -48,7 +48,7 @@ une implémentation supposée. Aucun moteur E77 existant n'est réutilisé impli
 ## Domaine propriétaire et responsabilités
 
 Le domaine `animation_locale` possède les règles, conformément à l'
-[ADR domaine d'abord](../../architecture/decisions/ADR-2026-08-28-domaine-avant-services-applicatifs.md).
+[ADR domaine d'abord](../../architecture/general/adr/ADR-2026-08-28-domaine-avant-services-applicatifs.md).
 L'application charge les faits et les droits, orchestre UoW/ports/audit ; API,
 ERP et batch utilisent les mêmes opérations. Aucun calcul de réussite dans les
 routes, le SQL de projection ou les composants.

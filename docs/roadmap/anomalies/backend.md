@@ -80,7 +80,7 @@ internes. Contrats HTTP et durées inchangés, aucun schéma ni migration, donn�
 à réparer, adaptation du générateur ou notification réelle. Livrer le backend
 et ses ressources ensemble, puis accepter la mise à jour de la PWA. Guide
 [utilisateur CRM](../../specifications/epic-71-crm-prospection/guide-utilisateur.md#prolonger-votre-session)
-et [procédure d’exploitation](../../exploitation/technique/sessions-administration.md)
+et [procédure d’exploitation](../../exploitation/environnements/sessions-administration.md)
 actualisés. Aucun accès à une base partagée pendant ces vérifications.
 Déploiement, résolution sur la cible et recette au lecteur d’écran non vérifiés.
 
@@ -259,7 +259,7 @@ ci-dessous ; la migration catalogue v285 y reste en attente.
   backend `63f8ce8` et Marketplace/Live `a7b3320`, poussés sur `main` avec la
   livraison de supervision Web Push ; aucun déploiement effectué par cette tâche.
   [Spécification du transport](../../specifications/epic-42-localeo-live/backend-api.md#livraison-push-sur-mobile--correctif-du-11-novembre-2026),
-  [diagnostic mobile](../../exploitation/technique/reprendre-notifications-sortantes.md#localeo-live-installé-sur-un-téléphone).
+  [diagnostic mobile](../../exploitation/batchs/reprendre-notifications-sortantes.md#localeo-live-installé-sur-un-téléphone).
 
 ### Complément — communes des annonces de nouvelles animations
 
@@ -337,7 +337,7 @@ et la publication précise restent à confirmer après déploiement.
   Aucune appartenance ni donnée TEST modifiée lors du diagnostic. Parcours
   navigateur non vérifié : connexion au navigateur indisponible.
 - **Impacts** : backend (tests) et
-  [procédure de diagnostic Import](../../exploitation/exploitation/importer-commercants-animation.md#diagnostiquer-un-refus-malgré-un-module-actif).
+  [procédure de diagnostic Import](../../exploitation/operations-metier/animation/importer-commercants-animation.md#diagnostiquer-un-refus-malgré-un-module-actif).
   Aucun contrat API, règle métier, migration ou générateur modifié : il s’agit
   d’une configuration d’accès à régulariser selon le rôle confirmé. Les autres
   applications conservent leurs contrats et contrôles.
@@ -446,7 +446,7 @@ et la publication précise restent à confirmer après déploiement.
   validation authentifiée de TEST. Les empreintes PWA incluent déjà les
   ressources modifiées. Correctif backend enregistré dans le commit `32106fd` ;
   sa publication Git ne constitue pas une vérification du déploiement sur TEST.
-  La [charte canonique](../../architecture/transverse/identite-entetes-applications.md#charte-des-espaces-de-gestion-internes--référence-crm)
+  La [charte canonique](../../architecture/general/identite-entetes-applications.md#charte-des-espaces-de-gestion-internes--référence-crm)
   définit les valeurs communes.
 
 ## ANO-BE-RECHERCHE-LOGIN-20261103 — Retrouver un commerce par son accès Pro
@@ -571,7 +571,7 @@ fond bleu nuit, marque blanche et nom orange, police système et dimensions
 communes. Les actions peuvent passer à la ligne pour garder le nom lisible.
 Les règles de marque sont consolidées à leur source, avec un composant Live
 partagé entre ses entrées et le header commun aux cinq outils backend.
-La [convention transverse](../../architecture/transverse/identite-entetes-applications.md)
+La [convention transverse](../../architecture/general/identite-entetes-applications.md)
 porte les valeurs et les règles d’accessibilité.
 
 Bases locales : backend `b66a5a8`, commerçant `10374cc`, Animation `255629b`,
@@ -623,7 +623,7 @@ déclenchent pas ce code. La base et les journaux privés de TEST n'ont pas ét�
 consultés : le nombre de lignes concernées, leur provenance et le SHA déployé
 restent à constater sur le service.
 
-La [procédure de reprise](../../exploitation/exploitation/parcours-plateforme-animation.md#réparer-catalogue_animation_en_preparation)
+La [procédure de reprise](../../exploitation/operations-metier/animation/parcours-plateforme-animation.md#réparer-catalogue_animation_en_preparation)
 précise désormais les commandes de simulation et d'application par lots dans
 le Shell du backend concerné, puis le contrôle de recherche HTTP 200. Le garde
 503 est conservé pour éviter des résultats incomplets. Aucun changement de
@@ -681,7 +681,7 @@ Entrée ouvre la page de résultats et donne accès à la commune de Latresne.
 
 Le comptage PostgreSQL en lecture seule et la simulation de l’outil de reprise
 confirment **11 animations avec `nom_recherche = NULL`** sur DEMO.
-Le [guide d’exploitation](../../exploitation/exploitation/parcours-plateforme-animation.md#réparer-catalogue_animation_en_preparation)
+Le [guide d’exploitation](../../exploitation/operations-metier/animation/parcours-plateforme-animation.md#réparer-catalogue_animation_en_preparation)
 décrit le remplissage de cette projection et le contrôle HTTP après reprise.
 Sur le backend local `42679c48`, le test du refus HTTP et le test de reprise
 sur PostgreSQL jetable passent. Ce dernier contrôle également les versions

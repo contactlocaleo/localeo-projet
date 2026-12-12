@@ -11,10 +11,10 @@ L'objectif est de definir le socle technique du domaine `animation_locale` pour 
 Le document complete :
 
 - le backlog produit [EPIC 41 - Plateforme d'animation locale MVP](../../roadmap/terminees/epic-41-plateforme-animation-locale-mvp-backlog.md) ;
-- l'architecture applicative [EPIC 41 - Domaine animation locale](../../architecture/backend/epics/epic-41-animation-locale-architecture.md) ;
-- l'expression de besoin UX [Plateforme partenaire Animation locale](../../produit/animation/epic-41-expression-besoin-plateforme-partenaire-figma.md) ;
+- l'architecture applicative [EPIC 41 - Domaine animation locale](conception-historique.md) ;
+- l'expression de besoin UX [Plateforme partenaire Animation locale](epic-41-expression-besoin-plateforme-partenaire-figma.md) ;
 - l'analyse API de la maquette [epic-41-animation-locale-analyse-api-maquette.md](analyse-api-maquette.md) ;
-- les conventions transverses [API et OpenAPI](../../architecture/transverse/conventions-api-openapi.md).
+- les conventions transverses [API et OpenAPI](../../architecture/general/conventions-api-openapi.md).
 - le dossier de [specifications techniques API EPIC 41](README.md).
 
 ## 2. Statut du document de cadrage

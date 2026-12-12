@@ -162,7 +162,7 @@ La revue UX indépendante finale ne relève plus de défaut concret sur les
 corrections de navigation/reprise/purge Pro, focus Animation et décision ERP ;
 elle s'appuie sur le code, les tests et les captures, sans les réexécuter.
 
-La [checklist ERP-UX](../../architecture/transverse/conventions-backoffice.md#ux-des-pages-de-gestion-erp)
+La [checklist ERP-UX](../../architecture/general/conventions-backoffice.md#ux-des-pages-de-gestion-erp)
 est appliquée au parcours E78 :
 
 | Règles | Preuves de la recette ERP et limites |
@@ -412,7 +412,7 @@ de démonstration et à la conservation, sans transfert automatique vers une aut
 Livraison : migration additive et backend inactif, contrats puis trois frontends
 compatibles, contrôles et activation explicite après qualification. En incident,
 conserver données et checkpoint ; suspendre l’édition, rétablir le même dispositif
-ou annuler. Les [instructions ops](../../exploitation/technique/configurer-epic-73.md#jeu-des-vitrines-e78--modèle-standard-inactif)
+ou annuler. Les [instructions ops](../../exploitation/environnements/configurer-epic-73.md#jeu-des-vitrines-e78--modèle-standard-inactif)
 décrivent le batch et la console.
 
 ## Publication Git et schéma Test — 17 novembre 2026

@@ -2349,7 +2349,7 @@ au niveau des champs et permet leur correction au clavier/toucher ; cette
 erreur de formulaire ne compte pas comme mauvaise réponse ouvrant une aide.
 Après remise en ordre, annoncer la position et maintenir le focus sur un
 contrôle utilisable du même élément. Les réponses, statuts et actions suivent
-le texte agrandi à 200 %, selon les [principes Live](../../produit/live/principes-ux.md).
+le texte agrandi à 200 %, selon les [principes Live](../../produit/design/marketplace/live/principes-ux.md).
 Revalider les accès sensibles ; aucune présentation locale ne crée preuve,
 qualification, chance ou gain.
 
@@ -2552,7 +2552,7 @@ Les liens ci-dessous renvoient aux sources consultées pour le rapprochement ave
 - [lecture de la configuration courante](../../../../localeo-backend/app/application/animation_locale/services/participants_animation.py#L100)
 - [eligibilite par commune](../../../../localeo-backend/app/application/animation_locale/services/gestion_animations.py#L325)
 - [publication actuelle](../../../../localeo-backend/app/application/animation_locale/services/publication_animation.py#L131)
-- [architecture du depot](../../architecture/transverse/architecture-solution.md)
+- [architecture du depot](../../architecture/backend/architecture-solution.md)
 - [contrat de configuration actuel](../../../../localeo-backend/app/api/animation_locale_api.py#L342)
 - [consommation du quota Animation](../../../../localeo-backend/app/application/animation_locale/services/publication_animation.py#L181)
 - [cycle de vie](../../../../localeo-backend/app/domaine/animation_locale/entities/animation.py#L10)

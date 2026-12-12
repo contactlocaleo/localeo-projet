@@ -108,7 +108,7 @@ Trois lots implémentés et vérifiés localement ; CL-11 partiel pour les budge
 concurrents, clôture historique conservée.
 
 Évolution du **12 novembre 2026 — E73-EVO-ANIMATION-PRODUCTIVITE** :
-[audit UX de l’organisateur](../../audits/animation/localeo-animation-ux-productivite-2026-11-12.md)
+[audit UX de l’organisateur](../../comptes-rendus/audits/animation/localeo-animation-ux-productivite-2026-11-12.md)
 et [spécification en sept lots, AP-01 à AP-22](ux-productivite-organisateur.md).
 Prochaine action cohérente, conservation des saisies/filtres, lectures bornées,
 clavier/mobile, préparation, reprise des gains et comparaison. **Sept lots
@@ -166,7 +166,7 @@ Localeo Animation distingue le brouillon, la confirmation de mise en file et
 la publication dans Live. Les deux traitements existants sont raccordés à
 l'ordonnanceur et à la supervision des batchs ; le transport Push reste suivi
 séparément. Parcours dans la [spécification de communication](modules-souscriptions-import-communication.md),
-configuration dans le [guide d'exploitation](../../exploitation/exploitation/communiquer-participants-animation.md)
+configuration dans le [guide d'exploitation](../../exploitation/operations-metier/animation/communiquer-participants-animation.md)
 et preuves dans le [bilan de livraison](verification-livraison.md).
 
 Correctif du **11 novembre 2026 — avancement homogène** : les détails de
@@ -298,7 +298,7 @@ corrections locales des propositions d’immersion et de simplification à suivr
 marketplace Coffrets sur un service distinct. Les équivalents TEST, critères,
 compatibilité et déploiements sont précisés dans
 [les origines des parcours](perimetres-parcours-saas.md#54-origines-et-continuité-des-parcours)
-et le [guide de configuration](../../exploitation/technique/configurer-epic-73.md).
+et le [guide de configuration](../../exploitation/environnements/configurer-epic-73.md).
 
 Spécification détaillée **V1 du 17 octobre 2026**, fondée sur les **147 décisions**, **38 user stories** et **63 critères** du [backlog canonique](../../roadmap/terminees/epic-73-animation-et-ou-coffrets-backlog.md). Les 18 groupes d’arbitrages produit recensés sont résolus. L’état produit est **Terminée le 1er novembre 2026** selon la [roadmap](../../roadmap/README.md), après vérification technique des critères et extensions conformément à E73-DEC-CLOTURE-TESTS. Le [bilan](verification-livraison.md) distingue tests exécutés, preuves réutilisées et actions d’activation ; aucun déploiement n’est attesté par cette clôture.
 
@@ -331,32 +331,32 @@ Le [plan de recette métier par fonctionnalité](recette-metier.md) propose 25 f
 avec objectif, accès, prérequis, actions et résultats attendus, ainsi qu’une
 traçabilité des 38 US et 63 critères. Les tests restent à exécuter et à consigner.
 
-Le [guide d’exploitation SaaS](../../exploitation/exploitation/exploiter-saas-animation.md)
+Le [guide d’exploitation SaaS](../../exploitation/operations-metier/animation/exploiter-saas-animation.md)
 décrit le pilotage économique, les exports et fermetures, les traitements de
 conservation et le contrôle de réouverture après restauration du lot 10.
 
-Le [guide de configuration E73 par application](../../exploitation/technique/configurer-epic-73.md)
+Le [guide de configuration E73 par application](../../exploitation/environnements/configurer-epic-73.md)
 détaille les nouvelles clés, les réglages existants à réutiliser, les exemples de
 valeurs, les traitements à programmer et les vérifications avant ouverture.
 
-La [procédure des bons numériques](../../exploitation/exploitation/gerer-bons-numeriques-animation.md)
+La [procédure des bons numériques](../../exploitation/operations-metier/animation/gerer-bons-numeriques-animation.md)
 décrit les configurations préparées, les workers, les reprises et les contrôles
 de conservation restant nécessaires avant ouverture.
 
-La [procédure d’import des commerçants](../../exploitation/exploitation/importer-commercants-animation.md)
+La [procédure d’import des commerçants](../../exploitation/operations-metier/animation/importer-commercants-animation.md)
 décrit le parcours livré localement au lot 06, les décisions ERP, le worker et
 la conservation des fichiers. Les résultats sont consignés dans le suivi ;
 aucun environnement n’a été activé.
 
-La [procédure de préparation accompagnée](../../exploitation/exploitation/preparer-chasse-accompagnee.md)
+La [procédure de préparation accompagnée](../../exploitation/operations-metier/animation/preparer-chasse-accompagnee.md)
 décrit le suivi ERP/portail, le calendrier, la validation terrain et les alertes
 du lot 07. Ses preuves figurent dans le suivi de réalisation.
 
-La [procédure de communication participants](../../exploitation/exploitation/communiquer-participants-animation.md)
+La [procédure de communication participants](../../exploitation/operations-metier/animation/communiquer-participants-animation.md)
 décrit les préférences Live, les campagnes, leurs quotas et les alertes du lot 08,
 ainsi que les réglages et traitements préparés pour une ouverture ultérieure.
 
-Le [guide des parcours, bilans et support](../../exploitation/exploitation/parcours-plateforme-animation.md)
+Le [guide des parcours, bilans et support](../../exploitation/operations-metier/animation/parcours-plateforme-animation.md)
 décrit l'assistant, le site public, les nouvelles éditions, les mesures et les
 échanges privés du lot 09, ainsi que leurs reprises historiques bornées.
 
@@ -447,7 +447,7 @@ Les éléments suivants conditionnent l’activation et non la rédaction : read
 
 Revue indépendante de conception et lectures ciblées du backend : cinq lacunes précisées — pagination effective en stockage/index, bilans avec collections complètes, export et capture en mémoire bornée, préparation du tirage proportionnelle à sa population, portée des verrous pendant la continuation de campagne. La [matrice d’accès E73](architecture-contrats.md) indique les formes d’index et les accès attendus ; les scénarios E73-PERF-01 à 08 du plan de vérification séparent croissance des données et croissance du trafic. Les constats sur le code historique ne sont pas des mesures de capacité.
 
-La [convention transverse de performance](../../architecture/transverse/performance-volumetrie.md) devient une règle pour les futures évolutions via le cycle d’epic, le modèle d’architecture, les conventions API et la matrice de revue. Aucun nouveau plafond commercial n’est introduit. Tirage libre et export complet utilisent un traitement durable ; leur progression ne vaut pas confirmation métier. Les plans SQL, budgets de capacité et mesures sur environnement représentatif restent à produire avant activation.
+La [convention transverse de performance](../../architecture/general/performance-volumetrie.md) devient une règle pour les futures évolutions via le cycle d’epic, le modèle d’architecture, les conventions API et la matrice de revue. Aucun nouveau plafond commercial n’est introduit. Tirage libre et export complet utilisent un traitement durable ; leur progression ne vaut pas confirmation métier. Les plans SQL, budgets de capacité et mesures sur environnement représentatif restent à produire avant activation.
 
 Seconde lecture indépendante après corrections : aucun écart important restant identifié sur ces cinq points. Contrôles documentaires du 18 octobre : `check_guidance.py` sur le dossier et les guides modifiés sans erreur ni alerte, `sync_documentation.py --check-sources` sur 122 documents réussi, `git -c core.safecrlf=false diff --check` réussi. Aucun benchmark, plan `EXPLAIN`, test de charge, migration d’index ou changement applicatif exécuté ; seules les exigences et preuves attendues ont été renforcées dans `localeo-projet`.
 

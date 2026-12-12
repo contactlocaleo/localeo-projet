@@ -26,7 +26,7 @@ une table précréée et des index existants ; les deux empreintes historiques
 LF/CRLF sont enregistrées explicitement dans le runner. Le schéma final et les
 préférences restent identiques. La readiness vérifie désormais la table, ses
 champs, sa contrainte et les trois index. Voir les
-[consignes de migration](../../exploitation/technique/configurer-epic-73.md#tableau-de-bord-quotidien-et-rappels-personnels--22-novembre-2026).
+[consignes de migration](../../exploitation/environnements/configurer-epic-73.md#tableau-de-bord-quotidien-et-rappels-personnels--22-novembre-2026).
 
 **Preuves locales.** Le test de démarrage en processus neuf échoue d'abord sur
 l'absence du modèle ; les cas PostgreSQL reproduisent la collision avec la
@@ -676,7 +676,7 @@ contrat API, règle de remise, migration ou donnée de démonstration.
 
 La palette, la navigation, les composants de formulaire et la hiérarchie
 typographique de Localeo Animation sont harmonisés avec Localeo Pro sur la
-référence CRM. Le [suivi commun](../../audits/ergonomie-gestion-pro-animation-2026-11-01.md#harmonisation-sur-localeo-crm--4-novembre-2026)
+référence CRM. Le [suivi commun](../../comptes-rendus/audits/ergonomie-gestion-pro-animation-2026-11-01.md#harmonisation-sur-localeo-crm--4-novembre-2026)
 conserve les constats, corrections, impacts et preuves locales. Les transitions,
 droits et confirmations d’animation restent inchangés ; aucun déploiement réalisé.
 

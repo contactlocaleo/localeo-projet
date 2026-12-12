@@ -40,13 +40,13 @@
 
 ## Documents d'architecture
 
-- [Architecture applicative EPIC 41 - Domaine animation locale](../../architecture/backend/epics/epic-41-animation-locale-architecture.md)
+- [Architecture applicative EPIC 41 - Domaine animation locale](../../specifications/epic-41-api/conception-historique.md)
 - [Analyse API de la maquette V2](../../specifications/epic-41-api/analyse-api-maquette.md)
 - [Specifications techniques API EPIC 41](../../specifications/epic-41-api/README.md)
 - [Actualites rattachees aux animations](../../specifications/epic-41-api/actualites.md)
 - [Actualites - Specification Localeo Animation](../../specifications/epic-41-api/actualites-interface-animation.md)
 - [Actualites - Specification Localeo Live](../../specifications/epic-41-api/actualites-localeo-live.md)
-- Maquette UX de reference : `livrables/design/animation/localeo-animation-maquette-v2.zip` (la V1 est conservee comme historique).
+- Maquette UX de reference : `docs/specifications/epic-41-api/maquettes/localeo-animation-maquette-v2.zip` (la V1 est conservee comme historique).
 
 ## Arbitrages API
 
@@ -1766,7 +1766,7 @@ recette bout en bout de la premiere version de l'application commercant et valid
 
 ### Correctifs ANIM de préproduction — 7 septembre 2026
 
-Les critères de qualification, clôture, calendrier et suivi sont complétés par les [contrats corrigés](../../specifications/securisation-production/contrats-animation.md) et la [formation](../../produit/formation/animation/guide-animation-preproduction.md). Le statut produit de cette epic reste inchangé. Les preuves de test et les conditions d’activation figurent dans le [suivi de remédiation](../../audits/animation/remediation-2026-09-06.md).
+Les critères de qualification, clôture, calendrier et suivi sont complétés par les [contrats corrigés](../../specifications/transverses/securisation-production/contrats-animation.md) et la [formation](../../produit/formation/animation/guide-animation-preproduction.md). Le statut produit de cette epic reste inchangé. Les preuves de test et les conditions d’activation figurent dans le [suivi de remédiation](../../comptes-rendus/audits/animation/remediation-2026-09-06.md).
 
 ## Compléments Commerçant
 
@@ -2490,7 +2490,7 @@ Verrou synchrone dès confirmation et clé conservée en mémoire pour une même
 
 ## Références complémentaires des interfaces
 
-- Animation : [Architecture applicative EPIC 41 - Domaine animation locale](../../architecture/backend/epics/epic-41-animation-locale-architecture.md)
+- Animation : [Architecture applicative EPIC 41 - Domaine animation locale](../../specifications/epic-41-api/conception-historique.md)
 - Animation : [Analyse API de la maquette V2](../../specifications/epic-41-api/analyse-api-maquette.md)
 - Animation : [Specifications techniques API EPIC 41](../../specifications/epic-41-api/README.md)
 - Animation : [registre des arbitrages API](../../specifications/epic-41-api/registre-arbitrages.md)

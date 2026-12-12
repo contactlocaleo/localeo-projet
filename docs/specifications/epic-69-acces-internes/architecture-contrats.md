@@ -413,7 +413,7 @@ finalités et générations séparées. Configuration implémentée :
 - Limites de connexion et de verrouillage : politique d’authentification existante ;
   mot de passe validé par son port, limite bcrypt de 72 octets conservée.
 
-La [configuration des comptes internes](../../exploitation/technique/reference-configuration-environnement.md#comptes-internes-erp--epic-69)
+La [configuration des comptes internes](../../exploitation/environnements/reference-configuration-environnement.md#comptes-internes-erp--epic-69)
 décrit les valeurs attendues et les URL de connexion et d'invitation.
 Les valeurs effectives et la remise fournisseur restent à vérifier en cible.
 La reprise d’un envoi engagé sans résultat certain ne réexpédie pas aveuglément

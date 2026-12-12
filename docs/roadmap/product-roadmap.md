@@ -2275,7 +2275,7 @@ le statut et les stories ci-dessous décrivent uniquement le périmètre histori
    - Statut : `Termine`
    - Resultat attendu : le backend genere un lien d'onboarding et synchronise les capacites Stripe utiles.
    - Resultat attendu : une documentation detaillee du processus d'onboarding commercant Stripe Connect est produite et couvre parcours, pre-requis, statuts, blocages, reprises et responsabilites Localeo/commercant/Stripe.
-   - Implementation : `2026-07-14` - synchronisation API et webhook `account.updated`, action back-office de synchronisation, procedure operationnelle [docs/ops/exploitation/onboarder-commercant-stripe-connect.md](../exploitation/exploitation/onboarder-commercant-stripe-connect.md).
+   - Implementation : `2026-07-14` - synchronisation API et webhook `account.updated`, action back-office de synchronisation, procedure operationnelle [docs/ops/exploitation/onboarder-commercant-stripe-connect.md](../exploitation/operations-metier/stripe/onboarder-commercant-stripe-connect.md).
 
 2B. `PRD-308B` En tant que responsable commercialisation, je veux bloquer la vente d'un coffret contenant une prestation d'un commercant non eligible Stripe Connect afin d'eviter de vendre des prestations non reversables.
    - Statut : `Termine`
@@ -2840,7 +2840,7 @@ le statut et les stories ci-dessous décrivent uniquement le périmètre histori
 - Prerequis : EPIC 39 Stripe Connect et payouts automatiques des comptes Express actifs.
 - Domaine fonctionnel cible : `gestion_reversement`
 - Backlog detaille : [docs/roadmap/terminees/epic-43-suivi-payouts-bancaires-stripe-connect-backlog.md](terminees/epic-43-suivi-payouts-bancaires-stripe-connect-backlog.md)
-- Architecture : [docs/architecture/epics/epic-43-suivi-payouts-stripe-connect-architecture.md](../architecture/backend/epics/epic-43-suivi-payouts-stripe-connect-architecture.md)
+- Architecture : [docs/architecture/epics/epic-43-suivi-payouts-stripe-connect-architecture.md](../specifications/epic-43-suivi-payouts-stripe-connect/README.md)
 
 ### User Stories
 
@@ -2922,7 +2922,7 @@ le statut et les stories ci-dessous décrivent uniquement le périmètre histori
 - Backlog detaille :
   [docs/roadmap/terminees/epic-44-observabilite-logs-use-cases-backlog.md](terminees/epic-44-observabilite-logs-use-cases-backlog.md)
 - Architecture :
-  [docs/architecture/epics/epic-44-observabilite-logs-use-cases-architecture.md](../architecture/backend/epics/epic-44-observabilite-logs-use-cases-architecture.md)
+  [docs/architecture/epics/epic-44-observabilite-logs-use-cases-architecture.md](../specifications/epic-44-observabilite-logs-use-cases/README.md)
 
 ### User Stories
 

@@ -2,7 +2,7 @@
 
 **E73-EVO-LIVE-AUDIT-20261128.** Le dossier `localeo-live-implementation-ux.zip`
 compare 60 écrans de TEST et propositions mobiles. Les captures donnent les
-cas à observer. Le parcours canonique et les [principes UX Live](../../produit/live/principes-ux.md)
+cas à observer. Le parcours canonique et les [principes UX Live](../../produit/design/marketplace/live/principes-ux.md)
 portent les décisions, en particulier la couverture paysage E85, le détail
 des étapes, les horaires de preuve et les actions conditionnées par le serveur.
 

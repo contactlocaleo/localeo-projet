@@ -46,7 +46,7 @@ La migration additive conserve les comptes et sessions existants et initialise l
 
 Le contrôle transactionnel de validation relit la session sous verrou et applique la même règle WebAuthn que le contrôle HTTP. Il refuse une session d’une génération obsolète ou une origine devenue indisponible, même si la session ne porte pas encore de date de révocation. La validation et la bascule Ops se départagent sur la ligne de session. Le retrait d’une clé prend la garde partagée sur l’état avant de verrouiller les sessions, y compris lorsque la connexion par clé est arrêtée.
 
-Le contrôle de disponibilité couvre le schéma et l’origine configurée. Pro relit l’état à l’entrée et au retour visible de l’application. Une bascule n’a besoin ni d’une variable de build ni d’un déploiement. La [procédure d’exploitation](../../exploitation/exploitation/localeo-ops.md#authentification-localeo-pro) fixe les valeurs cibles, l’ordre configuration → migration → backend → Pro et les contrôles d’activation et d’arrêt.
+Le contrôle de disponibilité couvre le schéma et l’origine configurée. Pro relit l’état à l’entrée et au retour visible de l’application. Une bascule n’a besoin ni d’une variable de build ni d’un déploiement. La [procédure d’exploitation](../../exploitation/operations-metier/localeo-ops.md#authentification-localeo-pro) fixe les valeurs cibles, l’ordre configuration → migration → backend → Pro et les contrôles d’activation et d’arrêt.
 
 ## Données et coût
 

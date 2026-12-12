@@ -11,7 +11,7 @@ Spécification du 25 novembre 2026. **État produit : En cours.** Le gestionnair
 | Valider, remplacer et informer une personne tirée au sort | [Validation individuelle et suivi des envois](../epic-73-animation-et-ou-coffrets/validation-gagnants.md) |
 | Les scénarios à exécuter et la revue avec des gestionnaires | [Matrice de recette et lots](recette.md) |
 | Les comportements implémentés et les vérifications locales | [Bilan par critère](verification-livraison.md) |
-| Manipuler les écrans | [Maquettes du parcours en six étapes](../../../livrables/design/animation/epic-85-parcours-organisateur/parcours-six-etapes/index.html) · [Parcours de création par modèle](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/index.html) · [Planches par modèle](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/planches/index.html) |
+| Manipuler les écrans | [Maquettes du parcours en six étapes](maquettes/parcours-six-etapes/index.html) · [Parcours de création par modèle](maquettes/creation-cloture/index.html) · [Planches par modèle](maquettes/creation-cloture/planches/index.html) |
 
 ## Commencer sa journée
 
@@ -62,7 +62,7 @@ Une fois **Lots libres** et **Gestion hors Localeo** choisis, le premier lot s�
 
 **Ajouter un autre lot** ouvre sa saisie et place le focus sur le nom. Les autres lots se replient en lignes modifiables. L’aperçu indique les positions par exemplaire et suit les modifications de quantité et d’ordre. **Pour continuer** précise le premier lot incomplet et les champs attendus. Le retour à l’étape **Dotation** et la reprise d’une préparation enregistrée retrouvent les lots saisis.
 
-Le formulaire commun couvre les six modèles disponibles, dont la Chasse au trésor avec Léo et la réutilisation d’un parcours. Il utilise les règles de dotation et les formats de préparation existants. [Maquette validée](../../../livrables/design/animation/epic-85-parcours-organisateur/creation-cloture/lot-libre.html) · [Recette E85-CA-16](recette.md#critères-et-preuves-à-produire) · [Guide Animation](../../produit/formation/animation/guide-quotidien-animation.md#5--créer-un-brouillon-danimation)
+Le formulaire commun couvre les six modèles disponibles, dont la Chasse au trésor avec Léo et la réutilisation d’un parcours. Il utilise les règles de dotation et les formats de préparation existants. [Maquette validée](maquettes/creation-cloture/lot-libre.html) · [Recette E85-CA-16](recette.md#critères-et-preuves-à-produire) · [Guide Animation](../../produit/formation/animation/guide-quotidien-animation.md#5--créer-un-brouillon-danimation)
 
 ## Retrouver les rubriques actuelles
 
@@ -227,7 +227,7 @@ donne accès au tirage, aux gains et aux interventions de fin applicables.
 | Retour et fraîcheur | Conserver édition, recherche, filtres, page et point de focus entre liste et dossier. Afficher la date d’observation si elle est fournie et utile à la décision. Une action réussie relit les seuls résultats affectés. |
 | Lecture partielle ou en erreur | À la première lecture, signaler le chargement. Après une erreur, conserver la saisie et identifier les dernières données affichées le cas échéant. Distinguer « aucune participation », « aucun résultat pour ces filtres », accès refusé et incident de lecture. Un seul réessai pour la zone affectée, tel que « Réessayer le chargement des participants ». Une relecture ne rejoue aucune écriture. |
 
-Appliquer les [conventions de gestion communes](../../architecture/transverse/conventions-backoffice.md) aux participants, validations, invitations, gains, historique et listes transversales touchées. Les photos, références confidentielles et justificatifs ne sont affichés que dans les dossiers et phases qui les autorisent.
+Appliquer les [conventions de gestion communes](../../architecture/general/conventions-backoffice.md) aux participants, validations, invitations, gains, historique et listes transversales touchées. Les photos, références confidentielles et justificatifs ne sont affichés que dans les dossiers et phases qui les autorisent.
 
 ## Téléphone, clavier et arbitrage d’usage
 

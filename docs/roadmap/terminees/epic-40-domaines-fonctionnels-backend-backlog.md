@@ -14,7 +14,7 @@
 
 ## Documents d'architecture
 
-- [Architecture applicative EPIC 40 - Domaines fonctionnels backend](../../architecture/backend/epics/epic-40-domaines-fonctionnels-architecture.md)
+- [Architecture applicative EPIC 40 - Domaines fonctionnels backend](../../specifications/epic-40-domaines-fonctionnels/README.md)
 
 ## Probleme
 

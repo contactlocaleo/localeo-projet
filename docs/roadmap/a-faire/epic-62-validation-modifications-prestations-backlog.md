@@ -8,7 +8,7 @@
   accepter avec revalidation BUM intégrée.
 - Dépendances : Epic 3 (intention historique), Epic 34 (WebPush exploitation),
   Epic 50 (BUM), Epic 60 (modèles, copies et ERP), nouvelle application
-  [Localeo Support](../../exploitation/exploitation/localeo-support.md).
+  [Localeo Support](../../exploitation/operations-metier/support/localeo-support.md).
 
 ## Problème et résultat attendu
 

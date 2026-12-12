@@ -284,7 +284,7 @@ Remboursement : demande client → décision interne motivée `REFUSEE` ou `APPR
 
 Le propriétaire de ce plafond est la racine `CommandeCommerciale` de `abonnements_plateforme`, avec une politique pure de disponible remboursable. Elle détient les faits d'encaissement rapprochés et les décisions/réservations de remboursement de cette commande ; elle ne calcule pas depuis un statut de facture ni un appel Stripe en cours. L'application enregistre approbation, montant réservé, version, audit et intention d'exécution dans une même UoW sous verrou commande. La confirmation fournisseur identifiée transforme une réservation en remboursement confirmé, sans la soustraire deux fois. Un résultat inconnu conserve la réservation ; seule une décision de rapprochement ou un échec définitif attesté permet sa libération. Les reprises gardent la même référence fournisseur et d'idempotence.
 
-Le port de paiement transmet des faits typés (référence externe, commande, devise, montant, état confirmé) après vérification de provenance ; la politique du domaine décide de leur application et déduplique les confirmations. Le circuit documentaire financier reçoit la décision confirmée pour émettre l'avoir, sans posséder une seconde politique de plafond. Cette règle est une extension E73 à implémenter, pas un service de remboursement E47 déjà disponible. Le [guide des domaines](../../architecture/transverse/domaines-fonctionnels.md) distingue les commandes de souscriptions/modules des achats Coffrets de `gestion_achats`.
+Le port de paiement transmet des faits typés (référence externe, commande, devise, montant, état confirmé) après vérification de provenance ; la politique du domaine décide de leur application et déduplique les confirmations. Le circuit documentaire financier reçoit la décision confirmée pour émettre l'avoir, sans posséder une seconde politique de plafond. Cette règle est une extension E73 à implémenter, pas un service de remboursement E47 déjà disponible. Le [guide des domaines](../../architecture/backend/domaines-fonctionnels.md) distingue les commandes de souscriptions/modules des achats Coffrets de `gestion_achats`.
 
 ## 6. Import opérationnel de commerçants
 
@@ -486,7 +486,7 @@ baux, quotas, preuves et unicités existants. Leurs déclenchements techniques
 ne remplacent jamais l’aperçu ni la confirmation de l’organisateur ; une lecture
 de l’IHM ne déclenche aucun traitement métier. Aucun nouveau flag ni état de
 campagne, et aucun nouveau champ de contexte organisateur pour supposer que
-l’ordonnanceur serait sain. Procédure dans le [guide de communication](../../exploitation/exploitation/communiquer-participants-animation.md).
+l’ordonnanceur serait sain. Procédure dans le [guide de communication](../../exploitation/operations-metier/animation/communiquer-participants-animation.md).
 
 Écran : animation → Communication → nouveau message → titre/texte/lien interne autorisé → groupe → aperçu du nombre ciblé/autorisé/exclu → envoi immédiat ou date/heure Paris → confirmation → progression et rapport. Afficher distinctement messages disponibles dans Live, Push remis au service, erreurs et exclus ; jamais « lus » à partir d'un accusé transport. Pas de champs email/SMS de secours.
 
@@ -1028,4 +1028,4 @@ activation du backend et des interfaces.
 | CC-06 | Le portail permet de rédiger, prévisualiser, confirmer et lire le résultat en conservant le contexte et les repères. | Recette synthétique Animation sur ordinateur et téléphone, parcours clavier et vérification d’un reçu après une réponse incertaine. Guide Animation actualisé. |
 
 Voir le [bilan propre à l’extension](verification-livraison.md#communication-communale-22-novembre-2026)
-et la [procédure de campagne](../../exploitation/exploitation/communiquer-participants-animation.md#communication-communale).
+et la [procédure de campagne](../../exploitation/operations-metier/animation/communiquer-participants-animation.md#communication-communale).

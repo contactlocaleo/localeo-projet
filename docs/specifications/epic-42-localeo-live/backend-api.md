@@ -124,7 +124,7 @@ Il s’agit d’un contrat interne application/transport : aucun champ public ni
 schéma de données nouveau. La durée limite la conservation fournisseur, pas
 l’heure absolue d’affichage. Le circuit distinct des campagnes organisateur
 conserve son TTL de 24 heures et sa programmation propre ; voir la
-[procédure de diagnostic](../../exploitation/technique/reprendre-notifications-sortantes.md#localeo-live-installé-sur-un-téléphone).
+[procédure de diagnostic](../../exploitation/batchs/reprendre-notifications-sortantes.md#localeo-live-installé-sur-un-téléphone).
 
 ## Lectures groupées du carnet et des lots — 28 novembre 2026
 

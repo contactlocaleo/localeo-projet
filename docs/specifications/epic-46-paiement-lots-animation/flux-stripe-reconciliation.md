@@ -111,7 +111,7 @@ utilisé pour un écart de montant, une double confirmation ou un incident de
 remboursement.
 
 La procédure d'exploitation complète est décrite dans
-[`Réconciliation des commandes de lots Animation`](../../exploitation/exploitation/reconcilier-commande-lots-animation.md).
+[`Réconciliation des commandes de lots Animation`](../../exploitation/operations-metier/animation/reconcilier-commande-lots-animation.md).
 
 ## Audit et métriques
 

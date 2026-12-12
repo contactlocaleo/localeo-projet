@@ -362,7 +362,7 @@ La fiche affiche organisation, commune, édition et état, puis l'action utile.
 La vue de bilan expose agrégats datés et listes autorisées, sans solution dans
 les exports publics ni réponse nominative ajoutée au suivi par défaut.
 
-Appliquer les [règles ERP](../../architecture/transverse/conventions-backoffice.md#ux-des-pages-de-gestion-erp) :
+Appliquer les [règles ERP](../../architecture/general/conventions-backoffice.md#ux-des-pages-de-gestion-erp) :
 `ERP-UX-01/02/03` pour structure et contexte ; `04/11` pour comparaison,
 pagination et faits fiables ; `05/06/08/09` pour édition, brouillons, retour,
 erreurs et conflits ; `07/10/12` pour conséquences, accessibilité et recette.
@@ -374,7 +374,7 @@ Le flyer public contient nom/thème, accès au jeu et QR/lien public ; aucune
 solution, preuve photo privée, donnée personnelle ou accès participant.
 Un kit ancien est signalé comme tel et ne confirme aucune préparation actuelle.
 
-Live applique les [principes UX](../../produit/live/principes-ux.md) : carnet
+Live applique les [principes UX](../../produit/design/marketplace/live/principes-ux.md) : carnet
 fondé sur les faits serveur, progression et qualification distinctes, une action
 principale, retour conservé vers la bonne liste/carnet. Prévoir 320/390 px,
 texte 200 %, cibles de 44 px, navigation clavier, radios nommés, focus dans

@@ -4,7 +4,7 @@
 
 ## 1. Objet
 
-Ce document rapproche la maquette Figma Make `livrables/design/animation/localeo-animation-maquette-v2.zip` des APIs necessaires pour le backend `localeo-backend`. La V1 reste conservee comme historique ; la V2 est la reference fonctionnelle courante.
+Ce document rapproche la maquette Figma Make `docs/specifications/epic-41-api/maquettes/localeo-animation-maquette-v2.zip` des APIs necessaires pour le backend `localeo-backend`. La V1 reste conservee comme historique ; la V2 est la reference fonctionnelle courante.
 
 Il compare les besoins deduits de la maquette avec :
 
@@ -14,8 +14,8 @@ Il compare les besoins deduits de la maquette avec :
 
 ## 2. Sources analysees
 
-- Archive maquette de reference : `livrables/design/animation/localeo-animation-maquette-v2.zip`.
-- Archive precedente comparee : `livrables/design/animation/localeo-animation-maquette-v1.zip`.
+- Archive maquette de reference : `docs/specifications/epic-41-api/maquettes/localeo-animation-maquette-v2.zip`.
+- Archive precedente comparee : `docs/specifications/epic-41-api/maquettes/archives/localeo-animation-maquette-v1.zip`.
 - Fichier principal analyse dans l'archive : `src/app/App.tsx`.
 - Brief inclus dans l'archive : `src/imports/pasted_text/localeo-partner-ux-brief.md`.
 

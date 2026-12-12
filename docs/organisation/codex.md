@@ -1,8 +1,8 @@
 # Utiliser Codex dans le workspace Localeo
 
-Ce guide décrit le fonctionnement local des cinq dépôts. Les [règles transverses](../../AGENTS.md) restent la référence ; les états produit viennent de la [roadmap](../roadmap/README.md). L'[audit du 18 septembre 2026](audit-contexte-codex-2026-09-18.md) conserve les constats et les validations de cette mise en place.
+Ce guide décrit le fonctionnement local des cinq dépôts. Les [règles transverses](../../AGENTS.md) restent la référence ; les états produit viennent de la [roadmap](../roadmap/README.md). L'[audit du 18 septembre 2026](../comptes-rendus/audits/codex/audit-contexte-codex-2026-09-18.md) conserve les constats et les validations de cette mise en place.
 
-L’[audit du 17 novembre 2026](audit-contexte-codex-2026-11-17.md) réévalue les instructions, skills, mémoire, hooks, outils et délégation. Il conserve les preuves et limites de l’examen ; sa [mise en œuvre](audit-contexte-codex-2026-11-17.md#11-mise-en-œuvre-des-recommandations) distingue les changements réalisés des vérifications natives et comparatives restantes.
+L’[audit du 17 novembre 2026](../comptes-rendus/audits/codex/audit-contexte-codex-2026-11-17.md) réévalue les instructions, skills, mémoire, hooks, outils et délégation. Il conserve les preuves et limites de l’examen ; sa [mise en œuvre](../comptes-rendus/audits/codex/audit-contexte-codex-2026-11-17.md#11-mise-en-œuvre-des-recommandations) distingue les changements réalisés des vérifications natives et comparatives restantes.
 
 Commencer par le [guide d'usage développement et correctif](utiliser-workflows-codex.md) pour les demandes types, les résultats attendus et la reprise d'une tâche. Le [cycle d'epic](cycle-epic.md), le [cycle de correctif](cycle-correctif.md) et la [préparation de livraison](../exploitation/deploiement/preparer-livraison.md) décrivent les critères de passage et les preuves.
 
@@ -12,13 +12,13 @@ Codex découvre les `AGENTS.md` depuis la racine du dépôt jusqu'au répertoire
 
 | Tâche | Lire ensuite | Preuve attendue |
 | --- | --- | --- |
-| Règle métier ou transition | Spécification concernée, guide backend, [matrice d'architecture](../architecture/transverse/controle-architecture.md) | Invariant, propriétaire métier, cas nominal/refus et entrées affectées. |
-| API partagée | [Conventions API](../architecture/transverse/conventions-api-openapi.md), producteur et consommateurs réels | Contrat, accès et comportement des consommateurs ; génération distincte du déploiement. |
+| Règle métier ou transition | Spécification concernée, guide backend, [matrice d'architecture](../architecture/general/controle-architecture.md) | Invariant, propriétaire métier, cas nominal/refus et entrées affectées. |
+| API partagée | [Conventions API](../architecture/general/conventions-api-openapi.md), producteur et consommateurs réels | Contrat, accès et comportement des consommateurs ; génération distincte du déploiement. |
 | Interface/PWA | Sections utiles du README et guide local, parcours de la spécification | Test ciblé et, si le rendu change, contrôle visuel ; session/cache/permissions selon le périmètre. |
 | Déplacement/fusion de documents | [Index des spécifications](../specifications/INDEX.md), roadmap, [exports et lecteurs](../exploitation/deploiement/reference-documentation-centralisee.md) | Source canonique unique, liens entrants/sortants, contrat d'export et lecteurs préservés. |
 | Exploitation/démonstration | Procédure de l'environnement et guide local des scripts | Cible explicite, effets de la commande connus et vérification propre à l'opération. |
-| Dates/horaires | [Affichage des dates](../architecture/transverse/affichage-dates.md) | Instants et dates civiles distingués, heure de Paris et transitions saisonnières selon le parcours. |
-| Identité d’en-tête | [Identité des applications](../architecture/transverse/identite-entetes-applications.md) | Symbole, nom et actions lisibles sur mobile, clavier et texte agrandi. |
+| Dates/horaires | [Affichage des dates](../architecture/general/affichage-dates.md) | Instants et dates civiles distingués, heure de Paris et transitions saisonnières selon le parcours. |
+| Identité d’en-tête | [Identité des applications](../architecture/general/identite-entetes-applications.md) | Symbole, nom et actions lisibles sur mobile, clavier et texte agrandi. |
 | Retouche rédactionnelle | Document et voisins utiles | Liens et exactitude du texte ; pas de batterie métier sans rapport. |
 
 Lire d'abord `git status` et le diff du périmètre ; rechercher les symboles/chemins ciblés avec `rg`. Ne pas injecter tout le corpus, les contrats OpenAPI complets, les logs ni les secrets dans le contexte. Une affirmation de recette ou de déploiement exige une preuve distincte d'un build local.
@@ -58,7 +58,7 @@ Le pilote Render livre un diagnostic en lecture seule et des artefacts locaux ig
 - [localeo-contract-reviewer](../../.codex/agents/localeo-contract-reviewer.toml) : sources, générateurs, schémas, lecteurs et compatibilité entre dépôts.
 - [localeo-ux-reviewer](../../.codex/agents/localeo-ux-reviewer.toml) : parcours, actions, retours, états de chargement/refus et accessibilité des interfaces ; revue ciblée avec preuves de code ou captures.
 - [localeo-security-reviewer](../../.codex/agents/localeo-security-reviewer.toml) examine le code en lecture seule et signale les failles étayées et les risques à confirmer. Le solliciter pour un audit défensif ou une évolution sensible concernant les accès, l'exposition d'une route, les données, les entrées externes, les secrets ou les dépendances.
-- [localeo-performance-reviewer](../../.codex/agents/localeo-performance-reviewer.toml) audite le coût d'une opération dès la conception ou la revue du code. Il évalue le travail par exécution, puis les effets du volume de données et de la concurrence selon le périmètre. Il sépare coûts déduits, risques à confirmer et dégradations mesurées. [Convention performance](../architecture/transverse/performance-volumetrie.md)
+- [localeo-performance-reviewer](../../.codex/agents/localeo-performance-reviewer.toml) audite le coût d'une opération dès la conception ou la revue du code. Il évalue le travail par exécution, puis les effets du volume de données et de la concurrence selon le périmètre. Il sépare coûts déduits, risques à confirmer et dégradations mesurées. [Convention performance](../architecture/general/performance-volumetrie.md)
 
 Les profils sont locaux à `localeo-projet`. Le suffixe `-reviewer` désigne une mission de revue en lecture seule avec modèle et effort hérités. Pour une isolation technique, sélectionner la lecture seule dans la session parente et vérifier les outils disponibles dans cette session. Les nouveaux profils sont disponibles après rechargement de leur configuration. [Permissions des sous-agents](https://learn.chatgpt.com/docs/agent-configuration/subagents#approvals-and-sandbox-controls)
 
@@ -161,7 +161,7 @@ supplémentaire. [Référence officielle](https://learn.chatgpt.com/docs/agent-c
 
 Depuis l'environnement Python activé, utiliser `python` ; depuis l'environnement Node, utiliser le gestionnaire et le verrou du README applicatif. Les scripts de contrôle documentaire utilisent la bibliothèque standard Python. Le hook de contexte utilise seulement Node et Git.
 
-Les contrôles métier et de frontières existants sont décrits dans la [matrice d'architecture](../architecture/transverse/controle-architecture.md). Ils restent nécessaires lorsqu'une règle change. Les skills, profils et rappels du hook orientent le travail ; ils ne prouvent pas qu'un invariant est respecté.
+Les contrôles métier et de frontières existants sont décrits dans la [matrice d'architecture](../architecture/general/controle-architecture.md). Ils restent nécessaires lorsqu'une règle change. Les skills, profils et rappels du hook orientent le travail ; ils ne prouvent pas qu'un invariant est respecté.
 
 `python scripts/check_workspace.py` vérifie les cinq racines Git actuelles.
 Ajouter `--historical-migration` pour examiner les destinations du manifeste du

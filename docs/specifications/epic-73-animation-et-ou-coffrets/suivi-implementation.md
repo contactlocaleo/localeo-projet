@@ -1743,7 +1743,7 @@ OpenAPI canoniques E41/E42. Aucun schéma de données ni migration, nouveau droi
 paramètre ou champ obligatoire ; le générateur peut toujours produire une
 animation sans image personnalisée. Aucun accès aux données TEST, aucun commit,
 push ni déploiement. La recette hébergée reste à exécuter après livraison du
-backend puis de Live selon le [guide d'exploitation](../../exploitation/technique/configurer-epic-73.md).
+backend puis de Live selon le [guide d'exploitation](../../exploitation/environnements/configurer-epic-73.md).
 
 ## 31 octobre 2026 — 403 sur le lien d'édition d'une offre
 
@@ -2185,7 +2185,7 @@ Marketplace. Animation et Pro n'ont aucun nouveau parcours ni commande.
 La migration additive `v284_e73_priorites_rappels_live.sql` précède backend puis
 frontend. Les anciens suivis ne sont pas rattachés arbitrairement à un token :
 **Actualiser mes accès** utilise les seuls tokens du carnet, sans réinscription
-ni opt-in. Les [consignes d'exploitation](../../exploitation/exploitation/parcours-plateforme-animation.md)
+ni opt-in. Les [consignes d'exploitation](../../exploitation/operations-metier/animation/parcours-plateforme-animation.md)
 décrivent les deux batchs, leur simulation et leur activation.
 
 La recette HTTPS sur TEST, les permissions/abonnements de véritables appareils,
@@ -2873,7 +2873,7 @@ simultanée transverse du lot 10.
 
 Les contrats générés E41/Live et les trois consommateurs moteur sont synchronisés.
 Le [guide organisateur](../../produit/formation/animation/guide-animation-preproduction.md)
-et la [procédure de tirage](../../exploitation/exploitation/gerer-tirages-libres-animation.md)
+et la [procédure de tirage](../../exploitation/operations-metier/animation/gerer-tirages-libres-animation.md)
 décrivent les états et reprises. La liste globale reste nommée **Tirages Coffrets** ;
 les lots libres se suivent depuis chaque animation, avant unification au lot 09.
 Le traitement effectif reste désactivé par défaut. Les recettes humaines et toute
@@ -2959,7 +2959,7 @@ et la révocation personnelle restent prioritaires sur toute continuité.
 La migration `v272` crée onze tables numériques, les références et contraintes
 d’exclusivité ainsi que les index. L’origine de lien existante est réutilisée.
 Les clés QR et flags de workers sont documentés sans secret dans le modèle de
-configuration et la [procédure des bons numériques](../../exploitation/exploitation/gerer-bons-numeriques-animation.md).
+configuration et la [procédure des bons numériques](../../exploitation/operations-metier/animation/gerer-bons-numeriques-animation.md).
 Les trois branches de dotation restent explicites et exclusives.
 
 ### Preuves locales du lot 05
@@ -3100,7 +3100,7 @@ Le domaine Référencement porte le lot d’import, les résolutions et la
 provenance à trois versions. L’application orchestre une transaction par
 ligne, avec le référencement et OnBoard ; le portail expose les décisions
 et la progression. Le transport reste dans le namespace d’import, distinct
-des mutations ERP. La [procédure d’import](../../exploitation/exploitation/importer-commercants-animation.md)
+des mutations ERP. La [procédure d’import](../../exploitation/operations-metier/animation/importer-commercants-animation.md)
 décrit les commandes et contrôles vérifiés localement.
 
 Première preuve d’intégration :
@@ -3223,7 +3223,7 @@ demandes. Elle écrit une alerte unique par demande/version d’échéance, sans
 modifier la version métier à chaque passage. Ops lit au plus 26 références
 et affiche une borne `25+` si nécessaire.
 
-La [procédure de préparation accompagnée](../../exploitation/exploitation/preparer-chasse-accompagnee.md)
+La [procédure de préparation accompagnée](../../exploitation/operations-metier/animation/preparer-chasse-accompagnee.md)
 décrit les responsabilités, le calendrier et les configurations préparées :
 `LOCALEO_PREPARATIONS_ACCOMPAGNEES_APPLY`,
 `LOCALEO_PREPARATIONS_ACCOMPAGNEES_ALERTES_APPLY`,
@@ -3393,7 +3393,7 @@ Les contrôles globaux ont également révélé deux réponses anciennes non dé
 premiers contrôles de recensement ont signalé des classes sans preuve dédiée ;
 leurs résultats ne sont pas présentés comme une suite verte.
 
-La [procédure Communication](../../exploitation/exploitation/communiquer-participants-animation.md)
+La [procédure Communication](../../exploitation/operations-metier/animation/communiquer-participants-animation.md)
 décrit réglages, préférences, workers, rotations de clés et reprise. Les contenus
 des messages suivent la politique Live existante ; le raccord transversal aux
 gels/purges et la preuve après restauration des nouvelles familles restent au
@@ -3404,7 +3404,7 @@ non exécutés. Aucun fournisseur réel ni environnement partagé n'a été util
 
 Les parcours sont implémentés et vérifiés localement ; les contrôles communs,
 la démonstration complète et les commits applicatifs sont terminés. Le
-[guide opératoire](../../exploitation/exploitation/parcours-plateforme-animation.md)
+[guide opératoire](../../exploitation/operations-metier/animation/parcours-plateforme-animation.md)
 décrit l'assistant, les éditions, les bilans, la recherche et le support privé.
 Cette réalisation locale ne vaut pas mise en service ni clôture de l'epic.
 
@@ -3548,7 +3548,7 @@ Reprise explicitement autorisée le **19 octobre 2026**. Le lot complète le
 pilotage économique interne (US34), la réversibilité et la fermeture accompagnée
 (US35), les lectures ERP/Support (US24), la conservation et les outils de reprise.
 La [prise en main par lot](prise-en-main-par-lot.md) décrit les accès des dix lots ;
-le [guide opératoire](../../exploitation/exploitation/exploiter-saas-animation.md)
+le [guide opératoire](../../exploitation/operations-metier/animation/exploiter-saas-animation.md)
 décrit les traitements préparés, leurs paramètres et les étapes de mise en service
 qui restent à exécuter séparément.
 
@@ -3739,7 +3739,7 @@ universel d'un SQL serveur déjà engagé n'est revendiqué.
 **Bilan local final.** Les dix lots sont implémentés, avec les contrôles,
 contre-preuves et limites consignés dans ce journal. Les parcours accessibles
 par lot sont décrits dans la [prise en main](prise-en-main-par-lot.md), les
-opérations dans le [guide SaaS](../../exploitation/exploitation/exploiter-saas-animation.md).
+opérations dans le [guide SaaS](../../exploitation/operations-metier/animation/exploiter-saas-animation.md).
 Le lot 10 est enregistré localement dans Backend **`7f74166`**, Animation
 **`da86e39`** et **`3801cc5`**, puis dans son commit documentaire. Le complément
 Animation isole la correction d'annulation détectée lors de la revue finale.
@@ -4301,7 +4301,7 @@ les produits. Les tests préparation/adresse de son adaptateur passent ; génér
 complète, transfert/dump/restauration et fournisseurs réels non exécutés pour
 cette évolution. Les données et moyens de contact des tests sont synthétiques.
 
-La [configuration de livraison](../../exploitation/technique/configurer-epic-73.md)
+La [configuration de livraison](../../exploitation/environnements/configurer-epic-73.md)
 précise l’ordre backend puis Pro et la nouvelle approbation du support Animation
 si un envoi facultatif est utilisé. Un ancien aperçu/une ancienne empreinte ne
 valident pas un contenu modifié. Recette hébergée et appareils PWA installés
@@ -4731,7 +4731,7 @@ installée. Aucun commit, push ou déploiement demandé dans cette intervention.
 
 Audit demandé des deux applications de gestion, sur PC et mobile. Les constats,
 corrections et preuves sont centralisés dans le
-[rapport d’ergonomie Pro et Animation](../../audits/ergonomie-gestion-pro-animation-2026-11-01.md).
+[rapport d’ergonomie Pro et Animation](../../comptes-rendus/audits/ergonomie-gestion-pro-animation-2026-11-01.md).
 Les bases testées sont Pro `6c7489e` et Animation `9b0eb7a`, avec les changements
 locaux conservés. La roadmap et les critères de clôture restent inchangés.
 

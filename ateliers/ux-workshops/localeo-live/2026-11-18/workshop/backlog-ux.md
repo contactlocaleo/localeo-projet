@@ -153,7 +153,7 @@ Critères d’acceptation proposés, à vérifier ultérieurement :
 
 Les orientations concernent le consommateur `localeo-marketplace` et sa surface Live. Le backend demeure propriétaire des statuts, droits et transitions. Ce workshop ne modifie aucun contrat API, migration, jeu de démonstration, configuration d’exploitation ou code. Pour B1/C1/F1, les données de test sont une dépendance de recette ; leur absence ne justifie pas de générer ou modifier un environnement réel.
 
-La [référence UX Live](../../../../../docs/produit/live/principes-ux.md) conserve l’en-tête et les trois onglets. Les présentes orientations ne remplacent pas les arbitrages et maquettes du 17/18 novembre ; une divergence future devra être identifiée dans la source canonique avant implémentation. Les règles d’inscription restent inchangées après le rejet de B2.
+La [référence UX Live](../../../../../docs/produit/design/marketplace/live/principes-ux.md) conserve l’en-tête et les trois onglets. Les présentes orientations ne remplacent pas les arbitrages et maquettes du 17/18 novembre ; une divergence future devra être identifiée dans la source canonique avant implémentation. Les règles d’inscription restent inchangées après le rejet de B2.
 
 Pour E1, la recette cible notamment contraste, redistribution, clavier, focus visible/non masqué, libellés, erreurs et noms accessibles. Les critères et exceptions doivent être lus dans les [WCAG 2.2 du W3C](https://www.w3.org/TR/WCAG22/) ; le seuil local de 44 px est une exigence de conception Localeo, pas une reformulation du minimum WCAG. Aucun audit de conformité n’a été réalisé dans ce workshop.
 

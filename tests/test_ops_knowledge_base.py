@@ -7,7 +7,10 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 OPS_DIR = ROOT / "docs" / "exploitation"
-PROCEDURE_DIRS = (OPS_DIR / "technique", OPS_DIR / "exploitation")
+PROCEDURE_CATALOGUES = {
+    "technique": OPS_DIR / "reference-technique.md",
+    "exploitation": OPS_DIR / "operations-metier" / "README.md",
+}
 FORMATION_DIR = ROOT / "docs" / "produit" / "formation" / "backend"
 REQUIRED_SECTIONS = (
     "## Fiche réflexe",
@@ -19,10 +22,10 @@ REQUIRED_SECTIONS = (
 )
 
 
-def _procedure_files(directory: Path) -> list[Path]:
+def _procedure_files(category: str) -> list[Path]:
     # Preserve the former backend test scope: only documents exposed in its ERP.
     exports = json.loads((ROOT / "documentation.exports.json").read_text(encoding="utf-8"))
-    prefix = Path("docs/ops") / directory.name
+    prefix = Path("docs/ops") / category
     return sorted(
         ROOT / entry["source_path"]
         for entry in exports["entries"]
@@ -35,10 +38,9 @@ def _procedure_files(directory: Path) -> list[Path]:
 
 class TestBaseConnaissanceOperationnelle(unittest.TestCase):
     def test_chaque_procedure_respecte_le_plan_type(self):
-        for directory in PROCEDURE_DIRS:
-            self.assertTrue(directory.is_dir(), f"Repertoire absent : {directory}")
-            procedures = _procedure_files(directory)
-            self.assertTrue(procedures, f"Aucune procedure : {directory}")
+        for category in PROCEDURE_CATALOGUES:
+            procedures = _procedure_files(category)
+            self.assertTrue(procedures, f"Aucune procedure : {category}")
             for procedure_path in procedures:
                 with self.subTest(procedure=procedure_path.relative_to(ROOT)):
                     content = procedure_path.read_text(encoding="utf-8")
@@ -48,9 +50,9 @@ class TestBaseConnaissanceOperationnelle(unittest.TestCase):
                         self.assertIn(section, content, f"Section manquante : {section}")
 
     def test_catalogue_reference_toutes_les_procedures(self):
-        for directory in PROCEDURE_DIRS:
-            catalogue = (directory / "README.md").read_text(encoding="utf-8")
-            for procedure_path in _procedure_files(directory):
+        for category, catalogue_path in PROCEDURE_CATALOGUES.items():
+            catalogue = catalogue_path.read_text(encoding="utf-8")
+            for procedure_path in _procedure_files(category):
                 with self.subTest(procedure=procedure_path.relative_to(ROOT)):
                     self.assertIn(procedure_path.name, catalogue)
 

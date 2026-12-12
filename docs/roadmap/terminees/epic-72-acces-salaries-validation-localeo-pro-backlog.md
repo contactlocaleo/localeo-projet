@@ -7,7 +7,7 @@
 - Besoin exprimé : permettre aux salariés d'un commerce de valider des prestations de coffrets et des passages Animation sur leur mobile personnel, sans partager le compte principal ni disposer des autres droits de Localeo Pro.
 - Identifiant recherché dans la documentation et les namespaces de la roadmap : aucune EPIC 72 préexistante relevée.
 - [EPIC 70 — PIN sur le téléphone client](../terminees/epic-70-validation-prestation-telephone-client-backlog.md) : parcours complémentaire, distinct de l'identité individuelle du salarié. Son extension Animation est demandée le même jour.
-- [Scanner Coffret/Animation](../../specifications/epic-41-api/application-commercant.md), [validation des prestations](../../specifications/validation-prestations/README.md), [espace commerçant](../../specifications/espace-commercant/README.md).
+- [Scanner Coffret/Animation](../../specifications/epic-41-api/application-commercant.md), [validation des prestations](../../specifications/transverses/validation-prestations/README.md), [espace commerçant](../../specifications/transverses/espace-commercant/README.md).
 - [EPIC 69](../terminees/epic-69-profils-acces-erp-satellites-backlog.md) : référence pour les invitations, sans réutiliser implicitement les rôles internes ERP ni rouvrir cette epic terminée.
 - [EPIC 68](../terminees/epic-68-parcours-commercant-preparation-onboarding-backlog.md) : expliquer ces possibilités pendant l'onboarding, sans en faire une obligation d'activation.
 
@@ -27,7 +27,7 @@ Les critères E72-CA-07/09/11/18 sont précisés sans changer leurs identifiants
 l’état de chaque prestation Coffret est visible par couleur, icône et texte,
 avec action explicite seulement lorsque disponible, confirmation serveur et
 résultat incertain distingués. L’évolution s’applique au salarié et au responsable.
-Voir la [présentation commune du scan](../../specifications/validation-prestations/scan-commercant.md#lisibilité-du-résultat-coffret--9-octobre-2026).
+Voir la [présentation commune du scan](../../specifications/transverses/validation-prestations/scan-commercant.md#lisibilité-du-résultat-coffret--9-octobre-2026).
 
 ### Correctif E72-CORR-20261009-UX
 
@@ -174,7 +174,7 @@ La durée du PIN est fixée dans E70 à 7 jours par défaut, configurable jusqu�
 
 La [spécification V1](../../specifications/epic-72-acces-salaries/README.md) traduit les arbitrages et relie les 22 critères aux preuves et consommateurs selon le [cycle d’epic](../../organisation/cycle-epic.md). Implémentation backend/ERP et Localeo Pro réalisée localement après publication E70 ; aucune invitation réelle ni activation en production.
 
-Rattachement documentaire de conservation établi le **7 octobre 2026** sur l’Annexe A : voir les [catégories, dates et preuves communes E70/E72](../../specifications/identite-acces/conservation-validations-acces.md). La limite de source est levée ; migrations 258/259, traitements et tests sont implémentés. Leur application TEST du 8 octobre est attestée dans le bilan ; elle ne prouve ni l’ordonnancement sur la cible ni la recette fonctionnelle.
+Rattachement documentaire de conservation établi le **7 octobre 2026** sur l’Annexe A : voir les [catégories, dates et preuves communes E70/E72](../../specifications/transverses/identite-acces/conservation-validations-acces.md). La limite de source est levée ; migrations 258/259, traitements et tests sont implémentés. Leur application TEST du 8 octobre est attestée dans le bilan ; elle ne prouve ni l’ordonnancement sur la cible ni la recette fonctionnelle.
 
 
 Le [bilan du 8 octobre](../../specifications/epic-72-acces-salaries/verification-livraison.md)

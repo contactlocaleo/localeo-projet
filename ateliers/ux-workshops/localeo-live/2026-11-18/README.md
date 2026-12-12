@@ -2,7 +2,7 @@
 
 **Suite du 18 novembre 2026 : les six orientations sont retenues pour cadrage
 par l'utilisateur, avec A1/F1 en P2.** Le [registre courant](validation/decisions.md),
-l'[audit des suites](../../../../docs/audits/marketplace/localeo-live-workshop-arbitrages-2026-11-18.md)
+l'[audit des suites](../../../../docs/comptes-rendus/reunions/marketplace/localeo-live-workshop-arbitrages-2026-11-18.md)
 et le [cadrage E73-WL](../../../../docs/roadmap/terminees/epic-73-animation-et-ou-coffrets-backlog.md#workshop-live-20261118)
 font foi pour cette décision. Les mentions d'attente ci-dessous décrivent
 l'archivage initial ; maquettes détaillées et essais habitants restent distincts.

@@ -16,7 +16,7 @@ Les références et extensions datées ci-dessous conservent leur état historiq
 
 ## Références
 
-Évolution complémentaire `PWA-20260929` : [installation dans le header et mise à jour explicite](../../specifications/installation-mise-a-jour-pwa.md). Ses critères et preuves sont transverses aux sept applications ; elle ne clôture pas l'EPIC 66.
+Évolution complémentaire `PWA-20260929` : [installation dans le header et mise à jour explicite](../../specifications/transverses/installation-mise-a-jour-pwa.md). Ses critères et preuves sont transverses aux sept applications ; elle ne clôture pas l'EPIC 66.
 
 - Date de cadrage : **28 septembre 2026**.
 - Identifiant : **EPIC-66**, disponible après recherche dans la roadmap commune,

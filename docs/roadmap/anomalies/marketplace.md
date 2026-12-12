@@ -242,7 +242,7 @@ la carte et l’historique après relecture bornée ; Découvrir rend recherche,
 favoris et partage visibles et compose son programme initial sans insertion
 tardive. Typographie et sections alignées sur Pro à la demande de l’utilisateur.
 
-Voir [l’audit et ses preuves](../../audits/marketplace/localeo-live-mobile-participation-lots-decouverte-2026-11-10.md).
+Voir [l’audit et ses preuves](../../comptes-rendus/audits/marketplace/localeo-live-mobile-participation-lots-decouverte-2026-11-10.md).
 Correction locale du frontend ; aucun contrat, migration, flag ou déploiement
 TEST au titre de cette intervention.
 
@@ -257,7 +257,7 @@ Correction dans Marketplace/Live : contexte de retour borné, filtre et reprise
 conservés, largeur des outils adaptée au texte, shell persistant et chargement
 initial composé. Les actualisations conservent les cartes jusqu’au résultat ;
 les refus et changements d’accès invalident les lectures privées concernées.
-Voir l’[audit, les preuves et limites](../../audits/marketplace/localeo-live-parcours-stabilite-2026-11-10.md).
+Voir l’[audit, les preuves et limites](../../comptes-rendus/audits/marketplace/localeo-live-parcours-stabilite-2026-11-10.md).
 Sans modification de contrat API, migration ou changement de configuration. Correctif local ;
 aucun déploiement TEST au titre de cette intervention.
 

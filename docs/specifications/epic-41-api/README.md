@@ -1,6 +1,6 @@
 # Specifications techniques API - EPIC 41 Animation locale
 
-Évolution UI du 29 septembre 2026 : [installation et mise à jour PWA](../installation-mise-a-jour-pwa.md), commune à Animation et six autres applications ; aucun contrat métier ni état historique de l'EPIC modifié.
+Évolution UI du 29 septembre 2026 : [installation et mise à jour PWA](../transverses/installation-mise-a-jour-pwa.md), commune à Animation et six autres applications ; aucun contrat métier ni état historique de l'EPIC modifié.
 
 > Suivi produit au 18 septembre 2026 : **Terminée** — [backlog de référence](../../roadmap/terminees/epic-41-plateforme-animation-locale-mvp-backlog.md). Les bilans techniques datés ci-dessous conservent leur portée historique.
 
@@ -10,7 +10,7 @@
 
 Ce dossier porte les contrats techniques des APIs necessaires a la plateforme Localeo Animation. Il devient le point d'entree des travaux de specification API de l'EPIC 41.
 
-La source UX courante est la [maquette V2](../../../livrables/design/animation/localeo-animation-maquette-v2.zip).
+La source UX courante est la [maquette V2](maquettes/localeo-animation-maquette-v2.zip).
 
 ## État documentaire et applications concernées
 
@@ -45,8 +45,8 @@ L’EPIC 41 est classée terminée dans la [roadmap commune](../../roadmap/termi
 - [Analyse API de la maquette V2](analyse-api-maquette.md)
 - [DCT EPIC 41](dct.md)
 - [Spécification des évolutions de l’application commerçant](application-commercant.md)
-- [Architecture EPIC 41](../../architecture/backend/epics/epic-41-animation-locale-architecture.md)
-- [Conventions API et OpenAPI](../../architecture/transverse/conventions-api-openapi.md)
+- [Architecture EPIC 41](conception-historique.md)
+- [Conventions API et OpenAPI](../../architecture/general/conventions-api-openapi.md)
 
 ## Spécifications fonctionnelles associées
 

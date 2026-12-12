@@ -1,6 +1,7 @@
 """Regression coverage for guidance parsing and real Git index semantics."""
 
 import contextlib
+from hashlib import sha256
 import importlib.util
 import io
 import json
@@ -109,6 +110,37 @@ class RepositoryTests(unittest.TestCase):
         result = self.check(staged=True, changed=True, all_markdown=True)
         self.assertEqual(len(result['errors']), 1)
         self.assertEqual(result['errors'][0]['destination'], 'procedure.md')
+
+    def test_staged_audit_relocation_requires_an_attested_source_and_indexed_destination(self):
+        archive = 'ateliers/technical-audits/localeo-backend/2026-11-19'
+        report_path = f'{archive}/report.md'
+        move_link = '[procedure](../../../../docs/ancienne.md)\n'
+        self.write('.gitattributes', 'ateliers/technical-audits/** -text\n')
+        archived_report = self.write(report_path, move_link).read_bytes()
+        manifest_path = f'{archive}/validation/manifest-archive.json'
+        manifest = self.write(manifest_path, json.dumps({
+            'archive': archive,
+            'files': [{'path': 'report.md', 'bytes': len(archived_report), 'sha256': sha256(archived_report).hexdigest()}],
+        })).read_bytes()
+        self.write(f'{archive}/validation/manifest-archive.sha256', sha256(manifest).hexdigest() + '\n')
+        self.write('docs/ancienne.md')
+        self.commit()
+
+        self.git('mv', 'docs/ancienne.md', 'docs/nouvelle.md')
+        self.write(guidance.DOCUMENT_MOVES, 'source,destination\ndocs/ancienne.md,docs/nouvelle.md\n')
+        self.git('add', guidance.DOCUMENT_MOVES)
+        options = {'staged': True, 'changed': True, 'all_markdown': True}
+        result = self.check(**options)
+        self.assertEqual(result['errors'], [])
+        self.assertEqual([issue['reason'] for issue in result['warnings']], ['archived_target_moved'])
+        self.assertEqual(Path(result['warnings'][0]['replacement']), self.repo / 'docs/nouvelle.md')
+
+        self.git('rm', '--cached', 'docs/nouvelle.md')
+        self.assertEqual([issue['reason'] for issue in self.check(**options)['errors']], ['missing_target'])
+        self.git('add', 'docs/nouvelle.md')
+        self.write(report_path, move_link + 'Source modifiée.\n')
+        self.git('add', report_path)
+        self.assertEqual([issue['reason'] for issue in self.check(**options)['errors']], ['missing_target'])
 
     def test_staged_functional_document_is_not_repaired_by_unstaged_edit(self):
         self.write('docs/feature.md', '[broken](missing.md)')

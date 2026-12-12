@@ -284,7 +284,7 @@ la protection de la suppression d’une source utilisée.
 | CL-02/04/05/06/08 | CA-59, règles du domaine/moteurs et revalidations | Sources synthétiques des moteurs, médias valides/révoqués, scénario personnalisé, trois dotations ; vérifier le générateur si sa sélection de sections évolue | Même droits et quotas ; aucune notification réelle ni opération financière pour la recette |
 | CL-07/11/12 | DTO/OpenAPI, reçu et budgets ci-dessus | Reprise de réponse perdue, export/restauration d’une chaîne d’éditions, retrait de droits | Diagnostic par IDs source/cible/opération et code de refus, sans secret ni corps privé dans les logs ; reprise du reçu existant |
 
-Le [guide de parcours de la plateforme](../../exploitation/exploitation/parcours-plateforme-animation.md)
+Le [guide de parcours de la plateforme](../../exploitation/operations-metier/animation/parcours-plateforme-animation.md)
 et la [prise en main par lot](prise-en-main-par-lot.md) décrivent les nouveaux
 points d’entrée et la reprise après incident. Leur disponibilité sur un
 environnement dépend de la livraison du backend puis du portail compatibles.

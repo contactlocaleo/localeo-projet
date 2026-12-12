@@ -18,7 +18,7 @@ Le gestionnaire choisit **Préparer Coffrets** et trouve dans Onboard la prochai
 
 ### Dans Localeo Onboard
 
-**Un écran par action.** Chaque écran présente une consigne, les seuls champs ou justificatifs utiles au geste courant et un bouton principal. **Retour**, **Étapes** et **Aide** servent à la navigation. L’historique, les réglages et l’accompagnement s’ouvrent à la demande. Une étape qui comporte plusieurs gestes les présente dans des écrans dédiés, au moment où ils deviennent utiles. [Règles UX de l’ERP](../../architecture/transverse/conventions-backoffice.md#ux-des-pages-de-gestion-erp)
+**Un écran par action.** Chaque écran présente une consigne, les seuls champs ou justificatifs utiles au geste courant et un bouton principal. **Retour**, **Étapes** et **Aide** servent à la navigation. L’historique, les réglages et l’accompagnement s’ouvrent à la demande. Une étape qui comporte plusieurs gestes les présente dans des écrans dédiés, au moment où ils deviennent utiles. [Règles UX de l’ERP](../../architecture/general/conventions-backoffice.md#ux-des-pages-de-gestion-erp)
 
 **Un en-tête commun à chaque écran.** Il affiche le commerce, l’état de Coffrets et les cinq étapes dans leur ordre. Sur téléphone, il indique par exemple **Étape 3 sur 5 · Vérifier la convention** et donne accès à la liste complète. Les libellés **À faire**, **En attente de…**, **À corriger**, **Terminée** et **Non requise** rendent les états lisibles au-delà de la couleur. Une attente indique qui doit agir et quel résultat est attendu.
 

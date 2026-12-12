@@ -8,7 +8,7 @@ La V1.1 ci-dessous décrit le socle implémenté. Les sections **Extensions V1.2
 précisent l'évolution implémentée localement et priment pour les comportements
 modifiés ; les limites de validation restent dans le bilan V1.2.
 
-Conception conforme à l'[ADR domaine d'abord](../../architecture/decisions/ADR-2026-08-28-domaine-avant-services-applicatifs.md).
+Conception conforme à l'[ADR domaine d'abord](../../architecture/general/adr/ADR-2026-08-28-domaine-avant-services-applicatifs.md).
 Le domaine **commercialisation** porte la préparation, la cohérence du retour et
 la création du coffret. Référencement fournit les faits des commerçants/modèles ;
 identité/accès fournit les capacités et communes autorisées ; DAM possède les médias.

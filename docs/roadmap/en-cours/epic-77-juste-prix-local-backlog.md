@@ -128,7 +128,7 @@ les règles des chasses, mots croisés ou tombolas déjà définies.
   réellement fourni, sans inventer d'illustration de produit.
 - Lectures et écritures bornées : filtrage/pagination serveur, aucune recherche
   de participant par chargement de toute l'animation ; bilans agrégés. Prévoir
-  budgets et preuves selon la [convention de performance](../../architecture/transverse/performance-volumetrie.md).
+  budgets et preuves selon la [convention de performance](../../architecture/general/performance-volumetrie.md).
 
 ### Hors périmètre
 

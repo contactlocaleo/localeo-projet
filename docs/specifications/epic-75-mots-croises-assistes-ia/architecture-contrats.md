@@ -2,7 +2,7 @@
 
 [Décisions](README.md) · [Parcours](parcours-regles.md) ·
 [Preuves et livraison](verification-livraison.md).
-Conception cible du 4 novembre 2026, selon l’[ADR domaine d’abord](../../architecture/decisions/ADR-2026-08-28-domaine-avant-services-applicatifs.md).
+Conception cible du 4 novembre 2026, selon l’[ADR domaine d’abord](../../architecture/general/adr/ADR-2026-08-28-domaine-avant-services-applicatifs.md).
 Les noms nouveaux ci-dessous sont des contrats à implémenter, pas des API déjà disponibles.
 
 ## Existant vérifié et écarts

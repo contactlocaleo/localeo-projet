@@ -2,7 +2,7 @@
 
 ## Chargement des vues habitant — 12 décembre 2026
 
-Le correctif applique [LIVE-UX-08](../../produit/live/principes-ux.md#live-ux-08--préserver-le-chemin-et-les-repères-pendant-lattente)
+Le correctif applique [LIVE-UX-08](../../produit/design/marketplace/live/principes-ux.md#live-ux-08--préserver-le-chemin-et-les-repères-pendant-lattente)
 aux premières lectures et aux actualisations de Localeo Live.
 
 | Parcours et critères | Vérification |
@@ -652,8 +652,8 @@ Carnet et sur la lecture publique de la dotation à 320 px.
   données de démonstration couvrent déjà des éditions publiées, en cours et
   clôturées avec leurs projections de qualification. Les recettes ciblées
   peuvent simuler les états et l’incertitude de lecture sur le lanceur
-  Marketplace existant. [Configuration E73](../../exploitation/technique/configurer-epic-73.md) ·
-  [Recettes locales](../../exploitation/marketplace/recettes-locales.md#parcours-live-ciblés)
+  Marketplace existant. [Configuration E73](../../exploitation/environnements/configurer-epic-73.md) ·
+  [Recettes locales](../../exploitation/recette/marketplace/recettes-locales.md#parcours-live-ciblés)
 
 ## E73-EVO-LIVE-VIGNETTES-MOBILES
 
@@ -814,7 +814,7 @@ Pour la disposition des vignettes, voir la
 | Critère | Comportement et propriétaire | Preuves attendues | Impacts |
 | --- | --- | --- | --- |
 | LCN-01 à LCN-03 | Préférence de visibilité du carnet dans Marketplace. Les états et capacités de participation, de bon et de coffret restent ceux des services existants. | Stockage durable, actions accessibles, reprise sans e-mail et sélection individuelle. Deux inscriptions à la même animation, lots courant et historique, bon local et distant et coffret lié après distribution. Liens directs, erreur de stockage et pagination après masquage. | IndexedDB et sauvegarde v1. Les accès exportés restent présents. Pas de données supplémentaires à générer. |
-| LCN-04 à LCN-05 | Visibilité de la boîte par installation dans le backend. La lecture du fil personnel conserve son repère propre. | Contrat HTTP, trois sources et deux installations, répétition, refus, purge, pagination et compteurs. Focus, actualisation avec filtre, réponse tardive et maintien de l’accès au fil. | Migration additive, présence dans le registre démo, contrats E41/E42 et consommateur Marketplace. Déploiement dans l’ordre décrit au [guide E73](../../exploitation/technique/configurer-epic-73.md#carnet-et-notifications-live). |
+| LCN-04 à LCN-05 | Visibilité de la boîte par installation dans le backend. La lecture du fil personnel conserve son repère propre. | Contrat HTTP, trois sources et deux installations, répétition, refus, purge, pagination et compteurs. Focus, actualisation avec filtre, réponse tardive et maintien de l’accès au fil. | Migration additive, présence dans le registre démo, contrats E41/E42 et consommateur Marketplace. Déploiement dans l’ordre décrit au [guide E73](../../exploitation/environnements/configurer-epic-73.md#carnet-et-notifications-live). |
 
 Les guides Commerçant et Animation sont relus sur les gestes de remise des
 lots, de communication et de réponse aux habitants. Ils ne décrivent pas la
@@ -1050,7 +1050,7 @@ OpenAPI ou migration frontend ; guides Animation/Commerçant sans impact justifi
 dans E47. Démonstration : sélectionner une offre suffisante, aucun contournement
 ni génération sur cible. Recette lecteur d'écran, texte à 200 % et souscription
 sur environnement distant non exécutées. Migration distante non appliquée ;
-suivre la [procédure de configuration](../../exploitation/technique/configurer-epic-73.md#catalogue-essentielle-à-trois-animations--22-novembre-2026).
+suivre la [procédure de configuration](../../exploitation/environnements/configurer-epic-73.md#catalogue-essentielle-à-trois-animations--22-novembre-2026).
 
 ## Alertes organisateur : publication et clôture attendue
 
@@ -1356,8 +1356,8 @@ réparation de donnée exécutés.
 
 Correctif demandé sur les interfaces habitant, sans nouvelle epic. Base
 Marketplace `1555849`, Projet `ea37a96`, arbres initialement propres.
-Les [ajustements UX](../../produit/live/principes-ux.md#ajustements-de-lecture-21-novembre-2026)
-et la [présentation des dates Live](../../architecture/transverse/affichage-dates.md#présentation-live-sans-heure-21-novembre-2026)
+Les [ajustements UX](../../produit/design/marketplace/live/principes-ux.md#ajustements-de-lecture-21-novembre-2026)
+et la [présentation des dates Live](../../architecture/general/affichage-dates.md#présentation-live-sans-heure-21-novembre-2026)
 portent l'attendu courant.
 
 Causes : le message de fraîcheur vide du suivi réservait `3.2em`, le feedback
@@ -3090,7 +3090,7 @@ reste limité au portail organisateur. Pro autorise la nouvelle origine exacte
 au build ; ses profils runtime ciblent uniquement l'origine de leur environnement.
 Aucun contrat API, schéma, jeton, commande, droit métier, migration ou format du
 générateur modifié. Les modèles ne changent aucune configuration réellement
-déployée. Le [guide E73](../../exploitation/technique/configurer-epic-73.md#entrée-par-domaine-sur-le-service-commun--11-novembre-2026)
+déployée. Le [guide E73](../../exploitation/environnements/configurer-epic-73.md#entrée-par-domaine-sur-le-service-commun--11-novembre-2026)
 décrit activation et désactivation sur le service existant.
 
 | Critères | Preuve locale |
@@ -3279,7 +3279,7 @@ et API synthétiques ; aucune exécution hébergée de batch, modification de co
 notification réelle ni réparation d'opération sur TEST. Les opérations déjà
 engagées peuvent avancer après déploiement si le flag et la planification sont
 actifs ; suivre le
-[guide de diagnostic](../../exploitation/exploitation/gerer-tirages-libres-animation.md).
+[guide de diagnostic](../../exploitation/operations-metier/animation/gerer-tirages-libres-animation.md).
 
 ## Correctif du 11 novembre 2026 — carnet conservé jusqu’à archivage
 
@@ -3403,7 +3403,7 @@ changent. Les données de recette et fournisseurs sont synthétiques.
 Aucun batch réel, changement de configuration TEST, envoi distant ou
 déploiement déclenché. Après livraison, vérifier les flags existants, les deux
 planifications et leurs dernières exécutions selon le
-[guide d'exploitation](../../exploitation/exploitation/communiquer-participants-animation.md).
+[guide d'exploitation](../../exploitation/operations-metier/animation/communiquer-participants-animation.md).
 Les campagnes déjà confirmées et dues peuvent alors être traitées sans
 recréation ni seconde confirmation ; les anciennes suspensions conservent
 leur propre règle de reprise.
@@ -3912,7 +3912,7 @@ avec codes d'erreur existants. Pas de migration, flag, requête supplémentaire,
 nouveau batch ni recalcul des commandes. Les autres applications ne consomment
 pas ce parcours d'achat. Le générateur ne publie pas de tarif de module non annuel
 et conserve ses interfaces ordinaires. Livrer backend et frontend selon la
-[procédure](../../exploitation/technique/configurer-epic-73.md), puis vérifier le
+[procédure](../../exploitation/environnements/configurer-epic-73.md), puis vérifier le
 parcours sur TEST. Aucun déploiement ou contrôle sur un compte distant n'est
 attesté par ces tests locaux. Clôture historique E73 inchangée.
 
@@ -4350,10 +4350,10 @@ Le protocole de baseline et le dénominateur sont définis dans la
 ## Évolution — E73-EVO-LIVE-ICONOGRAPHIE, 10 novembre 2026
 
 Demande : faire évoluer, spécifier puis implémenter les dix recommandations
-du [rapport iconographie/respiration](../../audits/marketplace/localeo-live-iconographie-aeration-mobile-2026-11-10.md).
+du [rapport iconographie/respiration](../../comptes-rendus/audits/marketplace/localeo-live-iconographie-aeration-mobile-2026-11-10.md).
 [Critères IA et décisions](localeo-live-entree-unique.md#évolution-du-10-novembre-2026--iconographie-et-respiration-e73-evo-live-iconographie),
 [conception §14](localeo-live-adhesion-conception.md#14-iconographie-et-respiration--e73-evo-live-iconographie)
-et [LIVE-UX-10](../../produit/live/principes-ux.md#live-ux-10--des-pictogrammes-utiles-et-de-lespace-pour-agir).
+et [LIVE-UX-10](../../produit/design/marketplace/live/principes-ux.md#live-ux-10--des-pictogrammes-utiles-et-de-lespace-pour-agir).
 Base Marketplace `b9fb30d`, projet `89db142` avec les travaux PM et l'audit non
 commités déjà présents. Ils sont conservés ; preuves des évolutions précédentes
 et clôture historique ne sont pas requalifiées.
@@ -4470,7 +4470,7 @@ Les réserves PM-R06 et LA-16/LP restent suivies séparément.
 
 ## Évolution — E73-EVO-LIVE-PARCOURS-MOBILE, 10 novembre 2026
 
-Intégration du [rapport participation/lots/découverte](../../audits/marketplace/localeo-live-mobile-participation-lots-decouverte-2026-11-10.md)
+Intégration du [rapport participation/lots/découverte](../../comptes-rendus/audits/marketplace/localeo-live-mobile-participation-lots-decouverte-2026-11-10.md)
 aux [neuf critères PM](localeo-live-entree-unique.md#évolution-du-10-novembre-2026--parcours-mobiles-e73-evo-live-parcours-mobile)
 et à la [conception §13](localeo-live-adhesion-conception.md#13-parcours-mobiles--e73-evo-live-parcours-mobile).
 Ce suivi est distinct de la clôture historique et des preuves CB/CN/LH/FD/TP.
@@ -4499,7 +4499,7 @@ avec leur portée exacte ; la présence d'un test seule n'en prouve pas la réus
 | PM-08 | Gain et première action visibles, frontend ; consignes fournies par l'organisateur. | `live-mobile-ux` : lot/public à 320 × 568 et 390 × 844, captures inspectées ; derniers tests réussis. Garantie limitée aux contenus nominaux des fixtures. | CB05/06 précisés, aucune consigne inventée. | Cartes nominales et texte agrandi. | Qualité des consignes PM-R04 et essai physique PM-R02 ouverts. |
 | PM-09 | Référence visuelle Pro, frontend Live. | `live-mobile-ux` : styles calculés/cibles ; participation mobile et suites annexes. Captures de participation/lots/découverte/fiche inspectées. Pas de validation visuelle exhaustive de chaque état de chaque page. | PM-D02 et LIVE-UX-09 ; Pro inchangé. | Tailles mobiles, clavier et texte agrandi ; générateur métier sans impact. | Contrôler rendu réel et confort PM-R01/02. |
 
-Le [rapport source](../../audits/marketplace/localeo-live-mobile-participation-lots-decouverte-2026-11-10.md#preuves-et-limites)
+Le [rapport source](../../comptes-rendus/audits/marketplace/localeo-live-mobile-participation-lots-decouverte-2026-11-10.md#preuves-et-limites)
 détaille commandes, reprises et captures. **Dernière recette ciblée : 16/16 ;
 Node sécurité : 239/239 sans skip ; ESLint ciblé et builds isolés réussis.**
 Les passages précédents et leurs reprises ne constituent pas une unique suite
@@ -4548,10 +4548,10 @@ de flag requise. Les preuves locales ci-dessous sont conservées ; le push ne
 constitue pas une vérification du déploiement ni une recette de TEST.
 
 Demande : implémenter les **neuf retours CB01 à CB09** de l’
-[audit mobile du carnet de bord](../../audits/marketplace/localeo-live-carnet-bord-audit-mobile-2026-11-09.md).
+[audit mobile du carnet de bord](../../comptes-rendus/audits/marketplace/localeo-live-carnet-bord-audit-mobile-2026-11-09.md).
 [Critères et décision CB-D01](localeo-live-entree-unique.md#évolution-du-9-novembre-2026--carnet-de-bord-e73-evo-live-carnet-bord),
 [conception §12](localeo-live-adhesion-conception.md#12-carnet-de-bord--e73-evo-live-carnet-bord)
-et [principes UX durables](../../produit/live/principes-ux.md).
+et [principes UX durables](../../produit/design/marketplace/live/principes-ux.md).
 Bases locales : projet `56c5eaa`, Marketplace `4cdf8bf`. Les travaux précédents
 sur les tampons et les principes UX sont conservés. La nouvelle décision remplace
 explicitement la navigation CN-D01 ; les bilans historiques ci-dessous ne sont
@@ -4721,7 +4721,7 @@ ni de la migration seule ; le déploiement hébergé n’a pas été vérifié i
 
 [Spécification CN-01 à 17](localeo-live-entree-unique.md#évolution-du-9-novembre-2026--carnet-personnel-unifié-e73-evo-live-carnet),
 [conception §10](localeo-live-adhesion-conception.md#10-carnet-personnel-unifié--e73-evo-live-carnet)
-et [audit PDF](../../audits/marketplace/20261109-Audit%20Localeo%20Live.pdf).
+et [audit PDF](../../comptes-rendus/audits/marketplace/20261109-Audit%20Localeo%20Live.pdf).
 Spécification puis implémentation demandées ; **réalisation locale** dans
 Marketplace/Live et backend, avec modifications documentaires communes. Bases lues :
 projet `13565af`, Marketplace `6d9e783`, backend `8851cbd`. Le PDF utilisateur,
@@ -4817,7 +4817,7 @@ réelle. Pro, Animation et Commerçant n’ont pas de consommateur à modifier :
 inscriptions classiques, téléphone, jeu, gain et validation QR/PIN conservent
 leurs contrats. Pas de migration de bibliothèque v1 ni de transfert silencieux
 inter-origines. Guide Live E42, README Marketplace et
-[procédure de configuration E73](../../exploitation/technique/configurer-epic-73.md#complément-du-9-novembre--carnet-unifié-et-récupération)
+[procédure de configuration E73](../../exploitation/environnements/configurer-epic-73.md#complément-du-9-novembre--carnet-unifié-et-récupération)
 actualisés. Livrer backend + migration/readiness avant frontend ; URL Live
 et worker d’outbox existants, aucun nouveau flag ou secret spécifique.
 
@@ -4875,7 +4875,7 @@ déploiement ni modification de clé ou de configuration distante exécuté**.
 
 ### Évolution — E73-EVO-LIVE-FICHE, 9 novembre 2026
 
-**Spécification initiale** des [12 axes FD du rapport visuel](../../audits/marketplace/localeo-live-fiche-animation-ux-ui-2026-11-08.md), suivie de la réalisation locale ci-dessous.
+**Spécification initiale** des [12 axes FD du rapport visuel](../../comptes-rendus/audits/marketplace/localeo-live-fiche-animation-ux-ui-2026-11-08.md), suivie de la réalisation locale ci-dessous.
 Les [12 critères canoniques](localeo-live-entree-unique.md#évolution-du-9-novembre-2026--fiche-animation-immersive-e73-evo-live-fiche)
 et la [conception §9](localeo-live-adhesion-conception.md#9-fiche-animation-immersive--e73-evo-live-fiche)
 fixent composition, guide et conditions publiques, action contextuelle,
@@ -4996,7 +4996,7 @@ push et déploiement ne sont pas déclarés réalisés par cette livraison local
 ### Évolution — E73-EVO-LIVE-PERFORMANCE, 8 novembre 2026
 
 **Phase de spécification uniquement.** Les onze constats identifiés API-01 à
-API-08 et LIVE-01 à LIVE-03 de l’[audit performance](../../audits/backend/audit-performance-api-localeo-live-2026-11-08.md)
+API-08 et LIVE-01 à LIVE-03 de l’[audit performance](../../comptes-rendus/audits/backend/audit-performance-api-localeo-live-2026-11-08.md)
 sont détaillés en [18 critères LP](localeo-live-entree-unique.md#évolution-du-8-novembre-2026--performance-des-lectures-live-e73-evo-live-performance),
 avec [contrats, architecture et recette §8](localeo-live-adhesion-conception.md#8-performance-des-lectures--e73-evo-live-performance).
 Les critères LP complètent LA-16 ; aucune preuve historique ni le statut terminé
@@ -5349,7 +5349,7 @@ E42 : `fd58f8ddf27edee80abb01e1ddf83ebab67119db734e440e6fe3d3c8a2a9dcaa`.
 
 **Mise en service distincte.** Appliquer v303 puis v304, livrer les producteurs
 avant leurs lecteurs et vérifier les capacités ; suivre le
-[guide de configuration](../../exploitation/technique/configurer-epic-73.md).
+[guide de configuration](../../exploitation/environnements/configurer-epic-73.md).
 Les comptes, DNS, préférences de push et collecte analytics ne sont pas activés
 par cette implémentation. Les migrations TEST ne sont pas exécutées.
 
@@ -5563,7 +5563,7 @@ acteurs et des lecteurs historiques restent visibles.
 #### Actions de livraison distinctes de la clôture
 
 Cette revue ne change ni contrat HTTP, ni migration, ni variable applicative.
-Les prérequis existants restent ceux du [guide de configuration](../../exploitation/technique/configurer-epic-73.md).
+Les prérequis existants restent ceux du [guide de configuration](../../exploitation/environnements/configurer-epic-73.md).
 Les versions distantes n’ont pas été contrôlées pendant cette revue.
 
 | Composant | Action de mise en service | Valeur attendue / contrôle |
@@ -5755,7 +5755,7 @@ lot 10 ; aucune durée supplémentaire n'est introduite pour ce lot.
 | CA-27, partiel | Migration v276 depuis une base vide, rejeu, atomicité et correspondance aux modèles : trois réussites locales. Générateur/registre : 23 réussites ; démonstration complète, reprise après interruption et restauration : dix réussites, 571,16 s, aucune base partagée. La preuve hébergée et la consolidation de conservation restent au lot 10 |
 
 Les résultats finaux, artefacts et corrections de revue sont consignés dans le
-[suivi](suivi-implementation.md). Le [guide des parcours et du support](../../exploitation/exploitation/parcours-plateforme-animation.md)
+[suivi](suivi-implementation.md). Le [guide des parcours et du support](../../exploitation/operations-metier/animation/parcours-plateforme-animation.md)
 décrit l'exploitation. Le lot 09 est terminé localement ; les critères du lot 10,
 la recette humaine et les vérifications hébergées restent non réalisés. Le lot 10
 n'est pas commencé, conformément à la consigne du 19 octobre.
@@ -5882,7 +5882,7 @@ Organisation de la validation confirmée le 18 octobre : **Localeo en premier**,
 
 ### Preuves de performance attendues à l’implémentation
 
-Appliquer [P01 à P08](../../architecture/transverse/performance-volumetrie.md) et la matrice d’accès E73. Ces scénarios complètent les CA, sans changer les tarifs, quotas commerciaux ou règles de tirage. Réutiliser le [banc E59](../epic-59-tests-performance-api/conception-technique.md) et des données synthétiques sur cible jetable ; la présente revue ne lance aucune campagne de charge.
+Appliquer [P01 à P08](../../architecture/general/performance-volumetrie.md) et la matrice d’accès E73. Ces scénarios complètent les CA, sans changer les tarifs, quotas commerciaux ou règles de tirage. Réutiliser le [banc E59](../epic-59-tests-performance-api/conception-technique.md) et des données synthétiques sur cible jetable ; la présente revue ne lance aucune campagne de charge.
 
 | ID / couverture | Scénario discriminant | Critère observable |
 | --- | --- | --- |
@@ -5989,7 +5989,7 @@ Aucun e-mail envoyé, commit, push ou déploiement effectué pendant cette recet
 ## Optimisation mobile Live — 21 novembre 2026
 
 Le correctif d'agencement est rattaché à E73 et aux principes
-[LIVE-UX-07, LIVE-UX-10 et LIVE-UX-11](../../produit/live/principes-ux.md#live-ux-11--composer-les-fiches-et-parcours-à-partir-du-premier-geste-mobile).
+[LIVE-UX-07, LIVE-UX-10 et LIVE-UX-11](../../produit/design/marketplace/live/principes-ux.md#live-ux-11--composer-les-fiches-et-parcours-à-partir-du-premier-geste-mobile).
 Il conserve la signature Marketplace adoptée le même jour et ne modifie ni le
 statut de l'epic, ni les réserves des recettes antérieures.
 
@@ -6875,7 +6875,7 @@ L'exclusion des préférences intervient avant la limite des 50 bandeaux.
 ### Impacts et limites
 
 Migration additive `v328_dashboard_activite_et_alertes.sql` avant le backend et
-Animation ; ordre et vérifications dans le [guide de configuration](../../exploitation/technique/configurer-epic-73.md#tableau-de-bord-quotidien-et-rappels-personnels--22-novembre-2026).
+Animation ; ordre et vérifications dans le [guide de configuration](../../exploitation/environnements/configurer-epic-73.md#tableau-de-bord-quotidien-et-rappels-personnels--22-novembre-2026).
 Pas de fournisseur, secret, notification réelle, flag ou job nouveau. Les
 fixtures couvrent les lectures des six jeux ; aucune génération sur cible réelle
 ni conversion des données historiques. Guide Commerçant sans impact : ses
@@ -6956,7 +6956,7 @@ client Live, l’ouverture des liens dans une PWA, l’activation et le retrait
 des préférences ainsi que la reprise des traitements sur une audience figée.
 Les tests simulés ne démontrent aucune remise sur téléphone physique ni
 aucune capacité Render. Les étapes et la procédure de diagnostic sont dans le
-[guide d’exploitation](../../exploitation/exploitation/communiquer-participants-animation.md#communication-communale).
+[guide d’exploitation](../../exploitation/operations-metier/animation/communiquer-participants-animation.md#communication-communale).
 
 ## Traitement des imports depuis Animation — 25 novembre 2026
 
@@ -7057,7 +7057,7 @@ Le rappel **Clôture attendue** conserve l’action de clôture. Résultats sous
 protections serveur et le générateur de données réutilisent les contrats et
 données existants. Le parcours relève de l’interface organisateur.
 
-Le [guide Animation](../../../livrables/formation/animation/guide-quotidien-localeo-animation.pdf)
+Le [guide Animation](../../produit/formation/animation/guide-quotidien-localeo-animation.pdf)
 présente le geste au sommaire et en page 5. La capture utilise l’application
 avec une notification fictive à 390 et 1 024 px. Les 28 pages rendues et les
 liens du PDF ont été vérifiés. `guide:check` confirme l’égalité des copies et
@@ -7282,7 +7282,7 @@ La simulation finale et la lecture du schéma confirment que chaque gain
 
 La qualification des interfaces est locale et la recette connectée RM-10-03
 reste à jouer sur son jeu dédié. L’activation du contrôle côté serveur suit
-la livraison des interfaces et du backend compatibles. [Procédure d’activation](../../exploitation/technique/configurer-epic-73.md#numero-de-retrait-des-lots-externes).
+la livraison des interfaces et du backend compatibles. [Procédure d’activation](../../exploitation/environnements/configurer-epic-73.md#numero-de-retrait-des-lots-externes).
 
 ## E73-EVO-ACQUITTEMENT-GAIN · 7 décembre 2026
 
@@ -7301,7 +7301,7 @@ Le guide Animation a été mis à jour avec les captures de l'action et de la
 décision automatique. Les 43 pages ont été rendues et relues, et les 42 liens
 du sommaire contrôlés. Le PDF servi correspond au canonique sur ordinateur et
 mobile. Le guide Commerçant conserve ses gestes de validation des lots.
-[Guide Animation](../../../livrables/formation/animation/guide-quotidien-localeo-animation.pdf)
+[Guide Animation](../../produit/formation/animation/guide-quotidien-localeo-animation.pdf)
 
 ## Optimisations des lectures Live · 9 décembre 2026
 
@@ -7348,7 +7348,7 @@ brutes et préparées, y compris au changement d’heure, après une correction 
 un retrait, et pour une transaction qui se termine après la préparation.
 Le cycle de réconciliation E87 prépare un jour clos par passage.
 [Conception](localeo-live-adhesion-conception.md#810-baromètre-communal-journalier) ·
-[Exploitation](../../exploitation/technique/configurer-epic-73.md#baromètre-communal).
+[Exploitation](../../exploitation/environnements/configurer-epic-73.md#baromètre-communal).
 
 Les cinq cas PostgreSQL de projection, les 26 contrôles ciblés des lectures
 publiques et les 848 contrôles d’architecture et de couverture métier passent.

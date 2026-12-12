@@ -62,7 +62,7 @@ Version de conception du **17 octobre 2026**, complétée par les réalisations 
 
 ## 1. Propriété des règles
 
-Appliquer l’[ADR domaine d’abord](../../architecture/decisions/ADR-2026-08-28-domaine-avant-services-applicatifs.md), les [conventions HTTP](../../architecture/transverse/conventions-api-openapi.md) et la [matrice de contrôles](../../architecture/transverse/controle-architecture.md). Ne pas transporter dans les nouveaux use cases les règles aujourd’hui dispersées dans des services ORM.
+Appliquer l’[ADR domaine d’abord](../../architecture/general/adr/ADR-2026-08-28-domaine-avant-services-applicatifs.md), les [conventions HTTP](../../architecture/general/conventions-api-openapi.md) et la [matrice de contrôles](../../architecture/general/controle-architecture.md). Ne pas transporter dans les nouveaux use cases les règles aujourd’hui dispersées dans des services ORM.
 
 | Propriétaire | Agrégats ou concepts cibles | Invariants et entrées |
 | --- | --- | --- |
@@ -166,7 +166,7 @@ Les opérations et DTO détaillés sont dans [lots](dotation-lots.md), [modules/
 | [Contrats moteur Marketplace](../../../../localeo-marketplace/src/contracts/moteur-animation/manifest.json) | Préserver version/empreintes ; adapter les projections consommées du moteur sans réécrire les règles du moteur pour les lots libres |
 | [Audit applicatif](../../../../localeo-backend/app/application/exploitation/services/service_audit.py) | Étendre les événements et allowlists par finalité ; les exports ERP/Ops/Support ne doivent pas divulguer les nouveaux secrets |
 
-Règles communes des nouvelles routes : UUID opaques, montants en unités monétaires entières avec devise, timestamps ISO 8601 UTC ; affichage Europe/Paris selon la [convention dates](../../architecture/transverse/affichage-dates.md). Les listes privées utilisent filtres de périmètre serveur et pagination bornée, `limit` par défaut 25 et maximum 100, curseur opaque lié aux filtres ; aucun export massif par contournement de pagination. Les anciennes routes conservent leur pagination tant que leurs consommateurs n’ont pas été migrés.
+Règles communes des nouvelles routes : UUID opaques, montants en unités monétaires entières avec devise, timestamps ISO 8601 UTC ; affichage Europe/Paris selon la [convention dates](../../architecture/general/affichage-dates.md). Les listes privées utilisent filtres de périmètre serveur et pagination bornée, `limit` par défaut 25 et maximum 100, curseur opaque lié aux filtres ; aucun export massif par contournement de pagination. Les anciennes routes conservent leur pagination tant que leurs consommateurs n’ont pas été migrés.
 
 La nouvelle enveloppe d’erreur reprend `code`, `detail`, `correlationId`, `request_id` ; détails techniques et identifiants d’autres tenants absents. `401` session absente/expirée, `403` capacité insuffisante dans un contexte connu, `404` ressource absente ou étrangère, `409` transition/version/idempotence/quota en conflit, `422` forme/données invalides, `429` limitation technique, `503` indisponibilité de capacité technique. Le code métier distingue quota commercial et rate limit. Les champs de correction `current_version` ne sont fournis qu’à un acteur autorisé à lire la cible. Les codes spécifiques sont définis dans les trois contrats métier.
 
@@ -200,7 +200,7 @@ La reprise des périmètres est **manuelle pour chaque commerce**, sans suggesti
 
 ## 6. Conservation, protection et restauration
 
-Réutiliser le [rattachement accès/validations](../identite-acces/conservation-validations-acces.md) et le [registre moteur](../../juridique/interne/registre-interne-moteur-animation-2026-09-19.md). Il s’agit d’un classement par finalité, pas d’une nouvelle prescription juridique. Les classes existantes [conservation validations](../../../../localeo-backend/app/domaine/identite_acces/conservation_validations.py) et [conservation moteur](../../../../localeo-backend/app/domaine/animation_locale/moteurs/politique_conservation.py) montrent les échéances et les exclusions à étendre.
+Réutiliser le [rattachement accès/validations](../transverses/identite-acces/conservation-validations-acces.md) et le [registre moteur](../../juridique/interne/registre-interne-moteur-animation-2026-09-19.md). Il s’agit d’un classement par finalité, pas d’une nouvelle prescription juridique. Les classes existantes [conservation validations](../../../../localeo-backend/app/domaine/identite_acces/conservation_validations.py) et [conservation moteur](../../../../localeo-backend/app/domaine/animation_locale/moteurs/politique_conservation.py) montrent les échéances et les exclusions à étendre.
 
 | Donnée E73 | Rattachement / comportement |
 | --- | --- |
@@ -279,7 +279,7 @@ Le [service Atelier ERP](../../../../localeo-backend/app/application/commerciali
 
 ## 8. Performance et volumétrie — revue du 18 octobre 2026
 
-Les règles [P01 à P08 transverses](../../architecture/transverse/performance-volumetrie.md) s’appliquent à E73 et à ses consommateurs. La pagination HTTP déjà prévue ne suffit pas : les filtres de tenant/droits, continuation et limite sont appliqués en base, avant hydratation ; aucun total global obligatoire ni collection enfant complète dans une fiche. Une nouvelle page utilise un curseur par clé et non un offset encodé. Les accès historiques conservés sont mesurés séparément et ne servent pas de modèle aux nouvelles lectures.
+Les règles [P01 à P08 transverses](../../architecture/general/performance-volumetrie.md) s’appliquent à E73 et à ses consommateurs. La pagination HTTP déjà prévue ne suffit pas : les filtres de tenant/droits, continuation et limite sont appliqués en base, avant hydratation ; aucun total global obligatoire ni collection enfant complète dans une fiche. Une nouvelle page utilise un curseur par clé et non un offset encodé. Les accès historiques conservés sont mesurés séparément et ne servent pas de modèle aux nouvelles lectures.
 
 ### Existant observé, sans mesure de capacité
 
@@ -551,7 +551,7 @@ communale sont revérifiés dans chaque lecture. Les exports CSV sont nommés
 hors de cette portée. Les lots libres ne contribuent pas aux agrégats de vente
 des Coffrets.
 
-Le [guide d'exploitation](../../exploitation/exploitation/exploiter-saas-animation.md)
+Le [guide d'exploitation](../../exploitation/operations-metier/animation/exploiter-saas-animation.md)
 décrit conservation, journal indépendant et fermeture des capacités restaurées.
 Les contrats générés, preuves locales et limites de capacité sont enregistrés
 dans le suivi ; aucune migration ni activation distante n'est effectuée ici.

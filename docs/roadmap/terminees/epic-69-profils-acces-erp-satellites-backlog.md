@@ -121,7 +121,7 @@ restent des repères de provenance ; le suivi courant est désormais E69.
 - Phase historique initiale : **cadrage et spécification de conception**, sans changement de comptes ni de droits à cette étape.
 - Rattachement : nouvelle **EPIC 69**, demandée explicitement par l'utilisateur le
   1er octobre 2026. L'[EPIC 35](../terminees/epic-35-profils-backoffice-differencies-backlog.md)
-  et son [architecture historique](../../architecture/backend/epics/epic-35-profils-backoffice-differencies-architecture.md)
+  et son [architecture historique](../../specifications/epic-35-profils-backoffice-differencies/README.md)
   constituent des antécédents ; leur clôture ne prouve pas la livraison de ce besoin.
 - Acteurs : admin historique attribuant les accès, Backoffice gérant les opérations
   courantes, Finance suivant les dossiers financiers et Lecteur consultant l'activité.
@@ -198,7 +198,7 @@ Classification proposée pour préparer la matrice exhaustive :
 | Audit global et traces techniques, dont la vue Audit de l'EPIC 65 | Admin uniquement. L'historique métier utile d'un dossier reste consultable sous une projection limitée. |
 | Notifications et documents | Lire une pièce existante ou l'historique métier relève de la consultation ; envoyer, régénérer ou publier constitue une action métier. Rejouer un transport, inspecter un payload ou paramétrer un fournisseur relève de l'exploitation. |
 
-Les [conventions actuelles de navigation](../../architecture/transverse/conventions-backoffice.md)
+Les [conventions actuelles de navigation](../../architecture/general/conventions-backoffice.md)
 rangent notamment des validations et incidents terrain dans « Exploitation ».
 Le nom d'un menu ne suffit donc pas à classifier une capacité. Reclasser les
 opérations métier nécessaires, sans exposer leur console technique aux trois

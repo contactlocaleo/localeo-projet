@@ -49,7 +49,7 @@ reste un refus métier uniquement après confirmation du contexte CRM courant ;
 401 ou consultation retirée effacent la surface. Les assistances ne déclenchent
 aucune écriture sans confirmation, ni nouveau canal de notification.
 
-Conception V1.1 du 3 novembre 2026, étendue par **V1.2 du 4 novembre**. Implémentation locale et limites dans le bilan de vérification. [Périmètre](README.md), [parcours](parcours-regles.md), [import](import-carte.md), [preuves](verification-livraison.md). Application de l'[ADR domaine d'abord](../../architecture/decisions/ADR-2026-08-28-domaine-avant-services-applicatifs.md) et des [bornes de performance](../../architecture/transverse/performance-volumetrie.md).
+Conception V1.1 du 3 novembre 2026, étendue par **V1.2 du 4 novembre**. Implémentation locale et limites dans le bilan de vérification. [Périmètre](README.md), [parcours](parcours-regles.md), [import](import-carte.md), [preuves](verification-livraison.md). Application de l'[ADR domaine d'abord](../../architecture/general/adr/ADR-2026-08-28-domaine-avant-services-applicatifs.md) et des [bornes de performance](../../architecture/general/performance-volumetrie.md).
 
 ## Existant au cadrage et implantation retenue
 

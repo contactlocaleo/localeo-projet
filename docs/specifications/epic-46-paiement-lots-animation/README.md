@@ -27,7 +27,7 @@ La copie Animation indiquait encore « prête à démarrer » pour le checkout m
 - [Architecture et modèle de données](architecture-modele.md)
 - [Contrats API](contrats-api.md)
 - [Flux Stripe, concurrence et réconciliation](flux-stripe-reconciliation.md)
-- [Procédure d'exploitation `A_RECONCILIER`](../../exploitation/exploitation/reconcilier-commande-lots-animation.md)
+- [Procédure d'exploitation `A_RECONCILIER`](../../exploitation/operations-metier/animation/reconcilier-commande-lots-animation.md)
 - [Plan d'implémentation](plan-implementation.md)
 - [Registre des arbitrages](registre-arbitrages.md)
 

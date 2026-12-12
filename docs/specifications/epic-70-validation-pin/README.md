@@ -91,4 +91,4 @@ est appliquée à l'ajout E70 : elle ne retire pas cette règle existante, confo
 à la décision de conserver exactement les conditions et effets du QR. Un résultat
 `ANOMALIE` ne doit jamais être présenté comme un succès de validation.
 
-Le [rattachement commun de conservation](../identite-acces/conservation-validations-acces.md) est établi depuis le 7 octobre à partir de l'Annexe A : la limite documentaire est levée. Les traitements et leurs tests locaux sont décrits dans le bilan d'implémentation ; leur ordonnancement, leur surveillance et la vérification des copies externes restent requis avant mise en service. Ces preuves locales n'attestent pas leur activation sur une cible hébergée.
+Le [rattachement commun de conservation](../transverses/identite-acces/conservation-validations-acces.md) est établi depuis le 7 octobre à partir de l'Annexe A : la limite documentaire est levée. Les traitements et leurs tests locaux sont décrits dans le bilan d'implémentation ; leur ordonnancement, leur surveillance et la vérification des copies externes restent requis avant mise en service. Ces preuves locales n'attestent pas leur activation sur une cible hébergée.

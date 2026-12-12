@@ -1,6 +1,6 @@
 # Guide commerçant — validation et incidents réseau
 
-Pour l’onboarding et l’usage quotidien, remettre le guide pédagogique illustré. Le présent document conserve les détails de validation et de reprise d’incident. [Guide pédagogique (PDF)](../../../../livrables/formation/commercant/guide-quotidien-localeo-commercant.pdf) · [Source éditable](guide-quotidien-commercant.md).
+Pour l’onboarding et l’usage quotidien, remettre le guide pédagogique illustré. Le présent document conserve les détails de validation et de reprise d’incident. [Guide pédagogique (PDF)](guide-quotidien-localeo-commercant.pdf) · [Source éditable](guide-quotidien-commercant.md).
 
 ## Connexion
 

@@ -31,7 +31,7 @@ Préparation : 2026-11-19T07:43:58+01:00 (Europe/Paris). Exécution courante : `
 
 Un seul répertoire d’exécution CRM est présent sous `docs/ux-workshops/localeo-crm/` : `2026-11-18`. Aucun workshop CRM précédent identifié dans ce périmètre ; la comparaison historique est **non applicable**. Aucun fichier `comparaison-precedent.md` factice n’est créé. Aucune correction produit n’est revendiquée ; les anciennes conclusions d’étape restent des états historiques datés.
 
-Un [audit UX antérieur du 12 novembre 2026](../../../../../docs/audits/backend/localeo-crm-ux-productivite-2026-11-12.md) existe dans le dépôt. Il ne constitue pas un workshop à douze votes et ses captures ne sont pas archivées en PNG. Il reste une référence documentaire distincte, sans comparaison homogène des notes ou des décisions ni preuve de correction.
+Un [audit UX antérieur du 12 novembre 2026](../../../../../docs/comptes-rendus/audits/backend/localeo-crm-ux-productivite-2026-11-12.md) existe dans le dépôt. Il ne constitue pas un workshop à douze votes et ses captures ne sont pas archivées en PNG. Il reste une référence documentaire distincte, sans comparaison homogène des notes ou des décisions ni preuve de correction.
 
 ## Vérification finale
 

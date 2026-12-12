@@ -17,7 +17,7 @@ et les réserves AP-22 restent inchangés.
 ## Statut et périmètre
 
 **E73-EVO-ANIMATION-PRODUCTIVITE — 12 novembre 2026. Sept lots implémentés ; validation AP-22 partielle.**
-Source : [audit UX](../../audits/animation/localeo-animation-ux-productivite-2026-11-12.md),
+Source : [audit UX](../../comptes-rendus/audits/animation/localeo-animation-ux-productivite-2026-11-12.md),
 [backlog E73](../../roadmap/terminees/epic-73-animation-et-ou-coffrets-backlog.md#évolution-du-12-novembre-2026--productivité-de-lorganisateur)
 et [roadmap](../../roadmap/README.md). La clôture historique des 63 CA reste
 inchangée. Les critères **AP-01 à AP-22** ci-dessous sont ajoutés, sans renuméroter
@@ -176,7 +176,7 @@ frontend rejoignent une politique pure du domaine ; l’application charge les
 faits et applique les autorisations, puis un présentateur construit les libellés
 et destinations à partir des codes. API/ERP/batch ne se mettent pas à décider
 une transition à partir d’un libellé. Référence :
-[ADR domaine d’abord](../../architecture/decisions/ADR-2026-08-28-domaine-avant-services-applicatifs.md).
+[ADR domaine d’abord](../../architecture/general/adr/ADR-2026-08-28-domaine-avant-services-applicatifs.md).
 
 ## Contrats et compatibilité
 
@@ -397,7 +397,7 @@ avec une ancienne version de la clôture automatique.
 
 ## Performance, données et migrations
 
-Cibles de conception selon [P01–P08](../../architecture/transverse/performance-volumetrie.md),
+Cibles de conception selon [P01–P08](../../architecture/general/performance-volumetrie.md),
 **partiellement mesurées, limites au bilan**. Jeu isolé N=1 000 puis 10N=10 000 racines de la famille
 consultée dans un tenant, croissance séparée des tenants étrangers et historiques.
 Tester 25 puis 100 lignes et profondeur 1/20, cache froid/chaud ; charge mixte

@@ -7,7 +7,7 @@
 Ce document decrit les fonctions metier actuellement portees par `localeo-backend`.
 
 La spécification fonctionnelle et technique propre au portail partenaire est
-disponible dans [Localeo Animation](animation/etat-application-backend.md).
+disponible dans [Localeo Animation](animation/archives/etat-application-backend.md).
 
 Le backend couvre une marketplace locale de coffrets digitaux multi-prestations :
 
@@ -594,4 +594,4 @@ Les points suivants sont fonctionnellement identifies comme exigences de mise en
 
 ## Correctifs Marketplace 2026-09-06
 
-Voir [contrat des correctifs MARKET](../specifications/securisation-production/corrections-marketplace-2026-09-06.md).
+Voir [contrat des correctifs MARKET](../specifications/transverses/securisation-production/corrections-marketplace-2026-09-06.md).

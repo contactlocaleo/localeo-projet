@@ -190,7 +190,7 @@ Criteres d'acceptation :
 Criteres d'acceptation :
 - une procedure commercant explique quand et comment contacter le support ;
 - une procedure operateur decrit les etapes de verification et de decision ;
-- la procedure ops/support est documentee dans [docs/ops/exploitation/valider-prestation-mode-secours.md](../../exploitation/exploitation/valider-prestation-mode-secours.md) ;
+- la procedure ops/support est documentee dans [docs/ops/exploitation/valider-prestation-mode-secours.md](../../exploitation/operations-metier/commercant/valider-prestation-mode-secours.md) ;
 - la documentation precise le caractere exceptionnel du mode secours ;
 - les cas de refus, de doute et de controle manuel sont explicitement decrits.
 
@@ -256,7 +256,7 @@ Contraintes d'affichage :
 - L'operateur support est trace par un identifiant texte stable si aucun modele admin dedie n'existe.
 - Si un `admin_id` fiable est disponible dans le back-office, il est stocke ; sinon `operateur_admin_identifiant` texte est obligatoire.
 - `verification_code_created_at` est ajoute en plus de `verification_code`.
-- La procedure ops/support est portee par [docs/ops/exploitation/valider-prestation-mode-secours.md](../../exploitation/exploitation/valider-prestation-mode-secours.md).
+- La procedure ops/support est portee par [docs/ops/exploitation/valider-prestation-mode-secours.md](../../exploitation/operations-metier/commercant/valider-prestation-mode-secours.md).
 - Les evenements d'audit retenus sont `validation.secours.authorized`, `validation.secours.refused`, `validation.secours.control_requested` et `validation.secours.failed`.
 - La logique commune entre validation nominale et `TraiterValidationSecours` doit etre extraite ou partagee pour eviter la duplication des regles metier.
 - Toute utilisation du mode secours doit laisser une trace d'audit dediee.

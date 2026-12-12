@@ -51,7 +51,7 @@ Les compteurs de priorité comptent des **types d’alertes**, pas des personnes
 
 L’installation comme application est facultative. Une connexion réseau reste nécessaire ; les dossiers ne sont pas disponibles hors ligne.
 
-**Pour approfondir :** [guide opérationnel Localeo Ops](../../../exploitation/exploitation/localeo-ops.md).
+**Pour approfondir :** [guide opérationnel Localeo Ops](../../../exploitation/operations-metier/localeo-ops.md).
 
 ## 3. Localeo OnBoard — accompagner un commerçant
 
@@ -106,7 +106,7 @@ Un renvoi d’email, une régénération d’accès ou un remboursement sont des
 
 Dans **Organisations Animation**, distingue **Envoyer la réponse**, qui rend la réponse visible dans le portail de l’organisation, et **Enregistrer la note interne**, qui reste privée Localeo. Le suivi de l’email est distinct de la publication de la réponse.
 
-**Pour approfondir :** [guide opérationnel Localeo Support](../../../exploitation/exploitation/localeo-support.md).
+**Pour approfondir :** [guide opérationnel Localeo Support](../../../exploitation/operations-metier/support/localeo-support.md).
 
 ## 5. Localeo Atelier — préparer un coffret
 
@@ -137,4 +137,4 @@ Sans préparation de formation désignée, reste sur cette présentation. Repèr
 
 Si Atelier n’apparaît pas dans ton menu ou si le lien ne s’ouvre pas, cette lecture suffit pour le premier parcours. Tu peux signaler l’accès absent par message. Les préparations se conservent 30 jours après leur dernière modification.
 
-**Pour approfondir :** [guide Atelier et format d’import](../../../exploitation/technique/localeo-atelier.md), à consulter au moment d’un exercice d’import.
+**Pour approfondir :** [guide Atelier et format d’import](../../../exploitation/operations-metier/localeo-atelier.md), à consulter au moment d’un exercice d’import.

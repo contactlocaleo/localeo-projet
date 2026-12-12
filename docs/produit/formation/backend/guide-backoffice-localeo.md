@@ -589,7 +589,7 @@ Cette categorie couvre tout le cycle financier commercant :
 - suivi des statuts et echecs Stripe.
 
 Les anciens paiements manuels sont decommissionnes. Le pilotage cible est
-documente dans [Piloter les reversements Stripe Connect](../../../exploitation/exploitation/piloter-reversements-stripe-connect.md).
+documente dans [Piloter les reversements Stripe Connect](../../../exploitation/operations-metier/stripe/piloter-reversements-stripe-connect.md).
 
 ### 4.1 `Compte bancaire commercant` decommissionne
 
@@ -1160,4 +1160,4 @@ Un retour en attente ou impossible a verifier ne signifie pas un echec. Verifier
 
 ## Formation aux correctifs Marketplace MARKET-001 a MARKET-010
 
-Les consignes de diagnostic, reprise de paiement et inscription, conditions Pro, continuite participant et livraison sont rassemblees dans le [guide de formation et recette Marketplace](../../../exploitation/guide-corrections-marketplace-2026-09-06.md). Ne pas demander un nouveau paiement lorsqu'un retour est seulement impossible a verifier.
+Les consignes de diagnostic, reprise de paiement et inscription, conditions Pro, continuite participant et livraison sont rassemblees dans le [guide de formation et recette Marketplace](../../../comptes-rendus/migrations/marketplace/guide-corrections-marketplace-2026-09-06.md). Ne pas demander un nouveau paiement lorsqu'un retour est seulement impossible a verifier.

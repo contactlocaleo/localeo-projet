@@ -18,7 +18,7 @@ L'habitant retrouve la réponse et un indicateur non lu dans sa participation
 Live, sans email. Les échanges restent possibles après la fin de l'animation,
 tant que son accès personnel est valide. Aucun module Communication n'est
 nécessaire. En cas de résultat incertain, utilisez **Vérifier l'envoi** avant
-toute relance. La [procédure Messages habitants](../../../exploitation/exploitation/traiter-messages-habitants-animation.md)
+toute relance. La [procédure Messages habitants](../../../exploitation/operations-metier/animation/traiter-messages-habitants-animation.md)
 détaille les accès, les refus et le diagnostic.
 
 ## Gérer les lots de plusieurs animations
@@ -333,7 +333,7 @@ La correction d’une remise erronée exige un motif et conserve la trace initia
 Après une réponse incertaine, consulter le résultat avant de recommencer.
 Les exemplaires restés non attribués peuvent être libérés explicitement après
 les attributions ; un bon déjà attribué ne retourne pas automatiquement au stock.
-Voir la [procédure opératoire](../../../exploitation/exploitation/gerer-bons-numeriques-animation.md).
+Voir la [procédure opératoire](../../../exploitation/operations-metier/animation/gerer-bons-numeriques-animation.md).
 
 ### Parcours communs
 
@@ -353,7 +353,7 @@ Voir la [procédure opératoire](../../../exploitation/exploitation/gerer-bons-n
 
 Consigner l'environnement, les versions, le compte de recette, les résultats et
 les références de corrélation sans enregistrer de credentials. Les preuves locales
-sont dans le [suivi de remédiation](../../../audits/animation/remediation-2026-09-06.md).
+sont dans le [suivi de remédiation](../../../comptes-rendus/audits/animation/remediation-2026-09-06.md).
 
 ## Tombola publique : préparer, publier et suivre
 

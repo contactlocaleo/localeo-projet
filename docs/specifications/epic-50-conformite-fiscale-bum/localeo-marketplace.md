@@ -426,4 +426,4 @@ Le contrat d'evenement Live manquant est decrit dans
 
 ## Correctifs MARKET-002, MARKET-003, MARKET-009 et MARKET-010
 
-Retour de paiement fonde sur le statut backend, acceptation Pro independante du credit et quantite entiere de 1 a 1000 : voir le [contrat correctif](../securisation-production/corrections-marketplace-2026-09-06.md) et la [formation et recette](../../exploitation/guide-corrections-marketplace-2026-09-06.md). Ces controles conditionnent la livraison du parcours credit.
+Retour de paiement fonde sur le statut backend, acceptation Pro independante du credit et quantite entiere de 1 a 1000 : voir le [contrat correctif](../transverses/securisation-production/corrections-marketplace-2026-09-06.md) et la [formation et recette](../../comptes-rendus/migrations/marketplace/guide-corrections-marketplace-2026-09-06.md). Ces controles conditionnent la livraison du parcours credit.

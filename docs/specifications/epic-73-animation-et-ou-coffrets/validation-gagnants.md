@@ -25,7 +25,7 @@ Le domaine Animation porte les transitions. Les commandes de gestion utilisent l
 - L’ouverture dans Live passe par `POST /public/localeo-live/installations/{installation_id}/recompenses/{gain_id}/acces`, dans le périmètre de l’installation, avec une réponse privée sans cache.
 - À la bascule, toute animation dont le tirage initial n’est pas enregistré suit la validation individuelle. Un classement en cours conserve son opération, sa population, ses rangs et ses réservations. Les intentions de préparation de l’ancien circuit restent hors du traitement automatique pour ces résultats. Les résultats déjà enregistrés suivent leur circuit historique et le suivi exploite leurs preuves disponibles.
 
-La [procédure d’exploitation](../../exploitation/exploitation/gerer-tirages-libres-animation.md#bascule-vers-la-validation-individuelle) décrit l’ordre de livraison et la reprise.
+La [procédure d’exploitation](../../exploitation/operations-metier/animation/gerer-tirages-libres-animation.md#bascule-vers-la-validation-individuelle) décrit l’ordre de livraison et la reprise.
 
 ## E73-EVO-DETAIL-ENVOIS-GAGNANTS
 

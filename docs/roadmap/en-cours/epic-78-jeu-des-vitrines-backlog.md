@@ -120,7 +120,7 @@ sont explicitées dans les parcours E78.
   couleur seule. Utiliser les visuels réellement fournis ; ne pas inventer de
   photo de vitrine ni publier une photo dévoilant involontairement la solution.
 - Recherche, listes et bilans bornés côté serveur ; budgets et preuves à prévoir
-  selon la [convention de performance](../../architecture/transverse/performance-volumetrie.md).
+  selon la [convention de performance](../../architecture/general/performance-volumetrie.md).
 
 ### Hors périmètre initial
 

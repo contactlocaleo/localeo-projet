@@ -44,7 +44,7 @@ Les conditions de conception déjà présentes au backlog (recette préalable, p
 - Adoption des orientations : aucune décision encore attendue.
 - A1/F1 : P2, explicitement intégrées par la décision utilisateur ; absentes de la revue graphique initiale.
 
-L'[audit des suites](../../../../../docs/audits/marketplace/localeo-live-workshop-arbitrages-2026-11-18.md)
+L'[audit des suites](../../../../../docs/comptes-rendus/reunions/marketplace/localeo-live-workshop-arbitrages-2026-11-18.md)
 et le [cadrage canonique E73-WL](../../../../../docs/roadmap/terminees/epic-73-animation-et-ou-coffrets-backlog.md#workshop-live-20261118)
 distinguent évolutions, corrections conditionnelles et preuves manquantes.
 Aucune implémentation ni autorisation de lancement n'est déduite de ce cadrage.

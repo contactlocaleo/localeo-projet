@@ -532,4 +532,4 @@ Le parcours professionnel Ã©tend ce modÃ¨le avec une gestion unitaire des co
 
 ## Correctifs de securite du 6 septembre 2026
 
-Voir le [contrat des correctifs MARKET](../../specifications/securisation-production/corrections-marketplace-2026-09-06.md), qui complete les parcours et les regles de livraison.
+Voir le [contrat des correctifs MARKET](../../specifications/transverses/securisation-production/corrections-marketplace-2026-09-06.md), qui complete les parcours et les regles de livraison.

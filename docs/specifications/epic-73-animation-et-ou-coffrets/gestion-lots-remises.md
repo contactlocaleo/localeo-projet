@@ -688,7 +688,7 @@ ou refus explicite, aucun worker par destinataire. Les budgets ci-dessus sont
 des **objectifs mesurés localement, avec GL-16 encore partiel** : la synthèse
 dépasse 500 ms p95 après croissance étrangère. Les rapports et limites sont
 consignés dans le [bilan](verification-livraison.md), selon
-[la convention de volumétrie](../../architecture/transverse/performance-volumetrie.md)
+[la convention de volumétrie](../../architecture/general/performance-volumetrie.md)
 avant activation ; un index présent ou une page limitée ne constitue pas cette preuve.
 
 ## Critères et matrice de traçabilité
@@ -719,7 +719,7 @@ de remise.
 | GL-17 | Migration additive, reprise et coexistence sans réémission historique ni conversion des états | Migration aller/reprise sur base jetable ; ancien client/nouveau backend ; canaux désactivés | Registre démonstration/restauration et procédures de livraison |
 | GL-18 | Aucun contournement de périmètre, rôle, continuité ou consommation Pro/Coffrets | Domaine/API : lecteur, autre organisation/commune, droits retirés ; non-régression QR/PIN et prestations | Contrats partagés, conservation et supervision ERP existante |
 
-Les règles de [pages de gestion](../../architecture/transverse/conventions-backoffice.md#ux-des-pages-de-gestion-erp)
+Les règles de [pages de gestion](../../architecture/general/conventions-backoffice.md#ux-des-pages-de-gestion-erp)
 ERP-UX-02 à 09 et 11/12 servent de checklist de parcours : cible, action, portée,
 comparaison, confirmation, continuité et états accessibles. Cette évolution
 ne crée pas de page SQLAdmin ; aucune refonte de l’ERP n’est nécessaire.
@@ -870,6 +870,6 @@ consignés dans l’historique du dossier.
   gestionnaire dans Animation.
 - La recette de démonstration récupère le numéro via une lecture personnelle
   avant de confirmer la remise. Les essais et la bascule du backend sont
-  décrits dans la [procédure de configuration](../../exploitation/technique/configurer-epic-73.md#numero-de-retrait-des-lots-externes).
+  décrits dans la [procédure de configuration](../../exploitation/environnements/configurer-epic-73.md#numero-de-retrait-des-lots-externes).
 
 [Bilan de vérification locale](verification-livraison.md#numéro-de-retrait-des-lots-externes--29-novembre-2026).

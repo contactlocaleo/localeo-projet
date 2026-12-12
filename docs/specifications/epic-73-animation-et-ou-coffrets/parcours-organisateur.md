@@ -8,7 +8,7 @@ La fiche E85 ouvre **Vue d’ensemble**. La rubrique de travail suit l’état c
 ## Évolution du 18 novembre 2026 — suivi Animation et Pro
 
 **E73-EVO-SUIVI-ANIMATION** applique les cinq améliorations de l’[audit de
-brainstorming du 17 novembre](../../audits/localeo-animation-pro-suivi-brainstorming-2026-11-17.md).
+brainstorming du 17 novembre](../../comptes-rendus/reunions/localeo-animation-pro-suivi-brainstorming-2026-11-17.md).
 Le demandeur a explicitement sélectionné ce rapport le 18 novembre : **message
 explicatif au scanner, sans nouvelle confirmation de sortie**. Le rapport
 « décisions UX » et son complément passeport restent distincts ; leur nouveau
@@ -230,7 +230,7 @@ Version du **17 novembre 2026** — **E73-EVO-PARCOURS-ORGANISATEUR**.
 extension sont réalisés ; le bilan de réalisation et les limites de recette
 figurent en fin de document. L'état historique de l'EPIC 73 reste conservé.
 
-Spécification des **six améliorations** demandées après l'[audit initial](../../audits/animation/localeo-animation-utilisabilite-pilotage-2026-11-17.md) et sa [contre-expertise indépendante](../../audits/animation/localeo-animation-contre-expertise-ux-2026-11-17.md). La demande de spécification adopte les orientations et les propositions d'arbitrage décrites ici ; la demande suivante autorise leur implémentation. Les constats et limites de preuve des rapports restent distincts des comportements cibles.
+Spécification des **six améliorations** demandées après l'[audit initial](../../comptes-rendus/audits/animation/localeo-animation-utilisabilite-pilotage-2026-11-17.md) et sa [contre-expertise indépendante](../../comptes-rendus/audits/animation/localeo-animation-contre-expertise-ux-2026-11-17.md). La demande de spécification adopte les orientations et les propositions d'arbitrage décrites ici ; la demande suivante autorise leur implémentation. Les constats et limites de preuve des rapports restent distincts des comportements cibles.
 
 Suivi : [backlog E73](../../roadmap/terminees/epic-73-animation-et-ou-coffrets-backlog.md) et [roadmap commune](../../roadmap/README.md). La clôture historique de l'EPIC 73 et les réserves des extensions antérieures sont conservées. **PO-01 à PO-30** complètent les critères existants ; les six **CU-01 à CU-06** restent la référence de création homogène, sans seconde définition ni nouvelle numérotation.
 
@@ -503,7 +503,7 @@ Le générateur de démonstration reste dans Backend ; adapter ses scénarios se
 
 ## 8. Performance et volumétrie
 
-Appliquer la [convention transverse](../../architecture/transverse/performance-volumetrie.md). Les pages et projections existantes gardent leurs bornes ; cette évolution n'autorise aucun parcours exhaustif pour choisir un écran ou produire une alerte.
+Appliquer la [convention transverse](../../architecture/general/performance-volumetrie.md). Les pages et projections existantes gardent leurs bornes ; cette évolution n'autorise aucun parcours exhaustif pour choisir un écran ou produire une alerte.
 
 | Famille / propriétaire | Borne et coût de conception | Preuve attendue avant activation |
 | --- | --- | --- |
@@ -530,7 +530,7 @@ Plan de preuve établi pendant la **spécification** : les mentions « non exéc
 | PO-25/26 — fin et dossiers ; domaine fin/gains + Animation | Domaine/API fin existants et navigateur `productivity-operations` à étendre : opération en cours, dossier ciblé, refus/conflit, retour filtré, gel terminal et seule exception `FORCER_RETRAIT` autorisée par le serveur. **Non exécuté.** | FA/AP restent canoniques ; liens et aide de fin à actualiser. | Tirage requis/non requis, gain sans dossier, droits retirés, filtres À résoudre/Tous. | Aucune activation implicite CAF ; versions et confirmations conservées. |
 | PO-27 à PO-30 — réemploi ; NouvelleEdition + application + Animation | Tests domaine `test_valorisation_animation_dedicated.py`, application `test_editions_reemploi_autorisations.py`, API `test_valorisation_animation.py` et `animation-cloning.test.mjs`/navigateur à compléter : matrice de sections, provenance, médias révoqués, source modifiée et résultat perdu. **Non exécuté.** | CL reste canonique ; capacités réelles et revalidations expliquées ; pas de copie étendue. | Chaque moteur/variante exposé, textes seuls, scénario compatible/refusé, visuels contrôlés/non réutilisables. | Pas de migration de copie prévue ; conserver réserves CL-11 ; une extension du support nécessite sa propre conception. |
 
-Règles de gestion applicables : **ERP-UX-01/02** pour guide, fiche et identité de cible ; **03/07** pour actions/refus/résultats ; **04/11** pour listes, chiffres et bornes ; **05/06/08** pour édition, saisie et retour ; **09/10** pour états locaux et accessibilité ; **12** pour recette et documentation. Utiliser la [checklist canonique](../../architecture/transverse/conventions-backoffice.md#ux-des-pages-de-gestion-erp) sur chaque parcours effectivement modifié.
+Règles de gestion applicables : **ERP-UX-01/02** pour guide, fiche et identité de cible ; **03/07** pour actions/refus/résultats ; **04/11** pour listes, chiffres et bornes ; **05/06/08** pour édition, saisie et retour ; **09/10** pour états locaux et accessibilité ; **12** pour recette et documentation. Utiliser la [checklist canonique](../../architecture/general/conventions-backoffice.md#ux-des-pages-de-gestion-erp) sur chaque parcours effectivement modifié.
 
 ### Protocole d'usage et validation des bénéfices
 
@@ -750,7 +750,7 @@ pas les tests.
 | --- | --- |
 | Contrats/consommateurs | E41 régénéré depuis Backend, copie Animation identique ; SHA256 `f378f8823fd4d4e20b673865889968c61a47b19146eebab1b1df519a65b42bf9`. Anciens lecteurs sans opt-in conservés. E42 non concerné : aucune route habitant modifiée. |
 | Données/migration | Aucune migration DDL : reçu, verrou, colonnes et unicité existants. Minimisation/purge adaptées sans réécriture rétroactive des anciennes clés absentes. |
-| Exploitation | [Ordre de livraison et conservation](../../exploitation/technique/configurer-epic-73.md#parcours-organisateur--réalisation-locale-du-17-novembre-2026) ; aucun nouveau flag, secret, fournisseur ou job. Retour arrière conservant les tombstones. |
+| Exploitation | [Ordre de livraison et conservation](../../exploitation/environnements/configurer-epic-73.md#parcours-organisateur--réalisation-locale-du-17-novembre-2026) ; aucun nouveau flag, secret, fournisseur ou job. Retour arrière conservant les tombstones. |
 | Démonstration | Pas de nouveau champ persistant ni de règle de génération : générateur inchangé. Fixtures navigateur enrichies pour permissions, corrections, reçus et capacités ; génération réelle non exécutée. |
 | ERP/Pro/Live/Coffrets | Aucun comportement consommateur modifié ; responsabilités et attentes Pro/Localeo expliquées, sans action à leur place. Pas de paiement ou de publication implicite. |
 | Performance | Pas de nouveau polling, agrégateur global ou balayage de listes. Nouvelle lecture de reçu bornée par clé ; arrivée Bilan réutilisant ses lectures. Mesures N/10N et hébergées nouvelles non exécutées ; AP-22/CL-11/GL-16 conservées. |
@@ -782,7 +782,7 @@ qualification, puis une livraison distincte lorsqu'elle est demandée.
 
 ## Guide utilisateur Animation - 21 novembre 2026
 
-Un [guide didactique illustré](../../../livrables/formation/animation/guide-quotidien-localeo-animation.pdf)
+Un [guide didactique illustré](../../produit/formation/animation/guide-quotidien-localeo-animation.pdf)
 accompagne le fonctionnement de la plateforme pour les organisateurs :
 repères d’accueil, création, commerçants et préparation, dotation, publication,
 communication, suivi, clôture, tirage, remise des lots, résultats et compte.

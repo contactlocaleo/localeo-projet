@@ -130,7 +130,7 @@ ni l'offre commerciale, ni les règles de progression, de passage ou de gain E79
   retour clair après réponse, indices et aide faciles à distinguer. Les éléments
   graphiques proviennent des médias réellement préparés et validés.
 - Listes, états de jeu et traitements de génération bornés ; mesures et budgets
-  selon la [convention de performance](../../architecture/transverse/performance-volumetrie.md).
+  selon la [convention de performance](../../architecture/general/performance-volumetrie.md).
 
 ### Hors périmètre proposé pour une V1 simple
 

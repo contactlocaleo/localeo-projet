@@ -467,7 +467,7 @@ Routes documentation :
   sous `docs/ops`, sans autoriser de sortie de ce répertoire.
 - `/internal/docs/procedures` génère le catalogue des procédures depuis
   `docs/ops/technique/` et `docs/ops/exploitation/`.
-- `/internal/docs/reversements` lit [docs/ops/exploitation/piloter-reversements-stripe-connect.md](../../exploitation/exploitation/piloter-reversements-stripe-connect.md).
+- `/internal/docs/reversements` lit [docs/ops/exploitation/piloter-reversements-stripe-connect.md](../../exploitation/operations-metier/stripe/piloter-reversements-stripe-connect.md).
 
 ## 11. Integrations
 
@@ -535,4 +535,4 @@ Routes documentation :
 
 ## Correctifs Marketplace 2026-09-06
 
-Voir [contrat des correctifs MARKET](../../specifications/securisation-production/corrections-marketplace-2026-09-06.md).
+Voir [contrat des correctifs MARKET](../../specifications/transverses/securisation-production/corrections-marketplace-2026-09-06.md).

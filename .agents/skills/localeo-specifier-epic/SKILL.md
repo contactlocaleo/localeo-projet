@@ -18,7 +18,7 @@ Examiner l'existant et l'état produit courant. Décrire les acteurs, précondit
 
 ## Conception détaillée
 
-1. Partir des critères et décisions du lot. Identifier les règles et leur propriétaire, puis les points d'entrée et consommateurs réels. Décrire les contrats, transitions, permissions, effets secondaires, concurrence et reprise selon les risques. [Invariants et contrats](../localeo-invariants/SKILL.md) · [Modèle d'architecture](../../../docs/architecture/templates/epic-architecture-template.md)
+1. Partir des critères et décisions du lot. Identifier les règles et leur propriétaire, puis les points d'entrée et consommateurs réels. Décrire les contrats, transitions, permissions, effets secondaires, concurrence et reprise selon les risques. [Invariants et contrats](../localeo-invariants/SKILL.md) · [Modèle d'architecture](../../../docs/templates/epic-architecture-template.md)
 2. Identifier le schéma de départ, les données héritées et les couples code–schéma qui doivent fonctionner pendant la bascule. Préciser l'ordre, la reprise et les preuves prévues pour les migrations, le générateur et les consommateurs affectés. Définir les budgets concernés et les mesures de coût unitaire, de volumétrie ou de charge à produire. [Conception et preuves](../../../docs/organisation/cycle-epic.md#conception-détaillée)
 3. Sélectionner les profils utiles selon les risques. Pour chaque délégation, préciser l'autorisation, la question, les chemins ou le diff et la révision. Attendre les sources effectivement lues, la nature des preuves et les limites. Intégrer les constats et tracer les suites dans le bilan existant. [Contrôles selon le risque](../../../docs/organisation/cycle-epic.md#choisir-les-contrôles-et-la-revue-selon-le-risque)
 

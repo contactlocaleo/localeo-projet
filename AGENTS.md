@@ -1,11 +1,11 @@
 # Guide transverse Localeo
 
-Lire le [README](README.md), puis les instructions locales des applications touchées et les sections de spécification utiles au parcours ou contrat modifié. Dans les README applicatifs, sélectionner les prérequis, commandes et repères du périmètre ; les historiques liés ne sont pas une lecture préalable systématique. L'[index des conventions](docs/architecture/transverse/README.md) sert à sélectionner les règles utiles ; ne pas charger tous les backlogs et historiques à chaque tâche.
+Lire le [README](README.md), puis les instructions locales des applications touchées et les sections de spécification utiles au parcours ou contrat modifié. Dans les README applicatifs, sélectionner les prérequis, commandes et repères du périmètre ; les historiques liés ne sont pas une lecture préalable systématique. L'[index des conventions](docs/architecture/general/README.md) sert à sélectionner les règles utiles ; ne pas charger tous les backlogs et historiques à chaque tâche.
 
 - Conserver les cinq dépôts Git indépendants. Documenter les applications affectées et les contrats partagés ; ne pas créer une documentation concurrente par application.
 - Le domaine backend porte les règles métier ; l’application orchestre et les interfaces présentent. Respecter les instructions techniques locales.
-- Pour les interfaces de gestion, respecter la [recherche et l’actualisation ciblée des résultats](docs/architecture/transverse/conventions-backoffice.md#recherche-et-actualisation-ciblée-des-résultats) : préserver formulaire, filtres, navigation et focus lors d’une lecture locale.
-- Pour une évolution ERP, appliquer les [règles UX des pages de gestion](docs/architecture/transverse/conventions-backoffice.md#ux-des-pages-de-gestion-erp) dès la conception et utiliser leur checklist pour la recette du parcours concerné.
+- Pour les interfaces de gestion, respecter la [recherche et l’actualisation ciblée des résultats](docs/architecture/general/conventions-backoffice.md#recherche-et-actualisation-ciblée-des-résultats) : préserver formulaire, filtres, navigation et focus lors d’une lecture locale.
+- Pour une évolution ERP, appliquer les [règles UX des pages de gestion](docs/architecture/general/conventions-backoffice.md#ux-des-pages-de-gestion-erp) dès la conception et utiliser leur checklist pour la recette du parcours concerné.
 - Les statuts de la roadmap commune priment sur les anciens détails de story. Ne pas transformer une divergence historique en nouvel arbitrage implicite.
 - Modifier les sources canoniques ici, y compris les contrats OpenAPI documentaires du backend. Les lecteurs utilisent ce dépôt ou un bundle de déploiement généré depuis documentation.exports.json, contrôlé par empreintes et non versionné dans le backend.
 - Conserver les générateurs et outils exécutables dans leur dépôt applicatif. Les contrats embarqués par les frontends restent auprès de leurs consommateurs. Ne pas déplacer les données de démonstration, secrets, imports ou sorties de travail dans ce dépôt documentaire.
@@ -18,7 +18,7 @@ Les guides voisins ne sont pas hérités automatiquement : leurs AGENTS.md renvo
 
 ## Invariants et vérification
 
-Avant une modification métier, identifier la règle qui doit rester vraie, son propriétaire dans le domaine, ses entrées API/ERP/batch et le comportement observable à tester. Utiliser la [matrice de contrôles](docs/architecture/transverse/controle-architecture.md) pour choisir les preuves. Les routes, vues et tâches ne doivent pas réimplémenter cette règle.
+Avant une modification métier, identifier la règle qui doit rester vraie, son propriétaire dans le domaine, ses entrées API/ERP/batch et le comportement observable à tester. Utiliser la [matrice de contrôles](docs/architecture/general/controle-architecture.md) pour choisir les preuves. Les routes, vues et tâches ne doivent pas réimplémenter cette règle.
 
 Choisir les tests selon le changement ; un build ou un test d’import ne prouve pas un invariant métier. Distinguer succès, échec, contrôle non exécuté et dette préexistante. Ne pas affaiblir une assertion ni ajouter un skip pour obtenir un résultat vert.
 

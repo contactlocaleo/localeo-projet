@@ -28,7 +28,7 @@ Les exemples sont conçus comme des couvertures Live lumineuses, lisibles en vig
 
 ## Visuels de repli du catalogue
 
-Chaque modèle dispose d’une **illustration de repli sobre, contemporaine et non photographique**. Un motif centré évoque le type d’animation et se reconnaît à 44 × 44 px. Les six modèles déjà implémentés disposent chacun d’un fichier WebP carré de 216 × 216 px sous 15 Kio. [Visuels et consignes de génération](../../../livrables/design/animation/epic-85-parcours-organisateur/visuels-de-repli/README.md)
+Chaque modèle dispose d’une **illustration de repli sobre, contemporaine et non photographique**. Un motif centré évoque le type d’animation et se reconnaît à 44 × 44 px. Les six modèles déjà implémentés disposent chacun d’un fichier WebP carré de 216 × 216 px sous 15 Kio. [Visuels et consignes de génération](visuels-de-repli/README.md)
 
 Lors de l’ajout d’un modèle au catalogue, générer et livrer son illustration de repli en plus des **trois exemples sélectionnables**. Référencer le visuel de repli par le code du modèle. Il est destiné aux miniatures de Localeo Animation pour les éditions sans visuel enregistré.
 

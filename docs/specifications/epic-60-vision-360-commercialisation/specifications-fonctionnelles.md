@@ -16,7 +16,7 @@ compatibilite ; le plafond absolu prix >= reversements reste applicable.
 
 La préparation assistée de coffrets dans **Localeo Atelier** est décrite par
 l'[EPIC 66](../epic-66-localeo-atelier/README.md) et son
-[guide opérateur et exploitation](../../exploitation/technique/localeo-atelier.md).
+[guide opérateur et exploitation](../../exploitation/operations-metier/localeo-atelier.md).
 Elle compose des brouillons dans la transaction ERP existante ; les contrôles
 commerciaux, la qualification et la publication restent dans le dossier canonique.
 

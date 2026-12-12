@@ -38,7 +38,7 @@ Les identifiants **CL-01 à CL-06** sont ceux de la spécification.
 | Persistance | **Concernée** · Migration PostgreSQL `v334` pour les clés, les demandes de vérification et le rattachement des sessions. |
 | Démonstration | **Concernée pour la recette** · Utiliser les comptes synthétiques et créer les clés depuis leur navigateur. |
 | Documentation fonctionnelle | **Concernée** · [Guide Commerçant](../../produit/formation/commercant/guide-quotidien-commercant.md), captures et PDF embarqué. Le guide Animation couvre un autre parcours de connexion. |
-| Exploitation | **Concernée** · `LOCALEO_PRO_PASSKEY_ORIGIN` sur le backend, migration avant livraison du backend, puis livraison de Pro. [Procédure de configuration et de bascule](../../exploitation/exploitation/localeo-ops.md#authentification-localeo-pro). |
+| Exploitation | **Concernée** · `LOCALEO_PRO_PASSKEY_ORIGIN` sur le backend, migration avant livraison du backend, puis livraison de Pro. [Procédure de configuration et de bascule](../../exploitation/operations-metier/localeo-ops.md#authentification-localeo-pro). |
 
 ## Vérifications restant à mener
 

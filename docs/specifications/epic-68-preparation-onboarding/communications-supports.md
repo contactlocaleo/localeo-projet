@@ -39,7 +39,7 @@ capacité pendant la plage de remise. Le traitement conserve sa limite de
 Le délai entre deux passages relève du backend et de sa supervision dans
 Localeo Ops. Les guides Commerçant et Animation décrivent les actions
 utilisateur et les communications reçues. La
-[procédure d’exploitation](../../exploitation/technique/planifier-et-superviser-batchs.md#préparation-des-rendez-vous-commerçants-toutes-les-dix-minutes)
+[procédure d’exploitation](../../exploitation/batchs/planifier-et-superviser-batchs.md#préparation-des-rendez-vous-commerçants-toutes-les-dix-minutes)
 décrit le contrôle de la cadence effective et du stock en attente après livraison.
 
 ## Enveloppe et données
@@ -208,7 +208,7 @@ public en substitution silencieuse.
 `sms.erp.onboard.pack.enabled`, `sms.erp.onboard.rappel.enabled` et
 `sms.erp.onboard.secours.enabled`. Chaque SMS occupe un segment au maximum.
 Le pack e-mail reste disponible en l’absence de SMS nominal. Un rappel ou un
-secours désactivé reste indisponible dans le dossier. [Réglage des parcours SMS](../../exploitation/technique/reference-configuration-environnement.md#activer-les-sms-par-parcours)
+secours désactivé reste indisponible dans le dossier. [Réglage des parcours SMS](../../exploitation/environnements/reference-configuration-environnement.md#activer-les-sms-par-parcours)
 
 **Nominal, après acceptation certaine du pack e-mail**
 
@@ -239,7 +239,7 @@ du contact dans l’aperçu. Le backend compte les segments sur le texte affich�
 La confirmation et la remise portent sur cet aperçu. Le SMS éventuel reste
 absent si aucun texte compatible n’est possible. Les liens d’accès à la
 préparation figurent dans l’e-mail. Un numéro absent ou invalide reste visible
-dans le dossier. [Calcul du budget SMS](../../exploitation/technique/reprendre-notifications-sortantes.md#sms-désactivés-ou-hors-budget)
+dans le dossier. [Calcul du budget SMS](../../exploitation/batchs/reprendre-notifications-sortantes.md#sms-désactivés-ou-hors-budget)
 
 Si le parcours est désactivé, le texte excède un segment ou un lien est périmé,
 un SMS historique autorisé ou en échec certain passe à `ANNULEE` avant remise.

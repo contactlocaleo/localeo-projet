@@ -205,4 +205,4 @@ le [registre](../../specifications/epic-53-tombola-locale/registre-arbitrages.md
 
 ### Correctifs ANIM de préproduction — 7 septembre 2026
 
-Les critères de qualification, clôture, calendrier et suivi sont complétés par les [contrats corrigés](../../specifications/securisation-production/contrats-animation.md) et la [formation](../../produit/formation/animation/guide-animation-preproduction.md). Le statut produit de cette epic reste inchangé. Les preuves de test et les conditions d’activation figurent dans le [suivi de remédiation](../../audits/animation/remediation-2026-09-06.md).
+Les critères de qualification, clôture, calendrier et suivi sont complétés par les [contrats corrigés](../../specifications/transverses/securisation-production/contrats-animation.md) et la [formation](../../produit/formation/animation/guide-animation-preproduction.md). Le statut produit de cette epic reste inchangé. Les preuves de test et les conditions d’activation figurent dans le [suivi de remédiation](../../comptes-rendus/audits/animation/remediation-2026-09-06.md).

@@ -153,7 +153,7 @@ publiées avec des dates historiques. Le guide Animation couvre la programmation
 et la procédure éditoriale couvre l’ERP. Le parcours de programmation est réservé
 à l’ERP et à Animation.
 
-Voir la [configuration de l’ordonnanceur](../../exploitation/technique/planifier-et-superviser-batchs.md#actualités-localeo-live-à-heure-pleine).
+Voir la [configuration de l’ordonnanceur](../../exploitation/batchs/planifier-et-superviser-batchs.md#actualités-localeo-live-à-heure-pleine).
 
 ### Vérifications locales
 

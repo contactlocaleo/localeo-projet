@@ -8,7 +8,7 @@
   recevoir une preuve durable et suivre le traitement de sa demande.
 - Dependances : Epic 7 (acces achat), Epic 8 (support), Epic 20 (remboursements),
   Epic 22 (timeline), Epic 38 (documents), Epic 39 (Stripe), Epic 51 (vision achat).
-- Origine : [revue finale des documents juridiques V1](../../juridique/REVUE_FINALE_V1_2026-09-13.md),
+- Origine : [revue finale des documents juridiques V1](../../comptes-rendus/audits/juridique/REVUE_FINALE_V1_2026-09-13.md),
   points 1.1 et 1.2 ; CGV Marketplace, article 8, et formulaire de retractation V1.
 
 ## Probleme et resultat attendu

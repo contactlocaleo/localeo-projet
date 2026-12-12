@@ -316,8 +316,8 @@ Changements :
 
 ### Documentation
 
-- Mettre à jour [docs/specification/specification-version-actuelle.md](../espace-commercant/README.md) après validation de la spec.
-- Mettre à jour [docs/backlog/spec-validation-prestation-openapi-mapping.md](../validation-prestations/contrats-api.md), qui décrit encore l'ancien contrat avec `qr_commercant`.
+- Mettre à jour [docs/specification/specification-version-actuelle.md](../transverses/espace-commercant/README.md) après validation de la spec.
+- Mettre à jour [docs/backlog/spec-validation-prestation-openapi-mapping.md](../transverses/validation-prestations/contrats-api.md), qui décrit encore l'ancien contrat avec `qr_commercant`.
 
 ## États et erreurs
 

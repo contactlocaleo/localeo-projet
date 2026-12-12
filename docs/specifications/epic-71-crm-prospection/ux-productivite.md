@@ -1,7 +1,7 @@
 # E71-EVOL-10 — UX quotidienne et productivité
 
 **12 novembre 2026 · spécification V1.6 · six lots implémentés, recette locale.**
-[Audit et preuves](../../audits/backend/localeo-crm-ux-productivite-2026-11-12.md),
+[Audit et preuves](../../comptes-rendus/audits/backend/localeo-crm-ux-productivite-2026-11-12.md),
 [backlog canonique](../../roadmap/en-cours/epic-71-crm-prospection-animation-coffrets-pro-backlog.md),
 [architecture](architecture-contrats.md), [bilan](verification-livraison.md).
 
@@ -111,7 +111,7 @@ précédentes sont invalidées ; une nouvelle recherche repart en première page
 Les retours par historique et depuis une fiche conservent leur contexte existant.
 Une perte d’accès continue de retirer toute la surface privée.
 
-Application directe de la [convention commune d’actualisation ciblée](../../architecture/transverse/conventions-backoffice.md#recherche-et-actualisation-ciblée-des-résultats),
+Application directe de la [convention commune d’actualisation ciblée](../../architecture/general/conventions-backoffice.md#recherche-et-actualisation-ciblée-des-résultats),
 désormais exigée pour les évolutions des interfaces de gestion. Preuves et
 impacts dans le [bilan du correctif](verification-livraison.md#correctif-du-17-novembre-2026--filtres-et-recherche-des-prospects).
 

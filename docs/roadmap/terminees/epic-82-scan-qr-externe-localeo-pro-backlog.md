@@ -4,7 +4,7 @@
 
 - **État produit · Terminée sur TEST le 24 novembre 2026**, selon la [roadmap commune](../README.md). Le porteur produit confirme la validation en tests et demande la clôture. [Bilan de clôture](../../specifications/epic-82-scan-qr-externe-localeo-pro/README.md#clôture-sur-test-le-24-novembre-2026)
 - Décisions utilisateur : inclure les QR Coffret, participant Animation et bon numérique. L’analyse démarre automatiquement après connexion si nécessaire. Le commerçant confirme l’action finale. Le navigateur mobile suffit. Le scanner historique doit continuer à fonctionner comme aujourd’hui.
-- Socles : [scan professionnel](../../specifications/validation-prestations/scan-commercant.md), [E72 — accès salariés](../../specifications/epic-72-acces-salaries/README.md), [E73 — remise des bons](../../specifications/epic-73-animation-et-ou-coffrets/dotation-lots.md) et [E80 — fiabilité et reprise](../en-cours/epic-80-fiabilite-parcours-localeo-pro-backlog.md). E82 ajoute l’entrée depuis le téléphone aux trois familles de QR. E80 traite la fiabilité du parcours Animation dans Pro.
+- Socles : [scan professionnel](../../specifications/transverses/validation-prestations/scan-commercant.md), [E72 — accès salariés](../../specifications/epic-72-acces-salaries/README.md), [E73 — remise des bons](../../specifications/epic-73-animation-et-ou-coffrets/dotation-lots.md) et [E80 — fiabilité et reprise](../en-cours/epic-80-fiabilite-parcours-localeo-pro-backlog.md). E82 ajoute l’entrée depuis le téléphone aux trois familles de QR. E80 traite la fiabilité du parcours Animation dans Pro.
 
 ## Problème et résultat attendu
 

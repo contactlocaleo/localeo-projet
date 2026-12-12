@@ -2,8 +2,8 @@
 
 > **Cadrage historique, non applicable comme contrat courant.** Le parcours
 > à deux scans, ses API cibles et son modèle proposé sont conservés pour leur
-> provenance. Le [mapping de validation](../validation-prestations/contrats-api.md)
-> et les [règles corrigées](../securisation-production/corrections-commercant-2026-09-05.md) portent le parcours
+> provenance. Le [mapping de validation](../transverses/validation-prestations/contrats-api.md)
+> et les [règles corrigées](../transverses/securisation-production/corrections-commercant-2026-09-05.md) portent le parcours
 > documenté : QR client/coffret dans un corps JSON, puis validation autorisée par
 > la session commerçant. Ce document ne justifie pas une nouvelle authentification
 > du commerçant à chaque prestation.

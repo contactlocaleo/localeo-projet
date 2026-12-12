@@ -7,15 +7,15 @@
     },
     {
       "path": "docs/juridique/PLAN_PUBLICATION_DOCUMENTS_JURIDIQUES_2026-09-14.md",
-      "source_path": "docs/juridique/PLAN_PUBLICATION_DOCUMENTS_JURIDIQUES_2026-09-14.md"
+      "source_path": "docs/juridique/publication/PLAN_PUBLICATION_DOCUMENTS_JURIDIQUES_2026-09-14.md"
     },
     {
       "path": "docs/juridique/REVUE_FINALE_V1_2026-09-13.md",
-      "source_path": "docs/juridique/REVUE_FINALE_V1_2026-09-13.md"
+      "source_path": "docs/comptes-rendus/audits/juridique/REVUE_FINALE_V1_2026-09-13.md"
     },
     {
       "path": "docs/juridique/SUIVI_CORRECTIONS_V1_2026-09-13.md",
-      "source_path": "docs/juridique/SUIVI_CORRECTIONS_V1_2026-09-13.md"
+      "source_path": "docs/comptes-rendus/audits/juridique/SUIVI_CORRECTIONS_V1_2026-09-13.md"
     },
     {
       "path": "docs/juridique/animation/LOCALEO - Annexe protection des données partenaire Animation - V1.pdf",
@@ -91,7 +91,7 @@
     },
     {
       "path": "docs/ops/MODELE-PROCEDURE.md",
-      "source_path": "docs/exploitation/MODELE-PROCEDURE.md"
+      "source_path": "docs/templates/MODELE-PROCEDURE.md"
     },
     {
       "path": "docs/ops/README.md",
@@ -99,7 +99,7 @@
     },
     {
       "path": "docs/ops/animation-session-navigateur.md",
-      "source_path": "docs/architecture/transverse/authentification/animation-session-navigateur.md"
+      "source_path": "docs/architecture/animation/session-navigateur.md"
     },
     {
       "path": "docs/ops/dashboard-commercial-backoffice.md",
@@ -139,135 +139,135 @@
     },
     {
       "path": "docs/ops/exploitation/README.md",
-      "source_path": "docs/exploitation/exploitation/README.md"
+      "source_path": "docs/exploitation/operations-metier/README.md"
     },
     {
       "path": "docs/ops/exploitation/activer-epic-50.md",
-      "source_path": "docs/exploitation/exploitation/activer-epic-50.md"
+      "source_path": "docs/exploitation/operations-metier/activer-epic-50.md"
     },
     {
       "path": "docs/ops/exploitation/annuler-validation-prestation.md",
-      "source_path": "docs/exploitation/exploitation/annuler-validation-prestation.md"
+      "source_path": "docs/exploitation/operations-metier/commercant/annuler-validation-prestation.md"
     },
     {
       "path": "docs/ops/exploitation/corriger-accents-contenus-animation.md",
-      "source_path": "docs/exploitation/exploitation/corriger-accents-contenus-animation.md"
+      "source_path": "docs/exploitation/donnees/corriger-accents-contenus-animation.md"
     },
     {
       "path": "docs/ops/exploitation/creer-offre-animation.md",
-      "source_path": "docs/exploitation/exploitation/creer-offre-animation.md"
+      "source_path": "docs/exploitation/operations-metier/animation/creer-offre-animation.md"
     },
     {
       "path": "docs/ops/exploitation/desactiver-antivirus-documentaire.md",
-      "source_path": "docs/exploitation/exploitation/desactiver-antivirus-documentaire.md"
+      "source_path": "docs/exploitation/environnements/desactiver-antivirus-documentaire.md"
     },
     {
       "path": "docs/ops/exploitation/gerer-acces-animation.md",
-      "source_path": "docs/exploitation/exploitation/gerer-acces-animation.md"
+      "source_path": "docs/exploitation/operations-metier/animation/gerer-acces-animation.md"
     },
     {
       "path": "docs/ops/exploitation/gerer-secret-pagination-api.md",
-      "source_path": "docs/exploitation/exploitation/gerer-secret-pagination-api.md"
+      "source_path": "docs/exploitation/environnements/gerer-secret-pagination-api.md"
     },
     {
       "path": "docs/ops/exploitation/gerer-souscriptions-animation.md",
-      "source_path": "docs/exploitation/exploitation/gerer-souscriptions-animation.md"
+      "source_path": "docs/exploitation/operations-metier/animation/gerer-souscriptions-animation.md"
     },
     {
       "path": "docs/ops/exploitation/gerer-tirages-libres-animation.md",
-      "source_path": "docs/exploitation/exploitation/gerer-tirages-libres-animation.md"
+      "source_path": "docs/exploitation/operations-metier/animation/gerer-tirages-libres-animation.md"
     },
     {
       "path": "docs/ops/exploitation/gerer-bons-numeriques-animation.md",
-      "source_path": "docs/exploitation/exploitation/gerer-bons-numeriques-animation.md"
+      "source_path": "docs/exploitation/operations-metier/animation/gerer-bons-numeriques-animation.md"
     },
     {
       "path": "docs/ops/exploitation/importer-commercants-animation.md",
-      "source_path": "docs/exploitation/exploitation/importer-commercants-animation.md"
+      "source_path": "docs/exploitation/operations-metier/animation/importer-commercants-animation.md"
     },
     {
       "path": "docs/ops/exploitation/localeo-ops.md",
-      "source_path": "docs/exploitation/exploitation/localeo-ops.md"
+      "source_path": "docs/exploitation/operations-metier/localeo-ops.md"
     },
     {
       "path": "docs/ops/exploitation/localeo-support.md",
-      "source_path": "docs/exploitation/exploitation/localeo-support.md"
+      "source_path": "docs/exploitation/operations-metier/support/localeo-support.md"
     },
     {
       "path": "docs/ops/exploitation/maintenir-georeferencement-communes.md",
-      "source_path": "docs/exploitation/exploitation/maintenir-georeferencement-communes.md"
+      "source_path": "docs/exploitation/donnees/maintenir-georeferencement-communes.md"
     },
     {
       "path": "docs/ops/exploitation/menu-animation-erp.md",
-      "source_path": "docs/exploitation/exploitation/menu-animation-erp.md"
+      "source_path": "docs/exploitation/operations-metier/animation/menu-animation-erp.md"
     },
     {
       "path": "docs/ops/exploitation/onboarder-commercant-stripe-connect.md",
-      "source_path": "docs/exploitation/exploitation/onboarder-commercant-stripe-connect.md"
+      "source_path": "docs/exploitation/operations-metier/stripe/onboarder-commercant-stripe-connect.md"
     },
     {
       "path": "docs/ops/exploitation/piloter-reversements-stripe-connect.md",
-      "source_path": "docs/exploitation/exploitation/piloter-reversements-stripe-connect.md"
+      "source_path": "docs/exploitation/operations-metier/stripe/piloter-reversements-stripe-connect.md"
     },
     {
       "path": "docs/ops/exploitation/profil-facturation-localeo.md",
-      "source_path": "docs/exploitation/exploitation/profil-facturation-localeo.md"
+      "source_path": "docs/exploitation/operations-metier/profil-facturation-localeo.md"
     },
     {
       "path": "docs/ops/exploitation/publier-actualite-localeo-live.md",
-      "source_path": "docs/exploitation/exploitation/publier-actualite-localeo-live.md"
+      "source_path": "docs/exploitation/operations-metier/publier-actualite-localeo-live.md"
     },
     {
       "path": "docs/ops/exploitation/reconcilier-commande-lots-animation.md",
-      "source_path": "docs/exploitation/exploitation/reconcilier-commande-lots-animation.md"
+      "source_path": "docs/exploitation/operations-metier/animation/reconcilier-commande-lots-animation.md"
     },
     {
       "path": "docs/ops/exploitation/reconstituer-historique-validation-reversement.md",
-      "source_path": "docs/exploitation/exploitation/reconstituer-historique-validation-reversement.md"
+      "source_path": "docs/exploitation/operations-metier/stripe/reconstituer-historique-validation-reversement.md"
     },
     {
       "path": "docs/ops/exploitation/reconstruire-vente-stripe-apres-incident.md",
-      "source_path": "docs/exploitation/exploitation/reconstruire-vente-stripe-apres-incident.md"
+      "source_path": "docs/exploitation/incidents/reconstruire-vente-stripe-apres-incident.md"
     },
     {
       "path": "docs/ops/exploitation/reference-guide-backoffice.md",
-      "source_path": "docs/exploitation/exploitation/reference-guide-backoffice.md"
+      "source_path": "docs/exploitation/operations-metier/reference-guide-backoffice.md"
     },
     {
       "path": "docs/ops/exploitation/relancer-communication-client.md",
-      "source_path": "docs/exploitation/exploitation/relancer-communication-client.md"
+      "source_path": "docs/exploitation/operations-metier/support/relancer-communication-client.md"
     },
     {
       "path": "docs/ops/exploitation/renvoyer-acces-coffret.md",
-      "source_path": "docs/exploitation/exploitation/renvoyer-acces-coffret.md"
+      "source_path": "docs/exploitation/operations-metier/support/renvoyer-acces-coffret.md"
     },
     {
       "path": "docs/ops/exploitation/reprise-commissions.md",
-      "source_path": "docs/exploitation/exploitation/reprise-commissions.md"
+      "source_path": "docs/exploitation/operations-metier/stripe/reprise-commissions.md"
     },
     {
       "path": "docs/ops/exploitation/traiter-blocage-reversement-stripe-connect.md",
-      "source_path": "docs/exploitation/exploitation/traiter-blocage-reversement-stripe-connect.md"
+      "source_path": "docs/exploitation/operations-metier/stripe/traiter-blocage-reversement-stripe-connect.md"
     },
     {
       "path": "docs/ops/exploitation/traiter-blocage-wording-acquisition-bum.md",
-      "source_path": "docs/exploitation/exploitation/traiter-blocage-wording-acquisition-bum.md"
+      "source_path": "docs/exploitation/operations-metier/traiter-blocage-wording-acquisition-bum.md"
     },
     {
       "path": "docs/ops/exploitation/traiter-fermeture-refus-commercant.md",
-      "source_path": "docs/exploitation/exploitation/traiter-fermeture-refus-commercant.md"
+      "source_path": "docs/exploitation/operations-metier/commercant/traiter-fermeture-refus-commercant.md"
     },
     {
       "path": "docs/ops/exploitation/traiter-message-support.md",
-      "source_path": "docs/exploitation/exploitation/traiter-message-support.md"
+      "source_path": "docs/exploitation/operations-metier/support/traiter-message-support.md"
     },
     {
       "path": "docs/ops/exploitation/traiter-remboursement-achat.md",
-      "source_path": "docs/exploitation/exploitation/traiter-remboursement-achat.md"
+      "source_path": "docs/exploitation/operations-metier/support/traiter-remboursement-achat.md"
     },
     {
       "path": "docs/ops/exploitation/valider-prestation-mode-secours.md",
-      "source_path": "docs/exploitation/exploitation/valider-prestation-mode-secours.md"
+      "source_path": "docs/exploitation/operations-metier/commercant/valider-prestation-mode-secours.md"
     },
     {
       "path": "docs/ops/formation/README.md",
@@ -307,7 +307,7 @@
     },
     {
       "path": "docs/ops/guide-corrections-marketplace-2026-09-06.md",
-      "source_path": "docs/exploitation/guide-corrections-marketplace-2026-09-06.md"
+      "source_path": "docs/comptes-rendus/migrations/marketplace/guide-corrections-marketplace-2026-09-06.md"
     },
     {
       "path": "docs/ops/pilotage-multi-territoires-backoffice.md",
@@ -355,15 +355,15 @@
     },
     {
       "path": "docs/ops/recette/correctif-commission-prestation-euros.md",
-      "source_path": "docs/exploitation/recette/correctif-commission-prestation-euros.md"
+      "source_path": "docs/comptes-rendus/recettes/onboarding/correctif-commission-prestation-euros.md"
     },
     {
       "path": "docs/ops/recette/correctif-modeles-onboard.md",
-      "source_path": "docs/exploitation/recette/correctif-modeles-onboard.md"
+      "source_path": "docs/comptes-rendus/recettes/onboarding/correctif-modeles-onboard.md"
     },
     {
       "path": "docs/ops/recette/correctif-suivi-convention-onboard.md",
-      "source_path": "docs/exploitation/recette/correctif-suivi-convention-onboard.md"
+      "source_path": "docs/comptes-rendus/recettes/onboarding/correctif-suivi-convention-onboard.md"
     },
     {
       "path": "docs/ops/recette/correctifs-anomalies-septembre-2026.md",
@@ -371,7 +371,7 @@
     },
     {
       "path": "docs/ops/recette/rapport-routes-administration-2026-09-06.md",
-      "source_path": "docs/exploitation/recette/rapport-routes-administration-2026-09-06.md"
+      "source_path": "docs/comptes-rendus/recettes/2026-09-06-acces-administration/rapport-routes-administration-2026-09-06.md"
     },
     {
       "path": "docs/ops/recette/recette-backoffice-preproduction.md",
@@ -379,7 +379,7 @@
     },
     {
       "path": "docs/ops/recette/registre-routes-administration-2026-09-06.csv",
-      "source_path": "docs/exploitation/recette/registre-routes-administration-2026-09-06.csv"
+      "source_path": "docs/comptes-rendus/recettes/2026-09-06-acces-administration/registre-routes-administration-2026-09-06.csv"
     },
     {
       "path": "docs/ops/recette/reinitialiser-base-recette.md",
@@ -387,7 +387,7 @@
     },
     {
       "path": "docs/ops/recette/resultats-acces-administration-2026-09-06.csv",
-      "source_path": "docs/exploitation/recette/resultats-acces-administration-2026-09-06.csv"
+      "source_path": "docs/comptes-rendus/recettes/2026-09-06-acces-administration/resultats-acces-administration-2026-09-06.csv"
     },
     {
       "path": "docs/ops/support-navigation-transverse-backoffice.md",
@@ -395,11 +395,11 @@
     },
     {
       "path": "docs/ops/technique/README.md",
-      "source_path": "docs/exploitation/technique/README.md"
+      "source_path": "docs/exploitation/reference-technique.md"
     },
     {
       "path": "docs/ops/technique/configurer-un-environnement.md",
-      "source_path": "docs/exploitation/technique/configurer-un-environnement.md"
+      "source_path": "docs/exploitation/environnements/configurer-un-environnement.md"
     },
     {
       "path": "docs/ops/technique/deployer-et-verifier-schema.md",
@@ -415,27 +415,27 @@
     },
     {
       "path": "docs/ops/technique/diagnostiquer-incident-backend.md",
-      "source_path": "docs/exploitation/technique/diagnostiquer-incident-backend.md"
+      "source_path": "docs/exploitation/incidents/diagnostiquer-incident-backend.md"
     },
     {
       "path": "docs/ops/technique/diagnostiquer-sante-systeme.md",
-      "source_path": "docs/exploitation/technique/diagnostiquer-sante-systeme.md"
+      "source_path": "docs/exploitation/supervision/diagnostiquer-sante-systeme.md"
     },
     {
       "path": "docs/ops/technique/executer-campagne-tests-performance-api.md",
-      "source_path": "docs/exploitation/technique/executer-campagne-tests-performance-api.md"
+      "source_path": "docs/exploitation/recette/executer-campagne-tests-performance-api.md"
     },
     {
       "path": "docs/ops/technique/faire-rotation-cles-qr.md",
-      "source_path": "docs/exploitation/technique/faire-rotation-cles-qr.md"
+      "source_path": "docs/exploitation/environnements/faire-rotation-cles-qr.md"
     },
     {
       "path": "docs/ops/technique/gerer-api-keys-internes.md",
-      "source_path": "docs/exploitation/technique/gerer-api-keys-internes.md"
+      "source_path": "docs/exploitation/environnements/gerer-api-keys-internes.md"
     },
     {
       "path": "docs/ops/technique/planifier-et-superviser-batchs.md",
-      "source_path": "docs/exploitation/technique/planifier-et-superviser-batchs.md"
+      "source_path": "docs/exploitation/batchs/planifier-et-superviser-batchs.md"
     },
     {
       "path": "docs/ops/technique/ordonnancement-batchs-v2.openapi.json",
@@ -443,39 +443,39 @@
     },
     {
       "path": "docs/ops/technique/provisionner-referentiels.md",
-      "source_path": "docs/exploitation/technique/provisionner-referentiels.md"
+      "source_path": "docs/exploitation/donnees/provisionner-referentiels.md"
     },
     {
       "path": "docs/ops/technique/publier-documents-juridiques.md",
-      "source_path": "docs/exploitation/technique/publier-documents-juridiques.md"
+      "source_path": "docs/exploitation/deploiement/publier-documents-juridiques.md"
     },
     {
       "path": "docs/ops/technique/rattraper-payouts-stripe-connect.md",
-      "source_path": "docs/exploitation/technique/rattraper-payouts-stripe-connect.md"
+      "source_path": "docs/exploitation/incidents/rattraper-payouts-stripe-connect.md"
     },
     {
       "path": "docs/ops/technique/reference-batchs.md",
-      "source_path": "docs/exploitation/technique/reference-batchs.md"
+      "source_path": "docs/exploitation/batchs/reference-batchs.md"
     },
     {
       "path": "docs/ops/technique/reference-configuration-environnement.md",
-      "source_path": "docs/exploitation/technique/reference-configuration-environnement.md"
+      "source_path": "docs/exploitation/environnements/reference-configuration-environnement.md"
     },
     {
       "path": "docs/ops/technique/reference-guide-exploitation-plateforme.md",
-      "source_path": "docs/exploitation/technique/reference-guide-exploitation-plateforme.md"
+      "source_path": "docs/exploitation/reference-guide-exploitation-plateforme.md"
     },
     {
       "path": "docs/ops/technique/reprendre-expiration-coffrets.md",
-      "source_path": "docs/exploitation/technique/reprendre-expiration-coffrets.md"
+      "source_path": "docs/exploitation/batchs/reprendre-expiration-coffrets.md"
     },
     {
       "path": "docs/ops/technique/reprendre-notifications-sortantes.md",
-      "source_path": "docs/exploitation/technique/reprendre-notifications-sortantes.md"
+      "source_path": "docs/exploitation/batchs/reprendre-notifications-sortantes.md"
     },
     {
       "path": "docs/ops/technique/sessions-administration.md",
-      "source_path": "docs/exploitation/technique/sessions-administration.md"
+      "source_path": "docs/exploitation/environnements/sessions-administration.md"
     },
     {
       "path": "docs/ops/ux-menu-backoffice.md",
@@ -483,39 +483,39 @@
     },
     {
       "path": "output/pdf/localeo_ops_backoffice_aide_operationnelle.pdf",
-      "source_path": "livrables/exploitation/backend/localeo_ops_backoffice_aide_operationnelle.pdf"
+      "source_path": "docs/exploitation/guides-pdf/localeo_ops_backoffice_aide_operationnelle.pdf"
     },
     {
       "path": "output/pdf/localeo_ops_backoffice_localeo_guide_formation.pdf",
-      "source_path": "livrables/exploitation/backend/localeo_ops_backoffice_localeo_guide_formation.pdf"
+      "source_path": "docs/exploitation/guides-pdf/localeo_ops_backoffice_localeo_guide_formation.pdf"
     },
     {
       "path": "output/pdf/localeo_ops_cahier_tests_backoffice.pdf",
-      "source_path": "livrables/exploitation/backend/localeo_ops_cahier_tests_backoffice.pdf"
+      "source_path": "docs/exploitation/guides-pdf/localeo_ops_cahier_tests_backoffice.pdf"
     },
     {
       "path": "output/pdf/localeo_ops_configuration_environnement.pdf",
-      "source_path": "livrables/exploitation/backend/localeo_ops_configuration_environnement.pdf"
+      "source_path": "docs/exploitation/guides-pdf/localeo_ops_configuration_environnement.pdf"
     },
     {
       "path": "output/pdf/localeo_ops_exploitation.pdf",
-      "source_path": "livrables/exploitation/backend/localeo_ops_exploitation.pdf"
+      "source_path": "docs/exploitation/guides-pdf/localeo_ops_exploitation.pdf"
     },
     {
       "path": "output/pdf/localeo_ops_mode_secours_telephonique.pdf",
-      "source_path": "livrables/exploitation/backend/localeo_ops_mode_secours_telephonique.pdf"
+      "source_path": "docs/exploitation/guides-pdf/localeo_ops_mode_secours_telephonique.pdf"
     },
     {
       "path": "output/pdf/localeo_ops_onboarding_commercant_stripe_connect.pdf",
-      "source_path": "livrables/exploitation/backend/localeo_ops_onboarding_commercant_stripe_connect.pdf"
+      "source_path": "docs/exploitation/guides-pdf/localeo_ops_onboarding_commercant_stripe_connect.pdf"
     },
     {
       "path": "output/pdf/localeo_ops_ordonnancement_batchs.pdf",
-      "source_path": "livrables/exploitation/backend/localeo_ops_ordonnancement_batchs.pdf"
+      "source_path": "docs/exploitation/guides-pdf/localeo_ops_ordonnancement_batchs.pdf"
     },
     {
       "path": "output/pdf/localeo_ops_reversements_stripe_connect.pdf",
-      "source_path": "livrables/exploitation/backend/localeo_ops_reversements_stripe_connect.pdf"
+      "source_path": "docs/exploitation/guides-pdf/localeo_ops_reversements_stripe_connect.pdf"
     },
     {
       "path": "docs/ops/technique/reference-documentation-centralisee.md",
@@ -523,7 +523,7 @@
     },
     {
       "path": "docs/ops/technique/reference-scripts-backend.md",
-      "source_path": "docs/exploitation/technique/reference-scripts-backend.md"
+      "source_path": "docs/exploitation/reference-scripts-backend.md"
     },
     {
       "path": "docs/ops/formation/gerer-utilisateurs-internes.md",
@@ -539,23 +539,23 @@
     },
     {
       "path": "docs/ops/exploitation/preparer-chasse-accompagnee.md",
-      "source_path": "docs/exploitation/exploitation/preparer-chasse-accompagnee.md"
+      "source_path": "docs/exploitation/operations-metier/animation/preparer-chasse-accompagnee.md"
     },
     {
       "path": "docs/ops/exploitation/communiquer-participants-animation.md",
-      "source_path": "docs/exploitation/exploitation/communiquer-participants-animation.md"
+      "source_path": "docs/exploitation/operations-metier/animation/communiquer-participants-animation.md"
     },
     {
       "path": "docs/ops/exploitation/traiter-messages-habitants-animation.md",
-      "source_path": "docs/exploitation/exploitation/traiter-messages-habitants-animation.md"
+      "source_path": "docs/exploitation/operations-metier/animation/traiter-messages-habitants-animation.md"
     },
     {
       "path": "docs/ops/exploitation/parcours-plateforme-animation.md",
-      "source_path": "docs/exploitation/exploitation/parcours-plateforme-animation.md"
+      "source_path": "docs/exploitation/operations-metier/animation/parcours-plateforme-animation.md"
     },
     {
       "path": "docs/ops/exploitation/exploiter-saas-animation.md",
-      "source_path": "docs/exploitation/exploitation/exploiter-saas-animation.md"
+      "source_path": "docs/exploitation/operations-metier/animation/exploiter-saas-animation.md"
     },
     {
       "path": "docs/ops/taches/guide-utilisateur.md",

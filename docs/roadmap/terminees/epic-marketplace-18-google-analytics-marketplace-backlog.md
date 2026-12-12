@@ -451,7 +451,7 @@ consentement et tests HTTP/navigateur, sans script tiers. L'adaptateur serveur G
 Measurement Protocol est ajouté après autorisation explicite ; il exige un secret
 privé et une configuration production. Aucun paramètre opérateur n'est modifié ;
 aucune activation ou livraison en production n'est annoncée.
-Voir [contrat et preuves](../../specifications/securisation-production/corrections-marketplace-2026-09-06.md).
+Voir [contrat et preuves](../../specifications/transverses/securisation-production/corrections-marketplace-2026-09-06.md).
 
 ## MARKET-005 - Retrait Analytics
 

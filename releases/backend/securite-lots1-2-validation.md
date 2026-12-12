@@ -1,7 +1,7 @@
 # Lots 1 et 2 : implementation et validation
 
 Recette locale du 13 septembre 2026. Perimetre : lots 1 et 2 du
-[rapport initial](../../docs/audits/backend/security_best_practices_report.md).
+[rapport initial](../../docs/comptes-rendus/audits/backend/security_best_practices_report.md).
 Aucun deploiement, envoi d'email reel ni acces a une base de production.
 Les modifications utilisateur presentes dans les depots ont ete conservees.
 

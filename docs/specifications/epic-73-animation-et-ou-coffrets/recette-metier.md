@@ -40,7 +40,7 @@ Cocher ces conditions avant le premier test. Un contrôle manquant place les sc�
 - [ ] Un référent Localeo peut préparer les états datés, droits expirés et incidents contrôlés nécessaires aux tests accompagnés. Ne pas avancer l’horloge d’un environnement partagé ni modifier directement ses tables pour gagner du temps.
 - [ ] La validation UX est organisée **d’abord par Localeo**, puis avec **Martignas-sur-Jalle**, commune pilote. Le passage d’une étape à l’autre requiert ses résultats, pas seulement la présence des écrans.
 
-Configuration et procédures à faire vérifier par l’équipe technique : [SaaS/exploitation](../../exploitation/exploitation/exploiter-saas-animation.md), [bons numériques](../../exploitation/exploitation/gerer-bons-numeriques-animation.md), [tirages libres](../../exploitation/exploitation/gerer-tirages-libres-animation.md), [imports](../../exploitation/exploitation/importer-commercants-animation.md), [chasse accompagnée](../../exploitation/exploitation/preparer-chasse-accompagnee.md), [communications](../../exploitation/exploitation/communiquer-participants-animation.md), [parcours et bilans](../../exploitation/exploitation/parcours-plateforme-animation.md). Ces guides portent les réglages techniques ; la recette ne doit pas contourner un refus de disponibilité.
+Configuration et procédures à faire vérifier par l’équipe technique : [SaaS/exploitation](../../exploitation/operations-metier/animation/exploiter-saas-animation.md), [bons numériques](../../exploitation/operations-metier/animation/gerer-bons-numeriques-animation.md), [tirages libres](../../exploitation/operations-metier/animation/gerer-tirages-libres-animation.md), [imports](../../exploitation/operations-metier/animation/importer-commercants-animation.md), [chasse accompagnée](../../exploitation/operations-metier/animation/preparer-chasse-accompagnee.md), [communications](../../exploitation/operations-metier/animation/communiquer-participants-animation.md), [parcours et bilans](../../exploitation/operations-metier/animation/parcours-plateforme-animation.md). Ces guides portent les réglages techniques ; la recette ne doit pas contourner un refus de disponibilité.
 
 ### Comptes et données à préparer
 
@@ -2699,7 +2699,7 @@ deux participations distinctes à une même animation dans un carnet de recette,
 un parcours presque terminé, un autre incomplet finissant dans les 72 heures et
 un parcours terminé. Préparer ces états par les services ordinaires. Pour les
 rappels, utiliser uniquement un appareil du recetteur, HTTPS et le fournisseur
-de test prévu par le [guide d'exploitation](../../exploitation/exploitation/parcours-plateforme-animation.md).
+de test prévu par le [guide d'exploitation](../../exploitation/operations-metier/animation/parcours-plateforme-animation.md).
 Une préférence activée ne prouve ni la permission navigateur ni la réception.
 
 | Test | Actions de recette | Résultat attendu / critères |

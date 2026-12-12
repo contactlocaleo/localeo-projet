@@ -16,7 +16,7 @@
 - Surfaces concernees : API publique et protegee, routes internes, back-office,
   webhooks, batchs et traitements hors requete HTTP.
 - Architecture :
-  [EPIC 44 - Observabilite et logs des Use Cases](../../architecture/backend/epics/epic-44-observabilite-logs-use-cases-architecture.md).
+  [EPIC 44 - Observabilite et logs des Use Cases](../../specifications/epic-44-observabilite-logs-use-cases/README.md).
 
 ## Etat actuel constate
 

@@ -217,7 +217,7 @@ distinguées, sans prétendre avoir identifié la cause de l’incident historiq
 
 ## E71-EVOL-10 — audit et spécification UX, 12 novembre 2026
 
-[Audit détaillé](../../audits/backend/localeo-crm-ux-productivite-2026-11-12.md) et
+[Audit détaillé](../../comptes-rendus/audits/backend/localeo-crm-ux-productivite-2026-11-12.md) et
 [matrice des six lots](ux-productivite.md#lots-dépendances-et-traçabilité).
 V1.6 : CA-78 à 84 ajoutés, 83 actifs et CA-24 reporté ; epic En cours.
 **Spécification seule : aucun changement applicatif ni test métier exécuté.**
@@ -2068,7 +2068,7 @@ du focus réussit les onze scénarios :
 `tmp/crm-prospects-filtres-JqC6vQ/report.json`.
 
 Règles appliquées : ERP-UX-03/04/08/09/10/11/12 et
-[actualisation ciblée des résultats](../../architecture/transverse/conventions-backoffice.md#recherche-et-actualisation-ciblée-des-résultats),
+[actualisation ciblée des résultats](../../architecture/general/conventions-backoffice.md#recherche-et-actualisation-ciblée-des-résultats),
 principe désormais explicite pour CRM, ERP, Pro et Animation et référencé depuis
 le guide transverse `AGENTS.md`. Le guide CRM est actualisé. Les résultats sont
 annoncés localement ; expiration/perte de droits continue de purger la surface
@@ -2132,7 +2132,7 @@ par `go()` ; Carte utilisait le même formulaire ; Qualification naviguait aussi
   profil retire explicitement ses critères dépendants pour éviter une combinaison
   invalide. Réinitialiser, actualiser et réessayer restent des lectures locales.
 
-Application de la [convention commune de recherche](../../architecture/transverse/conventions-backoffice.md#recherche-et-actualisation-ciblée-des-résultats)
+Application de la [convention commune de recherche](../../architecture/general/conventions-backoffice.md#recherche-et-actualisation-ciblée-des-résultats)
 et d’ERP-UX-03/04/08/09/10/11/12. Aucun résultat n’est filtré seulement parmi les
 25 lignes visibles. L’annulation d’une recherche est indépendante du signal de
 route et du suivi des commandes. Expiration/révocation retire toujours toute la

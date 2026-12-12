@@ -27,7 +27,7 @@ une nouvelle tentative réenregistre le worker. Une mise à jour en attente
 reste soumise au consentement existant, sans rechargement automatique.
 L’état « Notifications actives » attend la confirmation de l’API. Les limites
 du transport et la recette mobile sont dans la
-[procédure d’exploitation](../../exploitation/technique/reprendre-notifications-sortantes.md#localeo-live-installé-sur-un-téléphone).
+[procédure d’exploitation](../../exploitation/batchs/reprendre-notifications-sortantes.md#localeo-live-installé-sur-un-téléphone).
 
 Complément du même jour — annonces de nouvelles animations : l’activation
 explicite des notifications doit aussi enregistrer les communes sélectionnées
@@ -66,7 +66,7 @@ transport ne prouve toujours pas l’affichage effectif par Android ou iOS.
 Ce correctif de présentation n’ajoute ni contrat API, ni migration, ni règle de
 ciblage ; le générateur de démonstration est sans impact.
 
-Les [principes directeurs UX de Localeo Live](../../produit/live/principes-ux.md)
+Les [principes directeurs UX de Localeo Live](../../produit/design/marketplace/live/principes-ux.md)
 guident les évolutions frontend. Pour la navigation et le carnet actuels, lire
 [E73-EVO-LIVE-CARNET-BORD et E73-EVO-LIVE-TAMPONS](../epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md) :
 ils remplacent les compositions historiques décrites ci-dessous.

@@ -20,7 +20,7 @@ Déroulement pour chaque atelier : présentation des preuves → avis individuel
 - **OBSERVÉ SUR CAPTURE :** longues descriptions dans le programme, blocs « Conditions non renseignées » dans deux fiches, bouton de récupération QR à texte sombre sur fond vert. La compréhension, la complétude des données et le contraste conforme restent à vérifier.
 - **HYPOTHÈSES H1–H6 :** bénéfices proposés respectivement sur compréhension initiale, continuité QR, lot actionnable, programme compact, accessibilité et reprise. Aucune durée, taux d’erreur, émotion ou réussite n’a été mesuré.
 
-Les [principes UX canoniques](../../../../../docs/produit/live/principes-ux.md) constituent une contrainte de cohérence : en-tête et trois onglets conservés, domaine propriétaire des règles. Le workshop n’a pas autorité pour les remplacer ; les alternatives ont néanmoins été débattues.
+Les [principes UX canoniques](../../../../../docs/produit/design/marketplace/live/principes-ux.md) constituent une contrainte de cohérence : en-tête et trois onglets conservés, domaine propriétaire des règles. Le workshop n’a pas autorité pour les remplacer ; les alternatives ont néanmoins été débattues.
 
 ## Atelier A — Première impression
 

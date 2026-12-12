@@ -22,7 +22,7 @@ publications disponibles. Le front Marketplace rend les écrans habitant de
 Localeo Live. Les confirmations, dates, annulations et autorisations restent
 sous le contrôle de leurs producteurs actuels. Les
 [contrats de lecture](../epic-42-localeo-live/backend-api.md#programme-du-jour-et-activité-locale)
-précisent les champs et seuils. [Échéances et preuves horodatées](../../architecture/transverse/affichage-dates.md#programme-du-jour-et-activité--9-décembre-2026).
+précisent les champs et seuils. [Échéances et preuves horodatées](../../architecture/general/affichage-dates.md#programme-du-jour-et-activité--9-décembre-2026).
 
 [Recette de la dimension Live](verification-livraison.md#e73-evo-live-dimension-live).
 
@@ -289,7 +289,7 @@ Le lien personnel de confirmation est actuellement présenté après les détail
 ou comme un lien de texte. L’écran d’ajout de Live attend une nouvelle action
 lorsque le lien arrive sans intention de navigation interne. Le clic sur le
 bouton d’ajout dans l’e-mail suffit désormais pour ouvrir la participation dans
-ce navigateur, suivant [LIVE-UX-02, 05, 07 et 08](../../produit/live/principes-ux.md#live-ux-02--les-objets-personnels-restent-faciles-à-retrouver).
+ce navigateur, suivant [LIVE-UX-02, 05, 07 et 08](../../produit/design/marketplace/live/principes-ux.md#live-ux-02--les-objets-personnels-restent-faciles-à-retrouver).
 
 | Critère | Comportement observable |
 | --- | --- |
@@ -382,7 +382,7 @@ est atteinte. Les parcours de
 notification et d’utilisation du coffret conservent les règles du Backend,
 les liens personnels et les gestes commerçants existants.
 
-[Principes UX](../../produit/live/principes-ux.md#navigation-notifications-et-coffrets--29-novembre-2026) ·
+[Principes UX](../../produit/design/marketplace/live/principes-ux.md#navigation-notifications-et-coffrets--29-novembre-2026) ·
 [Vérification de cette évolution](verification-livraison.md#e73-evo-live-en-tetes-notifications-coffrets)
 
 ## Évolution du 29 novembre 2026 — fiches en lecture et réponses vérifiées
@@ -960,7 +960,7 @@ ne prouve pas encore l’état des animations du serveur utilisé par le demande
 ## Évolution du 17 novembre 2026 — maquettes habitant
 
 **E73-EVO-LIVE-MAQUETTES** — évolution demandée après validation de
-l’[audit et de ses deux planches](../../audits/marketplace/localeo-live-ux-habitant-maquettes-2026-11-17.md).
+l’[audit et de ses deux planches](../../comptes-rendus/audits/marketplace/localeo-live-ux-habitant-maquettes-2026-11-17.md).
 Les cinq parcours et les huit vues sont dans le périmètre. La clôture historique
 de l’EPIC 73 reste inchangée. Cette section précise et remplace les choix
 visuels antérieurs incompatibles (navigation sombre flottante, tranche de carnet,
@@ -1530,7 +1530,7 @@ personnel existant et nettoyés des URL conformément au contrat actuel.
 
 
 **E73-EVO-LIVE-ICONOGRAPHIE — 10 novembre 2026** : spécification puis réalisation
-des dix recommandations IA du [rapport iconographie et respiration](../../audits/marketplace/localeo-live-iconographie-aeration-mobile-2026-11-10.md).
+des dix recommandations IA du [rapport iconographie et respiration](../../comptes-rendus/audits/marketplace/localeo-live-iconographie-aeration-mobile-2026-11-10.md).
 Critères E73-IA-01 à 10 en fin de document ; preuves propres au bilan, clôture
 historique et réserves PM/LA-16/LP conservées.
 
@@ -1545,7 +1545,7 @@ retours de l’audit mobile sur demande d’implémentation complète. Il rempla
 CN-D01 par **Mon carnet / Mes lots / Découvrir**. Critères CB01 à CB09 en fin de
 document ; preuves propres au bilan, sans rouvrir la clôture historique.
 
-Les [principes directeurs UX de Localeo Live](../../produit/live/principes-ux.md)
+Les [principes directeurs UX de Localeo Live](../../produit/design/marketplace/live/principes-ux.md)
 s’appliquent au cadrage, à la conception et à la revue des évolutions de cette
 expérience. Ils pérennisent le carnet de bord digital et la collection visuelle
 des acquis ; les critères datés ci-dessous portent leurs comportements précis.
@@ -2367,7 +2367,7 @@ Live, tout en conservant les fonctions Coffrets nécessaires sur leur origine.
 Constat sur TEST, en lecture publique : le 3 novembre, le service Marketplace
 configurait encore son propre domaine comme destination des animations et l’API
 renvoyait des chemins relatifs `/animations/{id}`. La
-[procédure de configuration](../../exploitation/technique/configurer-epic-73.md#contrôle-des-liens-live-après-bascule)
+[procédure de configuration](../../exploitation/environnements/configurer-epic-73.md#contrôle-des-liens-live-après-bascule)
 détaille la valeur à corriger sur les services concernés. Cette observation ne
 constitue ni une modification de configuration distante ni un déploiement.
 
@@ -2594,7 +2594,7 @@ retrouver facilement mon parcours et ressentir mes progrès, afin de prendre
 plaisir aux animations locales et de revenir lorsqu’un événement me concerne.
 
 La demande du 7 novembre intègre les **13 recommandations A01 à A13** du
-[rapport d’audit](../../audits/marketplace/localeo-live-adhesion-ux-ui-2026-11-07.md)
+[rapport d’audit](../../comptes-rendus/audits/marketplace/localeo-live-adhesion-ux-ui-2026-11-07.md)
 dans E73. Cette section est leur source de spécification, distincte du constat
 daté d’audit. Le backlog canonique référence les critères **E73-LA-01 à 17**.
 **État de l’évolution : trois lots implémentés localement, qualification de
@@ -2755,7 +2755,7 @@ avec retour utilisable, selon la conception §3.1.
 
 Pour les nouveaux chemins, les budgets p95/p99,
 requêtes, mémoire/DOM et saturation sont fixés au §5 de la conception, selon
-la [convention de performance](../../architecture/transverse/performance-volumetrie.md).
+la [convention de performance](../../architecture/general/performance-volumetrie.md).
 Ce sont des objectifs à mesurer, pas des résultats de conformité. Prévoir N/10N,
 filtres rares/vides, première/page profonde,
 caches froid/chaud et charge mêlant lecture, inscription et validation sur une
@@ -2822,7 +2822,7 @@ intégrés dans les contrats et les scénarios de recette du complément techniq
 ## Évolution du 8 novembre 2026 — hiérarchie et fluidité (E73-EVO-LIVE-HIERARCHIE)
 
 **Spécification puis implémentation locale demandées le 8 novembre.** Les huit recommandations
-R01–R08 de l’[audit après déploiement](../../audits/marketplace/localeo-live-hierarchie-fluidite-2026-11-08.md)
+R01–R08 de l’[audit après déploiement](../../comptes-rendus/audits/marketplace/localeo-live-hierarchie-fluidite-2026-11-08.md)
 sont couvertes ci-dessous et dans le §7 de la
 [conception existante](localeo-live-adhesion-conception.md#7-hiérarchie-et-fluidité--e73-evo-live-hierarchie).
 La clôture historique E73 reste inchangée ; LA-16 conserve ses réserves de
@@ -2905,7 +2905,7 @@ du 8 novembre sont consignés au bilan et ne valent pas déploiement.
 
 **Spécification demandée, implémentation non engagée dans cette phase.** Cette
 évolution traite tous les constats API-01 à API-08 et LIVE-01 à LIVE-03 du
-[rapport de performance](../../audits/backend/audit-performance-api-localeo-live-2026-11-08.md).
+[rapport de performance](../../comptes-rendus/audits/backend/audit-performance-api-localeo-live-2026-11-08.md).
 Elle complète LA-16 et LH-03/04/05 sans modifier la clôture historique E73,
 les règles de jeu, les droits, les gains ni l’historique des habitants.
 
@@ -2948,7 +2948,7 @@ leurs résultats futurs sont consignés uniquement au [bilan E73](verification-l
 ## Évolution du 9 novembre 2026 — fiche animation immersive (E73-EVO-LIVE-FICHE)
 
 **Réalisation locale dans Marketplace/Live.** Les douze axes FD-01 à FD-12 du
-[rapport visuel du 8 novembre](../../audits/marketplace/localeo-live-fiche-animation-ux-ui-2026-11-08.md)
+[rapport visuel du 8 novembre](../../comptes-rendus/audits/marketplace/localeo-live-fiche-animation-ux-ui-2026-11-08.md)
 sont repris dans les critères ci-dessous. La cible est une fiche publique de
 défi, cohérente avec l’accueil : **Votre défi → Comment jouer ? → À gagner →
 Où jouer ?**, puis informations complètes et aide. Les conditions essentielles
@@ -3012,7 +3012,7 @@ Animation sans impact : leurs écrans et procédures ne changent pas.
 ## Évolution du 9 novembre 2026 — carnet personnel unifié (E73-EVO-LIVE-CARNET)
 
 **Phase : spécification puis implémentation demandées le 9 novembre.** Source :
-[20261109-Audit Localeo Live.pdf](../../audits/marketplace/20261109-Audit%20Localeo%20Live.pdf),
+[20261109-Audit Localeo Live.pdf](../../comptes-rendus/audits/marketplace/20261109-Audit%20Localeo%20Live.pdf),
 quatre pages. Le rapport décrit un parcours responsive à **390 × 844**, sur
 Latresne et « À vélo chez nos voisins ». Son carnet était vide et l’accès à
 Mes lots a été interrompu : ses propositions de carnet mixte sont une cible,
@@ -3136,9 +3136,9 @@ cette évolution sont consignées au [bilan](verification-livraison.md).
 ## Évolution du 9 novembre 2026 — carnet de bord (E73-EVO-LIVE-CARNET-BORD)
 
 L’utilisateur demande l’implémentation de tous les retours de
-[l’audit mobile](../../audits/marketplace/localeo-live-carnet-bord-audit-mobile-2026-11-09.md).
+[l’audit mobile](../../comptes-rendus/audits/marketplace/localeo-live-carnet-bord-audit-mobile-2026-11-09.md).
 Les références CB01 à CB09 sont reprises telles quelles, avec les principes
-[LIVE-UX-01 à 07](../../produit/live/principes-ux.md).
+[LIVE-UX-01 à 07](../../produit/design/marketplace/live/principes-ux.md).
 
 **CB-D01 — Navigation : Mon carnet / Mes lots / Découvrir.** Mes lots est une
 destination permanente avec cadeau et libellé, même sans objet chargé. Communes
@@ -3169,7 +3169,7 @@ résultats exécutés au [bilan](verification-livraison.md).
 
 ## Évolution du 10 novembre 2026 — parcours mobiles (E73-EVO-LIVE-PARCOURS-MOBILE)
 
-Source : [audit participation, lots et découverte](../../audits/marketplace/localeo-live-mobile-participation-lots-decouverte-2026-11-10.md),
+Source : [audit participation, lots et découverte](../../comptes-rendus/audits/marketplace/localeo-live-mobile-participation-lots-decouverte-2026-11-10.md),
 complété par la demande d'appliquer les tailles de police et sections de Localeo
 Pro. L'habitant doit retrouver son objet, comprendre son état et agir depuis
 son téléphone, dans la continuité du carnet de bord digital.
@@ -3218,7 +3218,7 @@ recette habitant, grand carnet, qualité des consignes et pistes produit à cadr
 ## Évolution du 10 novembre 2026 — iconographie et respiration (E73-EVO-LIVE-ICONOGRAPHIE)
 
 Demande explicite : faire évoluer E73, spécifier et implémenter les résultats
-du [rapport IA](../../audits/marketplace/localeo-live-iconographie-aeration-mobile-2026-11-10.md).
+du [rapport IA](../../comptes-rendus/audits/marketplace/localeo-live-iconographie-aeration-mobile-2026-11-10.md).
 Base Marketplace `b9fb30d` ; projet `89db142` avec consolidation PM et audit déjà
 présents, conservés. Périmètre : présentation Live, aucune nouvelle règle métier,
 permission ni acquisition d'accès. Les critères CN/CB/TP/FD/LH/PM gardent leurs IDs.
@@ -3263,15 +3263,15 @@ La décision utilisateur du 21 novembre prend la Marketplace comme référence
 publique et conserve la composition compacte de Live. Elle remplace les seules
 prescriptions de palette, polices et géométrie issues de l'alignement Pro du
 10 novembre ; elle ne modifie pas le statut de l'epic ni les réserves existantes.
-La [règle LIVE-UX-09](../../produit/live/principes-ux.md#live-ux-09--partager-la-marque-marketplace-avec-une-composition-compacte),
-la [signature publique](../../architecture/transverse/identite-entetes-applications.md#signature-publique-marketplace-live-et-e-mails--21-novembre-2026)
-et la [charte e-mail](../../architecture/transverse/charte-emails-localeo.md)
+La [règle LIVE-UX-09](../../produit/design/marketplace/live/principes-ux.md#live-ux-09--partager-la-marque-marketplace-avec-une-composition-compacte),
+la [signature publique](../../architecture/general/identite-entetes-applications.md#signature-publique-marketplace-live-et-e-mails--21-novembre-2026)
+et la [charte e-mail](../../architecture/general/charte-emails-localeo.md)
 portent la cible canonique.
 
 - **E73-HV-01** : DM Sans pour corps/contrôles et Oswald pour marque/titres courts,
   avec échelle 25/18/15 px (23 px pour H1 mobile), corps/actions 14 px et champs
   mobiles 16 px en unités relatives. Pas de grand hero ajouté à Live.
-- **E73-HV-02** (révisé le 22 novembre) : Live adopte les [couleurs de Pro et Animation](../../architecture/transverse/identite-entetes-applications.md#déclinaison-pro-et-animation--22-novembre-2026).
+- **E73-HV-02** (révisé le 22 novembre) : Live adopte les [couleurs de Pro et Animation](../../architecture/general/identite-entetes-applications.md#déclinaison-pro-et-animation--22-novembre-2026).
   Actions principales bleu Localeo à texte blanc et survol bleu nuit, liens
   bleus, navigation active pêche avec repère orange foncé. Les états métier,
   tampons et tickets conservent leur sens. Les couleurs configurées du jeu
@@ -3309,7 +3309,7 @@ Un zéro connu reste affiché ; une mesure inconnue reste absente. Après clôtu
 Cette révision ne s'applique pas aux cartes du catalogue, qui restent compactes.
 
 Les compositions FD-01/02/07 et les parcours PM suivent désormais
-[LIVE-UX-07 et LIVE-UX-11](../../produit/live/principes-ux.md#live-ux-11--composer-les-fiches-et-parcours-à-partir-du-premier-geste-mobile) :
+[LIVE-UX-07 et LIVE-UX-11](../../produit/design/marketplace/live/principes-ux.md#live-ux-11--composer-les-fiches-et-parcours-à-partir-du-premier-geste-mobile) :
 marges 12 px sous 390 px puis 16 px, largeur adaptée jusqu'à 1 240 px,
 formulaires de 640 px maximum, conditions essentielles avant l'action,
 visuel ensuite, aperçu des lots dans sa section et retrait des raccourcis répétés.
@@ -3331,7 +3331,7 @@ consigne les versions, captures et contrôles exécutés, sans modifier les stat
 
 **E73-EVO-LIVE-ICONOGRAPHIE-PREMIUM**, demandée et autorisée pour une refonte
 complète. La qualité illustrative devient un critère de recette majeur,
-conformément à [LIVE-UX-12](../../produit/live/principes-ux.md#live-ux-12--une-iconographie-illustrative-et-distinctive).
+conformément à [LIVE-UX-12](../../produit/design/marketplace/live/principes-ux.md#live-ux-12--une-iconographie-illustrative-et-distinctive).
 Cette décision complète IA-D01/IA-08 et remplace la représentation du bon
 numérique par un ticket dans IA-01 : le bon possède désormais un coupon distinct.
 Les anciennes preuves et la clôture d’E73 restent historiques.
@@ -3395,7 +3395,7 @@ par les habitants dans Live.
 
 ## Adoption de Localeo Pictogrammes — 28 novembre 2026
 
-Le choix de la [planche commune](../../architecture/transverse/identite-entetes-applications.md#pictogrammes-communs--28-novembre-2026)
+Le choix de la [planche commune](../../architecture/general/identite-entetes-applications.md#pictogrammes-communs--28-novembre-2026)
 actualise la représentation attendue pour E73-IP-01 et E73-IP-03. Les
 pictogrammes monochromes accompagnent les actions et les états de Live et
 Marketplace/Coffrets. Les illustrations cobalt, azur et orange accompagnent
@@ -3425,7 +3425,7 @@ de focus, de mouvement réduit et de couleurs forcées de la même évolution.
 ## Évolution du 28 novembre 2026 — iconographie commune
 
 **E73-EVO-ICONOGRAPHIE-COMMUNE.** La version validée de la
-[planche commune](../../architecture/transverse/identite-entetes-applications.md#pictogrammes-communs--28-novembre-2026)
+[planche commune](../../architecture/general/identite-entetes-applications.md#pictogrammes-communs--28-novembre-2026)
 s’applique aux quatre applications et aux outils internes. Elle actualise les
 rendus de l’adoption initiale ci-dessus et les critères **E73-IP-01, IP-03,
 IP-05 et IP-06**.

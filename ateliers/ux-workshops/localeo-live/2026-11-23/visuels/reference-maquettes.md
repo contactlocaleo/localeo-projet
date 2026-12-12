@@ -4,7 +4,7 @@ Les planches couvrent les six orientations P1 adoptées à au moins sept voix. L
 
 ## Composition et usage
 
-La présentation garde le carnet Live avec son fond papier, son encre bleu nuit, ses actions bleues, Oswald et DM Sans. L’en-tête et les trois destinations reprennent les repères observés. Chaque écran présente le contexte, la condition utile et l’action, puis les détails. Les captures réelles fournissent les références visuelles. [Principes UX](../../../../../docs/produit/live/principes-ux.md) · [Inventaire](../observations/inventaire-ecrans.md)
+La présentation garde le carnet Live avec son fond papier, son encre bleu nuit, ses actions bleues, Oswald et DM Sans. L’en-tête et les trois destinations reprennent les repères observés. Chaque écran présente le contexte, la condition utile et l’action, puis les détails. Les captures réelles fournissent les références visuelles. [Principes UX](../../../../../docs/produit/design/marketplace/live/principes-ux.md) · [Inventaire](../observations/inventaire-ecrans.md)
 
 Sur ordinateur, les deux panneaux sont côte à côte. Sur mobile, « Avant » et « Après » permettent la bascule. Changer l’orientation ou l’état remplace la planche immédiatement et laisse le focus sur la commande de sélection. Dans les planches prévues à cet effet, les liens de retour et de période déplacent le focus vers le repère utile. « Ouvrir la planche » donne accès à un écran seul. [Ouvrir le comparatif](comparatif-avant-apres.html)
 

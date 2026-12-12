@@ -129,7 +129,7 @@ La [matrice de recette](../../specifications/epic-76-impersonification-support-p
 | Générateur de démonstration et fixtures | **Concernés :** opérateur autorisé/interdit, deux commerces, compte principal/salarié, Animation seule/Coffrets/mixte, deux organisations et droits organisateur différents. Générateur/restaurateur à examiner dans le backend ; aucune création réelle dans ce cadrage. |
 | Documentation fonctionnelle | **Concernée :** guides ERP/support, Pro et Animation ; expliquer finalité, entrée, limites, mode, durée et sortie, ainsi que l'information du client. Source unique dans ce dépôt, lecteurs/bundle ERP à vérifier lors de publication. Le geste de suppression est documenté avec les limites de conservation E73. |
 | Exploitation et déploiement | **Concernés :** origines HTTPS, session/cookies/PWA, activation par environnement, révocation d'urgence, traces et conservation. Migrations et ordre backend/ERP puis consommateurs à spécifier ; aucune variable, durée ou valeur de secret inventée comme configuration déjà existante. |
-| Performance et volumétrie | **Concernées :** contrôle de droits à chaque requête, persistance/audit, recherche paginée et purge. Budgets, bornes, index et preuves N/10N/charge mixte à définir selon la [convention transverse](../../architecture/transverse/performance-volumetrie.md). |
+| Performance et volumétrie | **Concernées :** contrôle de droits à chaque requête, persistance/audit, recherche paginée et purge. Budgets, bornes, index et preuves N/10N/charge mixte à définir selon la [convention transverse](../../architecture/general/performance-volumetrie.md). |
 
 ## Arbitrages
 

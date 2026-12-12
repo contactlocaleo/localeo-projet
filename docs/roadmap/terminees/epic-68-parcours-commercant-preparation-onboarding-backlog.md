@@ -111,7 +111,7 @@ autonome n'est pas levée : Localeo initie et rattache le dossier.
 Réutiliser également :
 
 - [EPIC 39 — Stripe Connect](../terminees/epic-39-stripe-connect-psp-backlog.md) et
-  sa [procédure d'onboarding](../../exploitation/exploitation/onboarder-commercant-stripe-connect.md)
+  sa [procédure d'onboarding](../../exploitation/operations-metier/stripe/onboarder-commercant-stripe-connect.md)
   pour le parcours hébergé, les capacités et les reprises ;
 - [EPIC 60 — ERP et commercialisation](../terminees/epic-60-vision-360-commercialisation-backlog.md)
   pour modèles, copies, versions, aptitudes et référentiel commun ;
@@ -360,7 +360,7 @@ d'une proposition ne vaut ni rattachement automatique, ni publication, ni
 qualification fiscale BUM d'un coffret. Le diagnostic `REVIEW_REQUIRED` exige
 un traitement explicite dans la préparation ; une checklist exécutée ne doit
 pas être présentée comme un avis fiscal favorable. Préserver la séparation des
-décisions documentée dans le [contrôle BUM](../../exploitation/exploitation/traiter-blocage-wording-acquisition-bum.md).
+décisions documentée dans le [contrôle BUM](../../exploitation/operations-metier/traiter-blocage-wording-acquisition-bum.md).
 
 ### Documents et contrat : donner du temps pour lire
 
@@ -720,7 +720,7 @@ dans l'ERP déployé : prévoir une recette d'ouverture et de navigation du guid
 | Application Animation | **Sans objet pour son interface V1** : aucun parcours partenaire demandé ; non-régression des prestations partagées à vérifier si leurs contrats évoluent |
 | API et consommateurs | **Concernés** : producteur backend, consommateurs internes et commerçant ; contrat canonique, états/actions, erreurs, droits, concurrence et compatibilité à spécifier, sans exposer les API internes aux commerçants |
 | Persistance, migrations et existant | **À examiner** : liaison unique commerçant/dossier, déclencheur des créations ERP/API/import, rendez-vous et fuseau horaire, actions/responsables/preuves/échéances ; reprise de dossiers ouverts ou clôturés sans créer une seconde préparation ni inventer de lecture/consentement historique ; migration seulement après conception |
-| Email, SMS et traitements | **Concernés** : configuration J−7, ordonnanceur, messages liés au rendez-vous, envoi mail avec deux PJ puis SMS informant de cet envoi, suivi fournisseur par canal et reprises idempotentes ; horaires/fuseau, retards, report/annulation et changement de configuration à spécifier ; respecter la [charte email](../../architecture/transverse/charte-emails-localeo.md) |
+| Email, SMS et traitements | **Concernés** : configuration J−7, ordonnanceur, messages liés au rendez-vous, envoi mail avec deux PJ puis SMS informant de cet envoi, suivi fournisseur par canal et reprises idempotentes ; horaires/fuseau, retards, report/annulation et changement de configuration à spécifier ; respecter la [charte email](../../architecture/general/charte-emails-localeo.md) |
 | Documents et accès | **Concernés** : deux supports pédagogiques joints, fichier `.ics`, liste de pièces personnalisée, contrat versionné et consignes de préparation sans nouveau dépôt marchand ; droits des actions de confirmation/questions, collecte minimale, contrôles et conservation ; aucun document sensible du commerçant joint aux messages |
 | Générateur / fixtures | **Concernés** : [EPIC 63](../terminees/epic-63-jeux-demonstration-communes-backlog.md), nouveau commerçant sans rendez-vous, dossier réutilisé sans doublon, Teams/physique, checklist partielle ; échéance configurable, pièces jointes manquantes, mail/SMS en échec partiel ou incertain, événement fournisseur répété, report avant/après envoi, rendez-vous tardif ; questions, contrat changé et Stripe en attente ; génération isolée sans envoi réel |
 | Documentation fonctionnelle et publication ERP | **Concernées** : guide opérationnel backoffice à produire avec la spécification, source canonique de formation, entrée documentaire ERP et lien depuis le dossier ; export autorisé, bundle et test du lecteur/recette sur cible ; parcours E50 et aide commerçant à aligner, sans confondre guide interne et supports envoyés |

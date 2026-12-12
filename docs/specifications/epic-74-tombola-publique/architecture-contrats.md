@@ -67,7 +67,7 @@ Les chemins de code suivants sont relatifs au dépôt indiqué. Cette table cons
 | Marketplace/Live : `src/live/animationEngineRegistry.mjs`, `LiveAnimationGame.jsx` | Registre fermé ; renderer tombola parle d'achat et de QR commerçant. Nouveau renderer autonome requis. |
 | Marketplace/Live : `src/live/liveLibrary.js`, `followedCommunes.mjs`, `liveInstallation.js` | Bibliothèque personnelle, communes locales et installation appareil réutilisables ; installation et token de bibliothèque ne prouvent pas une adresse. |
 
-Références communes : [domaine d'abord](../../architecture/decisions/ADR-2026-08-28-domaine-avant-services-applicatifs.md), [contrôles d'architecture](../../architecture/transverse/controle-architecture.md), [E53](../epic-53-tombola-locale/README.md), [dotation E73](../epic-73-animation-et-ou-coffrets/dotation-lots.md), [tirage libre](../epic-73-animation-et-ou-coffrets/tirage-libre-protocole.md), [modules et conditions](../epic-73-animation-et-ou-coffrets/modules-souscriptions-import-communication.md).
+Références communes : [domaine d'abord](../../architecture/general/adr/ADR-2026-08-28-domaine-avant-services-applicatifs.md), [contrôles d'architecture](../../architecture/general/controle-architecture.md), [E53](../epic-53-tombola-locale/README.md), [dotation E73](../epic-73-animation-et-ou-coffrets/dotation-lots.md), [tirage libre](../epic-73-animation-et-ou-coffrets/tirage-libre-protocole.md), [modules et conditions](../epic-73-animation-et-ou-coffrets/modules-souscriptions-import-communication.md).
 
 ## Évolution E74-EVOL-INSCRIPTION-DIRECTE
 
@@ -118,7 +118,7 @@ Pour une inscription directe, dans une même unité de travail : participant + p
 
 Ancienne confirmation : vérifier le secret et sa portée, verrouiller, recontrôler statut, fenêtre et version du règlement, consommer la preuve, qualifier, mettre à jour projections, produire l'accès personnel et le reçu. Une course clôture/confirmation a deux issues valides : confirmation commise avant gel et incluse, ou gel acquis d'abord et confirmation refusée. Aucun succès à demi enregistré.
 
-Pour la fin, intervalle serveur `[début, fin[` en UTC ; les interfaces affichent `Europe/Paris` avec la mention « heure de Paris », conformément à la [convention des dates](../../architecture/transverse/affichage-dates.md). `PUBLIEE` ou `EN_COURS` selon le cycle existant ne dispense pas du contrôle des dates. Après fermeture, une première inscription ou confirmation échoue. Le reçu 202 neutre d’une inscription directe déjà réussie se relit sans modifier la population ni rendre d’accès personnel. Le reçu d’une ancienne confirmation se relit sous réserve d’un accès non révoqué et du secret requis. Les anonymisés restent exclus des nouvelles populations ; les corrections après gel suivent le protocole existant, sans régénération silencieuse.
+Pour la fin, intervalle serveur `[début, fin[` en UTC ; les interfaces affichent `Europe/Paris` avec la mention « heure de Paris », conformément à la [convention des dates](../../architecture/general/affichage-dates.md). `PUBLIEE` ou `EN_COURS` selon le cycle existant ne dispense pas du contrôle des dates. Après fermeture, une première inscription ou confirmation échoue. Le reçu 202 neutre d’une inscription directe déjà réussie se relit sans modifier la population ni rendre d’accès personnel. Le reçu d’une ancienne confirmation se relit sous réserve d’un accès non révoqué et du secret requis. Les anonymisés restent exclus des nouvelles populations ; les corrections après gel suivent le protocole existant, sans régénération silencieuse.
 
 ## Contrats HTTP cibles
 
@@ -220,7 +220,7 @@ Purger par lots les secrets/challenges et reçus après leur durée utile, sans 
 
 ## Performance : bornes et mesures à produire
 
-Appliquer la [convention transverse](../../architecture/transverse/performance-volumetrie.md). Chiffres ci-dessous = **budgets de conception**. Les mesures locales exécutées et leurs limites sont consignées dans [la vérification](verification.md#capacité-mesurée) ; elles ne valent pas une mesure de l'hébergement cible.
+Appliquer la [convention transverse](../../architecture/general/performance-volumetrie.md). Chiffres ci-dessous = **budgets de conception**. Les mesures locales exécutées et leurs limites sont consignées dans [la vérification](verification.md#capacité-mesurée) ; elles ne valent pas une mesure de l'hébergement cible.
 
 | Parcours / propriétaire | Population et trafic de recette | Borne, projection et accès | Transaction/mémoire et preuve |
 | --- | --- | --- | --- |

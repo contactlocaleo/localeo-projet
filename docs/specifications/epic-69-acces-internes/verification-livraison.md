@@ -788,7 +788,7 @@ d'introduction d'E69 restent nécessaires.
    nouveau modèle rejette les lignes COMMUNES résiduelles. Aucune migration distante
    n'est exécutée par cette phase documentaire ; aucune nouvelle variable d'environnement.
 3. Vérifier `LOCALEO_ERP_URL` (origine HTTPS, sans `/internal/erp`), transport mail
-   et limites selon la [configuration des comptes internes](../../exploitation/technique/reference-configuration-environnement.md#comptes-internes-erp--epic-69) :
+   et limites selon la [configuration des comptes internes](../../exploitation/environnements/reference-configuration-environnement.md#comptes-internes-erp--epic-69) :
    LOCALEO_INTERNE_INVITATION_INTERVAL_SECONDS (60 défaut),
    LOCALEO_INTERNE_INVITATION_MAX_PER_DAY (5 défaut). Invitations 24 h, sessions
    15 min d’inactivité/8 h absolues ; limites login et mot de passe existantes,

@@ -77,7 +77,7 @@ Chaque gestionnaire disposant actuellement du droit de consulter les imports de 
 
 Le récapitulatif reste consultable dans **Interventions de Localeo** pendant **180 jours à compter de la fin de la session d’intervention**, sous réserve des droits du lecteur. Pour un import, le fichier et le rapport détaillé expirent 30 jours après la fin ou l’abandon du lot selon E73. Leur expiration laisse le résumé lisible avec la date, l’opérateur, le compte représenté et les compteurs de lignes. En recette, vérifier sa consultation après expiration du rapport et son retrait de la liste et du détail à l’échéance des 180 jours.
 
-Inscrire la durée client au registre de conservation avant activation PROD. Le journal d’audit interne E76 suit la [règle commune des journaux de sécurité ordinaires (T8)](../identite-acces/conservation-validations-acces.md) : **12 mois calendaires au maximum à compter de la date serveur de chaque événement**, avec application de tout délai opérationnel plus court prévu pour les traces comparables. Une consultation ou un export ne reporte pas l’échéance. En cas d’incident ou de litige justifié, seuls les éléments nécessaires relèvent de la procédure commune de gel. En recette, vérifier que la purge existante couvre les événements E76 et leurs copies gérées à l’échéance, ainsi que le retrait des éléments concernés après levée du gel.
+Inscrire la durée client au registre de conservation avant activation PROD. Le journal d’audit interne E76 suit la [règle commune des journaux de sécurité ordinaires (T8)](../transverses/identite-acces/conservation-validations-acces.md) : **12 mois calendaires au maximum à compter de la date serveur de chaque événement**, avec application de tout délai opérationnel plus court prévu pour les traces comparables. Une consultation ou un export ne reporte pas l’échéance. En cas d’incident ou de litige justifié, seuls les éléments nécessaires relèvent de la procédure commune de gel. En recette, vérifier que la purge existante couvre les événements E76 et leurs copies gérées à l’échéance, ainsi que le retrait des éléments concernés après levée du gel.
 
 ## Performance et livraison
 
@@ -93,13 +93,13 @@ Livrer l’activation par environnement désactivée par défaut. Appliquer les 
 
 À la livraison, compléter la section **Préparer votre page publique** du [guide Commerçant](../../produit/formation/commercant/guide-quotidien-commercant.md) et la section **Constituer son réseau de commerces** du [guide Animation](../../produit/formation/animation/guide-quotidien-animation.md). Décrire l’historique client et les effets visibles sur chaque parcours. Mettre à jour aussi l’aide ERP/Support. Appliquer la [maintenance des guides](../../organisation/maintenance-guides-utilisateurs.md) aux sources, captures, PDF et copies embarquées.
 
-La refonte de la recherche et du journal porte sur les vues internes. Elle utilise les libellés déjà conservés, le schéma de données, le générateur et la configuration en place. L’[aide opérateur Support](../../exploitation/exploitation/localeo-support.md#intervenir-pour-un-gestionnaire-ou-un-commerçant) décrit les nouveaux parcours internes. Les guides Commerçant et Animation restent applicables, car les textes et les parcours de consultation côté client sont identiques.
+La refonte de la recherche et du journal porte sur les vues internes. Elle utilise les libellés déjà conservés, le schéma de données, le générateur et la configuration en place. L’[aide opérateur Support](../../exploitation/operations-metier/support/localeo-support.md#intervenir-pour-un-gestionnaire-ou-un-commerçant) décrit les nouveaux parcours internes. Les guides Commerçant et Animation restent applicables, car les textes et les parcours de consultation côté client sont identiques.
 
 ## Matrice de recette
 
 Le [bilan de réalisation et de vérification](verification-livraison.md) rassemble les résultats locaux, les paramètres d’activation et les contrôles de livraison.
 
-La matrice ci-dessous décrit les preuves attendues. La recette ERP applique les [règles UX des pages de gestion](../../architecture/transverse/conventions-backoffice.md#ux-des-pages-de-gestion-erp), en particulier l’identification du dossier et de l’action, la comparaison des résultats, la confirmation, le retour au contexte, les états de lecture et l’accessibilité (ERP-UX-02/03/04/05/07/08/09/10).
+La matrice ci-dessous décrit les preuves attendues. La recette ERP applique les [règles UX des pages de gestion](../../architecture/general/conventions-backoffice.md#ux-des-pages-de-gestion-erp), en particulier l’identification du dossier et de l’action, la comparaison des résultats, la confirmation, le retour au contexte, les états de lecture et l’accessibilité (ERP-UX-02/03/04/05/07/08/09/10).
 
 | Critère | Propriétaire et preuve prévue | Impacts ou fixtures |
 | --- | --- | --- |

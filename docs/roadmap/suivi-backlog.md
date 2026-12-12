@@ -43,7 +43,7 @@ Le classement courant est dans la [roadmap commune](README.md). Le suivi des EPI
 
 ## Synthese
 
-Évolution transverse du 29 septembre 2026 : [PWA-20260929 — installation et mise à jour](../specifications/installation-mise-a-jour-pwa.md), appliquée aux sept PWA existantes. Les états et clôtures historiques des EPIC restent inchangés ; preuves locales et recette appareil sont distinguées dans la spécification.
+Évolution transverse du 29 septembre 2026 : [PWA-20260929 — installation et mise à jour](../specifications/transverses/installation-mise-a-jour-pwa.md), appliquée aux sept PWA existantes. Les états et clôtures historiques des EPIC restent inchangés ; preuves locales et recette appareil sont distinguées dans la spécification.
 
 - 92 identifiants EPIC suivis, dont 89 du tronc commun et 3 identifiants applicatifs distincts.
 - 11 EPIC à faire et 8 en cours.

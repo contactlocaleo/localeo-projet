@@ -11,17 +11,20 @@ Anchors, external URLs, absolute web/API paths and example code are not checked.
 from __future__ import annotations
 
 import argparse
+import csv
 from dataclasses import dataclass
+from hashlib import sha256
 import html
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
 from urllib.parse import unquote, urlsplit
 
 
 APPLICATIONS = ("localeo-backend", "localeo-animation", "localeo-commercant", "localeo-marketplace")
+DOCUMENT_MOVES = "docs/comptes-rendus/migrations/2026-12-12/chemins.csv"
 EXCLUDED_PARTS = frozenset({
     ".git", "node_modules", ".venv", "venv", "__pycache__", ".pytest_cache",
     ".mypy_cache", ".ruff_cache", ".runtime", "dist", "build", "output", "tmp",
@@ -215,6 +218,44 @@ def _relative(path: Path, repo: Path) -> str | None:
         return None
 
 
+def _document_bytes(repo: Path, name: str, staged: bool) -> bytes:
+    return _git(repo, "show", ":" + name) if staged else (repo / name).read_bytes()
+
+
+def _document_moves(repo: Path, visible: set[str], staged: bool) -> dict[str, str]:
+    if DOCUMENT_MOVES not in visible:
+        return {}
+    rows = csv.DictReader(_document_bytes(repo, DOCUMENT_MOVES, staged).decode("utf-8-sig").splitlines(keepends=True))
+    return {row["source"]: row["destination"] for row in rows if row.get("source") and row.get("destination")}
+
+
+def _matches_audit_archive(repo: Path, name: str, staged: bool) -> bool:
+    parts = PurePosixPath(name).parts
+    if len(parts) < 5 or parts[:2] != ("ateliers", "technical-audits"):
+        return False
+    archive = PurePosixPath(*parts[:4])
+    validation = archive / "validation"
+    try:
+        manifest_bytes = _document_bytes(repo, (validation / "manifest-archive.json").as_posix(), staged)
+        seal = _document_bytes(repo, (validation / "manifest-archive.sha256").as_posix(), staged).decode("ascii").split()
+        if not seal or seal[0] != sha256(manifest_bytes).hexdigest():
+            return False
+        manifest = json.loads(manifest_bytes)
+        source_bytes = _document_bytes(repo, name, staged)
+    except (OSError, RuntimeError, UnicodeError, json.JSONDecodeError):
+        return False
+    if not isinstance(manifest, dict) or manifest.get("archive") != archive.as_posix():
+        return False
+    entries = manifest.get("files")
+    if not isinstance(entries, list):
+        return False
+    relative = PurePosixPath(*parts[4:]).as_posix()
+    digest = sha256(source_bytes).hexdigest()
+    return any(isinstance(entry, dict) and entry.get("path") == relative
+               and entry.get("bytes") == len(source_bytes) and entry.get("sha256") == digest
+               for entry in entries)
+
+
 def check_guidance(root: Path, repos: list[Path] | None = None, *, documents: list[Path] | None = None,
                    staged: bool = False, changed: bool = False, all_markdown: bool = False) -> dict:
     root = Path(os.path.abspath(root))
@@ -250,6 +291,7 @@ def check_guidance(root: Path, repos: list[Path] | None = None, *, documents: li
                 deleted = _paths(candidate, *arguments, "--diff-filter=D", "--name-only", "-z", "--")
             states.append({"repo": candidate, "indexed": indexed, "visible": visible,
                            "guides": {name for name in visible if _is_guidance(name, all_markdown)},
+                           "moves": _document_moves(candidate, visible, staged),
                            "updates": updates, "deleted": deleted})
             result["repositories"].append(str(candidate))
         except (RuntimeError, OSError) as error:
@@ -284,6 +326,7 @@ def check_guidance(root: Path, repos: list[Path] | None = None, *, documents: li
             if changed and name not in state["updates"] and not impacted:
                 continue
             result["checked_guides"] += 1
+            archive_matches = None
             for link, target in targets:
                 if link.destination is None:
                     result["errors"].append({"source": str(source), "line": link.line,
@@ -299,8 +342,16 @@ def check_guidance(root: Path, repos: list[Path] | None = None, *, documents: li
                 else:
                     exists = target.exists()
                 if not exists:
-                    result["errors"].append({"source": str(source), "line": link.line, "destination": link.destination,
-                                             "target": str(target), "reason": "missing_target"})
+                    issue = {"source": str(source), "line": link.line, "destination": link.destination, "target": str(target)}
+                    replacement = state["moves"].get(relative)
+                    if replacement in state["visible"] and (staged or (repo / replacement).is_file()):
+                        if archive_matches is None:
+                            archive_matches = _matches_audit_archive(repo, name, staged)
+                        if archive_matches:
+                            result["warnings"].append({**issue, "reason": "archived_target_moved",
+                                                       "replacement": str(repo / replacement)})
+                            continue
+                    result["errors"].append({**issue, "reason": "missing_target"})
     if not states and not result["errors"]:
         result["errors"].append({"reason": "no_repositories"})
     return result
@@ -325,9 +376,12 @@ def main(argv: list[str] | None = None) -> int:
             Path(args.report).write_text(report, encoding="utf-8")
         print(f"Guidance: {result['checked_guides']} guides, {result['checked_links']} local links, "
               f"{len(result['errors'])} errors, {len(result['warnings'])} warnings")
-        for issue in result["errors"]:
+        for issue in result["errors"] + [item for item in result["warnings"] if "replacement" in item]:
+            destination = issue.get("destination", issue.get("reference", issue.get("detail", "")))
+            if "replacement" in issue:
+                destination += f" -> {issue['replacement']}"
             print(f"{issue.get('source', issue.get('repository', ''))}:{issue.get('line', '')}: "
-                  f"{issue['reason']} {issue.get('destination', issue.get('reference', issue.get('detail', '')))}")
+                  f"{issue['reason']} {destination}")
     return 1 if result["errors"] else 0
 
 

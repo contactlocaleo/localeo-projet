@@ -464,7 +464,7 @@ Les points encore à vérifier par l’exécution sont les performances du gel/n
 - **T2-D01 — Routes complémentaires et reprise :** `GET /protected/animation-locale/generations/quota`, `GET /generations` (filtres et curseur), `GET /generations/commandes/{cle}` complètent la création. Pour les opérations : `GET /operations/{id}/reponses/{reponse_id}/export` réassemble le JSON privé autonome ; `GET /operations/{id}/commandes/{cle}` réconcilie une mutation. La préparation utilise `GET|PUT /animations/{id}/preparation` et `GET /animations/{id}/preparation/commandes/{cle}`. La bibliothèque de lieux utilise `GET|POST /poi`, `PUT /poi/{id}`, `GET /poi/commandes/{cle}` et `GET /poi/{id}/commandes/{cle}`. Ces suffixes partagent le préfixe Animation ci-dessus ; leurs variantes internes ERP réutilisent les mêmes use cases et `contexte_erp`/CSRF. Portées : `GENERATION_CREATE:{partenaire}:{commune}`, `GENERATION_OPERATION:{operation}`, `PREPARATION_ANIMATION:{animation}`, `POI_CREATION:{partenaire}:{commune}`, `POI_ANIMATION:{poi}` ; l’action appartient à l’empreinte. Lecture d’un reçu : 200 `CONFIRMEE`, 202 `EN_COURS`, 404 `COMMANDE_NON_ENREGISTREE`. L’absence ne permet toujours aucun nouvel envoi automatique. Les listes nouvelles utilisent un curseur `(created_at,id)`, 50 éléments par défaut, 100 au maximum.
 - **T2-D02 — Édition et parcours organisateur :** intégrer la préparation guidée à la création et à l’onglet configuration existants, dans un composant dédié. Chasse suit ce parcours ; Passeport propose la préparation par génération ; Tombola conserve sa configuration manuelle. Le suivi distingue les phases humaines des anciennes opérations automatiques. L’édition transmet `{expectedVersion,resultat,minimumCommercants}` (minimum obligatoire pour Chasse), pas une préparation arbitraire : UUID stables, liens de provenance et demandes EPIC 56 restent construits côté serveur. Le minimum est opérationnel et ne pollue pas le prompt. Les actions de traitement sont énumérées et filtrées par phase et droits (`EXPORTER_PROMPT`, `EXPORTER_REPONSE`, `DEPOSER_REPONSE`, `ACCEPTER_REPONSE`, `REVISER_PROMPT`, `REPRENDRE`, `ANNULER`, `AFFECTER`).
 - **T2-D03 — Parents d’artefacts :** ajouter `animation_generation_artefacts` pour référencer le JSON brut et les documents médias privés, leurs empreintes et leur état `ACTIF|PURGE_EN_COURS|PURGE`. Les réponses/templates/configurations conservent des références explicites ; aucun base64 n’est stocké dans leurs JSONB. `OperationAnimation.generation_context` contient les données privées de la demande et de sa version source ; le statut reste exclusivement celui de l’opération. La création initialise directement le brouillon par les entités/repositories du domaine, après les contrôles d’accès et d’abonnement existants ; elle n’emprunte pas la normalisation des anciens modèles ni n’envoie prématurément les invitations.
-- **T2-D04 — Faits de lieux :** la bibliothèque POI conserve une identité partenaire/commune et des éditions immuables `{nom,adresse,faits,responsable}`. Une édition ne vaut jamais vérification pour une chasse ; celle-ci reste distincte en T3. Depuis la décision du 20 septembre 2026, le serveur résout le nom et l’adresse depuis la [fiche commerçant](../espace-commercant/adresse-postale.md), après contrôle de l’identité, du périmètre et du statut. L’organisateur fournit les faits utiles à la mission et la référence du commerce, sans adresse dupliquée. Une adresse absente bloque la génération ; aucune déduction depuis la commune ou l’adresse fiscale. Les snapshots historiques conservent leur provenance et leur contenu. Pour un POI, le snapshot provient de son édition autorisée et son responsable reste hors du prompt créatif.
+- **T2-D04 — Faits de lieux :** la bibliothèque POI conserve une identité partenaire/commune et des éditions immuables `{nom,adresse,faits,responsable}`. Une édition ne vaut jamais vérification pour une chasse ; celle-ci reste distincte en T3. Depuis la décision du 20 septembre 2026, le serveur résout le nom et l’adresse depuis la [fiche commerçant](../transverses/espace-commercant/adresse-postale.md), après contrôle de l’identité, du périmètre et du statut. L’organisateur fournit les faits utiles à la mission et la référence du commerce, sans adresse dupliquée. Une adresse absente bloque la génération ; aucune déduction depuis la commune ou l’adresse fiscale. Les snapshots historiques conservent leur provenance et leur contenu. Pour un POI, le snapshot provient de son édition autorisée et son responsable reste hors du prompt créatif.
 - **T2-D05 — Import fidèle :** le navigateur transmet le texte JSON original du fichier dans l’enveloppe d’import, sans parse/sérialisation intermédiaire qui effacerait des clés dupliquées. Le transport commun garde cookies, CSRF et interdiction des retries d’écriture. Le serveur borne le flux avant parsing, refuse les encodages HTTP compressés pour cet import et applique le parseur strict puis les modèles fermés. Toute sortie privée est `no-store` ; les erreurs ne recopient ni valeurs d’entrée ni base64.
 
 
@@ -1423,7 +1423,7 @@ les nouveaux champs sont déjà servis.
 <a id="e55-retrait-limiteur-live-20261204"></a>
 
 La décision du 4 décembre 2026 confie la limitation du débit des lectures
-Live au [quota d’entrée des API](../../exploitation/technique/reference-configuration-environnement.md#quota-dentrée-des-api).
+Live au [quota d’entrée des API](../../exploitation/environnements/reference-configuration-environnement.md#quota-dentrée-des-api).
 Le middleware compte en mémoire par politique d’hôte et adresse IP, avant le
 routage. Il borne le nombre de fenêtres actives et renvoie `429` avec
 `Retry-After` lorsque le quota est atteint. Chaque processus porte ses fenêtres
@@ -1445,7 +1445,7 @@ planification `live.lectures.purger`. Le retrait est livré ensemble selon la
 
 ### A05 et OPT-03/04/05 — contrat de coût et capacité
 
-Appliquer la [convention performance](../../architecture/transverse/performance-volumetrie.md).
+Appliquer la [convention performance](../../architecture/general/performance-volumetrie.md).
 **Décision : projection exacte synchrone pour les lectures de qualification ;
 recalcul global borné sous la barrière exclusive existante.** Une projection
 différée après succès du retrait contredirait T5-D10 (effet immédiatement
@@ -1897,7 +1897,7 @@ dans la [spécification fonctionnelle](localeo_animation_engine_spec.md#e55-evol
 
 Cette évolution unifie la présentation et l’enchaînement des commandes existantes.
 Elle ne crée pas de troisième machine d’état. Les règles
-[ERP-UX-01 à ERP-UX-12](../../architecture/transverse/conventions-backoffice.md#ux-des-pages-de-gestion-erp)
+[ERP-UX-01 à ERP-UX-12](../../architecture/general/conventions-backoffice.md#ux-des-pages-de-gestion-erp)
 s’appliquent, en particulier identité, portée, saisies, état confirmé et reprise.
 
 ### Propriétaires, transitions et contrats préservés

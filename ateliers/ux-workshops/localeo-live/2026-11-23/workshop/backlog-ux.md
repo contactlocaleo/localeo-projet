@@ -1,6 +1,6 @@
 # Backlog UX — orientations adoptées par la simulation
 
-Les estimations S/M/L/XL sont relatives au périmètre décrit. Le niveau de confiance distingue l’observation du problème, la cause et le bénéfice attendu. Le vote complet et les propositions alternatives figurent au registre. [Votes nominatifs](votes-et-arbitrages.md) · [Principes Live](../../../../../docs/produit/live/principes-ux.md)
+Les estimations S/M/L/XL sont relatives au périmètre décrit. Le niveau de confiance distingue l’observation du problème, la cause et le bénéfice attendu. Le vote complet et les propositions alternatives figurent au registre. [Votes nominatifs](votes-et-arbitrages.md) · [Principes Live](../../../../../docs/produit/design/marketplace/live/principes-ux.md)
 
 P1 couvre une friction majeure ou un contrôle d’aptitude au lancement. P2 couvre une amélioration utile et différable. Aucun P0 n’est établi à l’échelle d’une mission entière. D3 bloque l’accès à une animation observée. Le risque de diffusion de ce défaut et la portée du HTTP 429 restent à qualifier.
 

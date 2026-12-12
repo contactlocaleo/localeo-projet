@@ -467,7 +467,7 @@ commun de clôture reste réutilisable sans ajouter implicitement un nouvel e-ma
 `AUTOMATIQUE`. Le gagnant d’une course manuelle/automatique détermine cette origine.
 
 Objet : **« {nom} : clôture automatique — rapport de participation »**.
-Contenu HTML et texte selon la [charte commune](../../architecture/transverse/charte-emails-localeo.md) :
+Contenu HTML et texte selon la [charte commune](../../architecture/general/charte-emails-localeo.md) :
 nom, commune, type, fin effective et date de clôture ; inscrits, qualifiés et
 non qualifiés issus du gel et de ses compteurs ; validations/taux de parcours
 uniquement si applicables et de couverture connue ; dotation synthétique et

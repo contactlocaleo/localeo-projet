@@ -1,0 +1,6 @@
+# Organisation
+
+- [Cycle d’une epic](cycle-epic.md) et [cycle de correctif](cycle-correctif.md)
+- [Travailler avec Codex](codex.md) et [utiliser les workflows](utiliser-workflows-codex.md)
+- [Maintenance des guides utilisateurs Animation et Localeo Pro](maintenance-guides-utilisateurs.md)
+- [Suivi des variantes documentaires](variantes-a-harmoniser.md)

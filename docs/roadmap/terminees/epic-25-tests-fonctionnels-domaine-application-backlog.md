@@ -19,7 +19,7 @@ Elle ne vise pas les tests d'interface back-office ni les tests bout-en-bout HTT
 - [docs/specifications/fonctionnelle.md](../../produit/specification-fonctionnelle.md) : liste de reference des UC-01 a UC-31.
 - [docs/roadmap/product-roadmap.md](../product-roadmap.md) : priorisation et rattachement aux Epics produit.
 - `docs/roadmap/*/epic-*.md` : details des invariants par Epic, classes par etat.
-- [docs/ops/exploitation/README.md](../../exploitation/exploitation/README.md) : catalogue des procédures métier et support.
+- [docs/ops/exploitation/README.md](../../exploitation/operations-metier/README.md) : catalogue des procédures métier et support.
 - [docs/ops/recette/cahier-tests-backoffice.md](../../exploitation/recette/cahier-tests-backoffice.md) : cas de recette a traduire partiellement en tests application quand ils ne dependent pas de l'UI.
 - [docs/specifications/technique.md](../../architecture/backend/specification-technique.md) : architecture en couches, transactions, outbox, tokens et providers.
 
