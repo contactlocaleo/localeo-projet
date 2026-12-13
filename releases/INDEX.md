@@ -1,5 +1,6 @@
 # Releases
 
+- [Préparation DEMO et PROD du 13 décembre 2026](2026-12-13-test-demo-prod.md) — Live, fiche express Animation, correctif CRM et migration v361.
 - [Livraison DEMO du 6 décembre 2026](2026-12-06-demo-suite-v359.md) — Bascule v359, reprises Stripe et parcours Animation, Live et Marketplace.
 - [Préparation DEMO et PROD du 6 décembre 2026](2026-12-06-gagnants-et-mes-lots.md) — Validation des gagnants, parcours Live et ordre de bascule.
 - [DEMO du 5 décembre 2026 — File de traitement et reprise des cadences](2026-12-05-demo-ops-cadences.md) — Diagnostic du planificateur, exécution par profil et heure de Paris.
