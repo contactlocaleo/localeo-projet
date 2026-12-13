@@ -158,6 +158,9 @@ déjà affichés ; vous pouvez réessayer la flèche.
 
 Une erreur d’enregistrement conserve la saisie. Après un conflit de version, consultez les dernières informations avant de réessayer. Après une réponse réseau incertaine, réessayez la même demande : sa clé empêche la création d’un doublon.
 
+Dans **Dernière interaction**, **Lire le texte complet** développe un échange
+long sur la fiche du prospect, avec ses retours à la ligne.
+
 Dans **Historique des échanges**, les entrées issues de l’import CSV affichent
 uniquement **Source : …**, à partir de l’**Origine du prospect**. Si elle n’est pas
 renseignée, la mention est explicite. Le contexte documentaire détaillé reste
