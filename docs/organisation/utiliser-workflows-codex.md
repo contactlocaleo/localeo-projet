@@ -43,6 +43,14 @@ Codex suit cet ordre dans le périmètre autorisé.
 
 Figer les commits locaux du lot selon la demande et rattacher les preuves finales aux versions candidates. Contrôler la fiche avec la phase `test` avant de remettre un verdict **prêt pour TEST**. Joindre l'ordre des migrations et déploiements, les paramètres à renseigner et les parcours à recetter. Un verdict **bloqué** indique la preuve ou le prérequis manquant et la prochaine action.
 
+#### Déléguer l’implémentation d’un lot
+
+Reprendre les références et les critères de la [fiche du lot](#tenir-et-vérifier-la-fiche-du-lot). Donner à [localeo-software-developer](codex.md#profil-dimplémentation) un lot indépendant, des fichiers attribués et des ressources de test isolées. Les règles d’attribution et d’intégration sont celles du [cycle d’epic](cycle-epic.md#implémenter-et-vérifier).
+
+> Délègue à `localeo-software-developer` le lot [fiche et spécification validée]. Indique les critères, le propriétaire métier, les contrats concernés, les dépôts et les fichiers ou le worktree autorisés. Attribue les ressources de test nécessaires et précise les exclusions. Demande le diff par dépôt, les commandes, les résultats liés aux critères, les rapports et les blocages. Le lot s’arrête à la remise des preuves, avant commit, push ou déploiement.
+
+L’agent principal relit le diff et les preuves, fait intervenir les relecteurs selon le risque et valide l’intégration.
+
 ### 4. Déployer et recetter sur TEST
 
 L'utilisateur déclenche la mise sur TEST depuis les commits publiés sur `main` et suit l'ordre applicable aux services et migrations. Attendre la mise en service et relever les SHA réellement servis. Vérifier le schéma et la révision du bundle documentaire si le backend est concerné. Jouer les scénarios prévus sur TEST et conserver leur résultat dans la matrice. [Déploiement direct sur TEST](../exploitation/deploiement/deployer-localeo-github-actions.md#déploiement-direct-sur-test)

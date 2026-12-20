@@ -52,6 +52,12 @@ Ils sont versionnables dans `.agents/skills` de **localeo-projet**. Leur nom et 
 
 Le pilote Render livre un diagnostic en lecture seule et des artefacts locaux ignorés. TEST suit le déploiement direct dans Render. Pour DEMO ou PROD, le parcours opérateur utilise le dossier publié et le workflow GitHub Actions. [Mode plan](../exploitation/deploiement/piloter-deploiement-render.md) · [Parcours de déploiement](../exploitation/deploiement/deployer-localeo-github-actions.md)
 
+## Profil d’implémentation
+
+[localeo-software-developer](../../.codex/agents/localeo-software-developer.toml) réalise un lot validé et ses tests dans le périmètre attribué. Il applique le skill d’implémentation ou de correction selon la mission. L’agent principal attribue les ressources, intègre le diff et coordonne les revues. [Exemple de délégation](utiliser-workflows-codex.md#déléguer-limplémentation-dun-lot)
+
+Démarrer dans `localeo-projet` avec une session autorisant l’écriture dans les dépôts concernés. Le profil hérite du modèle, de l’effort et des permissions de la session parente. Recharger la configuration pour découvrir un profil ajouté. [Configuration et droits des sous-agents](https://learn.chatgpt.com/docs/agent-configuration/subagents#approvals-and-sandbox-controls)
+
 ## Profils de revue
 
 - [localeo-invariant-reviewer](../../.codex/agents/localeo-invariant-reviewer.toml) : placement des règles, contournements par les points d'entrée, preuves comportementales.
@@ -60,7 +66,7 @@ Le pilote Render livre un diagnostic en lecture seule et des artefacts locaux ig
 - [localeo-security-reviewer](../../.codex/agents/localeo-security-reviewer.toml) examine le code en lecture seule et signale les failles étayées et les risques à confirmer. Le solliciter pour un audit défensif ou une évolution sensible concernant les accès, l'exposition d'une route, les données, les entrées externes, les secrets ou les dépendances.
 - [localeo-performance-reviewer](../../.codex/agents/localeo-performance-reviewer.toml) audite le coût d'une opération dès la conception ou la revue du code. Il évalue le travail par exécution, puis les effets du volume de données et de la concurrence selon le périmètre. Il sépare coûts déduits, risques à confirmer et dégradations mesurées. [Convention performance](../architecture/general/performance-volumetrie.md)
 
-Les profils sont locaux à `localeo-projet`. Le suffixe `-reviewer` désigne une mission de revue en lecture seule avec modèle et effort hérités. Pour une isolation technique, sélectionner la lecture seule dans la session parente et vérifier les outils disponibles dans cette session. Les nouveaux profils sont disponibles après rechargement de leur configuration. [Permissions des sous-agents](https://learn.chatgpt.com/docs/agent-configuration/subagents#approvals-and-sandbox-controls)
+Les profils sont locaux à `localeo-projet`. Le suffixe `-reviewer` désigne une mission de revue en lecture seule avec modèle et effort hérités. Le champ `sandbox_mode` de ces profils est une convention contrôlée par le validateur local. Pour imposer la lecture seule aux outils, sélectionner ce mode dans la session qui délègue la revue et vérifier les capacités des outils disponibles. [Permissions des sous-agents](https://learn.chatgpt.com/docs/agent-configuration/subagents#approvals-and-sandbox-controls)
 
 Confier une question indépendante, le diff ou la révision et les fichiers à lire. Le relecteur indique les sources réellement examinées, ses constats et les limites de ses preuves. Une revue sur résumé donne un avis préliminaire. Le parent intègre les résultats et attribue des fichiers et ressources de recette distincts aux agents qui exécutent des travaux en parallèle.
 
