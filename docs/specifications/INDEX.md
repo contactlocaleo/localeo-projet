@@ -6,6 +6,8 @@ Le dossier de chaque epic réunit les règles fonctionnelles, la conception tech
 
 ## Évolutions récentes
 
+- **EPIC 90 — Localeo Live sur l’App Store et Google Play.** [Spécification fonctionnelle V0.2, ouverture des liens et premier essai sur TEST](epic-90-localeo-live-app-store-google-play/README.md). [Validation du 12 décembre 2026](../roadmap/a-faire/epic-90-localeo-live-app-store-google-play-backlog.md#passage-à-la-spécification).
+
 - **E73 — Book UX Localeo Live V2.** [Conception du 8 décembre et critères](epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-ux-v2).
 
 - **E73 — Retrouver mes coffrets.** **Mon carnet** distingue les coffrets d’animation et ouvre directement la vue **Utilisés**. [Critères MC-01 à MC-05](epic-73-animation-et-ou-coffrets/localeo-live-entree-unique.md#e73-evo-live-mes-coffrets).
@@ -39,6 +41,8 @@ Le dossier de chaque epic réunit les règles fonctionnelles, la conception tech
 - **Extension E78 — 17 novembre 2026 : préparation guidée**, [E78-EVO-PREPARATION-UX](epic-78-jeu-des-vitrines/parcours-regles.md#évolution-du-17-novembre-2026--préparation-guidée) : section Pro et parcours en quatre étapes, attentes commerçant/organisateur explicites, contrôles Animation regroupés ; PU-01 à PU-08, contrats métier existants conservés. Résultats dans le bilan E78, état En cours conservé.
 
 ## Priorités en cours et à cadrer
+
+- **À faire · EPIC 91 — Qualification commerciale Localeo Solo.** Enrichissement à la demande, qualification d’un établissement, versions des poids et calculette ERP. [Spécification fonctionnelle V0.1 validée](epic-91-qualification-commerciale-solo/README.md) · [Conception détaillée V0.1](epic-91-qualification-commerciale-solo/architecture.md) · [Conception revue V0.2](epic-91-qualification-commerciale-solo/architecture-revue.md) · [Bilan de réalisation locale](epic-91-qualification-commerciale-solo/bilan-implementation.md) · [Cadrage validé](../roadmap/a-faire/epic-91-qualification-commerciale-solo-backlog.md).
 
 - **Terminée · EPIC 88 — Localeo Tâches.** PWA interne, accès direct et depuis l’ERP et le CRM, échéances, pièces jointes et alertes. [Spécification](epic-88-localeo-taches/README.md) · [Clôture forcée et recette restante](epic-88-localeo-taches/recette-livraison.md#clôture-forcée-du-30-novembre-2026).
 
@@ -146,6 +150,8 @@ Commencer par le README du sujet. Le catalogue des conceptions historiques couvr
 | 85 | [Parcours organisateur dans Localeo Animation](epic-85-parcours-organisateur/README.md) | En cours | Animation et backend ERP |
 | 87 | [Ordonnancement PostgreSQL et supervision dans Localeo Ops](epic-87-ordonnancement-postgresql-supervision-batchs/README.md) | À faire | Backend, ERP et Localeo Ops |
 | 88 | [Localeo Tâches](epic-88-localeo-taches/README.md) | Terminée | Backend, PWA Tâches, navigation CRM et accès ERP |
+| 90 | [Localeo Live sur l’App Store et Google Play](epic-90-localeo-live-app-store-google-play/README.md) | À faire | Marketplace/Live, backend et recette croisée avec Pro et Animation |
+| 91 | [Qualification commerciale Localeo Solo](epic-91-qualification-commerciale-solo/README.md) | À faire | Backend et ERP |
 
 ## Contrats et historique
 

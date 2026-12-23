@@ -1,0 +1,2318 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Qualification commerciale Localeo — E91",
+    "version": "1.0"
+  },
+  "tags": [
+    {
+      "name": "qualification_commerciale"
+    },
+    {
+      "name": "internal"
+    }
+  ],
+  "paths": {
+    "/internal/qualification-commerciale/recherches": {
+      "post": {
+        "tags": [
+          "qualification_commerciale",
+          "internal"
+        ],
+        "summary": "Rechercher",
+        "operationId": "rechercher_internal_qualification_commerciale_recherches_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Recherche"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultatsRecherche"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "En-tête de taille invalide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session ERP absente ou expirée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Capacité, jeton CSRF ou origine refusés.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource inconnue ou surface désactivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corps trop volumineux.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres invalides.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Places d’acquisition occupées avant réservation ou limite de débit atteinte.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Vérification, stockage ou acquisition temporairement indisponible.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": [],
+            "ErpCsrfToken": []
+          }
+        ]
+      }
+    },
+    "/internal/qualification-commerciale/profils": {
+      "post": {
+        "tags": [
+          "qualification_commerciale",
+          "internal"
+        ],
+        "summary": "Qualifier",
+        "operationId": "qualifier_internal_qualification_commerciale_profils_post",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 128,
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DemandeQualification"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfilLu"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "En-tête de taille invalide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session ERP absente ou expirée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Capacité, jeton CSRF ou origine refusés.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource inconnue ou surface désactivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corps trop volumineux.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres invalides.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Places d’acquisition occupées avant réservation ou limite de débit atteinte.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Vérification, stockage ou acquisition temporairement indisponible.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Commande en cours ou reprenable.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecuLu"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Intention, identité ou version en conflit, ou politique indisponible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": [],
+            "ErpCsrfToken": []
+          }
+        ]
+      }
+    },
+    "/internal/qualification-commerciale/historiques": {
+      "post": {
+        "tags": [
+          "qualification_commerciale",
+          "internal"
+        ],
+        "summary": "Historique",
+        "operationId": "historique_internal_qualification_commerciale_historiques_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Historique"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageProfils"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "En-tête de taille invalide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session ERP absente ou expirée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Capacité, jeton CSRF ou origine refusés.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource inconnue ou surface désactivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corps trop volumineux.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres invalides.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de débit de l’API atteinte.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Vérification, stockage ou acquisition temporairement indisponible.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": [],
+            "ErpCsrfToken": []
+          }
+        ]
+      }
+    },
+    "/internal/qualification-commerciale/profils/{id}": {
+      "get": {
+        "tags": [
+          "qualification_commerciale",
+          "internal"
+        ],
+        "summary": "Profil",
+        "operationId": "profil_internal_qualification_commerciale_profils__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfilLu"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "En-tête de taille invalide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session ERP absente ou expirée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Capacité, jeton CSRF ou origine refusés.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource inconnue ou surface désactivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corps trop volumineux.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres invalides.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de débit de l’API atteinte.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Vérification, stockage ou acquisition temporairement indisponible.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": []
+          }
+        ]
+      }
+    },
+    "/internal/qualification-commerciale/politiques/active": {
+      "get": {
+        "tags": [
+          "qualification_commerciale",
+          "internal"
+        ],
+        "summary": "Politique Active",
+        "operationId": "politique_active_internal_qualification_commerciale_politiques_active_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/PolitiqueLue"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Politique Active Internal Qualification Commerciale Politiques Active Get"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "En-tête de taille invalide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session ERP absente ou expirée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Capacité, jeton CSRF ou origine refusés.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource inconnue ou surface désactivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corps trop volumineux.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres invalides.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de débit de l’API atteinte.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Vérification, stockage ou acquisition temporairement indisponible.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": []
+          }
+        ]
+      }
+    },
+    "/internal/qualification-commerciale/politiques": {
+      "get": {
+        "tags": [
+          "qualification_commerciale",
+          "internal"
+        ],
+        "summary": "Politiques",
+        "operationId": "politiques_internal_qualification_commerciale_politiques_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagePolitiques"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "En-tête de taille invalide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session ERP absente ou expirée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Capacité, jeton CSRF ou origine refusés.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource inconnue ou surface désactivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corps trop volumineux.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres invalides.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de débit de l’API atteinte.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Vérification, stockage ou acquisition temporairement indisponible.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": []
+          }
+        ]
+      }
+    },
+    "/internal/qualification-commerciale/politiques/activations": {
+      "post": {
+        "tags": [
+          "qualification_commerciale",
+          "internal"
+        ],
+        "summary": "Activer",
+        "operationId": "activer_internal_qualification_commerciale_politiques_activations_post",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 128,
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Activation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolitiqueLue"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "En-tête de taille invalide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session ERP absente ou expirée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Capacité, jeton CSRF ou origine refusés.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource inconnue ou surface désactivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corps trop volumineux.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres invalides.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de débit de l’API atteinte.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Vérification, stockage ou acquisition temporairement indisponible.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Intention, identité ou version en conflit, ou politique indisponible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": [],
+            "ErpCsrfToken": []
+          }
+        ]
+      }
+    },
+    "/internal/qualification-commerciale/recus": {
+      "get": {
+        "tags": [
+          "qualification_commerciale",
+          "internal"
+        ],
+        "summary": "Recu",
+        "operationId": "recu_internal_qualification_commerciale_recus_get",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 128,
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecuLu"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "En-tête de taille invalide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session ERP absente ou expirée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Capacité, jeton CSRF ou origine refusés.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource inconnue ou surface désactivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corps trop volumineux.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres invalides.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de débit de l’API atteinte.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Vérification, stockage ou acquisition temporairement indisponible.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Commande en cours ou reprenable.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecuLu"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ActionCommande-Output": {
+        "type": "string",
+        "enum": [
+          "QUALIFIER",
+          "ACTIVER"
+        ],
+        "title": "ActionCommande"
+      },
+      "Activation": {
+        "properties": {
+          "versionAttendue": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Versionattendue"
+          },
+          "poids": {
+            "$ref": "#/components/schemas/PoidsDonnees"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "versionAttendue",
+          "poids"
+        ],
+        "title": "Activation"
+      },
+      "Candidat-Output": {
+        "properties": {
+          "siret": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Siret"
+          },
+          "nom": {
+            "type": "string",
+            "title": "Nom"
+          },
+          "codeCommune": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Codecommune"
+          },
+          "adresse": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Adresse"
+          },
+          "etatAdministratif": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Etatadministratif"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "commercantId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commercantid"
+          },
+          "siege": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Siege"
+          },
+          "confirmationPossible": {
+            "type": "boolean",
+            "title": "Confirmationpossible"
+          },
+          "motifConfirmation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Motifconfirmation"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "siret",
+          "nom",
+          "codeCommune",
+          "adresse",
+          "etatAdministratif",
+          "source",
+          "commercantId",
+          "siege",
+          "confirmationPossible",
+          "motifConfirmation"
+        ],
+        "title": "Candidat"
+      },
+      "Confiance": {
+        "type": "string",
+        "enum": [
+          "HAUTE",
+          "FAIBLE"
+        ],
+        "title": "Confiance"
+      },
+      "Contribution": {
+        "properties": {
+          "etat": {
+            "$ref": "#/components/schemas/EtatIndicateur"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "contributionX10000": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contributionx10000"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "etat",
+          "note",
+          "contributionX10000"
+        ],
+        "title": "Contribution"
+      },
+      "Contributions": {
+        "properties": {
+          "activite": {
+            "$ref": "#/components/schemas/Contribution"
+          },
+          "population": {
+            "$ref": "#/components/schemas/Contribution"
+          },
+          "densite": {
+            "$ref": "#/components/schemas/Contribution"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "activite",
+          "population",
+          "densite"
+        ],
+        "title": "Contributions"
+      },
+      "DemandeQualification": {
+        "properties": {
+          "siret": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Siret"
+          },
+          "commercantId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Commercantid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "siret"
+        ],
+        "title": "DemandeQualification"
+      },
+      "ErreurQualificationHttp": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "correlationId": {
+            "type": "string",
+            "title": "Correlationid"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "violations": {
+            "items": {
+              "$ref": "#/components/schemas/ViolationQualification"
+            },
+            "type": "array",
+            "title": "Violations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "detail",
+          "correlationId",
+          "request_id",
+          "code",
+          "violations"
+        ],
+        "title": "ErreurQualificationHttp"
+      },
+      "EtatCommande": {
+        "type": "string",
+        "enum": [
+          "EN_COURS",
+          "REPRENABLE",
+          "SUCCES",
+          "REFUS"
+        ],
+        "title": "EtatCommande"
+      },
+      "EtatIdentite": {
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "FERMEE",
+          "NON_RESOLUE",
+          "CONTRADICTOIRE",
+          "INDISPONIBLE"
+        ],
+        "title": "EtatIdentite"
+      },
+      "EtatIndicateur": {
+        "type": "string",
+        "enum": [
+          "INACTIF",
+          "EXPLOITABLE",
+          "INEXPLOITABLE"
+        ],
+        "title": "EtatIndicateur"
+      },
+      "EtatProfil": {
+        "type": "string",
+        "enum": [
+          "COMPLET",
+          "INCOMPLET"
+        ],
+        "title": "EtatProfil"
+      },
+      "FaitLu": {
+        "properties": {
+          "valeur": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valeur"
+          },
+          "unite": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unite"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "methode": {
+            "type": "string",
+            "title": "Methode"
+          },
+          "portee": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portee"
+          },
+          "qualite": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Qualite"
+          },
+          "observeLe": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observele"
+          },
+          "dateEffet": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dateeffet"
+          },
+          "millesime": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Millesime"
+          },
+          "motif": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Motif"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "valeur",
+          "unite",
+          "source",
+          "methode",
+          "portee",
+          "qualite",
+          "observeLe",
+          "dateEffet",
+          "millesime",
+          "motif"
+        ],
+        "title": "FaitLu"
+      },
+      "FaitsLus": {
+        "properties": {
+          "activite": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FaitLu"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "population": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FaitLu"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "densite": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FaitLu"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "activite",
+          "population",
+          "densite"
+        ],
+        "title": "FaitsLus"
+      },
+      "Historique": {
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 25
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2048,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cursor"
+          },
+          "siret": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Siret"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "siret"
+        ],
+        "title": "Historique"
+      },
+      "IdentiteLue": {
+        "properties": {
+          "etat": {
+            "$ref": "#/components/schemas/EtatIdentite"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "observeLe": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observele"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "etat",
+          "source",
+          "observeLe"
+        ],
+        "title": "IdentiteLue"
+      },
+      "Methodes": {
+        "properties": {
+          "algorithme": {
+            "type": "string",
+            "title": "Algorithme"
+          },
+          "population": {
+            "type": "string",
+            "title": "Population"
+          },
+          "densite": {
+            "type": "string",
+            "title": "Densite"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "algorithme",
+          "population",
+          "densite"
+        ],
+        "title": "Methodes"
+      },
+      "Motifs": {
+        "properties": {
+          "activite": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Activite"
+          },
+          "population": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Population"
+          },
+          "densite": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Densite"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "activite",
+          "population",
+          "densite"
+        ],
+        "title": "Motifs"
+      },
+      "Niveau": {
+        "type": "string",
+        "enum": [
+          "LOW",
+          "MEDIUM",
+          "HIGH",
+          "VERY_HIGH"
+        ],
+        "title": "Niveau"
+      },
+      "PagePolitiques": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PolitiqueLue"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "title": "PagePolitiques"
+      },
+      "PageProfils": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ResumeProfilLu"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "title": "PageProfils"
+      },
+      "PoidsDonnees": {
+        "properties": {
+          "activite": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Activite"
+          },
+          "population": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Population"
+          },
+          "densite": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Densite"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "activite",
+          "population",
+          "densite"
+        ],
+        "title": "PoidsDonnees"
+      },
+      "PolitiqueLue": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "numero": {
+            "type": "integer",
+            "title": "Numero"
+          },
+          "poids": {
+            "$ref": "#/components/schemas/PoidsDonnees"
+          },
+          "activeLe": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Activele"
+          },
+          "auteur": {
+            "type": "string",
+            "title": "Auteur"
+          },
+          "methode": {
+            "$ref": "#/components/schemas/Methodes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "numero",
+          "poids",
+          "activeLe",
+          "auteur",
+          "methode"
+        ],
+        "title": "PolitiqueLue"
+      },
+      "ProfilLu": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "siret": {
+            "type": "string",
+            "title": "Siret"
+          },
+          "qualifieLe": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Qualifiele"
+          },
+          "etat": {
+            "$ref": "#/components/schemas/EtatProfil"
+          },
+          "version": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Version"
+          },
+          "versionNumero": {
+            "type": "integer",
+            "title": "Versionnumero"
+          },
+          "scoreX10000": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scorex10000"
+          },
+          "niveau": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Niveau"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lanceLe": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Lancele"
+          },
+          "poids": {
+            "$ref": "#/components/schemas/PoidsDonnees"
+          },
+          "faits": {
+            "$ref": "#/components/schemas/FaitsLus"
+          },
+          "contributions": {
+            "$ref": "#/components/schemas/Contributions"
+          },
+          "confiance": {
+            "$ref": "#/components/schemas/Confiance"
+          },
+          "motifs": {
+            "$ref": "#/components/schemas/Motifs"
+          },
+          "identite": {
+            "$ref": "#/components/schemas/IdentiteLue"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "siret",
+          "qualifieLe",
+          "etat",
+          "version",
+          "versionNumero",
+          "scoreX10000",
+          "niveau",
+          "lanceLe",
+          "poids",
+          "faits",
+          "contributions",
+          "confiance",
+          "motifs",
+          "identite"
+        ],
+        "title": "ProfilLu"
+      },
+      "Recherche": {
+        "oneOf": [
+          {
+            "properties": {
+              "siret": {
+                "type": "string"
+              },
+              "enseigne": {
+                "type": "null"
+              },
+              "codeCommune": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "siret"
+            ]
+          },
+          {
+            "properties": {
+              "siret": {
+                "type": "null"
+              },
+              "enseigne": {
+                "type": "string"
+              },
+              "codeCommune": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "enseigne",
+              "codeCommune"
+            ]
+          }
+        ],
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 25
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2048,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cursor"
+          },
+          "siret": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Siret"
+          },
+          "enseigne": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enseigne"
+          },
+          "codeCommune": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9][0-9AB][0-9]{3}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Codecommune"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Recherche"
+      },
+      "RecuLu": {
+        "properties": {
+          "etat": {
+            "$ref": "#/components/schemas/EtatCommande"
+          },
+          "action": {
+            "$ref": "#/components/schemas/ActionCommande-Output"
+          },
+          "profilId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profilid"
+          },
+          "politiqueId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Politiqueid"
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "etat",
+          "action"
+        ],
+        "title": "RecuLu"
+      },
+      "ResultatsRecherche": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Candidat-Output"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          },
+          "partiel": {
+            "type": "boolean",
+            "title": "Partiel"
+          },
+          "motif": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Motif"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "nextCursor",
+          "partiel",
+          "motif"
+        ],
+        "title": "ResultatsRecherche"
+      },
+      "ResumeProfilLu": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "siret": {
+            "type": "string",
+            "title": "Siret"
+          },
+          "qualifieLe": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Qualifiele"
+          },
+          "etat": {
+            "$ref": "#/components/schemas/EtatProfil"
+          },
+          "version": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Version"
+          },
+          "versionNumero": {
+            "type": "integer",
+            "title": "Versionnumero"
+          },
+          "scoreX10000": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scorex10000"
+          },
+          "niveau": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Niveau"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "siret",
+          "qualifieLe",
+          "etat",
+          "version",
+          "versionNumero",
+          "scoreX10000",
+          "niveau"
+        ],
+        "title": "ResumeProfilLu"
+      },
+      "ViolationQualification": {
+        "properties": {
+          "champ": {
+            "type": "string",
+            "title": "Champ"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "champ",
+          "code"
+        ],
+        "title": "ViolationQualification"
+      }
+    },
+    "securitySchemes": {
+      "AdminSessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session",
+        "description": "Cookie signé de session interne : admin historique ou référence opaque de session nominative E69. Les capacités et périmètres sont relus côté serveur. Le nom historique du schéma ne confère aucun privilège admin."
+      },
+      "ErpCsrfToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-CSRF-Token",
+        "description": "Jeton CSRF de la session ERP obtenu depuis /internal/erp/api/contexte."
+      }
+    }
+  }
+}

@@ -9,6 +9,13 @@ d’acceptation.
 
 Chaque entrée datée décrit la situation à sa date.
 
+**22 décembre 2026 — EPIC 91, À faire.** Cadrage du premier lot Localeo Solo. La calculette ERP qualifie un établissement à partir de données acquises à la demande et de pondérations versionnées. [Cadrage et critères Q-01 à Q-07](a-faire/epic-91-qualification-commerciale-solo-backlog.md).
+
+**12 décembre 2026 — EPIC 90, À faire.** Distribuer Localeo Live sur
+l’App Store et Google Play à partir de la PWA existante. Le cadrage couvre
+la reprise du carnet, les liens d’e-mail et de QR, les alertes et la revue
+des parcours proposés sur les stores. [Cadrage et critères](a-faire/epic-90-localeo-live-app-store-google-play-backlog.md).
+
 **6 décembre 2026 — EPIC 89, À faire.** Onboard guide le gestionnaire en cinq
 étapes, avec un écran par action. Le titulaire dépose sa convention dans Pro
 et peut proposer une prestation avant ou après l’ouverture de Coffrets.
@@ -303,12 +310,12 @@ Le bilan conserve la dette préexistante de lecture bornée et les actions de li
 
 Classement consolidé le 18 septembre 2026, complété le 22 octobre par les EPIC 74 et 75. Les backlogs des applications sont
 réunis dans les dossiers d'état, avec un seul fichier par EPIC. Le suivi inclut
-les 89 identifiants du tronc commun et trois identifiants applicatifs distincts.
+les 91 identifiants du tronc commun et trois identifiants applicatifs distincts.
 
 | Etat | Epics | Dossier |
 | --- | ---: | --- |
 | Terminees | 70 | [terminees/](terminees/README.md) |
-| A faire | 11 | [a-faire/](a-faire/README.md) |
+| A faire | 13 | [a-faire/](a-faire/README.md) |
 | En cours | 8 | [en-cours/](en-cours/README.md) |
 | Abandonnees | 2 | [abandonnees/](abandonnees/README.md) |
 | Fusionnee | 1 | Epic 61 reprise dans l'[Epic 60](terminees/epic-60-vision-360-commercialisation-backlog.md) |
@@ -517,6 +524,8 @@ précise la provenance et les divergences historiques conservées.
 | 87 | A faire | [Ordonnancement PostgreSQL et supervision des batchs dans Localeo Ops](a-faire/epic-87-ordonnancement-postgresql-supervision-batchs-backlog.md) |
 | 88 | Terminée | [Localeo Tâches](terminees/epic-88-localeo-taches-backlog.md). [Clôture forcée du 30 novembre](../specifications/epic-88-localeo-taches/recette-livraison.md#clôture-forcée-du-30-novembre-2026) avec activation et recette de la PWA, du stockage et des alertes à mener sur cible. |
 | 89 | À faire | [Refonte de l’onboarding commerçant pour les Coffrets](a-faire/epic-89-onboarding-commercant-coffrets-backlog.md). Parcours Onboard en cinq étapes, convention déposée dans Pro et suivi des propositions jusqu’au modèle réutilisable. |
+| 90 | À faire | [Localeo Live sur l’App Store et Google Play](a-faire/epic-90-localeo-live-app-store-google-play-backlog.md). Réutilisation de la PWA et intégration des parcours habitants aux apps distribuées. |
+| 91 | À faire | [Qualification commerciale Localeo Solo](a-faire/epic-91-qualification-commerciale-solo-backlog.md). Enrichissement à la demande, moteur de qualification, pondérations versionnées et calculette ERP. Cadrage validé. |
 | Autres identifiants du tronc commun | Terminees | Statut produit consolide conserve ; les anciennes mentions de stories a faire ne rouvrent pas ces epics. |
 
 Les changements des Epics 5, 12 et 47 corrigent des incoherences entre les
@@ -530,6 +539,7 @@ Epics 50 et 63, restent documentees dans leurs dossiers.
 
 - [Roadmap produit consolidee](product-roadmap.md).
 - [Suivi backlog et historique des stories](suivi-backlog.md).
+- [Programme Localeo Solo et Club, epics proposées et jalons M1 à M4](../specifications/transverses/localeo-solo.md).
 - [Roadmap securite et performance](a-faire/security-performance-roadmap.md).
 - [Sprint securite immediate](a-faire/sprint-1-securite-immediate.md).
 
