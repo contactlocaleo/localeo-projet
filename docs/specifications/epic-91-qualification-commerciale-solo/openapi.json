@@ -722,6 +722,147 @@
         ]
       }
     },
+    "/internal/qualification-commerciale/politiques/candidate": {
+      "get": {
+        "tags": [
+          "qualification_commerciale",
+          "internal"
+        ],
+        "summary": "Politique Candidate",
+        "operationId": "politique_candidate_internal_qualification_commerciale_politiques_candidate_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/PolitiqueCandidateLue"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Politique Candidate Internal Qualification Commerciale Politiques Candidate Get"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "En-tête de taille invalide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session ERP absente ou expirée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Capacité, jeton CSRF ou origine refusés.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource inconnue ou surface désactivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corps trop volumineux.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres invalides.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de débit de l’API atteinte.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Vérification, stockage ou acquisition temporairement indisponible.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Intention, identité ou version en conflit, ou politique indisponible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": []
+          }
+        ]
+      }
+    },
     "/internal/qualification-commerciale/politiques": {
       "get": {
         "tags": [
@@ -1215,6 +1356,18 @@
           },
           "poids": {
             "$ref": "#/components/schemas/PoidsDonnees"
+          },
+          "empreinteReglesCandidates": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Empreintereglescandidates"
           }
         },
         "additionalProperties": false,
@@ -1399,6 +1552,30 @@
           "densite"
         ],
         "title": "Contributions"
+      },
+      "CorrespondanceApeLue": {
+        "properties": {
+          "nomenclature": {
+            "type": "string",
+            "title": "Nomenclature"
+          },
+          "ape": {
+            "type": "string",
+            "title": "Ape"
+          },
+          "metier": {
+            "type": "string",
+            "title": "Metier"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nomenclature",
+          "ape",
+          "metier"
+        ],
+        "title": "CorrespondanceApeLue"
       },
       "DemandeQualification": {
         "properties": {
@@ -1884,6 +2061,48 @@
           "densite"
         ],
         "title": "PoidsDonnees"
+      },
+      "PolitiqueCandidateLue": {
+        "properties": {
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          },
+          "versionAttendue": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Versionattendue"
+          },
+          "empreinte": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Empreinte"
+          },
+          "ajouts": {
+            "items": {
+              "$ref": "#/components/schemas/CorrespondanceApeLue"
+            },
+            "type": "array",
+            "title": "Ajouts"
+          },
+          "retraits": {
+            "items": {
+              "$ref": "#/components/schemas/CorrespondanceApeLue"
+            },
+            "type": "array",
+            "title": "Retraits"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reference",
+          "versionAttendue",
+          "empreinte",
+          "ajouts",
+          "retraits"
+        ],
+        "title": "PolitiqueCandidateLue"
       },
       "PolitiqueLue": {
         "properties": {

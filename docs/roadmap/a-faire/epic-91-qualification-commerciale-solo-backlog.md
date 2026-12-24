@@ -95,4 +95,6 @@ La conception détaillée V0.1 décrit les responsabilités, les contrats ERP, l
 
 Le bilan de réalisation locale relie les preuves du moteur, du Référencement et de l’ERP aux critères Q-01 à Q-07. [Bilan et traçabilité](../../specifications/epic-91-qualification-commerciale-solo/bilan-implementation.md)
 
+**Évolution du 24 décembre 2026.** Les lectures géographiques se poursuivent jusqu’à la couverture annoncée par la source ou à l’échéance globale paramétrable. Q-02 et Q-03 couvrent le calcul sur plusieurs pages et l’indisponibilité à l’échéance. La recette Q-07 reste à compléter sur données réelles avec le délai choisi pour le pilote. [Conception et critères de vérification](../../specifications/epic-91-qualification-commerciale-solo/architecture-revue.md#évolution-du-délai-global-du-24-décembre-2026)
+
 La revue indépendante précise les corrections de conception, les preuves à rattacher au candidat TEST et l’arbitrage sur les mesures du pilote. [Conception revue V0.2](../../specifications/epic-91-qualification-commerciale-solo/architecture-revue.md)
