@@ -1,5 +1,6 @@
 # Releases
 
+- [TEST du 24 décembre 2026 — Qualification commerciale E91](2026-12-24-test-e91-ape-dinum.md) — Édition APE, politique V4 et délai de lecture DINUM.
 - [Préparation DEMO et PROD du 13 décembre 2026](2026-12-13-test-demo-prod.md) — Live, fiche express Animation, correctif CRM et migration v361.
 - [Livraison DEMO du 6 décembre 2026](2026-12-06-demo-suite-v359.md) — Bascule v359, reprises Stripe et parcours Animation, Live et Marketplace.
 - [Préparation DEMO et PROD du 6 décembre 2026](2026-12-06-gagnants-et-mes-lots.md) — Validation des gagnants, parcours Live et ordre de bascule.

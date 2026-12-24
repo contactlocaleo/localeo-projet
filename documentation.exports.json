@@ -614,6 +614,10 @@
       "source_path": "docs/specifications/epic-91-qualification-commerciale-solo/politique-pilote-test-v3.json"
     },
     {
+      "path": "docs/ops/qualification-commerciale/politiques/politique-pilote-test-v4.json",
+      "source_path": "docs/specifications/epic-91-qualification-commerciale-solo/politique-pilote-test-v4.json"
+    },
+    {
       "path": "docs/ops/crm/parcours-regles.md",
       "source_path": "docs/specifications/epic-71-crm-prospection/parcours-regles.md"
     },

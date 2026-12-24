@@ -863,6 +863,139 @@
         ]
       }
     },
+    "/internal/qualification-commerciale/politiques/ape": {
+      "get": {
+        "tags": [
+          "qualification_commerciale",
+          "internal"
+        ],
+        "summary": "Parametrage Ape",
+        "operationId": "parametrage_ape_internal_qualification_commerciale_politiques_ape_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParametrageApeLu"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "En-tête de taille invalide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session ERP absente ou expirée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Capacité, jeton CSRF ou origine refusés.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ressource inconnue ou surface désactivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corps trop volumineux.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres invalides.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de débit de l’API atteinte.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Vérification, stockage ou acquisition temporairement indisponible.",
+            "headers": {
+              "Retry-After": {
+                "description": "Délai de reprise en secondes.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Intention, identité ou version en conflit, ou politique indisponible.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurQualificationHttp"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": []
+          }
+        ]
+      }
+    },
     "/internal/qualification-commerciale/politiques": {
       "get": {
         "tags": [
@@ -1368,6 +1501,23 @@
               }
             ],
             "title": "Empreintereglescandidates"
+          },
+          "ajoutsCorrespondancesApe": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/CorrespondanceApeAAjouter"
+                },
+                "type": "array",
+                "maxItems": 25,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ajoutscorrespondancesape",
+            "description": "Ajouts dans la politique active à poids constants, exclusifs du mode fichier candidat."
           }
         },
         "additionalProperties": false,
@@ -1487,6 +1637,27 @@
         ],
         "title": "Candidat"
       },
+      "CategorieApeLue": {
+        "properties": {
+          "metier": {
+            "type": "string",
+            "title": "Metier"
+          },
+          "note": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "metier",
+          "note"
+        ],
+        "title": "CategorieApeLue"
+      },
       "Confiance": {
         "type": "string",
         "enum": [
@@ -1552,6 +1723,36 @@
           "densite"
         ],
         "title": "Contributions"
+      },
+      "CorrespondanceApeAAjouter": {
+        "properties": {
+          "nomenclature": {
+            "type": "string",
+            "enum": [
+              "NAF_REV2",
+              "NAF_2025"
+            ],
+            "title": "Nomenclature"
+          },
+          "ape": {
+            "type": "string",
+            "pattern": "^[0-9]{2}\\.?[0-9]{2}[A-Za-z]$",
+            "title": "Ape"
+          },
+          "metier": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Metier"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nomenclature",
+          "ape",
+          "metier"
+        ],
+        "title": "CorrespondanceApeAAjouter"
       },
       "CorrespondanceApeLue": {
         "properties": {
@@ -2031,6 +2232,37 @@
           "nextCursor"
         ],
         "title": "PageProfils"
+      },
+      "ParametrageApeLu": {
+        "properties": {
+          "versionAttendue": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Versionattendue"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/CategorieApeLue"
+            },
+            "type": "array",
+            "title": "Categories"
+          },
+          "correspondances": {
+            "items": {
+              "$ref": "#/components/schemas/CorrespondanceApeLue"
+            },
+            "type": "array",
+            "title": "Correspondances"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "versionAttendue",
+          "categories",
+          "correspondances"
+        ],
+        "title": "ParametrageApeLu"
       },
       "PoidsDonnees": {
         "properties": {

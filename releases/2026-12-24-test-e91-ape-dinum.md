@@ -1,0 +1,9 @@
+# TEST — Qualification commerciale E91
+
+L’administration ERP permet d’associer des codes APE aux catégories déjà notées. La confirmation active une nouvelle version de politique et conserve la version des profils historiques. La V4 propose neuf correspondances supplémentaires, dont le rattachement de `47.29Z` à `SUPERETTE`. [Administration et candidat V4](../docs/specifications/epic-91-qualification-commerciale-solo/exploitation.md#ajouter-des-codes-ape-depuis-lerp)
+
+Le backend compte la durée de lecture dans la seconde minimale entre deux départs DINUM. Sur un même établissement à 250 m, un essai à 60 s a lu les 28 pages en 36,20 s, puis en 34,38 s après le changement. Les deux lectures directes donnent 27 commerces éligibles et un score de 76,5/100 avec la V4 et les pondérations 60/30/10. Ce temps a été observé hors charge Render.
+
+Les contrôles locaux couvrent le parcours administrateur, la conservation de l’historique, la réponse DINUM `429` et la réadmission d’E71. Le changement s’appuie sur le schéma E91 déjà en service. Les critères de qualification du pilote sur un échantillon de sources restent suivis dans Q-07. [Conception et recette](../docs/specifications/epic-91-qualification-commerciale-solo/architecture-revue.md) · [Bilan Q-07](../docs/specifications/epic-91-qualification-commerciale-solo/bilan-sources-q07.md)
+
+Sur `localeo-backend-test`, construire le bundle à la révision publiée de Projet, fournir le fichier candidat `politique-pilote-test-v4.json` et régler `LOCALEO_QUALIFICATION_COMMERCIALE_TIMEOUT_SECONDES=60`. Vérifier le nouveau SHA backend et la santé du service. Depuis l’ERP, comparer les correspondances à la version active, vérifier les ajouts proposés, puis confirmer la politique approuvée. Rejouer la qualification sur le SIRET retenu. [Procédure TEST](../docs/specifications/epic-91-qualification-commerciale-solo/exploitation.md#utiliser-le-candidat-v4-sur-test)
