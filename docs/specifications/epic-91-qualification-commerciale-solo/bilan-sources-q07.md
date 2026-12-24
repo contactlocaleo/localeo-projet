@@ -44,3 +44,16 @@ Les trois points d’accès testés ont répondu sans clé, souscription ou paie
 La preuve terrain couvre la résolution exacte et les limites des sources publiques sur le jeu Q‑07. Avec les poids de simulation, une qualification complète exige les deux mesures par rayon. La population à 1 km reste sans valeur comparable et les deux observations complètes du proxy de densité ne couvrent que les établissements diffusibles exposés par la source. Une comparaison de niveaux avec le barème de référence n’a donc pas de jeu de faits appariés. Le choix des méthodes et le calibrage du pilote restent ouverts. [Règles de complétude](README.md#données-complétude-et-refus)
 
 La preuve reproductible est conservée localement sous `.artifacts/codex/epic-91-qualification-commerciale-solo/q07/`. Le script est `campagne_q07.py` et le rapport est `campagne_q07.json`. Le recrutement déterministe s’appuie sur un index public évolutif. L’empreinte du jeu observé est `840f563cfc20cbea07a76657288863b2d803eb61012ce365e5305937dba41b41`. L’empreinte SHA‑256 du rapport est `7f56521ed4b206f8e427474eeeca12dfc093bce4dc5121e7e1cf4bfacd3193fc`.
+
+## Vérification des adaptateurs du 24 décembre 2026
+
+Les sondages ont utilisé les deux méthodes désormais enregistrées dans E91. Leurs mesures et leur qualité sont explicitées dans la [faisabilité des sources](faisabilite-sources.md#adaptateurs-des-sources-directes). La composition de qualification a été exécutée localement avec le véritable ordonnanceur sur PostgreSQL jetable et les réponses DINUM et IGN directes. Les tranches et correspondances employées pour le sondage sont exploratoires.
+
+| Cas | Observation | Résultat |
+| --- | --- | --- |
+| WFS IGN, requête bornée sur un centre urbain public | 96 carreaux, 37 320 octets, 266 ms au transport. 25 035 habitants estimés, imputation signalée et millésime indéterminé. | Adaptateur population, réussi |
+| Recherche d’entreprises, rapprochement à 250 m | Zéro puis un établissement admissible sur deux centres dans le périmètre visible et le budget de deux pages. Troncature sur un centre urbain. | Adaptateur densité, réussi |
+| Acquisition et calcul locaux, premier échantillon de composition | Quatre établissements actifs confirmés. Trois estimations de population disponibles. Les quatre décomptes DINUM ont dépassé le budget de pagination. | Profils incomplets motivés, aucun score |
+| Acquisition et calcul locaux, établissement rural actif à adresse confirmée | 829 habitants estimés à 1 km, avec imputation. Un établissement admissible visible à 250 m. 2,797 s d’acquisition. | Profil complet, 16/100 et niveau `LOW` avec la politique de contrôle |
+
+Les sondages de composition démontrent le calcul complet sur un cas et la restitution de l’incomplétude en cas de troncature. La campagne de validation du pilote reste partielle pour Q-07. Il reste à mesurer la proportion de scores complets et la précision par strate sur un recrutement indépendant, à inclure les fiches du Référencement et les succursales, et à valider le millésime acceptable, le périmètre APE et les tranches du pilote. [Ouverture sur TEST](exploitation.md#sources-directes-pour-test)
