@@ -85,6 +85,10 @@ La recette autonome couvre le calcul du domaine, le parcours ERP sur les cas d�
 | **Requalification et calculette** | Choisir l’entrée dans l’ERP, les rôles qui calculent et qui activent une version, la précision des poids, l’utilité de simuler des poids en brouillon avant activation et les conditions de réemploi des faits déjà collectés. |
 | **Seuils de preuve Q-07** | Fixer la composition de l’échantillon, les niveaux acceptables de couverture, précision, stabilité, latence et coût. Ce sont les critères pour retenir les indicateurs du pilote et dimensionner les limites d’appels. |
 
+## Créer une catégorie pour un nouveau code APE
+
+L’éditeur APE initial propose les catégories déjà notées. L’évolution du 24 décembre 2026 permet à l’administrateur ERP de saisir une nouvelle catégorie et sa note, puis de l’activer avec au moins une association APE. Q-04 couvre l’activation et le calcul avec la nouvelle note, Q-05 les refus avant activation et Q-06 la conservation des profils historiques. [Conception et critères de vérification](../../specifications/epic-91-qualification-commerciale-solo/architecture-revue.md#créer-une-catégorie-avec-ses-premiers-codes-ape)
+
 ## Passage à la spécification
 
 **Accord de cadrage du 23 décembre 2026.** Le périmètre validé couvre le domaine autonome de qualification, l’enrichissement à la demande, les pondérations versionnées, la traçabilité et la calculette dans l’ERP. Il comprend les critères Q-01 à Q-07 et leur recette autonome. Les arbitrages ouverts sur l’éligibilité, les indicateurs de proximité et les modalités d’activation des poids seront précisés en spécification. [Cycle d’epic](../../organisation/cycle-epic.md#cadrer)

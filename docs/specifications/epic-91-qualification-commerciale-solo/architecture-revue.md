@@ -18,11 +18,17 @@ Une évolution des correspondances APE peut être activée à partir d’un fich
 
 ### Ajouts APE depuis l’ERP
 
-L’administrateur historique disposant de `comptes.administrer` lit les catégories notées et les correspondances actives avec `GET /internal/qualification-commerciale/politiques/ape`. L’ERP présente les ajouts et envoie un lot de 1 à 25 associations dans `ajoutsCorrespondancesApe` sur la commande d’activation existante. Chaque association identifie une nomenclature, un code APE normalisé et une catégorie du barème actif. Le POST exige la session ERP, le jeton CSRF, la clé d’idempotence et la version de départ.
+L’administrateur historique disposant de `comptes.administrer` lit les catégories notées et les correspondances actives avec `GET /internal/qualification-commerciale/politiques/ape`. L’ERP présente les ajouts et envoie un lot de 1 à 25 associations dans `ajoutsCorrespondancesApe` sur la commande d’activation existante. Chaque association identifie une nomenclature, un code APE normalisé et une catégorie du barème actif ou ajoutée dans cette activation. Le POST exige la session ERP, le jeton CSRF, la clé d’idempotence et la version de départ.
 
 Le service d’application vérifie la version et les poids actifs, puis refuse une catégorie inconnue, un doublon ou un code déjà associé dans la même nomenclature. Le service construit un instantané des règles avec les nouvelles associations. Le domaine continue de valider la politique et de calculer les notes. Le dépôt persiste la nouvelle version, le reçu et l’audit dans la transaction d’activation. Les profils antérieurs gardent leur version. Cette commande utilise le schéma E91 existant. Une activation s’appuie sur une saisie ERP ou sur le fichier comparé, selon le mode choisi. [Contrat interne](openapi.json) · [Procédure ERP](exploitation.md#ajouter-des-codes-ape-depuis-lerp)
 
 Pour Q-04 à Q-06, vérifier la lecture réservée, la confirmation avec les poids courants, les refus et les reprises, puis calculer deux profils entourant l’activation et relire le premier. Pour Q-03, rejouer à adresse confirmée une acquisition dont la densité a dépassé le délai et dont le fait de population reste éligible. Le fournisseur reçoit les appels manquants. Vérifier également l’invalidation à la suite d’un changement d’adresse ou de périmètre APE. Q-07 conserve la campagne de qualification des sources directes.
+
+### Créer une catégorie avec ses premiers codes APE
+
+Le champ facultatif `nouvelleCategorieApe` porte le libellé `metier` et la `note` entière de 0 à 100. Le domaine vérifie que le libellé est utilisable et distinct des catégories actives, puis que le lot associe la nouvelle catégorie à au moins un code. La clé d’idempotence couvre la catégorie, sa note et les associations soumises. La commande enregistre la note et les correspondances dans le même instantané E91, avec les pondérations actives. La comparaison d’un fichier candidat continue à exiger le même barème de catégories que la politique active. [Contrat interne](openapi.json) · [Procédure ERP](exploitation.md#créer-une-catégorie-et-lui-associer-un-code-ape)
+
+Q-04 vérifie l’activation autorisée et le calcul avec la nouvelle note, y compris zéro. Q-05 rejoue les libellés équivalents, la note invalide, une catégorie sans code et le conflit de version. Q-06 vérifie un reçu et une version par activation ainsi que le profil historique. La recette ERP vérifie le récapitulatif, la conservation de la saisie après un conflit et la sélection de la nouvelle catégorie après confirmation.
 
 ## Corrections majeures avant la recette du candidat
 

@@ -1518,6 +1518,17 @@
             ],
             "title": "Ajoutscorrespondancesape",
             "description": "Ajouts dans la politique active à poids constants, exclusifs du mode fichier candidat."
+          },
+          "nouvelleCategorieApe": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NouvelleCategorieApeDonnees"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Catégorie créée à poids constants dans la politique active avec au moins une association qui l’utilise."
           }
         },
         "additionalProperties": false,
@@ -2174,6 +2185,29 @@
           "VERY_HIGH"
         ],
         "title": "Niveau"
+      },
+      "NouvelleCategorieApeDonnees": {
+        "properties": {
+          "metier": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Metier"
+          },
+          "note": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "metier",
+          "note"
+        ],
+        "title": "NouvelleCategorieApeDonnees"
       },
       "PagePolitiques": {
         "properties": {
