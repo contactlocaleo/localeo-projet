@@ -7,6 +7,8 @@ portent les critères d’acceptation.
 
 Les entrées datées retracent le périmètre et l’état à la date indiquée.
 
+**24 décembre 2026 — EPIC 92, À faire.** Les critères T-01/T-02 couvrent la simulation de la base TTC dans l’ERP et le rejeu des conditions tarifaires versionnées. [Backlog](a-faire/epic-92-tarification-solo-backlog.md).
+
 **22 décembre 2026 — EPIC 91, À faire.** Les critères Q-01 à Q-07 couvrent le profil d’établissement, la calculette ERP, les versions de poids et la preuve d’accès direct aux sources. [Backlog](a-faire/epic-91-qualification-commerciale-solo-backlog.md).
 
 **12 décembre 2026 — EPIC 90, À faire.** Sept critères couvrent l’installation,
@@ -58,8 +60,8 @@ Le classement courant est dans la [roadmap commune](README.md). Le suivi des EPI
 
 Évolution transverse du 29 septembre 2026 : [PWA-20260929 — installation et mise à jour](../specifications/transverses/installation-mise-a-jour-pwa.md), appliquée aux sept PWA existantes. Les états et clôtures historiques des EPIC restent inchangés ; preuves locales et recette appareil sont distinguées dans la spécification.
 
-- 94 identifiants EPIC suivis, dont 91 du tronc commun et 3 identifiants applicatifs distincts.
-- 13 EPIC à faire et 8 en cours.
+- 95 identifiants EPIC suivis, dont 92 du tronc commun et 3 identifiants applicatifs distincts.
+- 14 EPIC à faire et 8 en cours.
 - EPICs fusionnees : 1 (EPIC-61 vers EPIC-60).
 - 70 EPIC terminées, dont 68 du tronc commun et 2 applicatives. Deux EPIC abandonnées.
 - US / PRD detaillees dans le tableau historique : 415, jusqu'a `EPIC-45`.
@@ -67,13 +69,13 @@ Le classement courant est dans la [roadmap commune](README.md). Le suivi des EPI
 - Référence de pilotage · [EPIC à faire](a-faire/README.md), [EPIC en cours](en-cours/README.md) et [EPIC terminées](terminees/README.md).
 - Classement et motifs : [index de la roadmap](README.md).
 - Le tableau détaillé des US ci-dessous conserve l’historique. Pour les epics
-  46 à 91, le tableau `Sources consolidees` permet de retrouver les backlogs dédiés.
+  46 à 92, le tableau `Sources consolidees` permet de retrouver les backlogs dédiés.
 
 ### Repartition des EPICs par etat retenu
 
 | Etat | Nombre |
 | --- | ---: |
-| A faire | 13 |
+| A faire | 14 |
 | En cours | 8 |
 | Abandonne | 2 |
 | Fusionnee | 1 |
@@ -724,3 +726,4 @@ anciennes US restent historiques.
 | EPIC-89 | À faire | [Refonte de l’onboarding commerçant pour les Coffrets](a-faire/epic-89-onboarding-commercant-coffrets-backlog.md) · Cinq étapes dans Onboard et suivi de la convention et des prestations dans Pro. |
 | EPIC-90 | À faire | [Localeo Live sur l’App Store et Google Play](a-faire/epic-90-localeo-live-app-store-google-play-backlog.md) · Critères E90-01 à E90-07. |
 | EPIC-91 | À faire | [Qualification commerciale Localeo Solo](a-faire/epic-91-qualification-commerciale-solo-backlog.md) · Critères Q-01 à Q-07. |
+| EPIC-92 | À faire | [Tarification Solo](a-faire/epic-92-tarification-solo-backlog.md) · Critères T-01/T-02. |

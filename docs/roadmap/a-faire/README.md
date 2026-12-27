@@ -4,7 +4,9 @@ Spécifications V1 du 5 octobre : [E70 — PIN](../../specifications/epic-70-val
 
 [Retour à la roadmap](../README.md)
 
-Treize EPIC sont classées à faire. Les bilans techniques et réserves de chaque backlog restent conservés.
+Quatorze EPIC sont classées à faire. Les bilans techniques et réserves de chaque backlog restent conservés.
+
+- [EPIC 92 — Tarification Solo](epic-92-tarification-solo-backlog.md). Spécification fonctionnelle validée. [Conception technique M1](../../specifications/epic-92-tarification-solo/architecture.md).
 
 - [EPIC 91 — Qualification commerciale Localeo Solo](epic-91-qualification-commerciale-solo-backlog.md). Calculette ERP, enrichissement à la demande et pondérations versionnées. Cadrage validé.
 

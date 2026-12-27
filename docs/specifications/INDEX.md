@@ -42,6 +42,8 @@ Le dossier de chaque epic réunit les règles fonctionnelles, la conception tech
 
 ## Priorités en cours et à cadrer
 
+- **À faire · EPIC 92 — Tarification Solo.** Conditions versionnées, calcul de la base TTC et simulation ERP à partir du profil E91. [Spécification fonctionnelle V0.1 acceptée](epic-92-tarification-solo/README.md) · [Conception technique V0.1](epic-92-tarification-solo/architecture.md) · [Plan de migration](epic-92-tarification-solo/migration.md) · [Bilan d’implémentation](epic-92-tarification-solo/bilan-implementation.md).
+
 - **À faire · EPIC 91 — Qualification commerciale Localeo Solo.** Enrichissement à la demande, qualification d’un établissement, versions des poids et calculette ERP. [Spécification fonctionnelle V0.1 validée](epic-91-qualification-commerciale-solo/README.md) · [Conception détaillée V0.1](epic-91-qualification-commerciale-solo/architecture.md) · [Conception revue V0.2](epic-91-qualification-commerciale-solo/architecture-revue.md) · [Bilan de réalisation locale](epic-91-qualification-commerciale-solo/bilan-implementation.md) · [Cadrage validé](../roadmap/a-faire/epic-91-qualification-commerciale-solo-backlog.md).
 
 - **Terminée · EPIC 88 — Localeo Tâches.** PWA interne, accès direct et depuis l’ERP et le CRM, échéances, pièces jointes et alertes. [Spécification](epic-88-localeo-taches/README.md) · [Clôture forcée et recette restante](epic-88-localeo-taches/recette-livraison.md#clôture-forcée-du-30-novembre-2026).
@@ -152,6 +154,7 @@ Commencer par le README du sujet. Le catalogue des conceptions historiques couvr
 | 88 | [Localeo Tâches](epic-88-localeo-taches/README.md) | Terminée | Backend, PWA Tâches, navigation CRM et accès ERP |
 | 90 | [Localeo Live sur l’App Store et Google Play](epic-90-localeo-live-app-store-google-play/README.md) | À faire | Marketplace/Live, backend et recette croisée avec Pro et Animation |
 | 91 | [Qualification commerciale Localeo Solo](epic-91-qualification-commerciale-solo/README.md) | À faire | Backend et ERP |
+| 92 | [Tarification Solo](epic-92-tarification-solo/README.md) | À faire | Backend et ERP |
 
 ## Contrats et historique
 

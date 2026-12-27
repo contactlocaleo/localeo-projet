@@ -618,6 +618,18 @@
       "source_path": "docs/specifications/epic-91-qualification-commerciale-solo/politique-pilote-test-v4.json"
     },
     {
+      "path": "docs/ops/tarification-solo/openapi.json",
+      "source_path": "docs/specifications/epic-92-tarification-solo/openapi.json"
+    },
+    {
+      "path": "docs/ops/tarification-solo/exploitation.md",
+      "source_path": "docs/specifications/epic-92-tarification-solo/exploitation.md"
+    },
+    {
+      "path": "docs/ops/tarification-solo/politiques/politique-simulation-v1.json",
+      "source_path": "docs/specifications/epic-92-tarification-solo/politique-simulation-v1.json"
+    },
+    {
       "path": "docs/ops/crm/parcours-regles.md",
       "source_path": "docs/specifications/epic-71-crm-prospection/parcours-regles.md"
     },

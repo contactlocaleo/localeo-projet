@@ -7,6 +7,8 @@ portent les critères d’acceptation.
 
 Les états et périmètres de cette chronologie correspondent à la date de chaque entrée.
 
+**24 décembre 2026 — EPIC 92, À faire.** Simuler le prix d’une animation Solo dans l’ERP à partir du profil d’établissement et d’une politique tarifaire versionnée. [Cadrage](a-faire/epic-92-tarification-solo-backlog.md).
+
 **22 décembre 2026 — EPIC 91, À faire.** Qualifier le potentiel commercial d’un établissement dans l’ERP pour Localeo Solo. [Cadrage](a-faire/epic-91-qualification-commerciale-solo-backlog.md).
 
 **12 décembre 2026 — EPIC 90, À faire.** Publier Localeo Live sur l’App Store
@@ -47,15 +49,15 @@ Clôture E70 du **2 novembre 2026** : **Terminée**, 34 critères vérifiés sur
 
 E72 — accès salariés est terminée le 1er novembre 2026 selon E72-DEC-CLOTURE-TESTS : tests unitaires, d'intégration et fonctionnels des 22 critères vérifiés. Le [bilan E72](../specifications/epic-72-acces-salaries/verification-livraison.md) distingue la clôture technique des actions de mise en service. Aucun déploiement effectué.
 
-## État global consolidé au 22 décembre 2026
+## État global consolidé au 24 décembre 2026
 
-Le tronc commun comprend 91 identifiants, dont 68 epics terminees, 12 a faire,
+Le tronc commun comprend 92 identifiants, dont 68 epics terminees, 13 a faire,
 8 en cours, 2 abandonnees et 1 fusionnee. L'Epic 61 est absorbee par l'Epic 60.
 Les documents sont ranges par etat dans l'[index de la roadmap](README.md).
 
 | Etat | Epics |
 | --- | --- |
-| A faire | `EPIC-54`, `EPIC-58`, `EPIC-62`, `EPIC-64`, `EPIC-67`, `EPIC-75`, `EPIC-79`, `EPIC-86`, `EPIC-87`, `EPIC-89`, `EPIC-90`, `EPIC-91` |
+| A faire | `EPIC-54`, `EPIC-58`, `EPIC-62`, `EPIC-64`, `EPIC-67`, `EPIC-75`, `EPIC-79`, `EPIC-86`, `EPIC-87`, `EPIC-89`, `EPIC-90`, `EPIC-91`, `EPIC-92` |
 | En cours | `EPIC-55`, `EPIC-71`, `EPIC-76`, `EPIC-77`, `EPIC-78`, `EPIC-80`, `EPIC-83`, `EPIC-85` |
 | Termine | 68 epics, dont `EPIC-68`, `EPIC-74`, `EPIC-81`, `EPIC-84` et `EPIC-88` clôturées sur décision du 30 novembre. [Liste et bilans](terminees/README.md). |
 | Abandonne | `EPIC-05` : QR commercant remplace par l'Epic 10 ; `EPIC-12` : flux manuel decommissionne par l'Epic 39 |
@@ -70,7 +72,7 @@ un seul fichier par sujet. Trois identifiants applicatifs complètent ce tronc :
 | [EPIC-MARKETPLACE-54](a-faire/epic-marketplace-54-harmonisation-identite-visuelle-marketplace-backlog.md) | Identité visuelle ; distinct du calendrier de l'Avent 54 | À faire (classement courant ; implémentation locale documentée, revue et recette attendues) |
 | [EPIC-PRES-CONTENU-001](terminees/epic-animation-edition-prestations.md) | Édition directe des prestations ; le futur sas reste dans l'EPIC 62 | Terminée (parcours existant) |
 
-Le total consolidé est de **94 identifiants, dont 70 terminés, 13 à faire, 8 en cours,
+Le total consolidé est de **95 identifiants, dont 70 terminés, 14 à faire, 8 en cours,
 2 abandonnés et 1 fusionné**. L'ancien numéro local Marketplace 53 (pagination)
 est rattaché à l'EPIC 57, sans ajouter d'identifiant ni le confondre avec la tombola.
 

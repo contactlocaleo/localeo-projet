@@ -1,0 +1,14 @@
+{
+  "reference": "solo-simulation-m1-v1",
+  "usage": "simulation_m1",
+  "approbation": "EPIC 92 · Barème de simulation M1 validé le 24 décembre 2026",
+  "seuils": {
+    "LOW": 5,
+    "MEDIUM": 10,
+    "HIGH": 15,
+    "VERY_HIGH": 20
+  },
+  "seuilSecours": 10,
+  "prixUnitaireCentimes": 50,
+  "plafondCentimes": 3900
+}

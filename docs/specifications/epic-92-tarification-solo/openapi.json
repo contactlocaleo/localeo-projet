@@ -1,0 +1,1746 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Tarification Solo Localeo — E92",
+    "version": "1.0"
+  },
+  "tags": [
+    {
+      "name": "tarification_solo"
+    },
+    {
+      "name": "internal"
+    }
+  ],
+  "paths": {
+    "/internal/tarification-solo/simulations": {
+      "post": {
+        "tags": [
+          "tarification_solo",
+          "internal"
+        ],
+        "summary": "Simuler",
+        "operationId": "simuler_internal_tarification_solo_simulations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DemandeSimulation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationSoloLue"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "En-tête de taille invalide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session ERP absente ou expirée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Capacité, jeton CSRF ou origine refusés.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Référence introuvable ou surface désactivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identité, politique ou intention en conflit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corps trop volumineux.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres invalides.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de débit atteinte.",
+            "headers": {
+              "Retry-After": {
+                "description": "Secondes avant une nouvelle tentative.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1.0
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lecture, politique ou stockage temporairement indisponible.",
+            "headers": {
+              "Retry-After": {
+                "description": "Secondes avant une nouvelle tentative.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1.0
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": [],
+            "ErpCsrfToken": []
+          }
+        ]
+      }
+    },
+    "/internal/tarification-solo/historiques": {
+      "post": {
+        "tags": [
+          "tarification_solo",
+          "internal"
+        ],
+        "summary": "Historique",
+        "operationId": "historique_internal_tarification_solo_historiques_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DemandeHistorique"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PageConditionsSolo"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "En-tête de taille invalide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session ERP absente ou expirée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Capacité, jeton CSRF ou origine refusés.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Référence introuvable ou surface désactivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identité, politique ou intention en conflit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corps trop volumineux.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres invalides.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de débit atteinte.",
+            "headers": {
+              "Retry-After": {
+                "description": "Secondes avant une nouvelle tentative.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1.0
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lecture, politique ou stockage temporairement indisponible.",
+            "headers": {
+              "Retry-After": {
+                "description": "Secondes avant une nouvelle tentative.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1.0
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": [],
+            "ErpCsrfToken": []
+          }
+        ]
+      }
+    },
+    "/internal/tarification-solo/conditions/{id}": {
+      "get": {
+        "tags": [
+          "tarification_solo",
+          "internal"
+        ],
+        "summary": "Conditions",
+        "operationId": "conditions_internal_tarification_solo_conditions__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConditionsSoloLues"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "En-tête de taille invalide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session ERP absente ou expirée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Capacité, jeton CSRF ou origine refusés.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Référence introuvable ou surface désactivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identité, politique ou intention en conflit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corps trop volumineux.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres invalides.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de débit atteinte.",
+            "headers": {
+              "Retry-After": {
+                "description": "Secondes avant une nouvelle tentative.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lecture, politique ou stockage temporairement indisponible.",
+            "headers": {
+              "Retry-After": {
+                "description": "Secondes avant une nouvelle tentative.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": []
+          }
+        ]
+      }
+    },
+    "/internal/tarification-solo/conditions/{id}/rejouer": {
+      "post": {
+        "tags": [
+          "tarification_solo",
+          "internal"
+        ],
+        "summary": "Rejouer",
+        "operationId": "rejouer_internal_tarification_solo_conditions__id__rejouer_post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DemandeRejeu"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationSoloLue"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "En-tête de taille invalide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session ERP absente ou expirée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Capacité, jeton CSRF ou origine refusés.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Référence introuvable ou surface désactivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identité, politique ou intention en conflit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corps trop volumineux.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres invalides.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de débit atteinte.",
+            "headers": {
+              "Retry-After": {
+                "description": "Secondes avant une nouvelle tentative.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lecture, politique ou stockage temporairement indisponible.",
+            "headers": {
+              "Retry-After": {
+                "description": "Secondes avant une nouvelle tentative.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": [],
+            "ErpCsrfToken": []
+          }
+        ]
+      }
+    },
+    "/internal/tarification-solo/politiques/activation": {
+      "get": {
+        "tags": [
+          "tarification_solo",
+          "internal"
+        ],
+        "summary": "Comparaison",
+        "operationId": "comparaison_internal_tarification_solo_politiques_activation_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComparaisonSoloLue"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "En-tête de taille invalide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session ERP absente ou expirée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Capacité, jeton CSRF ou origine refusés.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Référence introuvable ou surface désactivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identité, politique ou intention en conflit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corps trop volumineux.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres invalides.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de débit atteinte.",
+            "headers": {
+              "Retry-After": {
+                "description": "Secondes avant une nouvelle tentative.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1.0
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lecture, politique ou stockage temporairement indisponible.",
+            "headers": {
+              "Retry-After": {
+                "description": "Secondes avant une nouvelle tentative.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1.0
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": []
+          }
+        ]
+      }
+    },
+    "/internal/tarification-solo/activations": {
+      "post": {
+        "tags": [
+          "tarification_solo",
+          "internal"
+        ],
+        "summary": "Activer",
+        "operationId": "activer_internal_tarification_solo_activations_post",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DemandeActivation"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecuActivationSoloLu"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "En-tête de taille invalide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session ERP absente ou expirée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Capacité, jeton CSRF ou origine refusés.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Référence introuvable ou surface désactivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identité, politique ou intention en conflit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corps trop volumineux.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres invalides.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de débit atteinte.",
+            "headers": {
+              "Retry-After": {
+                "description": "Secondes avant une nouvelle tentative.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lecture, politique ou stockage temporairement indisponible.",
+            "headers": {
+              "Retry-After": {
+                "description": "Secondes avant une nouvelle tentative.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": [],
+            "ErpCsrfToken": []
+          }
+        ]
+      }
+    },
+    "/internal/tarification-solo/activations/recu": {
+      "get": {
+        "tags": [
+          "tarification_solo",
+          "internal"
+        ],
+        "summary": "Recu",
+        "operationId": "recu_internal_tarification_solo_activations_recu_get",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._:-]{1,128}$",
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecuActivationSoloLu"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "En-tête de taille invalide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Session ERP absente ou expirée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Capacité, jeton CSRF ou origine refusés.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Référence introuvable ou surface désactivée.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Identité, politique ou intention en conflit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corps trop volumineux.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Paramètres invalides.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Limite de débit atteinte.",
+            "headers": {
+              "Retry-After": {
+                "description": "Secondes avant une nouvelle tentative.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Erreur interne.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Lecture, politique ou stockage temporairement indisponible.",
+            "headers": {
+              "Retry-After": {
+                "description": "Secondes avant une nouvelle tentative.",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreurTarificationHttp"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminSessionCookie": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CalculSoloLu": {
+        "properties": {
+          "decompte": {
+            "type": "integer",
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Decompte"
+          },
+          "couvertsParLeSeuil": {
+            "type": "integer",
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Couvertsparleseuil"
+          },
+          "auDelaDuSeuil": {
+            "type": "integer",
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Audeladuseuil"
+          },
+          "montantAvantPlafondCentimes": {
+            "type": "string",
+            "pattern": "^[0-9]+$",
+            "title": "Montantavantplafondcentimes"
+          },
+          "baseCentimes": {
+            "type": "integer",
+            "title": "Basecentimes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "decompte",
+          "couvertsParLeSeuil",
+          "auDelaDuSeuil",
+          "montantAvantPlafondCentimes",
+          "baseCentimes"
+        ],
+        "title": "CalculSoloLu"
+      },
+      "ComparaisonSoloLue": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "active": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PolitiqueSoloLue"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "candidate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PolitiqueSoloLue"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "erreurCandidate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Erreurcandidate"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "revision",
+          "active",
+          "candidate",
+          "erreurCandidate"
+        ],
+        "title": "ComparaisonSoloLue"
+      },
+      "ConditionsSoloLues": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "siret": {
+            "type": "string",
+            "pattern": "^[0-9]{14}$",
+            "title": "Siret"
+          },
+          "profilId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Profilid"
+          },
+          "qualifieLe": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Qualifiele"
+          },
+          "versionQualificationId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Versionqualificationid"
+          },
+          "versionQualificationNumero": {
+            "type": "integer",
+            "title": "Versionqualificationnumero"
+          },
+          "etatProfil": {
+            "type": "string",
+            "enum": [
+              "COMPLET",
+              "INCOMPLET"
+            ],
+            "title": "Etatprofil"
+          },
+          "niveau": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "LOW",
+                  "MEDIUM",
+                  "HIGH",
+                  "VERY_HIGH"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Niveau"
+          },
+          "motifs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Motifs"
+          },
+          "versionTarifaire": {
+            "type": "string",
+            "title": "Versiontarifaire"
+          },
+          "revisionActivation": {
+            "type": "integer",
+            "title": "Revisionactivation"
+          },
+          "seuilGratuit": {
+            "type": "integer",
+            "title": "Seuilgratuit"
+          },
+          "prixUnitaireCentimes": {
+            "type": "integer",
+            "title": "Prixunitairecentimes"
+          },
+          "plafondCentimes": {
+            "type": "integer",
+            "title": "Plafondcentimes"
+          },
+          "constitueLe": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Constituele"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "siret",
+          "profilId",
+          "qualifieLe",
+          "versionQualificationId",
+          "versionQualificationNumero",
+          "etatProfil",
+          "niveau",
+          "motifs",
+          "versionTarifaire",
+          "revisionActivation",
+          "seuilGratuit",
+          "prixUnitaireCentimes",
+          "plafondCentimes",
+          "constitueLe"
+        ],
+        "title": "ConditionsSoloLues"
+      },
+      "DemandeActivation": {
+        "properties": {
+          "revisionAttendue": {
+            "type": "integer",
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Revisionattendue"
+          },
+          "referenceCandidate": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Referencecandidate"
+          },
+          "empreinteCandidate": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Empreintecandidate"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "revisionAttendue",
+          "referenceCandidate",
+          "empreinteCandidate"
+        ],
+        "title": "DemandeActivation"
+      },
+      "DemandeHistorique": {
+        "properties": {
+          "profilId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Profilid"
+          },
+          "siret": {
+            "type": "string",
+            "pattern": "^[0-9]{14}$",
+            "title": "Siret"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "default": 25
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2048,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cursor"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "profilId",
+          "siret"
+        ],
+        "title": "DemandeHistorique"
+      },
+      "DemandeRejeu": {
+        "properties": {
+          "siret": {
+            "type": "string",
+            "pattern": "^[0-9]{14}$",
+            "title": "Siret"
+          },
+          "decompte": {
+            "type": "integer",
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Decompte"
+          },
+          "budgetSmsCentimes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budgetsmscentimes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "siret",
+          "decompte"
+        ],
+        "title": "DemandeRejeu"
+      },
+      "DemandeSimulation": {
+        "properties": {
+          "siret": {
+            "type": "string",
+            "pattern": "^[0-9]{14}$",
+            "title": "Siret"
+          },
+          "decompte": {
+            "type": "integer",
+            "maximum": 9007199254740991.0,
+            "minimum": 0.0,
+            "title": "Decompte"
+          },
+          "budgetSmsCentimes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budgetsmscentimes"
+          },
+          "profilId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Profilid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "siret",
+          "decompte",
+          "profilId"
+        ],
+        "title": "DemandeSimulation"
+      },
+      "ErreurTarificationHttp": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "correlationId": {
+            "type": "string",
+            "title": "Correlationid"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "violations": {
+            "items": {
+              "$ref": "#/components/schemas/ViolationTarification"
+            },
+            "type": "array",
+            "title": "Violations"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "detail",
+          "correlationId",
+          "request_id",
+          "code",
+          "violations"
+        ],
+        "title": "ErreurTarificationHttp"
+      },
+      "PageConditionsSolo": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ConditionsSoloLues"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nextcursor"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "title": "PageConditionsSolo"
+      },
+      "PolitiqueSoloLue": {
+        "properties": {
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          },
+          "empreinte": {
+            "type": "string",
+            "title": "Empreinte"
+          },
+          "seuils": {
+            "$ref": "#/components/schemas/SeuilsTarifairesLus"
+          },
+          "seuilSecours": {
+            "type": "integer",
+            "title": "Seuilsecours"
+          },
+          "prixUnitaireCentimes": {
+            "type": "integer",
+            "title": "Prixunitairecentimes"
+          },
+          "plafondCentimes": {
+            "type": "integer",
+            "title": "Plafondcentimes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reference",
+          "empreinte",
+          "seuils",
+          "seuilSecours",
+          "prixUnitaireCentimes",
+          "plafondCentimes"
+        ],
+        "title": "PolitiqueSoloLue"
+      },
+      "RecuActivationSoloLu": {
+        "properties": {
+          "etat": {
+            "type": "string",
+            "enum": [
+              "SUCCES",
+              "REFUSEE"
+            ],
+            "title": "Etat"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
+          },
+          "ancienneReference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Anciennereference"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "activeLe": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Activele"
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "etat",
+          "revision",
+          "ancienneReference",
+          "reference",
+          "activeLe",
+          "code"
+        ],
+        "title": "RecuActivationSoloLu"
+      },
+      "SeuilsTarifairesLus": {
+        "properties": {
+          "LOW": {
+            "type": "integer",
+            "title": "Low"
+          },
+          "MEDIUM": {
+            "type": "integer",
+            "title": "Medium"
+          },
+          "HIGH": {
+            "type": "integer",
+            "title": "High"
+          },
+          "VERY_HIGH": {
+            "type": "integer",
+            "title": "Very High"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "LOW",
+          "MEDIUM",
+          "HIGH",
+          "VERY_HIGH"
+        ],
+        "title": "SeuilsTarifairesLus"
+      },
+      "SimulationSoloLue": {
+        "properties": {
+          "conditions": {
+            "$ref": "#/components/schemas/ConditionsSoloLues"
+          },
+          "calcul": {
+            "$ref": "#/components/schemas/CalculSoloLu"
+          },
+          "budgetSmsCentimes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9007199254740991.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Budgetsmscentimes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "conditions",
+          "calcul",
+          "budgetSmsCentimes"
+        ],
+        "title": "SimulationSoloLue"
+      },
+      "ViolationTarification": {
+        "properties": {
+          "champ": {
+            "type": "string",
+            "title": "Champ"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "champ",
+          "code"
+        ],
+        "title": "ViolationTarification"
+      }
+    },
+    "securitySchemes": {
+      "AdminSessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "session",
+        "description": "Cookie signé de session interne : admin historique ou référence opaque de session nominative E69. Les capacités et périmètres sont relus côté serveur. Le nom historique du schéma ne confère aucun privilège admin."
+      },
+      "ErpCsrfToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-CSRF-Token",
+        "description": "Jeton CSRF de la session ERP obtenu depuis /internal/erp/api/contexte."
+      }
+    }
+  }
+}
