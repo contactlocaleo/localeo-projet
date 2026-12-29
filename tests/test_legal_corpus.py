@@ -20,8 +20,14 @@ class LegalCorpusTests(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(content).hexdigest(), entry["pdf_sha256"])
         self.assertEqual(
             {entry["id"] for entry in catalogue["documents"] if entry["version"] == "1.1"},
-            # Contrat commercant passe en 1.1 dans 9cde5ff4ff764c962320d5dbd16c2a6d0233c808.
-            {"confidentialite", "cgv-marketplace", "conditions-animation", "contrat-commercant"},
+            # Contrat commerçant en 1.1 depuis 9cde5ff. Notice Live en 1.1 depuis 272b460.
+            {
+                "cgv-marketplace",
+                "conditions-animation",
+                "confidentialite",
+                "confidentialite-live",
+                "contrat-commercant",
+            },
         )
         self.assertTrue(all(
             entry["source"].startswith("interne/") and entry["reason"] == "internal"
