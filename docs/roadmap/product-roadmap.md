@@ -7,9 +7,11 @@ portent les critères d’acceptation.
 
 Les états et périmètres de cette chronologie correspondent à la date de chaque entrée.
 
-**24 décembre 2026 — EPIC 92, À faire.** Simuler le prix d’une animation Solo dans l’ERP à partir du profil d’établissement et d’une politique tarifaire versionnée. [Cadrage](a-faire/epic-92-tarification-solo-backlog.md).
+**29 décembre 2026 — EPIC 91 et 92, En cours.** Les premiers profils de qualification ont été produits sur TEST. Le moteur de tarification est déployé sur la même cible pour la recette M1. [Qualification commerciale](en-cours/epic-91-qualification-commerciale-solo-backlog.md) · [Tarification Solo](en-cours/epic-92-tarification-solo-backlog.md)
 
-**22 décembre 2026 — EPIC 91, À faire.** Qualifier le potentiel commercial d’un établissement dans l’ERP pour Localeo Solo. [Cadrage](a-faire/epic-91-qualification-commerciale-solo-backlog.md).
+**24 décembre 2026 — EPIC 92, À faire.** Simuler le prix d’une animation Solo dans l’ERP à partir du profil d’établissement et d’une politique tarifaire versionnée. [Cadrage](en-cours/epic-92-tarification-solo-backlog.md).
+
+**22 décembre 2026 — EPIC 91, À faire.** Qualifier le potentiel commercial d’un établissement dans l’ERP pour Localeo Solo. [Cadrage](en-cours/epic-91-qualification-commerciale-solo-backlog.md).
 
 **12 décembre 2026 — EPIC 90, À faire.** Publier Localeo Live sur l’App Store
 et Google Play en réutilisant la PWA. [Cadrage](a-faire/epic-90-localeo-live-app-store-google-play-backlog.md).
@@ -51,14 +53,14 @@ E72 — accès salariés est terminée le 1er novembre 2026 selon E72-DEC-CLOTUR
 
 ## État global consolidé au 24 décembre 2026
 
-Le tronc commun comprend 92 identifiants, dont 68 epics terminees, 13 a faire,
-8 en cours, 2 abandonnees et 1 fusionnee. L'Epic 61 est absorbee par l'Epic 60.
+Le tronc commun comprend 92 identifiants, dont 68 epics terminees, 11 a faire,
+10 en cours, 2 abandonnees et 1 fusionnee. L'Epic 61 est absorbee par l'Epic 60.
 Les documents sont ranges par etat dans l'[index de la roadmap](README.md).
 
 | Etat | Epics |
 | --- | --- |
-| A faire | `EPIC-54`, `EPIC-58`, `EPIC-62`, `EPIC-64`, `EPIC-67`, `EPIC-75`, `EPIC-79`, `EPIC-86`, `EPIC-87`, `EPIC-89`, `EPIC-90`, `EPIC-91`, `EPIC-92` |
-| En cours | `EPIC-55`, `EPIC-71`, `EPIC-76`, `EPIC-77`, `EPIC-78`, `EPIC-80`, `EPIC-83`, `EPIC-85` |
+| A faire | `EPIC-54`, `EPIC-58`, `EPIC-62`, `EPIC-64`, `EPIC-67`, `EPIC-75`, `EPIC-79`, `EPIC-86`, `EPIC-87`, `EPIC-89`, `EPIC-90` |
+| En cours | `EPIC-55`, `EPIC-71`, `EPIC-76`, `EPIC-77`, `EPIC-78`, `EPIC-80`, `EPIC-83`, `EPIC-85`, `EPIC-91`, `EPIC-92` |
 | Termine | 68 epics, dont `EPIC-68`, `EPIC-74`, `EPIC-81`, `EPIC-84` et `EPIC-88` clôturées sur décision du 30 novembre. [Liste et bilans](terminees/README.md). |
 | Abandonne | `EPIC-05` : QR commercant remplace par l'Epic 10 ; `EPIC-12` : flux manuel decommissionne par l'Epic 39 |
 | Fusionnee | `EPIC-61` dans `EPIC-60` ; non comptee comme terminee |

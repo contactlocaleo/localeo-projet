@@ -67,6 +67,12 @@ Pour une correction, reproduire le défaut avec un test ciblé lorsque cela appo
 
 Les travaux parallèles doivent avoir des fichiers ou worktrees distincts et des résultats attendus précis. Avant l'exécution, attribuer à chaque lot ou agent le répertoire de build, le serveur et son port, la base temporaire et le dossier de rapports qu'il utilise. Utiliser les lanceurs qui isolent ces ressources, y compris les sorties `dist`. Chaque agent libère ses ressources ou signale les processus actifs. Faire relire le diff et ses preuves par les profils adaptés lorsque le risque le justifie. L'agent principal intègre et vérifie les corrections.
 
+### Actualiser le classement dans la roadmap
+
+Dès le début d’une réalisation autorisée, passer l’epic d’« À faire » à « En cours », sauf décision explicite de maintien du classement. À la reprise et à la remise d’un lot, vérifier l’état courant et corriger un classement resté au cadrage. Les étapes de cadrage, de spécification et de revue seules conservent le classement. Le passage à « Terminée » suit la [procédure de clôture](#clôturer).
+
+Déplacer le backlog de référence vers le [dossier En cours](../roadmap/en-cours/README.md). Dans la même livraison, mettre à jour la [roadmap commune](../roadmap/README.md), la roadmap produit, le suivi du backlog, les index, les compteurs et les liens entrants. Ajouter la transition datée à la chronologie. Pour les liens des spécifications validées par empreinte, conserver un renvoi de l’ancien chemin et des ancres utilisées vers le backlog de référence.
+
 ### Choisir les contrôles et la revue selon le risque
 
 Les exigences locales et critères acceptés restent requis. Choisir les preuves d’après le comportement et les ressources réellement modifiés ; consigner la raison d’un contrôle sans objet dans la matrice existante.

@@ -9,9 +9,11 @@ d’acceptation.
 
 Chaque entrée datée décrit la situation à sa date.
 
-**24 décembre 2026 — EPIC 92, À faire.** Tarification Solo applique une politique versionnée à un profil d’établissement et permet de simuler la base TTC dans l’ERP. [Cadrage et critères T-01/T-02](a-faire/epic-92-tarification-solo-backlog.md).
+**29 décembre 2026 — EPIC 91 et 92, En cours.** La qualification commerciale a déjà enregistré des profils sur TEST. Le backend tarifaire E92 et v366 y sont livrés. Les preuves de Q-07 et la recette de jonction E91/E92 sur TEST restent à compléter. [Qualification commerciale](en-cours/epic-91-qualification-commerciale-solo-backlog.md) · [Tarification Solo](en-cours/epic-92-tarification-solo-backlog.md)
 
-**22 décembre 2026 — EPIC 91, À faire.** Cadrage du premier lot Localeo Solo. La calculette ERP qualifie un établissement à partir de données acquises à la demande et de pondérations versionnées. [Cadrage et critères Q-01 à Q-07](a-faire/epic-91-qualification-commerciale-solo-backlog.md).
+**24 décembre 2026 — EPIC 92, À faire.** Tarification Solo applique une politique versionnée à un profil d’établissement et permet de simuler la base TTC dans l’ERP. [Cadrage et critères T-01/T-02](en-cours/epic-92-tarification-solo-backlog.md).
+
+**22 décembre 2026 — EPIC 91, À faire.** Cadrage du premier lot Localeo Solo. La calculette ERP qualifie un établissement à partir de données acquises à la demande et de pondérations versionnées. [Cadrage et critères Q-01 à Q-07](en-cours/epic-91-qualification-commerciale-solo-backlog.md).
 
 **12 décembre 2026 — EPIC 90, À faire.** Distribuer Localeo Live sur
 l’App Store et Google Play à partir de la PWA existante. Le cadrage couvre
@@ -311,14 +313,14 @@ les contrôles externes sont séparés selon la décision explicite du porteur p
 Le bilan conserve la dette préexistante de lecture bornée et les actions de livraison.
 
 Classement consolidé le 18 septembre 2026, complété le 22 octobre par les EPIC 74 et 75. Les backlogs des applications sont
-réunis dans les dossiers d'état, avec un seul fichier par EPIC. Le suivi inclut
+réunis dans les dossiers d'état, avec un seul backlog de référence par EPIC. Un ancien chemin peut renvoyer vers ce backlog pour préserver les liens des spécifications validées. Le suivi inclut
 les 92 identifiants du tronc commun et trois identifiants applicatifs distincts.
 
 | Etat | Epics | Dossier |
 | --- | ---: | --- |
 | Terminees | 70 | [terminees/](terminees/README.md) |
-| A faire | 14 | [a-faire/](a-faire/README.md) |
-| En cours | 8 | [en-cours/](en-cours/README.md) |
+| A faire | 12 | [a-faire/](a-faire/README.md) |
+| En cours | 10 | [en-cours/](en-cours/README.md) |
 | Abandonnees | 2 | [abandonnees/](abandonnees/README.md) |
 | Fusionnee | 1 | Epic 61 reprise dans l'[Epic 60](terminees/epic-60-vision-360-commercialisation-backlog.md) |
 
@@ -527,8 +529,8 @@ précise la provenance et les divergences historiques conservées.
 | 88 | Terminée | [Localeo Tâches](terminees/epic-88-localeo-taches-backlog.md). [Clôture forcée du 30 novembre](../specifications/epic-88-localeo-taches/recette-livraison.md#clôture-forcée-du-30-novembre-2026) avec activation et recette de la PWA, du stockage et des alertes à mener sur cible. |
 | 89 | À faire | [Refonte de l’onboarding commerçant pour les Coffrets](a-faire/epic-89-onboarding-commercant-coffrets-backlog.md). Parcours Onboard en cinq étapes, convention déposée dans Pro et suivi des propositions jusqu’au modèle réutilisable. |
 | 90 | À faire | [Localeo Live sur l’App Store et Google Play](a-faire/epic-90-localeo-live-app-store-google-play-backlog.md). Réutilisation de la PWA et intégration des parcours habitants aux apps distribuées. |
-| 91 | À faire | [Qualification commerciale Localeo Solo](a-faire/epic-91-qualification-commerciale-solo-backlog.md). Enrichissement à la demande, moteur de qualification, pondérations versionnées et calculette ERP. Cadrage validé. |
-| 92 | À faire | [Tarification Solo](a-faire/epic-92-tarification-solo-backlog.md). Spécification fonctionnelle validée. [Conception technique M1](../specifications/epic-92-tarification-solo/architecture.md). |
+| 91 | En cours | [Qualification commerciale Localeo Solo](en-cours/epic-91-qualification-commerciale-solo-backlog.md). Calculette ERP exercée sur TEST. [Preuves Q-07 et arbitrages du pilote](../specifications/epic-91-qualification-commerciale-solo/bilan-sources-q07.md) à compléter. |
+| 92 | En cours | [Tarification Solo](en-cours/epic-92-tarification-solo-backlog.md). Backend et v366 sur TEST. [T-01 et T-02 vérifiés en local](../specifications/epic-92-tarification-solo/bilan-implementation.md). Recette de jonction E91 sur TEST à jouer. |
 | Autres identifiants du tronc commun | Terminees | Statut produit consolide conserve ; les anciennes mentions de stories a faire ne rouvrent pas ces epics. |
 
 Les changements des Epics 5, 12 et 47 corrigent des incoherences entre les

@@ -7,9 +7,11 @@ portent les critères d’acceptation.
 
 Les entrées datées retracent le périmètre et l’état à la date indiquée.
 
-**24 décembre 2026 — EPIC 92, À faire.** Les critères T-01/T-02 couvrent la simulation de la base TTC dans l’ERP et le rejeu des conditions tarifaires versionnées. [Backlog](a-faire/epic-92-tarification-solo-backlog.md).
+**29 décembre 2026 — EPIC 91 et 92, En cours.** Les preuves Q-07 restent partielles pour E91. T-01 et T-02 passent en local pour E92 et restent à rejouer sur TEST avec les profils E91 de la cible. [Backlog E91](en-cours/epic-91-qualification-commerciale-solo-backlog.md) · [Backlog E92](en-cours/epic-92-tarification-solo-backlog.md)
 
-**22 décembre 2026 — EPIC 91, À faire.** Les critères Q-01 à Q-07 couvrent le profil d’établissement, la calculette ERP, les versions de poids et la preuve d’accès direct aux sources. [Backlog](a-faire/epic-91-qualification-commerciale-solo-backlog.md).
+**24 décembre 2026 — EPIC 92, À faire.** Les critères T-01/T-02 couvrent la simulation de la base TTC dans l’ERP et le rejeu des conditions tarifaires versionnées. [Backlog](en-cours/epic-92-tarification-solo-backlog.md).
+
+**22 décembre 2026 — EPIC 91, À faire.** Les critères Q-01 à Q-07 couvrent le profil d’établissement, la calculette ERP, les versions de poids et la preuve d’accès direct aux sources. [Backlog](en-cours/epic-91-qualification-commerciale-solo-backlog.md).
 
 **12 décembre 2026 — EPIC 90, À faire.** Sept critères couvrent l’installation,
 les liens, le carnet, les QR, les notifications, les parcours proposés et la
@@ -75,8 +77,8 @@ Le classement courant est dans la [roadmap commune](README.md). Le suivi des EPI
 
 | Etat | Nombre |
 | --- | ---: |
-| A faire | 14 |
-| En cours | 8 |
+| A faire | 12 |
+| En cours | 10 |
 | Abandonne | 2 |
 | Fusionnee | 1 |
 | Termine | 70 |
@@ -725,5 +727,5 @@ anciennes US restent historiques.
 | EPIC-88 | Terminée | [Localeo Tâches](terminees/epic-88-localeo-taches-backlog.md) · [Clôture forcée du 30 novembre](../specifications/epic-88-localeo-taches/recette-livraison.md#clôture-forcée-du-30-novembre-2026) |
 | EPIC-89 | À faire | [Refonte de l’onboarding commerçant pour les Coffrets](a-faire/epic-89-onboarding-commercant-coffrets-backlog.md) · Cinq étapes dans Onboard et suivi de la convention et des prestations dans Pro. |
 | EPIC-90 | À faire | [Localeo Live sur l’App Store et Google Play](a-faire/epic-90-localeo-live-app-store-google-play-backlog.md) · Critères E90-01 à E90-07. |
-| EPIC-91 | À faire | [Qualification commerciale Localeo Solo](a-faire/epic-91-qualification-commerciale-solo-backlog.md) · Critères Q-01 à Q-07. |
-| EPIC-92 | À faire | [Tarification Solo](a-faire/epic-92-tarification-solo-backlog.md) · Critères T-01/T-02. |
+| EPIC-91 | En cours | [Qualification commerciale Localeo Solo](en-cours/epic-91-qualification-commerciale-solo-backlog.md) · Critères Q-01 à Q-07. |
+| EPIC-92 | En cours | [Tarification Solo](en-cours/epic-92-tarification-solo-backlog.md) · Critères T-01/T-02. |

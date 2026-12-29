@@ -2,7 +2,11 @@
 
 [Retour à la roadmap](../README.md)
 
-Huit EPIC sont classées en cours.
+Dix EPIC sont classées en cours.
+
+- [EPIC 92 — Tarification Solo](epic-92-tarification-solo-backlog.md). Backend et migration v366 sur TEST. T-01 et T-02 sont vérifiés localement. La recette de jonction E91 reste à jouer sur TEST.
+
+- [EPIC 91 — Qualification commerciale Localeo Solo](epic-91-qualification-commerciale-solo-backlog.md). La calculette ERP a produit des profils sur TEST. Q-07 et les arbitrages du pilote restent à compléter.
 
 - [EPIC 85 — Simplifier la gestion de chaque modèle d’animation](epic-85-parcours-organisateur-backlog.md). Navigation par étape, action du tirage, listes et métriques homogènes. Maquettes interactives et captures intégrées.
 
