@@ -39,3 +39,5 @@ Chaque évolution identifie les impacts sur les critères d'acceptation, contrat
 Déléguer une exploration ou une revue indépendante quand elle réduit le délai ou améliore la couverture. Donner à chaque sous-agent un périmètre précis, les preuves attendues et, s’il écrit, des fichiers distincts. Attribuer aussi les ressources d'exécution partagées (build, serveur/port, base temporaire, rapports) ; deux ports ne séparent pas un même répertoire de build. L’agent principal intègre les résultats et vérifie les écarts. Ne pas multiplier les agents pour une petite correction.
 
 Pour plusieurs lots ou une tâche interrompue, suivre la [reprise du cycle d'epic](docs/organisation/cycle-epic.md#reprendre-une-tâche-longue) : lot courant, preuves, processus encore actifs et prochain geste. La note facilite la reprise ; les sources et rapports vérifiés restent autoritaires.
+
+Sur le poste Localéo sous Windows et Ubuntu, utiliser la [copie WSL de référence](docs/organisation/sources-wsl.md) et contrôler chemin, branche et HEAD avant d’écrire. Pour deux travaux concurrents en écriture dans un même dépôt, attribuer des worktrees distincts. Ces chemins sont propres à ce poste.

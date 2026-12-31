@@ -105,3 +105,7 @@ Pour Delphine, un [projet partagé](https://help.openai.com/en/articles/10169521
 | Périmètre des lectures opérationnelles | Responsable métier et sécurité, LOT-08 | Jeux de données fictifs uniquement tant que les droits ne sont pas établis |
 | Seuils et escalade | Exploitation, LOT-09 | Appliquer les procédures existantes et signaler les seuils absents |
 | Regroupement des profils | Direction, LOT-10 | Maintenir les responsabilités et séparer les revues là où le cumul compromet leur indépendance |
+
+## 8. Sources de référence et isolation de la Factory
+
+Appliquer la [convention WSL et worktrees](../sources-wsl.md). AG-10 attribue les emplacements et révisions avant délégation. AG-14 et AG-15 vérifient chacun leur dépôt et leurs ressources. AG-17 contrôle la combinaison exacte des révisions intégrées. Un changement imprévu de branche impose de requalifier les preuves concernées.

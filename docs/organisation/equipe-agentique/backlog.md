@@ -119,12 +119,12 @@ AG-02 avec AG-03 à AG-09. Cas de référence M01, M02, M03, M04.
 AG-10 avec AG-11 à AG-25. Cas de référence M05, M06, M07.
 
 - [ ] OA-06.1 — Définir les remises fonctionnel, UX, QA et architecture sur une évolution représentative.
-- [ ] OA-06.2 — Préparer la spécialisation front et back, les contrats partagés et l’isolation des ressources.
+- [ ] OA-06.2 — Préparer la spécialisation front et back, les contrats partagés et l’isolation des ressources selon la [convention WSL et worktrees](../sources-wsl.md).
 - [ ] OA-06.3 — Organiser les revues indépendantes, la correction, la contre-vérification et le bilan de livraison.
 
 **Critères d’acceptation**
 
-- CA-06.1 — Chaque critère a une preuve, un écart ou un statut non exécuté. Les ressources d’écriture ne se chevauchent pas.
+- CA-06.1 — Chaque critère a une preuve, un écart ou un statut non exécuté. Deux lots concurrents en écriture dans un même dépôt ont des worktrees, branches et sorties distincts. Leur intégration est vérifiée sans changement de branche dans la copie partagée.
 - CA-06.2 — Les revues code, performance et sécurité sont traçables. Un correctif isolé suit le cycle court et aucun déploiement ne découle de la recette.
 
 **Preuves attendues** — Matrice de traçabilité, revue d’un défaut témoin, procès-verbal et impacts sur les guides.
