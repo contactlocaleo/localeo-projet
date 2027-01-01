@@ -1,24 +1,25 @@
 # Organisation agentique Localéo
 
-**Dossier de conception v2 · Programme interne · Huit lots terminés**
+**Dossier de conception v3 · Programme interne · Organisation validée · Première équipe installée**
 
 La direction conserve `localeo-projet` comme référence pour les rôles, les compétences, les instructions et les décisions. Elle retient `localeo-ai` pour la console locale et l’exécution personnelle supervisée sur le mini-PC. Le forfait ChatGPT actuel reste le cadre de consommation. Le présent dossier décrit une cible. Il ne rend aucun profil disponible, ne confère aucun droit et ne vaut pas ordre d’exécution des lots.
 
 | Pour… | Consulter |
 |---|---|
+| Retrouver l’organisation validée | [Agents, compétences et preuves par profil](plan-agents.md) · [Calendrier sur quinze jours](backlog.md#calendrier-indicatif-sur-quinze-jours) |
 | Consulter le résultat du LOT-01 | [Inventaire et matrice de couverture des 44 rôles](../../comptes-rendus/audits/codex/lot-01-agents-skills-2027-01-01.md) |
 | Consulter les responsabilités, les autorisations et les arrêts | [Gouvernance · LOT-02](gouvernance.md) |
 | Trouver une source et traiter les contradictions | [Référentiels de connaissances · LOT-03](connaissances.md) |
 | Examiner les essais de la console locale | [Recette · LOT-11](recette-lot-11.md) |
 | Vérifier le lancement personnel avec Codex CLI | [Matrice, essai réel et reprise · LOT-12](recette-lot-12.md) |
-| Intervenir dans une réunion avec Orkéo | [Tours, invitations et avis CLI · LOT-13](recette-lot-13.md) |
+| Examiner une réunion simulée avec Léo | [Tours, invitations et avis CLI · LOT-13](recette-lot-13.md) |
 | Passer d’une demande au bon point d’arrêt | [Routage des 21 cas · LOT-04](routage.md) et [essais de reprise](recette-lot-04.md) |
 | Tester la conduite d’une demande produit | [Équipe Produit et Innovation · LOT-05](equipe-produit.md) et [atelier de fidélisation](../../../ateliers/ateliers-metier/retour-familles/2027-01-01/synthese.md) |
-| Choisir les interlocuteurs et répartir les responsabilités | [Catalogue des 44 rôles et des 24 profils proposés](roles.md) |
+| Choisir les interlocuteurs et répartir les responsabilités | [Catalogue des 44 agents et de leurs profils distincts](roles.md) |
 | Déterminer ce que l’équipe peut lire, produire et transmettre | [Conception fonctionnelle et technique](conception.md) |
 | Formuler une mission et en vérifier le résultat | [Parcours et scénarios de recette](missions.md) |
-| Piloter une discussion, une réunion ou le portefeuille | [Console et fonctionnement d’Orkéo](pilotage.md) |
-| Préparer la première livraison locale | [Démarrage de localeo-ai](demarrage-localeo-ai.md) |
+| Piloter une discussion, une réunion ou le portefeuille | [Console et fonctionnement de Léo](pilotage.md) |
+| Distinguer démonstration et pilotage des profils qualifiés | [Démarrage de localeo-ai](demarrage-localeo-ai.md) |
 | Planifier les travaux, retrouver les critères et les dépendances | [Backlog des quinze lots](backlog.md) |
 
 ## Périmètre et décisions
@@ -34,19 +35,30 @@ La direction conserve `localeo-projet` comme référence pour les rôles, les co
 | D07 · Commande personnelle | Seule la direction accède au portail et commande les missions. L’équipe, dont Delphine, peut transmettre un brief et recevoir une sélection validée. |
 | D08 · Pilotage local | Console en vue mixte, portefeuille et SQLite dans le projet dédié. Le mini-PC vise une disponibilité 24 h/24 et 7 j/7, sous réserve des capacités réelles. |
 | D09 · Mandat explicite | Conversation, formulaire et modèle convergent vers un mandat révisable. L’entretien dissocie validation du besoin et autorisation d’exécuter. |
-| D10 · Réunions | Orkéo anime, donne la parole et invite de sa propre initiative les expertises pertinentes. La direction peut interrompre ou interpeller à tout instant. |
+| D10 · Réunions | Léo anime, donne la parole et invite de sa propre initiative les expertises pertinentes. La direction peut interrompre ou interpeller à tout instant. |
 | D11 · Identité et mémoire | Toujours indiquer nom et rôle. Capitaliser via les sources et les retours d’expérience. La direction valide chaque modification de skill ou d’instruction. |
 | D12 · Autonomie de réalisation | Décisions techniques courantes déléguées à Archéo. Branche dédiée, commits et push autorisés dans le mandat. Fusion sur main réservée à la direction. TEST depuis main uniquement. |
 | D13 · Disponibilité de la direction | E-mail lisible sur téléphone pour action hors Factory, pull request pour le développement et les correctifs, briefing quotidien et relances paramétrables. |
 | D14 · Proactivité | Les améliorations vont au vivier d’idées. La direction choisit les suites. Les travaux autorisés indépendants peuvent être réaffectés. |
+| D15 · Créer l’équipe en premier | Définir les agents et leurs skills dans `localeo-projet`, les valider et les exercer directement avec Codex CLI. L’intégration à `localeo-ai` suit leur qualification. |
+| D16 · Identité de Léo | Conserver AG-01 et distinguer les contextes et les habilitations de l’assistant public et du directeur des opérations IA. |
+| D17 · Option B validée | Un fichier de profil par agent. Les 44 agents se partagent les skills et les sources utiles. L’indépendance d’une revue exige aussi des intervenants distincts et des avis recueillis séparément. |
+
+## Identité de Léo
+
+**AG-01 · Léo — Directeur des opérations IA** relève directement de la direction générale. Il anime les échanges et coordonne les 43 autres responsabilités. Le nom et le repère visuel de Léo sont communs avec Localéo Animation. Les données, instructions, sessions, outils et autorisations restent propres à chaque contexte. Aucun droit de la console interne n’est transféré à l’assistant destiné aux clients.
+
+La direction a validé cette identité, les six directions et les 44 responsabilités. Les rapports et les mandats enregistrés avant le renommage peuvent encore porter le nom Orkéo. Leur identifiant AG-01 reste inchangé.
 
 ## Architecture d’ensemble
 
 ```mermaid
 flowchart TD
-  Direction["Direction Localéo"] --> UI["localeo-ai · Console personnelle"]
-  UI --> O["Orkéo · Directeur des opérations IA"]
-  REF["localeo-projet · Référentiel versionné"] --> O
+  Direction["Direction Localéo"] -->|Premiers usages directs| CLI["Codex CLI supervisé"]
+  REF["localeo-projet · Profils, skills et sources"] --> CLI
+  CLI --> O["Léo · Directeur des opérations IA"]
+  Direction -->|Après qualification| UI["localeo-ai · Console personnelle"]
+  UI -->|Mandat validé| CLI
   UI <--> DB["SQLite locale"]
   O --> P["Produit et innovation"]
   O --> F["Factory"]
@@ -69,7 +81,9 @@ Les flèches représentent des responsabilités et des remises de dossiers, sans
 
 L’état de référence est celui du [guide Codex](../codex.md) à la révision `aa10416d7166`. Six profils y sont documentés, dont un développeur et cinq relecteurs. Les méthodes de cadrage, spécification, implémentation, évolution, correction, vérification et clôture existent déjà. Le [guide d’usage](../utiliser-workflows-codex.md) reste le point d’entrée des commandes actuelles.
 
-Les 44 rôles décrivent des responsabilités. Leur regroupement en 24 profils est une hypothèse de conception à évaluer par des cas réels. Il n’implique ni 24 nouveaux fichiers ni 24 exécutions simultanées. Le premier essai produit devra montrer qu’un échange libre peut devenir, sur demande, un besoin vérifiable.
+**Prochaine étape · LOT-04** — Les [sept profils et huit skills approuvés](validation-equipe-initiale.md) sont installés et visibles dans une nouvelle session Codex CLI depuis ce dépôt. Vérifier sur un cas inédit la délégation à Métio et à Méméo puis les avis Produit indépendants. L’animation de la console reste simulée tant que le parcours réel n’a pas été qualifié.
+
+Le [plan de création](plan-agents.md) répartit les 44 profils entre 39 créations et cinq réutilisations à qualifier. Les essais de la première équipe doivent montrer qu’un échange libre peut devenir, sur demande, un besoin vérifiable.
 
 ## Périmètre de cette livraison
 

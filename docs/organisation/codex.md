@@ -52,6 +52,16 @@ Ils sont versionnables dans `.agents/skills` de **localeo-projet**. Leur nom et 
 
 Le pilote Render livre un diagnostic en lecture seule et des artefacts locaux ignorés. TEST suit le déploiement direct dans Render. Pour DEMO ou PROD, le parcours opérateur utilise le dossier publié et le workflow GitHub Actions. [Mode plan](../exploitation/deploiement/piloter-deploiement-render.md) · [Parcours de déploiement](../exploitation/deploiement/deployer-localeo-github-actions.md)
 
+## Équipe de Léo
+
+Démarrer une nouvelle session Codex CLI depuis la racine de `localeo-projet` avec la délégation disponible et les droits en lecture seule pour les essais. Le [catalogue](equipe-agentique/roles.md) donne les identifiants cibles. Le [plan de création](equipe-agentique/plan-agents.md) distingue les profils installés et les travaux restants.
+
+La [première équipe approuvée](equipe-agentique/validation-equipe-initiale.md) réunit `localeo-leo`, `localeo-metio`, `localeo-memeo`, `localeo-prodeo`, `localeo-animeo`, `localeo-bizeo` et `localeo-conso`. Les skills associés précisent la méthode. Leur présence dans la session ne prouve pas qu’un agent a été sollicité.
+
+Exemple de demande pour tester l’indépendance sans créer de mission métier.
+
+> Confie à Léo (localeo-leo) le cadrage d’une remise à retirer dans une boutique différente après une animation fictive. Recueille les avis de Bizéo (localeo-bizeo) et Conso (localeo-conso) séparément sur le même besoin. Restitue les deux positions avant la synthèse de Léo. Signale tout appel impossible. Aucun fichier à modifier.
+
 ## Profil d’implémentation
 
 [localeo-software-developer](../../.codex/agents/localeo-software-developer.toml) réalise un lot validé et ses tests dans le périmètre attribué. Il applique le skill d’implémentation ou de correction selon la mission. L’agent principal attribue les ressources, intègre le diff et coordonne les revues. [Exemple de délégation](utiliser-workflows-codex.md#déléguer-limplémentation-dun-lot)

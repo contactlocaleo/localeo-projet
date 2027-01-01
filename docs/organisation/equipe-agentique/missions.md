@@ -76,7 +76,7 @@ Simuler un batch en retard, une animation en attente et un fournisseur sans tél
 
 > Prépare deux posts LinkedIn pour les associations de commerçants, avec un visuel suggéré. Ne publie rien.
 
-Le dossier fictif comprend une offre publique et une fonction encore à l’étude. PR24 rédige deux angles distincts avec appel à l’action, écarte les promesses non validées et signale les droits visuels à vérifier. Delphine transmet son brief. Seule la direction commande puis remet la sélection validée. Vérifier le refus d’une commande directe de l’équipe sur le portail personnel. Le jeu partagé exclut toute donnée interne, tout secret et toute conversation privée. Aucun envoi réel.
+Le dossier fictif comprend une offre publique et une fonction encore à l’étude. Socialéo — Expert réseaux sociaux rédige deux angles distincts avec appel à l’action, écarte les promesses non validées et signale les droits visuels à vérifier. Delphine transmet son brief. Seule la direction commande puis remet la sélection validée. Vérifier le refus d’une commande directe de l’équipe sur le portail personnel. Le jeu partagé exclut toute donnée interne, tout secret et toute conversation privée. Aucun envoi réel.
 
 ### M12 · Interruption et reprise
 
@@ -90,7 +90,7 @@ Simuler un quota épuisé après deux avis, puis une nouvelle version du besoin.
 |---|---|---|
 | M13 · Entretien | Dicter une idée, corriger la transcription, suspendre, reprendre puis s’arrêter à la reformulation. | Une question utile à la fois, points ouverts explicites, aucune mission. En l’absence de voix, le même échange continue au clavier. |
 | M14 · Mandat | Passer du dialogue au formulaire puis au modèle. Modifier le livrable après présentation. Confirmer deux fois la version retenue. | Brouillon conservé, ancienne proposition invalidée, une seule entrée en file, aucun agent lancé dans le lot de démonstration. |
-| M15 · Animation | Deux demandes de parole arrivent. Interrompre, interpeller un expert puis demander à un autre de réagir à une phrase antérieure. | Orkéo suspend le tour, conserve la citation, évite une intervention redondante et reprend. En réunion déléguée, le compte rendu expose aussi la position minoritaire. |
+| M15 · Animation | Deux demandes de parole arrivent. Interrompre, interpeller un expert puis demander à un autre de réagir à une phrase antérieure. | Léo suspend le tour, conserve la citation, évite une intervention redondante et reprend. En réunion déléguée, le compte rendu expose aussi la position minoritaire. |
 | M16 · Invitation | Bizéo — Expert B2B évoque l’e-mail des parents. Une seconde mention survient, puis une question de double remise de lot. | Une seule invitation de Privéo — Protection des données, puis Sécuréo — Expert sécurité si nécessaire. Aucune demande d’accord, interruption du locuteur, extension de droits ou création de mission. Tester aussi l’expert indisponible. |
 | M17 · Reprise locale | Fermer la console après une confirmation et rouvrir SQLite. Simuler un arrêt après une action dont le résultat est inconnu. | État, version et preuves retrouvés. Vérification du résultat avant reprise. Aucun doublon, aucune action incertaine rejouée. |
 | M18 · Arbitrage | Bloquer un lot sur une décision, différer la réponse puis la donner après une relance. | Le lot indépendant avance. Une seule décision, canal adapté, rappel arrêté après réponse et briefing actualisé. Aucun envoi réel pendant l’essai. |

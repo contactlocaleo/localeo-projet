@@ -9,8 +9,8 @@
 | Demande type | Qui répond et comment | Ce que reçoit la direction | Condition de sortie |
 |---|---|---|---|
 | M01 · « Je veux juste en parler à la personne qui connaît le terrain. » | Un spécialiste, ici Animéo — Expert Animation | Une piste, une réserve et une question utile | Fin de l’échange individuel. Aucune inscription au portefeuille. |
-| M02 · « Trouvons trois façons d’y répondre. » | Orkéo — Directeur des opérations IA anime. Prodéo — Directeur produit pose les mêmes critères pour tous. | Plusieurs options comparables, y compris les conditions dans lesquelles différer | Arrêt après restitution. Aucune décision implicite. |
-| M03 · « Critiquez ces pistes séparément. » | Orkéo transmet à chaque intervenant la même version, sans les autres conclusions | Objections attribuées, impact, piste de correction, réserves et absences | Aucune réécriture silencieuse. Confrontation dans un second temps. |
+| M02 · « Trouvons trois façons d’y répondre. » | Léo — Directeur des opérations IA anime. Prodéo — Directeur produit pose les mêmes critères pour tous. | Plusieurs options comparables, y compris les conditions dans lesquelles différer | Arrêt après restitution. Aucune décision implicite. |
+| M03 · « Critiquez ces pistes séparément. » | Léo transmet à chaque intervenant la même version, sans les autres conclusions | Objections attribuées, impact, piste de correction, réserves et absences | Aucune réécriture silencieuse. Confrontation dans un second temps. |
 | M04 · « Formalise le besoin et arrête-toi là. » | Métio — Expert métier consolide après une demande explicite | Acteurs, valeur, exigences observables, exceptions, inconnues et choix ouverts | Remise du besoin. Toute spécification détaillée, évolution de roadmap ou réalisation demande une décision distincte. |
 
 Ces entrées sont alternatives. Aucune ne déclenche automatiquement la suivante. Si le verbe ou l’arrêt est ambigu, une question suffit, par exemple « Veux-tu encore explorer ou souhaites-tu conserver une expression de besoin à ce stade ? ».
@@ -28,7 +28,7 @@ Ces entrées sont alternatives. Aucune ne déclenche automatiquement la suivante
 | AG-08 Éconéo — Modèle économique | Quel coût complet et quel bénéfice supplémentaire peuvent être démontrés ? | Variables de coût et seuil à fixer avant essai |
 | AG-09 Veilléo — Veille et concurrence | Une initiative existante répond-elle déjà à la question ? | Référence datée, statut et limite de comparaison |
 
-Les rôles partagés PR02 et PR06 ne multiplient pas les avis indépendants. Mobiliser une expertise selon la question posée. Un sujet sans dimension commerciale n’impose aucune intervention B2B. Le [référentiel de connaissances](connaissances.md) sert à séparer ce qui est documenté, déduit ou supposé.
+Prodéo, Éconéo, Veilléo, Conso et Uséo ont chacun un profil cible dédié. Deux avis demandent deux intervenants indépendants ayant reçu la même version séparément. Mobiliser une expertise selon la question posée. Un sujet sans dimension commerciale n’impose aucune intervention B2B. Le [référentiel de connaissances](connaissances.md) sert à séparer ce qui est documenté, déduit ou supposé.
 
 ## Preuves de fonctionnement sur FAM-v1
 

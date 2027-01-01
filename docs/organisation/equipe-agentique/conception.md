@@ -2,7 +2,7 @@
 
 [Programme](README.md) · [Rôles](roles.md) · [Cas de recette](missions.md) · [Backlog](backlog.md)
 
-Les [décisions D01 à D14](README.md) s’appliquent aux deux projets. Les [parcours de pilotage](pilotage.md) détaillent le comportement visible. Le [premier lot local](demarrage-localeo-ai.md) décrit le contrat de persistance proposé.
+Les [décisions D01 à D17](README.md) s’appliquent aux deux projets. Les [parcours de pilotage](pilotage.md) détaillent le comportement visible. Le [premier lot local](demarrage-localeo-ai.md) décrit le contrat de persistance proposé.
 
 ## 1. Contrat de mission
 
@@ -39,6 +39,8 @@ L’état « À fusionner » concerne les mandats avec suivi jusqu’à l’int�
 Lors d’une reprise, vérifier d’abord la révision, le contexte et les processus encore actifs. Réexaminer toute preuve invalidée par un changement. Ne pas rejouer une action à effet de bord dont le résultat est inconnu. Pour le développement, appliquer la [reprise du cycle d’épique](../cycle-epic.md).
 
 ## 3. Orchestration et indépendance
+
+La première exécution de référence se fait dans `localeo-projet` avec Codex CLI, console arrêtée. Le [plan de création](plan-agents.md) relie les responsabilités aux profils, aux skills, aux validations et aux preuves attendues. La console [réutilise ces versions qualifiées](demarrage-localeo-ai.md#pilotage-des-agents-qualifiés). Le catalogue descriptif et les données de démonstration ne suffisent pas à rendre un agent disponible.
 
 1. Choisir le plus petit groupe capable de répondre. Un seul spécialiste traite une question simple. La multidisciplinarité est motivée par les points de vue nécessaires.
 2. Pour un atelier, partager les idées en cours de séance. Pour un challenge, transmettre la même version du besoin à chacun sans les conclusions des autres. Recueillir les avis avant leur confrontation.
@@ -116,7 +118,7 @@ La direction reçoit les briefs de l’équipe, lance les missions sous sa respo
 | Corpus partageable avec l’équipe | Direction et communication, LOT-07 | Exemples fictifs ou documents déjà publics |
 | Périmètre des lectures opérationnelles | Responsable métier et sécurité, LOT-08 | Jeux de données fictifs uniquement tant que les droits ne sont pas établis |
 | Seuils et escalade | Exploitation, LOT-09 | Appliquer les procédures existantes et signaler les seuils absents |
-| Regroupement des profils | Direction, LOT-10 | Maintenir les responsabilités et séparer les revues là où le cumul compromet leur indépendance |
+| Affectation des profils | Direction, option B validée, contrôle au LOT-10 | Maintenir 44 profils distincts. Partager les compétences utiles et contrôler l’indépendance des intervenants. |
 | Voix et exécution continue | Direction et architecture, LOT-12 et LOT-14 | Qualifier les capacités et les conditions réelles. Texte, déclenchement supervisé et suspension restent disponibles. |
 | Conservation et reprise | Direction, LOT-11 et LOT-15 | Données fictives au démarrage. Définir rétention, sauvegarde et restauration avant données réelles. |
 
