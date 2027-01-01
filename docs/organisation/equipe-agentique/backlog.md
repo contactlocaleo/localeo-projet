@@ -2,7 +2,7 @@
 
 [Programme](README.md) · [Conception](conception.md) · [Cas de recette](missions.md)
 
-**État initial** — Les quinze lots et leurs quarante-cinq travaux sont à faire. La présente conception est une entrée pour les lots. Elle ne constitue ni une recette, ni une autorisation de mise en œuvre. Le tableau est la source de statut du programme. La roadmap produit reste indépendante.
+**Avancement** — Le LOT-01 est terminé. Les quatorze autres lots restent à faire, soit 42 travaux sur 45. La présente conception est une entrée pour les lots. Elle ne constitue ni une recette, ni une autorisation de mise en œuvre. Le tableau est la source de statut du programme. La roadmap produit reste indépendante.
 
 ## Ordonnancement proposé
 
@@ -15,7 +15,7 @@ La numérotation conserve les dix lots initiaux. Elle ne donne pas l’ordre de 
 
 | Lot | Priorité | Dépendances | Pilote | Statut |
 |---|---|---|---|---|
-| [LOT-01 · Audit des agents et skills existants](#lot-01) | P0 | Aucune | AG-01 | À faire |
+| [LOT-01 · Audit des agents et skills existants](#lot-01) | P0 | Aucune | AG-01 | Terminé |
 | [LOT-02 · Architecture et gouvernance agentique](#lot-02) | P0 | LOT-01 | AG-01 | À faire |
 | [LOT-03 · Référentiels de connaissances](#lot-03) | P0 | LOT-01 | AG-41 | À faire |
 | [LOT-04 · Orchestrateur et catalogue des missions](#lot-04) | P0 | LOT-02, LOT-03 | AG-01 | À faire |
@@ -41,11 +41,13 @@ Les cas M renvoient au [cahier de recette](missions.md). Pour clore un lot, reli
 
 **Audit des agents et skills existants** — Établir la base de comparaison et les inconnues avant toute création.
 
-AG-01 avec AG-41. Cas de référence M01, M12.
+[Inventaire du LOT-01 et matrice des écarts](../../comptes-rendus/audits/codex/lot-01-agents-skills-2027-01-01.md) · Base `1f54fa3` · 1er janvier 2027.
 
-- [ ] OA-01.1 — Recenser les six profils documentés, leurs droits et leur portée depuis chacun des dépôts.
-- [ ] OA-01.2 — Rapprocher méthodes existantes, hooks, contrôles et sources de chaque responsabilité cible.
-- [ ] OA-01.3 — Qualifier le mode de connexion et les limites observables sans extraire d’identifiant.
+Codex a réalisé l’inventaire pour AG-01 Orkéo — Directeur des opérations IA et AG-41 Méméo — Responsable des connaissances. Un second intervenant a contrôlé les preuves et les deux critères. Les six profils et treize skills sont retrouvés. Cinq responsabilités disposent d’un profil ciblé, 26 sont partiellement couvertes et 13 restent à outiller. M01 et M12 restent à qualifier en situation réelle. L’activation des agents, les quotas et l’exécution continue restent hors du verdict d’inventaire.
+
+- [x] OA-01.1 — Recenser les six profils documentés, leurs droits et leur portée depuis chacun des dépôts.
+- [x] OA-01.2 — Rapprocher méthodes existantes, hooks, contrôles et sources de chaque responsabilité cible.
+- [x] OA-01.3 — Qualifier le mode de connexion et les limites observables sans extraire d’identifiant.
 
 **Critères d’acceptation**
 

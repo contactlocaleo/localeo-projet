@@ -6,6 +6,7 @@ La direction conserve `localeo-projet` comme référence pour les rôles, les co
 
 | Pour… | Consulter |
 |---|---|
+| Consulter le résultat du LOT-01 | [Inventaire et matrice de couverture des 44 rôles](../../comptes-rendus/audits/codex/lot-01-agents-skills-2027-01-01.md) |
 | Choisir les interlocuteurs et répartir les responsabilités | [Catalogue des 44 rôles et des 24 profils proposés](roles.md) |
 | Déterminer ce que l’équipe peut lire, produire et transmettre | [Conception fonctionnelle et technique](conception.md) |
 | Formuler une mission et en vérifier le résultat | [Parcours et scénarios de recette](missions.md) |
@@ -67,4 +68,4 @@ Les 44 rôles décrivent des responsabilités. Leur regroupement en 24 profils e
 
 Seuls ce dossier et son référencement dans le [sommaire Organisation](../README.md) sont concernés. Aucun changement de comportement des applications, des guides utilisateurs Animation et Commerçant, de contrat API, de migration, de générateur, de configuration, d’agent ou d’automatisation. Les comptes, quotas, connecteurs et accès de production n’ont pas été qualifiés.
 
-**Ordre de départ proposé.** Commencer par l’inventaire LOT-01, puis préparer la console LOT-11 en parallèle du cadre de gouvernance et des connaissances. Les maquettes décrivent des interactions sur données fictives. Les agents, la voix, les accès et le fonctionnement continu restent à qualifier.
+**Ordre de départ proposé.** L’inventaire LOT-01 est terminé. Préparer la console LOT-11 en parallèle du cadre de gouvernance et des connaissances. Les maquettes décrivent des interactions sur données fictives. Les agents, la voix, les accès et le fonctionnement continu restent à qualifier.
