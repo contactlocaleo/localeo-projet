@@ -2,7 +2,7 @@
 
 [Programme](README.md) · [Conception](conception.md) · [Cas de recette](missions.md)
 
-**Avancement** — Sept lots terminés sur quinze, soit 21 travaux sur 45. Les lots 01 à 05, 11 et 12 sont livrés sur leurs branches. Le LOT-12 a été vérifié localement pour un contrôle personnel supervisé. Huit lots restent à faire. La présente conception est une entrée pour les lots. Elle ne constitue ni une recette, ni une autorisation de mise en œuvre. Le tableau est la source de statut du programme. La roadmap produit reste indépendante.
+**Avancement** — Huit lots terminés sur quinze, soit 24 travaux sur 45. Les lots 01 à 05 et 11 à 13 sont livrés sur leurs branches. Le LOT-13 a été vérifié localement sur trois sujets fictifs avec animation simulée et trois avis CLI supervisés. Sept lots restent à faire. La présente conception est une entrée pour les lots. Elle ne constitue ni une recette, ni une autorisation de mise en œuvre. Le tableau est la source de statut du programme. La roadmap produit reste indépendante.
 
 ## Ordonnancement proposé
 
@@ -27,7 +27,7 @@ La numérotation conserve les dix lots initiaux. Elle ne donne pas l’ordre de 
 | [LOT-10 · Évaluation et amélioration continue](#lot-10) | P2 | LOT-05, LOT-06, LOT-07, LOT-08, LOT-09, LOT-14, LOT-15 | AG-42 | À faire |
 | [LOT-11 · Console personnelle et SQLite](#lot-11) | P0 | LOT-01 | AG-10 | Terminé |
 | [LOT-12 · Exécution personnelle et reprise](#lot-12) | P0 | LOT-04, LOT-11 | AG-13 | Terminé |
-| [LOT-13 · Réunions et invitations autonomes](#lot-13) | P0 | LOT-04, LOT-11 | AG-01 | À faire |
+| [LOT-13 · Réunions et invitations autonomes](#lot-13) | P0 | LOT-04, LOT-11 | AG-01 | Terminé |
 | [LOT-14 · Interaction vocale](#lot-14) | P1 | LOT-13 | AG-12 | À faire |
 | [LOT-15 · Service continu, alertes et propositions](#lot-15) | P1 | LOT-12 | AG-32 | À faire |
 
@@ -271,9 +271,9 @@ AG-13 avec AG-01, AG-20 et AG-32. Cas de référence M12, M14, M17, M20.
 
 AG-01 avec AG-02, AG-04 à AG-06 et AG-44. Cas de référence M02, M03, M15, M16.
 
-- [ ] OA-13.1 — Gérer entretien, table ronde et réunion déléguée avec un fil commun et des avis indépendants quand ils sont demandés.
-- [ ] OA-13.2 — Arbitrer les demandes, permettre interruption, réaction citée et invitation ciblée sans accord préalable.
-- [ ] OA-13.3 — Restituer motifs des invitations, points non traités, positions, conclusion et décisions attendues.
+- [x] OA-13.1 — Gérer entretien, table ronde et réunion déléguée avec un fil commun et des avis indépendants quand ils sont demandés.
+- [x] OA-13.2 — Arbitrer les demandes, permettre interruption, réaction citée et invitation ciblée sans accord préalable.
+- [x] OA-13.3 — Restituer motifs des invitations, points non traités, positions, conclusion et décisions attendues.
 
 **Critères d’acceptation**
 
@@ -281,6 +281,8 @@ AG-01 avec AG-02, AG-04 à AG-06 et AG-44. Cas de référence M02, M03, M15, M16
 - CA-13.2 — Un invité ne reçoit que le contexte autorisé. La clôture ne crée aucune mission. Distinguer simulation et essai effectif avec LOT-12.
 
 **Preuves attendues** — Chronologie de M15 et M16, cas sans invité pertinent et compte rendu.
+
+**Recette du 1er janvier 2027** — [Chronologie M15 et M16, avis séparés et compte rendu](recette-lot-13.md). CA-13.1 et CA-13.2 satisfaits sur les cas témoins. 53 tests hors ligne réussis, trois consultations individuelles du CLI et revue indépendante sur pièces. Animation et réactions libres simulées, aucune mission à la clôture.
 
 ## LOT-14
 
