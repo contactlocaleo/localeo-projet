@@ -1,33 +1,45 @@
 # Organisation agentique Localéo
 
-**Dossier de conception v1 · Programme interne · Mise en œuvre non engagée**
+**Dossier de conception v2 · Programme interne · Mise en œuvre non engagée**
 
-La direction a retenu `localeo-projet` comme point d’entrée et le forfait ChatGPT actuel comme cadre de consommation. Le présent dossier décrit une cible. Il ne rend aucun profil disponible, ne confère aucun droit et ne vaut pas ordre d’exécution des lots.
+La direction conserve `localeo-projet` comme référence pour les rôles, les compétences, les instructions et les décisions. Elle retient `localeo-ai` pour la future console locale et l’exécution des missions sur le mini-PC. Le forfait ChatGPT actuel reste le cadre de consommation. Le présent dossier décrit une cible. Il ne rend aucun profil disponible, ne confère aucun droit et ne vaut pas ordre d’exécution des lots.
 
 | Pour… | Consulter |
 |---|---|
 | Choisir les interlocuteurs et répartir les responsabilités | [Catalogue des 44 rôles et des 24 profils proposés](roles.md) |
 | Déterminer ce que l’équipe peut lire, produire et transmettre | [Conception fonctionnelle et technique](conception.md) |
 | Formuler une mission et en vérifier le résultat | [Parcours et scénarios de recette](missions.md) |
-| Planifier les travaux, retrouver les critères et les dépendances | [Backlog des dix lots](backlog.md) |
+| Piloter une discussion, une réunion ou le portefeuille | [Console et fonctionnement d’Orkéo](pilotage.md) |
+| Préparer la première livraison locale | [Démarrage de localeo-ai](demarrage-localeo-ai.md) |
+| Planifier les travaux, retrouver les critères et les dépendances | [Backlog des quinze lots](backlog.md) |
 
 ## Périmètre et décisions
 
 | Décision | Conséquence pour Localéo |
 |---|---|
-| D01 · Conserver un dépôt de référence | Les connaissances restent auprès de leurs propriétaires. Les applications conservent leurs dépôts et leurs historiques. Aucun dépôt supplémentaire. |
+| D01 · Séparer référence et exécution | Les connaissances restent auprès de leurs propriétaires. Les applications conservent leurs dépôts et leurs historiques. `localeo-ai` sera un projet voisin indépendant, sans duplication des règles métier. |
 | D02 · Séparer exploration et réalisation | Une discussion peut s’achever sans trace dans Git. Seule une demande de formalisation ouvre un travail documentaire. |
 | D03 · Conserver les cycles de réalisation | Le besoin retenu rejoint le [cycle d’épique](../cycle-epic.md) ou le [cycle de correctif](../cycle-correctif.md). Ce programme ne renumérote aucune épique. |
 | D04 · Utiliser le forfait existant | Aucun achat, clé API OpenAI, bascule payante ou abonnement additionnel dans le socle. Si une capacité manque, signaler la limite et préserver les travaux indépendants. |
 | D05 · Séparer les responsabilités | L’auteur explique son travail. Un autre intervenant contrôle les preuves. La direction tranche les choix de valeur, de périmètre et de risque. |
 | D06 · Limiter les données et les actions | La consultation opérationnelle commence en lecture seule. La production, les communications externes et les actions contractuelles ont des autorisations distinctes. |
-| D07 · Donner un accès adapté à Delphine | Prévoir une voie autonome sous son identité et une voie de commande avec remise de livrables par la direction. Le compte personnel reste individuel. |
+| D07 · Commande personnelle | Seule la direction accède au portail et commande les missions. L’équipe, dont Delphine, peut transmettre un brief et recevoir une sélection validée. |
+| D08 · Pilotage local | Console en vue mixte, portefeuille et SQLite dans le projet dédié. Le mini-PC vise une disponibilité 24 h/24 et 7 j/7, sous réserve des capacités réelles. |
+| D09 · Mandat explicite | Conversation, formulaire et modèle convergent vers un mandat révisable. L’entretien dissocie validation du besoin et autorisation d’exécuter. |
+| D10 · Réunions | Orkéo anime, donne la parole et invite de sa propre initiative les expertises pertinentes. La direction peut interrompre ou interpeller à tout instant. |
+| D11 · Identité et mémoire | Toujours indiquer nom et rôle. Capitaliser via les sources et les retours d’expérience. La direction valide chaque modification de skill ou d’instruction. |
+| D12 · Autonomie de réalisation | Décisions techniques courantes déléguées à Archéo. Branche dédiée, commits et push autorisés dans le mandat. Fusion sur main réservée à la direction. TEST depuis main uniquement. |
+| D13 · Disponibilité de la direction | E-mail lisible sur téléphone pour action hors Factory, pull request pour le développement et les correctifs, briefing quotidien et relances paramétrables. |
+| D14 · Proactivité | Les améliorations vont au vivier d’idées. La direction choisit les suites. Les travaux autorisés indépendants peuvent être réaffectés. |
 
 ## Architecture d’ensemble
 
 ```mermaid
 flowchart TD
-  Direction["Direction Localéo"] --> O["Orchestration de la mission"]
+  Direction["Direction Localéo"] --> UI["localeo-ai · Console personnelle"]
+  UI --> O["Orkéo · Directeur des opérations IA"]
+  REF["localeo-projet · Référentiel versionné"] --> O
+  UI <--> DB["SQLite locale"]
   O --> P["Produit et innovation"]
   O --> F["Factory"]
   O --> B["Back-office"]
@@ -39,7 +51,8 @@ flowchart TD
   S -->|Correctif demandé| F
   F -->|Fonctionnalités livrées et vérifiées| C
   G -.->|Sources et critères de revue| O
-  D["Delphine"] -->|Espace communication autorisé| C
+  D["Équipe Localéo"] -->|Brief| Direction
+  Direction -->|Livrables validés| D
 ```
 
 Les flèches représentent des responsabilités et des remises de dossiers, sans connexion technique implicite. La gouvernance intervient dans les cinq autres directions.
@@ -54,4 +67,4 @@ Les 44 rôles décrivent des responsabilités. Leur regroupement en 24 profils e
 
 Seuls ce dossier et son référencement dans le [sommaire Organisation](../README.md) sont concernés. Aucun changement de comportement des applications, des guides utilisateurs Animation et Commerçant, de contrat API, de migration, de générateur, de configuration, d’agent ou d’automatisation. Les comptes, quotas, connecteurs et accès de production n’ont pas été qualifiés.
 
-Une éventuelle application dédiée serait réétudiée si la gestion multi-utilisateur, la persistance des missions ou la disponibilité requise dépassent les outils existants. La décision devrait alors couvrir coût, responsabilités, protection des données et mode d’authentification.
+**Ordre de départ proposé.** Commencer par l’inventaire LOT-01, puis préparer la console LOT-11 en parallèle du cadre de gouvernance et des connaissances. Les maquettes décrivent des interactions sur données fictives. Les agents, la voix, les accès et le fonctionnement continu restent à qualifier.

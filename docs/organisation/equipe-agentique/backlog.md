@@ -2,11 +2,16 @@
 
 [Programme](README.md) · [Conception](conception.md) · [Cas de recette](missions.md)
 
-**État initial** — Les dix lots et leurs trente travaux sont à faire. La présente conception est une entrée pour les lots. Elle ne constitue ni une recette, ni une autorisation de mise en œuvre. Le tableau est la source de statut du programme. La roadmap produit reste indépendante.
+**État initial** — Les quinze lots et leurs quarante-cinq travaux sont à faire. La présente conception est une entrée pour les lots. Elle ne constitue ni une recette, ni une autorisation de mise en œuvre. Le tableau est la source de statut du programme. La roadmap produit reste indépendante.
 
 ## Ordonnancement proposé
 
-P0 couvre les fondations et le premier usage produit. P1 couvre la réalisation et la communication. P2 couvre les lectures opérationnelles et la qualification globale. Les dépendances portent sur les résultats nécessaires. LOT-02 et LOT-03 peuvent avancer ensemble, puis LOT-05, LOT-07, LOT-08 et LOT-09 après LOT-04. LOT-06 utilise le besoin témoin du LOT-05. Préparer les tests du LOT-10 dès le premier lot et clore le bilan après les essais.
+La numérotation conserve les dix lots initiaux. Elle ne donne pas l’ordre de réalisation. Les cinq lots supplémentaires portent la console et le fonctionnement local. Toutes les priorités et dépendances ci-dessous sont proposées pour la planification.
+
+1. **Démarrage.** LOT-01, puis LOT-11 dès que l’inventaire est disponible, en parallèle de LOT-02 et LOT-03. Les écrans et le stockage sont testables sur données fictives.
+2. **Premier usage.** LOT-04 alimente LOT-05. Après LOT-04 et LOT-11, LOT-12 et LOT-13 avancent en parallèle. L’essai réel des réunions exige LOT-12, la maquette reste utilisable indépendamment.
+3. **Extension.** LOT-06 utilise le besoin témoin de LOT-05. Communication, back-office et supervision se préparent après LOT-04. LOT-14 qualifie la voix et LOT-15 le service continu. L’activation de chaque accès réel reste conditionnée à ses contrôles.
+4. **Qualification.** Préparer le jeu de tests de LOT-10 dès LOT-01 et évaluer chaque capacité séparément.
 
 | Lot | Priorité | Dépendances | Pilote | Statut |
 |---|---|---|---|---|
@@ -16,16 +21,21 @@ P0 couvre les fondations et le premier usage produit. P1 couvre la réalisation 
 | [LOT-04 · Orchestrateur et catalogue des missions](#lot-04) | P0 | LOT-02, LOT-03 | AG-01 | À faire |
 | [LOT-05 · Équipe Produit et Innovation](#lot-05) | P0 | LOT-04 | AG-02 | À faire |
 | [LOT-06 · Factory de développement](#lot-06) | P1 | LOT-05 | AG-10 | À faire |
-| [LOT-07 · Communication et assistant de Delphine](#lot-07) | P1 | LOT-04 | AG-36 | À faire |
+| [LOT-07 · Communication pour l’équipe Localéo](#lot-07) | P1 | LOT-04 | AG-36 | À faire |
 | [LOT-08 · Expertise back-office](#lot-08) | P2 | LOT-04 | AG-26 | À faire |
 | [LOT-09 · Supervision fonctionnelle et technique](#lot-09) | P2 | LOT-04 | AG-33 | À faire |
-| [LOT-10 · Évaluation et amélioration continue](#lot-10) | P2 | LOT-05, LOT-06, LOT-07, LOT-08, LOT-09 | AG-42 | À faire |
+| [LOT-10 · Évaluation et amélioration continue](#lot-10) | P2 | LOT-05, LOT-06, LOT-07, LOT-08, LOT-09, LOT-14, LOT-15 | AG-42 | À faire |
+| [LOT-11 · Console personnelle et SQLite](#lot-11) | P0 | LOT-01 | AG-10 | À faire |
+| [LOT-12 · Exécution personnelle et reprise](#lot-12) | P0 | LOT-04, LOT-11 | AG-13 | À faire |
+| [LOT-13 · Réunions et invitations autonomes](#lot-13) | P0 | LOT-04, LOT-11 | AG-01 | À faire |
+| [LOT-14 · Interaction vocale](#lot-14) | P1 | LOT-13 | AG-12 | À faire |
+| [LOT-15 · Service continu, alertes et propositions](#lot-15) | P1 | LOT-12 | AG-32 | À faire |
 
 ## Suivi et clôture
 
 Conserver les identifiants OA même si une tâche est reformulée. À la prise en charge, préciser périmètre, responsable effectif et références des sources. Passer de « À faire » à « En cours », « Bloqué » ou « En revue », puis « Terminé » sur examen des preuves. En cas de blocage, indiquer ce qui manque et le prochain geste. Une dépendance partielle ne suspend que les travaux concernés.
 
-Les cas M renvoient au [cahier de recette](missions.md). Pour clore un lot, relier chaque critère à une preuve contrôlée par une personne ou un intervenant distinct de l’auteur, conserver les réserves et vérifier l’absence de dépense ou d’action hors mandat. Une dérogation ne transforme pas un test non exécuté en succès. Les dépendances n’autorisent aucune connexion, invitation, modification de production ou publication.
+Les cas M renvoient au [cahier de recette](missions.md). Pour clore un lot, relier chaque critère à une preuve contrôlée par une personne ou un intervenant distinct de l’auteur, conserver les réserves et vérifier l’absence de dépense ou d’action hors mandat. Une dérogation ne transforme pas un test non exécuté en succès. Les dépendances ne donnent aucun droit de connexion, d’invitation externe, de modification de production ou de publication. Les invitations internes d’experts suivent D10.
 
 ## LOT-01
 
@@ -84,7 +94,7 @@ AG-41 avec AG-03 et AG-43. Cas de référence M04, M08, M11.
 
 AG-01 avec AG-10. Cas de référence M01, M03, M12.
 
-- [ ] OA-04.1 — Associer les douze cas à leur responsable, au périmètre et au dernier acte permis.
+- [ ] OA-04.1 — Associer les cas M01 à M21 à leur responsable, au périmètre et au dernier acte permis.
 - [ ] OA-04.2 — Prévoir la délégation explicite, le séquencement si capacité réduite et la restitution des avis manquants.
 - [ ] OA-04.3 — Tester la reprise sur changement de version et l’arrêt sans écriture.
 
@@ -116,7 +126,7 @@ AG-02 avec AG-03 à AG-09. Cas de référence M01, M02, M03, M04.
 
 **Factory de développement** — Relier le besoin validé au code, à la revue et à la recette dans les cycles existants.
 
-AG-10 avec AG-11 à AG-25. Cas de référence M05, M06, M07.
+AG-10 avec AG-11 à AG-25. Cas de référence M05, M06, M07, M20.
 
 - [ ] OA-06.1 — Définir les remises fonctionnel, UX, QA et architecture sur une évolution représentative.
 - [ ] OA-06.2 — Préparer la spécialisation front et back, les contrats partagés et l’isolation des ressources selon la [convention WSL et worktrees](../sources-wsl.md).
@@ -131,12 +141,12 @@ AG-10 avec AG-11 à AG-25. Cas de référence M05, M06, M07.
 
 ## LOT-07
 
-**Communication et assistant de Delphine** — Fournir des contenus exploitables avec une séparation claire des accès.
+**Communication pour l’équipe Localéo** — Fournir des contenus exploitables avec une séparation claire des accès.
 
 AG-36 avec AG-37 à AG-40 et AG-44. Cas de référence M11, M12.
 
 - [ ] OA-07.1 — Sélectionner le corpus partageable et consigner les droits sur les visuels.
-- [ ] OA-07.2 — Comparer discussion sous l’identité propre de Delphine et remise de livrables par la direction.
+- [ ] OA-07.2 — Tracer le brief d’un membre de l’équipe, la commande par la direction et la remise des seuls livrables approuvés.
 - [ ] OA-07.3 — Faire relire deux variantes de campagne sur données fictives et recueillir l’avis de Delphine lors d’un essai autorisé.
 
 **Critères d’acceptation**
@@ -184,15 +194,100 @@ AG-33 avec AG-31 à AG-35. Cas de référence M10, M12.
 
 **Évaluation et amélioration continue** — Décider quelles capacités peuvent être utilisées et quelles spécialisations conserver.
 
-AG-42 avec AG-41, AG-43 et la direction. Cas de référence M01 à M12.
+AG-42 avec AG-41, AG-43 et la direction. Cas de référence M01 à M21.
 
 - [ ] OA-10.1 — Définir dès les premiers lots un jeu de référence versionné avec cas nominaux et refus.
-- [ ] OA-10.2 — Rejouer les douze scénarios après évolution des profils et qualifier les écarts.
+- [ ] OA-10.2 — Rejouer les vingt et un scénarios après évolution des profils et qualifier les écarts.
 - [ ] OA-10.3 — Comparer qualité, consommation observable et indépendance avant de séparer ou regrouper des profils.
 
 **Critères d’acceptation**
 
-- CA-10.1 — Les douze cas ont un verdict et un responsable. Un contrôle absent n’est jamais compté conforme.
+- CA-10.1 — Les vingt et un cas ont un verdict et un responsable. Un contrôle absent n’est jamais compté conforme.
 - CA-10.2 — Chaque écart critique a une correction attendue et un cas à rejouer. La direction statue capacité par capacité.
 
 **Preuves attendues** — Bilan comparatif, écarts priorisés et décision de mise à disposition par capacité.
+
+## LOT-11
+
+**Console personnelle et SQLite**
+
+AG-10 avec AG-12, AG-13, AG-16 et AG-17. Cas de référence M13, M14, M17.
+
+- [ ] OA-11.1 — Préparer le projet indépendant, son accès personnel et la séparation démonstration/exécution.
+- [ ] OA-11.2 — Définir le modèle SQLite local, les migrations et la restauration sur données fictives.
+- [ ] OA-11.3 — Construire la vue mixte, les trois modes, la fiche de mission et les décisions simulées selon la [fiche de démarrage](demarrage-localeo-ai.md).
+
+**Critères d’acceptation**
+
+- CA-11.1 — Les trois entrées produisent un même mandat. Arrêt sans mission et confirmation unique survivent à la réouverture.
+- CA-11.2 — La démonstration fonctionne sans compte externe, CLI, microphone, e-mail ou écriture dans les dépôts applicatifs.
+
+**Preuves attendues** — Parcours ordinateur et mobile, restauration sur une copie et journal des transitions.
+
+## LOT-12
+
+**Exécution personnelle et reprise**
+
+AG-13 avec AG-01, AG-20 et AG-32. Cas de référence M12, M14, M17, M20.
+
+- [ ] OA-12.1 — Qualifier les capacités de la session sur le forfait existant, les limites et le déclenchement permis.
+- [ ] OA-12.2 — Lier une commande confirmée à sa révision, aux droits, au répertoire de travail et à ses preuves.
+- [ ] OA-12.3 — Tester commande supervisée, arrêt, incident, changement de révision et absence de moteur.
+
+**Critères d’acceptation**
+
+- CA-12.1 — Une session invalide ou un mandat périmé bloque le départ. Aucun relais de commande libre pour un tiers.
+- CA-12.2 — Après interruption, une seule prise en charge est reconnue et un résultat incertain impose une vérification.
+
+**Preuves attendues** — Matrice des capacités, trace minimisée et essai de reprise sans achat.
+
+## LOT-13
+
+**Réunions et invitations autonomes**
+
+AG-01 avec AG-02, AG-04 à AG-06 et AG-44. Cas de référence M02, M03, M15, M16.
+
+- [ ] OA-13.1 — Gérer entretien, table ronde et réunion déléguée avec un fil commun et des avis indépendants quand ils sont demandés.
+- [ ] OA-13.2 — Arbitrer les demandes, permettre interruption, réaction citée et invitation ciblée sans accord préalable.
+- [ ] OA-13.3 — Restituer motifs des invitations, points non traités, positions, conclusion et décisions attendues.
+
+**Critères d’acceptation**
+
+- CA-13.1 — La direction interrompt à tout moment. Orkéo reprend le bon tour et le même expert ne rejoint la séance qu’une fois.
+- CA-13.2 — Un invité ne reçoit que le contexte autorisé. La clôture ne crée aucune mission. Distinguer simulation et essai effectif avec LOT-12.
+
+**Preuves attendues** — Chronologie de M15 et M16, cas sans invité pertinent et compte rendu.
+
+## LOT-14
+
+**Interaction vocale**
+
+AG-12 avec AG-01, AG-20 et AG-44. Cas de référence M13, M15, M16.
+
+- [ ] OA-14.1 — Comparer les moyens de captation, transcription et lecture compatibles avec D04 et la machine cible.
+- [ ] OA-14.2 — Prévoir les états du micro, la correction du texte, les voix distinctes si disponibles et la priorité de la direction.
+- [ ] OA-14.3 — Tester le passage au clavier, le refus de microphone, la coupure de lecture et la reprise sur le même fil.
+
+**Critères d’acceptation**
+
+- CA-14.1 — Une interruption arrête la lecture et conserve le tour. Une transcription incertaine ne vaut jamais autorisation.
+- CA-14.2 — Documenter les capacités réellement testées, les traitements de données et les latences mesurées. Aucun repli payant.
+
+**Preuves attendues** — Essais sur poste cible, mode dégradé et preuve de la politique de conservation.
+
+## LOT-15
+
+**Service continu, alertes et propositions**
+
+AG-32 avec AG-01, AG-31 et AG-42. Cas de référence M10, M18, M19, M21.
+
+- [ ] OA-15.1 — Préparer démarrage, surveillance, reprise SQLite et réaffectation contrôlée sur le mini-PC.
+- [ ] OA-15.2 — Router les sollicitations vers e-mail ou PR et configurer briefing quotidien, relances et dédoublonnage.
+- [ ] OA-15.3 — Séparer propositions, approbations de missions et validation des changements de compétences ou d’instructions.
+
+**Critères d’acceptation**
+
+- CA-15.1 — Une panne ou un quota indisponible reste visible. Une décision en attente ne bloque que ses dépendances.
+- CA-15.2 — Une réponse arrête les rappels. Aucun changement de skill ni démarrage de mission par simple suggestion.
+
+**Preuves attendues** — Chronologie de panne, briefing fictif, relances neutralisées et comparaison des versions approuvées.
