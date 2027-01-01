@@ -2,7 +2,7 @@
 
 [Programme](README.md) · [Conception](conception.md) · [Cas de recette](missions.md)
 
-**Avancement** — Cinq lots terminés sur quinze, soit 15 travaux sur 45. Les lots 01, 02, 03, 04 et 11 sont livrés sur leurs branches. Le LOT-04 a été vérifié dans son périmètre de simulation hors ligne. Les dix autres lots restent à faire. La présente conception est une entrée pour les lots. Elle ne constitue ni une recette, ni une autorisation de mise en œuvre. Le tableau est la source de statut du programme. La roadmap produit reste indépendante.
+**Avancement** — Six lots terminés sur quinze, soit 18 travaux sur 45. Les lots 01 à 05 et 11 sont livrés sur leurs branches. Le LOT-05 a été vérifié dans son périmètre de simulation. Neuf lots restent à faire. La présente conception est une entrée pour les lots. Elle ne constitue ni une recette, ni une autorisation de mise en œuvre. Le tableau est la source de statut du programme. La roadmap produit reste indépendante.
 
 ## Ordonnancement proposé
 
@@ -19,7 +19,7 @@ La numérotation conserve les dix lots initiaux. Elle ne donne pas l’ordre de 
 | [LOT-02 · Architecture et gouvernance agentique](#lot-02) | P0 | LOT-01 | AG-01 | Terminé |
 | [LOT-03 · Référentiels de connaissances](#lot-03) | P0 | LOT-01 | AG-41 | Terminé |
 | [LOT-04 · Orchestrateur et catalogue des missions](#lot-04) | P0 | LOT-02, LOT-03 | AG-01 | Terminé |
-| [LOT-05 · Équipe Produit et Innovation](#lot-05) | P0 | LOT-04 | AG-02 | À faire |
+| [LOT-05 · Équipe Produit et Innovation](#lot-05) | P0 | LOT-04 | AG-02 | Terminé |
 | [LOT-06 · Factory de développement](#lot-06) | P1 | LOT-05 | AG-10 | À faire |
 | [LOT-07 · Communication pour l’équipe Localéo](#lot-07) | P1 | LOT-04 | AG-36 | À faire |
 | [LOT-08 · Expertise back-office](#lot-08) | P2 | LOT-04 | AG-26 | À faire |
@@ -127,9 +127,13 @@ AG-01 avec AG-10. Cas de référence M01, M03, M12.
 
 AG-02 avec AG-03 à AG-09. Cas de référence M01, M02, M03, M04.
 
-- [ ] OA-05.1 — Préparer les angles Animation, B2B, B2C et produit à partir des sources retenues.
-- [ ] OA-05.2 — Distinguer atelier libre, challenge indépendant et consolidation métier.
-- [ ] OA-05.3 — Essayer un cas de fidélisation jusqu’au besoin formalisé, avec objection commerciale.
+[Méthode de l’équipe Produit et essais](equipe-produit.md) · [Comparatif](../../../ateliers/ateliers-metier/retour-familles/2027-01-01/synthese.md) · [Registre des objections](../../../ateliers/ateliers-metier/retour-familles/2027-01-01/compte-rendu.md) · [Besoin témoin](../../../ateliers/ateliers-metier/retour-familles/2027-01-01/expression-besoin.md)
+
+Codex pour AG-02 Prodéo — Directeur produit et AG-03 Métio — Expert métier, le 1er janvier 2027, base documentaire `dd0d53f`. Avis indépendant favorable sur pièces pour CA-05.1 et CA-05.2. Les trois pistes sont comparées selon sept critères communs. Les objections et les choix ouverts sont conservés. Une consigne M04 distincte a servi à la formalisation témoin. Le texte libre de cette consigne reste à qualifier. Aucune validation terrain, décision produit ou spécification détaillée.
+
+- [x] OA-05.1 — Préparer les angles Animation, B2B, B2C et produit à partir des sources retenues.
+- [x] OA-05.2 — Distinguer atelier libre, challenge indépendant et consolidation métier.
+- [x] OA-05.3 — Essayer un cas de fidélisation jusqu’au besoin formalisé, avec objection commerciale.
 
 **Critères d’acceptation**
 

@@ -1,6 +1,6 @@
 # Organisation agentique Localéo
 
-**Dossier de conception v2 · Programme interne · Cinq lots terminés**
+**Dossier de conception v2 · Programme interne · Six lots terminés**
 
 La direction conserve `localeo-projet` comme référence pour les rôles, les compétences, les instructions et les décisions. Elle retient `localeo-ai` pour la console locale et la future exécution des missions sur le mini-PC. Le forfait ChatGPT actuel reste le cadre de consommation. Le présent dossier décrit une cible. Il ne rend aucun profil disponible, ne confère aucun droit et ne vaut pas ordre d’exécution des lots.
 
@@ -11,6 +11,7 @@ La direction conserve `localeo-projet` comme référence pour les rôles, les co
 | Trouver une source et traiter les contradictions | [Référentiels de connaissances · LOT-03](connaissances.md) |
 | Examiner les essais de la console locale | [Recette · LOT-11](recette-lot-11.md) |
 | Passer d’une demande au bon point d’arrêt | [Routage des 21 cas · LOT-04](routage.md) et [essais de reprise](recette-lot-04.md) |
+| Tester la conduite d’une demande produit | [Équipe Produit et Innovation · LOT-05](equipe-produit.md) et [atelier de fidélisation](../../../ateliers/ateliers-metier/retour-familles/2027-01-01/synthese.md) |
 | Choisir les interlocuteurs et répartir les responsabilités | [Catalogue des 44 rôles et des 24 profils proposés](roles.md) |
 | Déterminer ce que l’équipe peut lire, produire et transmettre | [Conception fonctionnelle et technique](conception.md) |
 | Formuler une mission et en vérifier le résultat | [Parcours et scénarios de recette](missions.md) |
