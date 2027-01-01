@@ -23,6 +23,10 @@
     {
       "name": "localeo-deploiement",
       "path": "../localeo-deploiement"
+    },
+    {
+      "name": "localeo-ai",
+      "path": "../localeo-ai"
     }
   ],
   "settings": {

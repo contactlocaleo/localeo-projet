@@ -1,6 +1,6 @@
 # Localéo — une seule copie de référence sous WSL
 
-Cette convention concerne le poste Windows de la direction. Les chemins relatifs restent valables sur les autres postes. La racine de référence sous Ubuntu est `/home/localeo/Projets/Localeo`. Elle contient les six dépôts Git indépendants du [workspace](../../localeo.code-workspace). Aucun dépôt Git parent ne les englobe.
+Cette convention concerne le poste Windows de la direction. Les chemins relatifs restent valables sur les autres postes. La racine de référence sous Ubuntu est `/home/localeo/Projets/Localeo`. Elle contient les sept dépôts Git indépendants du [workspace](../../localeo.code-workspace). Aucun dépôt Git parent ne les englobe.
 
 ## Démarrer une session
 

@@ -2,13 +2,13 @@
 
 [Programme](README.md) · [LOT-11](backlog.md#lot-11) · [Pilotage](pilotage.md) · [Recette](missions.md)
 
-**État** — Fiche de démarrage proposée. Le projet reste à créer. La première livraison doit permettre à la direction de reprendre une mission après redémarrage, sans connecter de moteur réel.
+**État** — Première démonstration disponible dans le dépôt local voisin. Voir la [recette du LOT-11](recette-lot-11.md) et le README de `localeo-ai` pour ouvrir la console.
 
 ## Frontières et prérequis
 
 - `localeo-projet` reste propriétaire des décisions, rôles, règles de délégation, futures instructions et compétences versionnées. Référencer une version du catalogue par identifiant et révision. Signaler une référence absente.
-- `localeo-ai` sera un dépôt indépendant voisin sous Ubuntu, sur le mini-PC Ryzen 5000 avec 32 Go de RAM et SSD de 512 Go. Suivre la [convention WSL](../sources-wsl.md). Aucun second clone Windows. Lors de sa création effective, réexaminer l’inventaire et le workspace.
-- Le serveur local hébergera l’interface et contrôlera les actions de la direction. Le navigateur n’accède ni aux fichiers de session ni à un interpréteur de commandes. Rester local au démarrage. L’accès distant sécurisé et les canaux sortants seront qualifiés séparément.
+- `localeo-ai` est un dépôt indépendant voisin sous Ubuntu, sur le mini-PC Ryzen 5000 avec 32 Go de RAM et SSD de 512 Go. Suivre la [convention WSL](../sources-wsl.md). Aucun second clone Windows. Le workspace référence le dossier voisin.
+- Le serveur local héberge l’interface et contrôle les actions de la direction. Le navigateur n’accède ni aux fichiers de session ni à un interpréteur de commandes. Rester local au démarrage. L’accès distant sécurisé et les canaux sortants seront qualifiés séparément.
 - Exploiter les résultats de LOT-01. Préparer les jeux fictifs de recette en parallèle de LOT-02 et LOT-03. Les comptes réels, la collecte audio, le CLI, GitHub, les e-mails et les services métier sont hors du premier lot.
 
 ## Découpage proposé
@@ -21,7 +21,7 @@
 
 ## Persistance proposée
 
-Un fichier SQLite local dans un répertoire privé de `localeo-ai`, par exemple `var/localeo-ai.sqlite3`. Exclure de Git la base, ses fichiers auxiliaires, sauvegardes, journaux d’exécution, secrets et livrables privés. Versionner le schéma et ses migrations. Les groupes ci-dessous décrivent les données logiques. Le choix du framework et le schéma physique restent ouverts.
+Un fichier SQLite local dans un répertoire privé de `localeo-ai`, par exemple `var/localeo-ai.sqlite3`. Exclure de Git la base, ses fichiers auxiliaires, sauvegardes, journaux d’exécution, secrets et livrables privés. Versionner le schéma et ses migrations. Les groupes ci-dessous décrivent les données logiques. La démonstration utilise la bibliothèque standard Python et SQLite. Les réunions, invitations, exécutions réelles et propositions ci-dessous restent des cibles pour les lots suivants.
 
 | Ensemble | Données et invariant |
 |---|---|

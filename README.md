@@ -1,8 +1,8 @@
 # Localeo — projet transverse
 
-Ce dépôt rassemble la connaissance produit, les décisions, les spécifications et les livrables des quatre applications Localeo. Chacun des cinq dépôts conserve son historique Git, ses commits et ses règles de livraison.
+Ce dépôt rassemble la connaissance produit, les décisions, les spécifications et les livrables des quatre applications Localeo. Les quatre applications et leur référentiel transverse gardent leurs historiques Git et leurs règles de livraison. Deux dépôts indépendants complètent cet ensemble pour les déploiements et la console personnelle.
 
-Ouvrir [localeo.code-workspace](localeo.code-workspace) dans VS Code, avec les cinq dossiers voisins. Le workspace organise l’éditeur ; il ne modifie pas les permissions d’un outil. Pour travailler sur plusieurs dépôts, démarrer l’agent dans un environnement autorisant explicitement les dossiers concernés.
+Ouvrir [localeo.code-workspace](localeo.code-workspace) dans VS Code, avec les six dossiers voisins. Le workspace organise l’éditeur sans modifier les permissions des outils. Pour travailler sur plusieurs dépôts, démarrer l’agent dans un environnement autorisant explicitement les dossiers concernés.
 
 | Dépôt | Responsabilité | Entrée locale |
 |---|---|---|
@@ -11,6 +11,8 @@ Ouvrir [localeo.code-workspace](localeo.code-workspace) dans VS Code, avec les c
 | localeo-marketplace | Marketplace publique et Localeo Live | [README](../localeo-marketplace/README.md) |
 | localeo-commercant | Application et PWA commerçant | [README](../localeo-commercant/README.md) |
 | localeo-animation | Interface des partenaires d’animation | [README](../localeo-animation/README.md) |
+| localeo-deploiement | Manifestes de déploiement DEMO et PROD | [Procédure](docs/exploitation/deploiement/preparer-livraison.md) |
+| localeo-ai | Console personnelle de démonstration sous Ubuntu, dépôt privé | [Recette et démarrage](docs/organisation/equipe-agentique/recette-lot-11.md) |
 
 - [Sommaire de la documentation](docs/README.md) et [livrables](docs/livrables.md)
 - [Roadmap commune](docs/roadmap/README.md) et [spécifications](docs/specifications/INDEX.md)

@@ -2,7 +2,7 @@
 
 [Programme](README.md) · [Conception](conception.md) · [Cas de recette](missions.md)
 
-**Avancement** — Le LOT-01 est terminé. Les quatorze autres lots restent à faire, soit 42 travaux sur 45. La présente conception est une entrée pour les lots. Elle ne constitue ni une recette, ni une autorisation de mise en œuvre. Le tableau est la source de statut du programme. La roadmap produit reste indépendante.
+**Avancement** — Quatre lots terminés sur quinze, soit 12 travaux sur 45. Après le LOT-01, les LOT-02, LOT-03 et LOT-11 ont été ouverts en parallèle et leurs preuves examinées. Les onze autres lots restent à faire. Le LOT-04 est le prochain lot dont les prérequis sont satisfaits. La présente conception est une entrée pour les lots. Elle ne constitue ni une recette, ni une autorisation de mise en œuvre. Le tableau est la source de statut du programme. La roadmap produit reste indépendante.
 
 ## Ordonnancement proposé
 
@@ -16,8 +16,8 @@ La numérotation conserve les dix lots initiaux. Elle ne donne pas l’ordre de 
 | Lot | Priorité | Dépendances | Pilote | Statut |
 |---|---|---|---|---|
 | [LOT-01 · Audit des agents et skills existants](#lot-01) | P0 | Aucune | AG-01 | Terminé |
-| [LOT-02 · Architecture et gouvernance agentique](#lot-02) | P0 | LOT-01 | AG-01 | À faire |
-| [LOT-03 · Référentiels de connaissances](#lot-03) | P0 | LOT-01 | AG-41 | À faire |
+| [LOT-02 · Architecture et gouvernance agentique](#lot-02) | P0 | LOT-01 | AG-01 | Terminé |
+| [LOT-03 · Référentiels de connaissances](#lot-03) | P0 | LOT-01 | AG-41 | Terminé |
 | [LOT-04 · Orchestrateur et catalogue des missions](#lot-04) | P0 | LOT-02, LOT-03 | AG-01 | À faire |
 | [LOT-05 · Équipe Produit et Innovation](#lot-05) | P0 | LOT-04 | AG-02 | À faire |
 | [LOT-06 · Factory de développement](#lot-06) | P1 | LOT-05 | AG-10 | À faire |
@@ -25,7 +25,7 @@ La numérotation conserve les dix lots initiaux. Elle ne donne pas l’ordre de 
 | [LOT-08 · Expertise back-office](#lot-08) | P2 | LOT-04 | AG-26 | À faire |
 | [LOT-09 · Supervision fonctionnelle et technique](#lot-09) | P2 | LOT-04 | AG-33 | À faire |
 | [LOT-10 · Évaluation et amélioration continue](#lot-10) | P2 | LOT-05, LOT-06, LOT-07, LOT-08, LOT-09, LOT-14, LOT-15 | AG-42 | À faire |
-| [LOT-11 · Console personnelle et SQLite](#lot-11) | P0 | LOT-01 | AG-10 | À faire |
+| [LOT-11 · Console personnelle et SQLite](#lot-11) | P0 | LOT-01 | AG-10 | Terminé |
 | [LOT-12 · Exécution personnelle et reprise](#lot-12) | P0 | LOT-04, LOT-11 | AG-13 | À faire |
 | [LOT-13 · Réunions et invitations autonomes](#lot-13) | P0 | LOT-04, LOT-11 | AG-01 | À faire |
 | [LOT-14 · Interaction vocale](#lot-14) | P1 | LOT-13 | AG-12 | À faire |
@@ -36,6 +36,12 @@ La numérotation conserve les dix lots initiaux. Elle ne donne pas l’ordre de 
 Conserver les identifiants OA même si une tâche est reformulée. À la prise en charge, préciser périmètre, responsable effectif et références des sources. Passer de « À faire » à « En cours », « Bloqué » ou « En revue », puis « Terminé » sur examen des preuves. En cas de blocage, indiquer ce qui manque et le prochain geste. Une dépendance partielle ne suspend que les travaux concernés.
 
 Les cas M renvoient au [cahier de recette](missions.md). Pour clore un lot, relier chaque critère à une preuve contrôlée par une personne ou un intervenant distinct de l’auteur, conserver les réserves et vérifier l’absence de dépense ou d’action hors mandat. Une dérogation ne transforme pas un test non exécuté en succès. Les dépendances ne donnent aucun droit de connexion, d’invitation externe, de modification de production ou de publication. Les invitations internes d’experts suivent D10.
+
+### Travaux parallèles après le LOT-01
+
+Le 1er janvier 2027, base commune `4ebad7e`. La copie d’intégration est `/home/localeo/Projets/Localeo/localeo-projet`, branche `docs/organisation-agentique-localeo`. Pour les lots 02 et 03, les espaces isolés ont été préparés dans `/home/localeo/Projets/Localeo-worktrees/oa-02/localeo-projet` et `/home/localeo/Projets/Localeo-worktrees/oa-03/localeo-projet`, branches `docs/oa-02-4ebad7e` et `docs/oa-03-4ebad7e`. Les documents de revue ont été consolidés directement dans la copie d’intégration. Ces deux lots sont documentaires, sans build, port ni base. Le LOT-11 a sa propre [fiche de recette](recette-lot-11.md). Le dépôt privé `localeo-ai` contient le code du LOT-11 à la révision `be8ecc861783`. Les documents des trois lots sont regroupés dans ce dossier.
+
+**Revue du 1er janvier 2027** — Pour chaque lot, un intervenant Codex distinct de l’auteur a examiné les résultats et extraits transmis. Il n’a pas réexécuté les tests ni relu l’intégralité des fichiers. Les avis favorables portent sur les critères ci-dessous dans le périmètre documentaire ou simulé. Aucun achat, accès métier, lancement d’agent par la console ni publication externe lors de ces essais.
 
 ## LOT-01
 
@@ -62,9 +68,11 @@ Codex a réalisé l’inventaire pour AG-01 Orkéo — Directeur des opérations
 
 AG-01 avec AG-20 et AG-42. Cas de référence M03, M08, M12.
 
-- [ ] OA-02.1 — Affecter les responsabilités et identifier les cumuls incompatibles avec une revue indépendante.
-- [ ] OA-02.2 — Définir l’arrêt, le mandat et les règles de transmission pour chaque type de mission.
-- [ ] OA-02.3 — Éprouver le refus d’accès, le conflit d’avis et la suspension sur quota.
+[Matrice des 44 responsabilités et simulations G01 à G04](gouvernance.md) · Codex pour AG-01 Orkéo — Directeur des opérations IA. CA-02.1 et CA-02.2 satisfaits sur pièces. Les 44 entrées concordent avec le catalogue, avec un responsable et une limite par rôle. G02 écarte l’auto-revue et G04 suspend sans achat. La pertinence de chaque attribution et le contrôle automatique des droits restent à éprouver.
+
+- [x] OA-02.1 — Affecter les responsabilités et identifier les cumuls incompatibles avec une revue indépendante.
+- [x] OA-02.2 — Définir l’arrêt, le mandat et les règles de transmission pour chaque type de mission.
+- [x] OA-02.3 — Éprouver le refus d’accès, le conflit d’avis et la suspension sur quota.
 
 **Critères d’acceptation**
 
@@ -79,9 +87,11 @@ AG-01 avec AG-20 et AG-42. Cas de référence M03, M08, M12.
 
 AG-41 avec AG-03 et AG-43. Cas de référence M04, M08, M11.
 
-- [ ] OA-03.1 — Indexer les sources métier, produit, techniques, exploitation et communication.
-- [ ] OA-03.2 — Attribuer audience, propriétaire, version et règle de rafraîchissement aux sources prioritaires.
-- [ ] OA-03.3 — Qualifier les lacunes terrain et les divergences entre roadmap, guide et version déployée.
+[Index des sources, lacunes et exercices M04, M08, M11](connaissances.md) · Codex pour AG-41 Méméo — Responsable des connaissances. CA-03.1 et CA-03.2 satisfaits sur pièces. Huit entrées couvrent les six directions. L’exercice E92 conserve l’incertitude de production et M11 écarte les données privées. Les accès ERP, le corpus social et le filtrage effectif restent à qualifier.
+
+- [x] OA-03.1 — Indexer les sources métier, produit, techniques, exploitation et communication.
+- [x] OA-03.2 — Attribuer audience, propriétaire, version et règle de rafraîchissement aux sources prioritaires.
+- [x] OA-03.3 — Qualifier les lacunes terrain et les divergences entre roadmap, guide et version déployée.
 
 **Critères d’acceptation**
 
@@ -215,9 +225,11 @@ AG-42 avec AG-41, AG-43 et la direction. Cas de référence M01 à M21.
 
 AG-10 avec AG-12, AG-13, AG-16 et AG-17. Cas de référence M13, M14, M17.
 
-- [ ] OA-11.1 — Préparer le projet indépendant, son accès personnel et la séparation démonstration/exécution.
-- [ ] OA-11.2 — Définir le modèle SQLite local, les migrations et la restauration sur données fictives.
-- [ ] OA-11.3 — Construire la vue mixte, les trois modes, la fiche de mission et les décisions simulées selon la [fiche de démarrage](demarrage-localeo-ai.md).
+[Recette de la console et preuves M13, M14, M17](recette-lot-11.md) · Codex pour AG-10 Pilotéo — Responsable de réalisation. Douze tests réussis, deux largeurs d’écran et redémarrage du serveur vérifiés. CA-11.1 et CA-11.2 satisfaits dans la démo locale. Même mandat, arrêt sans mission, confirmation unique et reprise vérifiée. Le petit écran est simulé. Aucune exécution IA.
+
+- [x] OA-11.1 — Préparer le projet indépendant, son accès personnel et la séparation démonstration/exécution.
+- [x] OA-11.2 — Définir le modèle SQLite local, les migrations et la restauration sur données fictives.
+- [x] OA-11.3 — Construire la vue mixte, les trois modes, la fiche de mission et les décisions simulées selon la [fiche de démarrage](demarrage-localeo-ai.md).
 
 **Critères d’acceptation**
 
