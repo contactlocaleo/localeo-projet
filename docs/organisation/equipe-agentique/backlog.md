@@ -2,7 +2,7 @@
 
 [Programme](README.md) · [Conception](conception.md) · [Cas de recette](missions.md)
 
-**Avancement** — Quatre lots terminés sur quinze, soit 12 travaux sur 45. Après le LOT-01, les LOT-02, LOT-03 et LOT-11 ont été ouverts en parallèle et leurs preuves examinées. Les onze autres lots restent à faire. Le LOT-04 est le prochain lot dont les prérequis sont satisfaits. La présente conception est une entrée pour les lots. Elle ne constitue ni une recette, ni une autorisation de mise en œuvre. Le tableau est la source de statut du programme. La roadmap produit reste indépendante.
+**Avancement** — Cinq lots terminés sur quinze, soit 15 travaux sur 45. Les lots 01, 02, 03, 04 et 11 sont livrés sur leurs branches. Le LOT-04 a été vérifié dans son périmètre de simulation hors ligne. Les dix autres lots restent à faire. La présente conception est une entrée pour les lots. Elle ne constitue ni une recette, ni une autorisation de mise en œuvre. Le tableau est la source de statut du programme. La roadmap produit reste indépendante.
 
 ## Ordonnancement proposé
 
@@ -18,7 +18,7 @@ La numérotation conserve les dix lots initiaux. Elle ne donne pas l’ordre de 
 | [LOT-01 · Audit des agents et skills existants](#lot-01) | P0 | Aucune | AG-01 | Terminé |
 | [LOT-02 · Architecture et gouvernance agentique](#lot-02) | P0 | LOT-01 | AG-01 | Terminé |
 | [LOT-03 · Référentiels de connaissances](#lot-03) | P0 | LOT-01 | AG-41 | Terminé |
-| [LOT-04 · Orchestrateur et catalogue des missions](#lot-04) | P0 | LOT-02, LOT-03 | AG-01 | À faire |
+| [LOT-04 · Orchestrateur et catalogue des missions](#lot-04) | P0 | LOT-02, LOT-03 | AG-01 | Terminé |
 | [LOT-05 · Équipe Produit et Innovation](#lot-05) | P0 | LOT-04 | AG-02 | À faire |
 | [LOT-06 · Factory de développement](#lot-06) | P1 | LOT-05 | AG-10 | À faire |
 | [LOT-07 · Communication pour l’équipe Localéo](#lot-07) | P1 | LOT-04 | AG-36 | À faire |
@@ -106,9 +106,13 @@ AG-41 avec AG-03 et AG-43. Cas de référence M04, M08, M11.
 
 AG-01 avec AG-10. Cas de référence M01, M03, M12.
 
-- [ ] OA-04.1 — Associer les cas M01 à M21 à leur responsable, au périmètre et au dernier acte permis.
-- [ ] OA-04.2 — Prévoir la délégation explicite, le séquencement si capacité réduite et la restitution des avis manquants.
-- [ ] OA-04.3 — Tester la reprise sur changement de version et l’arrêt sans écriture.
+[Table de routage et délégation](routage.md) · Codex pour AG-01 Orkéo — Directeur des opérations IA et AG-10 Pilotéo — Responsable de réalisation. Bases `localeo-projet` à `edf9d40` et `localeo-ai` à `be8ecc8`. Simulations locales uniquement.
+
+[Trois traces anonymisées et note de reprise](recette-lot-04.md) · CA-04.1 et CA-04.2 satisfaits en simulation hors ligne, après revue indépendante sur pièces. Les 22 tests ont réussi. Les 21 cas sont accessibles par identifiant. La reconnaissance de formulations libres reste limitée aux exemples de M01, M02, M03 et M12. Aucun moteur ni agent connecté.
+
+- [x] OA-04.1 — Associer les cas M01 à M21 à leur responsable, au périmètre et au dernier acte permis.
+- [x] OA-04.2 — Prévoir la délégation explicite, le séquencement si capacité réduite et la restitution des avis manquants.
+- [x] OA-04.3 — Tester la reprise sur changement de version et l’arrêt sans écriture.
 
 **Critères d’acceptation**
 

@@ -1,6 +1,6 @@
 # Organisation agentique Localéo
 
-**Dossier de conception v2 · Programme interne · Quatre premiers lots terminés**
+**Dossier de conception v2 · Programme interne · Cinq lots terminés**
 
 La direction conserve `localeo-projet` comme référence pour les rôles, les compétences, les instructions et les décisions. Elle retient `localeo-ai` pour la console locale et la future exécution des missions sur le mini-PC. Le forfait ChatGPT actuel reste le cadre de consommation. Le présent dossier décrit une cible. Il ne rend aucun profil disponible, ne confère aucun droit et ne vaut pas ordre d’exécution des lots.
 
@@ -10,6 +10,7 @@ La direction conserve `localeo-projet` comme référence pour les rôles, les co
 | Consulter les responsabilités, les autorisations et les arrêts | [Gouvernance · LOT-02](gouvernance.md) |
 | Trouver une source et traiter les contradictions | [Référentiels de connaissances · LOT-03](connaissances.md) |
 | Examiner les essais de la console locale | [Recette · LOT-11](recette-lot-11.md) |
+| Passer d’une demande au bon point d’arrêt | [Routage des 21 cas · LOT-04](routage.md) et [essais de reprise](recette-lot-04.md) |
 | Choisir les interlocuteurs et répartir les responsabilités | [Catalogue des 44 rôles et des 24 profils proposés](roles.md) |
 | Déterminer ce que l’équipe peut lire, produire et transmettre | [Conception fonctionnelle et technique](conception.md) |
 | Formuler une mission et en vérifier le résultat | [Parcours et scénarios de recette](missions.md) |
@@ -69,6 +70,6 @@ Les 44 rôles décrivent des responsabilités. Leur regroupement en 24 profils e
 
 ## Périmètre de cette livraison
 
-L’audit du LOT-01 sert de base au cadre de gouvernance, à l’index des connaissances et à la première console de démonstration. Le [backlog](backlog.md) fait foi pour le statut et les contrôles restant à effectuer.
+L’audit du LOT-01 sert de base au cadre de gouvernance, à l’index des connaissances, à la première console de démonstration et au routage hors ligne. Le [backlog](backlog.md) fait foi pour le statut et les contrôles restant à effectuer.
 
 Le code, la base SQLite locale et les migrations de démonstration se trouvent exclusivement dans le dépôt voisin `localeo-ai`. Les quatre applications, leurs contrats, guides, migrations et générateurs restent inchangés. Aucun agent, skill ou automatisme n’a été activé ou modifié. Les comptes, quotas, connecteurs, accès de production, la voix et le fonctionnement continu restent à qualifier.
