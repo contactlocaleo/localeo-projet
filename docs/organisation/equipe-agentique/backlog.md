@@ -4,7 +4,7 @@
 
 **Objectif prioritaire** — Constituer dans `localeo-projet` une équipe que la direction peut solliciter avec Codex CLI, console arrêtée. La première preuve attendue est un échange avec Léo — Directeur des opérations IA, puis, sur demande, une expression de besoin sourcée par Métio — Expert métier. La console `localeo-ai` viendra piloter les profils éprouvés.
 
-**Point de reprise** — LOT-04, OA-04.6. La direction a validé 44 agents distincts (D17), puis les [sept premiers profils et huit skills](validation-equipe-initiale.md) dans leur version 1 (D11). Installation et découverte contrôlées. Vérifier l’appel réel, la transmission et les refus sur données fictives avant de conclure à la disponibilité opérationnelle.
+**Point de reprise** — Les 44 responsabilités disposent de profils et les 52 skills affectés sont installés. Voir le [bilan du registre](installation-44.md). Les sept premiers profils et huit skills ont été approuvés dans leur [version 1](validation-equipe-initiale.md). La direction a délégué la création des autres profils et skills pour cette mission. Contrôler maintenant l’usage réel par capacité, les refus et les remises. OA-04.6 reste la première preuve de délégation attendue.
 
 ## Ordonnancement proposé
 
@@ -15,7 +15,7 @@
 
 ## Calendrier indicatif sur quinze jours
 
-Les quinze lots gardent leurs identifiants. Les jours sont des repères de travail à compter de la reprise, sous réserve des validations et des capacités disponibles. L’objectif à J15 est une première équipe Produit utilisable en direct. Les dates des autres directions et de la console dépendent des résultats.
+Les quinze lots gardent leurs identifiants. Le calendrier ci-dessous rappelle le séquencement initial. La mission exceptionnelle du 2 janvier a accéléré la création des profils jusqu’au LOT-09. Les contrôles de qualification et de raccordement conservent leurs dépendances.
 
 | Période | Travail dans `localeo-projet` | Résultat observable |
 |---|---|---|
@@ -38,12 +38,12 @@ L’ancien périmètre comptait huit lots terminés et 24 tâches cochées sur 4
 | [LOT-02 · Architecture et gouvernance agentique](#lot-02) | P0 | LOT-01 | AG-01 | Terminé |
 | [LOT-03 · Référentiels de connaissances](#lot-03) | P0 | LOT-01 | AG-41 | Terminé |
 | [LOT-04 · Léo, Métio et leurs skills](#lot-04) | P0 | LOT-02, LOT-03 | AG-01 | En cours · essai de délégation |
-| [LOT-05 · Agents Produit et Innovation](#lot-05) | P0 | LOT-04 | AG-02 | En cours · quatre profils Produit installés |
-| [LOT-06 · Factory de développement](#lot-06) | P1 | LOT-05 | AG-10 | À faire |
-| [LOT-07 · Communication pour l’équipe Localéo](#lot-07) | P1 | LOT-05 | AG-36 | À faire |
-| [LOT-08 · Expertise back-office](#lot-08) | P1 | LOT-05 | AG-26 | À faire |
-| [LOT-09 · Supervision fonctionnelle et technique](#lot-09) | P1 | LOT-05, LOT-08 pour les données métier | AG-33 | À faire |
-| [LOT-10 · Qualification des agents hors console](#lot-10) | P1 | LOT-04 à LOT-09 pour le bilan | AG-42 | À faire |
+| [LOT-05 · Agents Produit et Innovation](#lot-05) | P0 | LOT-04 | AG-02 | En cours · sept profils du lot installés |
+| [LOT-06 · Factory de développement](#lot-06) | P1 | LOT-05 | AG-10 | En cours · 19 profils installés avec leurs compétences |
+| [LOT-07 · Communication pour l’équipe Localéo](#lot-07) | P1 | LOT-05 | AG-36 | En cours · cinq profils installés |
+| [LOT-08 · Expertise back-office](#lot-08) | P1 | LOT-05 | AG-26 | En cours · cinq profils installés |
+| [LOT-09 · Supervision fonctionnelle et technique](#lot-09) | P1 | LOT-05, LOT-08 pour les données métier | AG-33 | En cours · cinq profils installés |
+| [LOT-10 · Qualification des agents hors console](#lot-10) | P1 | LOT-04 à LOT-09 pour le bilan | AG-42 | En cours · registre contrôlé hors ligne |
 | [LOT-11 · Console personnelle, catalogue et SQLite](#lot-11) | P2 | LOT-10 | AG-10 | Rouvert · démo acquise |
 | [LOT-12 · Exécution des profils et reprise](#lot-12) | P2 | LOT-11 | AG-13 | Rouvert · commande fixe vérifiée |
 | [LOT-13 · Réunions des experts](#lot-13) | P2 | LOT-12 | AG-01 | Rouvert · animation simulée |
@@ -159,7 +159,7 @@ Codex pour AG-02 Prodéo — Directeur produit et AG-03 Métio — Expert métie
 - [x] OA-05.1 — Préparer les angles Animation, B2B, B2C et produit à partir des sources retenues.
 - [x] OA-05.2 — Distinguer atelier libre, challenge indépendant et consolidation métier.
 - [x] OA-05.3 — Essayer un cas de fidélisation jusqu’au besoin formalisé, avec objection commerciale.
-- [ ] OA-05.4 — Prodéo, Animéo, Bizéo et Conso sont installés avec leurs skills. Créer ensuite Uséo, Éconéo et Veilléo avec leurs skills après validation.
+- [x] OA-05.4 — Installer Prodéo, Animéo, Bizéo et Conso, puis Uséo, Éconéo et Veilléo avec leurs skills. Voir les [preuves de configuration](installation-44.md).
 - [ ] OA-05.5 — Obtenir des avis séparés d’Animéo, Bizéo et Conso sur la même version. Comparer avec un cas inédit, un refus et une expertise absente.
 
 **Critères d’acceptation**
@@ -179,7 +179,7 @@ AG-10 avec AG-11 à AG-25. Cas de référence M05, M06, M07, M20.
 - [ ] OA-06.1 — Définir les remises fonctionnel, UX, QA et architecture sur une évolution représentative.
 - [ ] OA-06.2 — Préparer la spécialisation front et back, les contrats partagés et l’isolation des ressources selon la [convention WSL et worktrees](../sources-wsl.md).
 - [ ] OA-06.3 — Organiser les revues indépendantes, la correction, la contre-vérification et le bilan de livraison.
-- [ ] OA-06.4 — Créer, spécialiser ou réutiliser après validation les profils AG-10 à AG-25 et AG-42 à AG-44 et leurs skills. Couvrir spécification, UX/UI, architecture, données, réalisation, recette, documentation, livraison et revues.
+- [x] OA-06.4 — Créer ou réutiliser les profils AG-10 à AG-25 et AG-42 à AG-44 et leurs skills. Les remises et les contrôles métier restent à démontrer.
 
 **Critères d’acceptation**
 
@@ -198,7 +198,7 @@ AG-36 avec AG-37 à AG-40 et AG-44. Cas de référence M11, M12.
 - [ ] OA-07.1 — Sélectionner le corpus partageable et consigner les droits sur les visuels.
 - [ ] OA-07.2 — Tracer le brief d’un membre de l’équipe, la commande par la direction et la remise des seuls livrables approuvés.
 - [ ] OA-07.3 — Faire relire deux variantes de campagne sur données fictives et recueillir l’avis de Delphine lors d’un essai autorisé.
-- [ ] OA-07.4 — Créer après validation les cinq profils AG-36 à AG-40 et leurs skills de campagne, réseaux sociaux et réponse à la communauté. Exercer les cinq responsabilités sur un brief partageable.
+- [ ] OA-07.4 — Les cinq profils AG-36 à AG-40 sont installés avec leurs skills. Exercer les cinq responsabilités sur un brief partageable et contrôler l’absence de publication.
 
 **Critères d’acceptation**
 
@@ -217,7 +217,7 @@ AG-26 avec AG-27 à AG-30 et AG-44. Cas de référence M08, M09.
 - [ ] OA-08.1 — Cartographier guides, versions et procédures ERP.
 - [ ] OA-08.2 — Spécifier les lectures minimales, le filtrage par identité et l’audit des consultations.
 - [ ] OA-08.3 — Tester dossier identifié, ambiguïté, donnée ancienne, refus et indicateur agrégé.
-- [ ] OA-08.4 — Créer après validation les cinq profils AG-26 à AG-30 avec leurs skills. Séparer la recherche documentaire des lectures de dossiers et tester chaque habilitation sur données fictives.
+- [ ] OA-08.4 — Les cinq profils AG-26 à AG-30 sont installés avec leurs skills. Séparer la recherche documentaire des lectures de dossiers et tester chaque habilitation sur données fictives.
 
 **Critères d’acceptation**
 
@@ -236,7 +236,7 @@ AG-33 avec AG-31 à AG-35. Cas de référence M10, M12.
 - [ ] OA-09.1 — Relier les signaux aux procédures existantes et attribuer les seuils non définis.
 - [ ] OA-09.2 — Définir le bulletin avec fraîcheur, couverture et impact métier.
 - [ ] OA-09.3 — Simuler un incident, un fournisseur indisponible et une interruption IA sans relance automatique.
-- [ ] OA-09.4 — Créer après validation les cinq profils AG-31 à AG-35 avec leurs skills de surveillance, de diagnostic et d’escalade sur signaux fictifs.
+- [ ] OA-09.4 — Les cinq profils AG-31 à AG-35 sont installés avec leurs skills. Exercer surveillance, diagnostic et escalade sur signaux fictifs.
 
 **Critères d’acceptation**
 
@@ -255,7 +255,7 @@ AG-42 avec AG-41, AG-43 et la direction. Cas de référence M01 à M21.
 - [ ] OA-10.1 — Définir dès les premiers lots un jeu de référence versionné avec cas nominaux et refus.
 - [ ] OA-10.2 — Examiner M01 à M21. Rejouer les parties applicables aux agents en direct. Pour les contrôles d’interface, de voix et de service continu, inscrire « non exécuté », un responsable et le lot de reprise entre 11 et 15. Rejouer après chaque intégration ou changement concerné.
 - [ ] OA-10.3 — Comparer qualité, consommation observable et indépendance pour chacun des 44 profils distincts.
-- [ ] OA-10.4 — Contrôler la couverture des 44 responsabilités, l’unicité des 44 profils approuvés, les skills effectivement chargés, les refus et les conflits d’intérêts. Consigner les résultats par version avant tout raccordement.
+- [ ] OA-10.4 — Les [contrôles hors ligne](installation-44.md) couvrent les 44 responsabilités et l’unicité des profils. Vérifier les skills effectivement chargés, les refus et les conflits d’intérêts. Consigner les résultats par version avant tout raccordement.
 
 **Critères d’acceptation**
 

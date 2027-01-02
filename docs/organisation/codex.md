@@ -54,7 +54,7 @@ Le pilote Render livre un diagnostic en lecture seule et des artefacts locaux ig
 
 ## Équipe de Léo
 
-Démarrer une nouvelle session Codex CLI depuis la racine de `localeo-projet` avec la délégation disponible et les droits en lecture seule pour les essais. Le [catalogue](equipe-agentique/roles.md) donne les identifiants cibles. Le [plan de création](equipe-agentique/plan-agents.md) distingue les profils installés et les travaux restants.
+Démarrer une nouvelle session Codex CLI depuis la racine de `localeo-projet` avec la délégation disponible et les droits en lecture seule pour les essais. Le [registre versionné](equipe-agentique/agents.json) relie les 44 profils locaux à 52 skills. Le [plan](equipe-agentique/plan-agents.md) précise les affectations et les [contrôles hors ligne](equipe-agentique/installation-44.md) vérifient leur cohérence. Les exemples `example` sont fictifs. Garder les critères `expected` séparés des questions pour la revue des réponses.
 
 La [première équipe approuvée](equipe-agentique/validation-equipe-initiale.md) réunit `localeo-leo`, `localeo-metio`, `localeo-memeo`, `localeo-prodeo`, `localeo-animeo`, `localeo-bizeo` et `localeo-conso`. Les skills associés précisent la méthode. Leur présence dans la session ne prouve pas qu’un agent a été sollicité.
 

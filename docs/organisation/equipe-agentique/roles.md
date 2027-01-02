@@ -2,11 +2,11 @@
 
 [Programme](README.md) · [Conception](conception.md) · [Backlog](backlog.md)
 
-Chaque ligne précise qui intervient, ce qui lui est confié et ce qui permet de juger sa réponse. La première colonne contient l’identifiant stable AG, le nom et le rôle. La deuxième donne l’identifiant du profil Codex cible dans `.codex/agents/`, sans l’extension `.toml`. Chaque agent a son profil. Les compétences peuvent être communes.
+Chaque ligne précise qui intervient, ce qui lui est confié et ce qui permet de juger sa réponse. La première colonne contient l’identifiant stable AG, le nom et le rôle. La deuxième donne l’identifiant du profil Codex installé dans `.codex/agents/`, sans l’extension `.toml`. Chaque agent a son profil. Les compétences peuvent être communes.
 
 Dans la console, les débats, les notifications et les comptes rendus, afficher **nom — rôle**, même sur mobile. Les noms virtuels repris de la maquette servent de repères. Les références AG restent stables pour les échanges entre systèmes. Un rôle présent au catalogue peut être indisponible à l’exécution.
 
-[Léo — Directeur des opérations IA](README.md#identité-de-léo) conserve l’identifiant AG-01 et le rattachement à la direction générale. Son profil interne cible est `localeo-leo.toml`.
+[Léo — Directeur des opérations IA](README.md#identité-de-léo) conserve l’identifiant AG-01 et le rattachement à la direction générale. Son profil interne est `localeo-leo.toml`.
 
 ## Direction et produit
 
@@ -81,6 +81,6 @@ Dans la console, les débats, les notifications et les comptes rendus, afficher 
 
 ## Correspondance avec l’existant
 
-Les agents AG-20 à AG-24 reprennent les profils distincts des relecteurs sécurité, performance, invariants, contrats et UX du [guide Codex](../codex.md). Leur qualification reste à réaliser. Backéo et Frontéo disposeront chacun d’un fichier spécialisé à partir du développeur générique. Ce dernier reste disponible pour les usages existants, hors des 44 affectations. Le [plan de création](plan-agents.md) détaille les 39 fichiers à créer et les cinq à réutiliser.
+Les agents AG-20 à AG-24 reprennent les profils distincts des relecteurs sécurité, performance, invariants, contrats et UX du [guide Codex](../codex.md). Leur qualification reste à réaliser. Backéo et Frontéo ont chacun un fichier spécialisé en lecture seule. Le développeur générique conserve ses usages existants en dehors des 44 affectations. Le [registre versionné](agents.json) relie chaque profil aux compétences, limites, sources et cas fictifs du [plan](plan-agents.md).
 
 Deux profils distincts ne garantissent pas à eux seuls deux avis indépendants. Exclure les auteurs, vérifier l’identité des intervenants et recueillir séparément les avis sur la même version. Si AG-13 et AG-16 ont préparé la même migration, AG-19 contrôle la conception et AG-17 vérifie le comportement. Si une revue indépendante est indisponible, la synthèse mentionne cette lacune. Une deuxième lecture par l’auteur ne suffit pas à la lever.

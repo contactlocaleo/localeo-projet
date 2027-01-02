@@ -6,7 +6,7 @@ Ouvrir [localeo.code-workspace](localeo.code-workspace) dans VS Code, avec les s
 
 | Dépôt | Responsabilité | Entrée locale |
 |---|---|---|
-| localeo-projet | Documentation, coordination, agents et skills Localéo | [Plan de création des agents](docs/organisation/equipe-agentique/plan-agents.md) · [Lots et calendrier](docs/organisation/equipe-agentique/backlog.md) |
+| localeo-projet | Documentation, coordination, agents et skills Localéo | [Équipe de Léo](docs/organisation/equipe-agentique/README.md) · [Plan par agent](docs/organisation/equipe-agentique/plan-agents.md) · [Registre des 44 profils](docs/organisation/equipe-agentique/agents.json) · [Lots et calendrier](docs/organisation/equipe-agentique/backlog.md) |
 | localeo-backend | API FastAPI, domaine, données, ERP et traitements | [README](../localeo-backend/README.md) |
 | localeo-marketplace | Marketplace publique et Localeo Live | [README](../localeo-marketplace/README.md) |
 | localeo-commercant | Application et PWA commerçant | [README](../localeo-commercant/README.md) |

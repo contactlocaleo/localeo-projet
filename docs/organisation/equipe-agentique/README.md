@@ -1,11 +1,13 @@
 # Organisation agentique Localéo
 
-**Dossier de conception v3 · Programme interne · Organisation validée · Première équipe installée**
+**Dossier de conception v3 · 44 profils installés · Qualification par capacité**
 
-La direction conserve `localeo-projet` comme référence pour les rôles, les compétences, les instructions et les décisions. Elle retient `localeo-ai` pour la console locale et l’exécution personnelle supervisée sur le mini-PC. Le forfait ChatGPT actuel reste le cadre de consommation. Le présent dossier décrit une cible. Il ne rend aucun profil disponible, ne confère aucun droit et ne vaut pas ordre d’exécution des lots.
+La direction conserve `localeo-projet` comme référence pour les rôles, les compétences, les instructions et les décisions. Elle retient `localeo-ai` pour la console locale et l’exécution personnelle supervisée sur le mini-PC. Le forfait ChatGPT actuel reste le cadre de consommation. Le registre décrit les affectations. Seuls une habilitation, un mandat et les preuves correspondantes autorisent l’usage d’une capacité.
 
 | Pour… | Consulter |
 |---|---|
+| Trouver un agent par son nom et son rôle | [Répartition des responsabilités](roles.md) · [Registre JSON](agents.json) |
+| Vérifier le périmètre de la livraison | [Bilan des 44 profils et recette hors ligne](installation-44.md) |
 | Retrouver l’organisation validée | [Agents, compétences et preuves par profil](plan-agents.md) · [Calendrier sur quinze jours](backlog.md#calendrier-indicatif-sur-quinze-jours) |
 | Consulter le résultat du LOT-01 | [Inventaire et matrice de couverture des 44 rôles](../../comptes-rendus/audits/codex/lot-01-agents-skills-2027-01-01.md) |
 | Consulter les responsabilités, les autorisations et les arrêts | [Gouvernance · LOT-02](gouvernance.md) |
@@ -36,7 +38,7 @@ La direction conserve `localeo-projet` comme référence pour les rôles, les co
 | D08 · Pilotage local | Console en vue mixte, portefeuille et SQLite dans le projet dédié. Le mini-PC vise une disponibilité 24 h/24 et 7 j/7, sous réserve des capacités réelles. |
 | D09 · Mandat explicite | Conversation, formulaire et modèle convergent vers un mandat révisable. L’entretien dissocie validation du besoin et autorisation d’exécuter. |
 | D10 · Réunions | Léo anime, donne la parole et invite de sa propre initiative les expertises pertinentes. La direction peut interrompre ou interpeller à tout instant. |
-| D11 · Identité et mémoire | Toujours indiquer nom et rôle. Capitaliser via les sources et les retours d’expérience. La direction valide chaque modification de skill ou d’instruction. |
+| D11 · Identité et mémoire | Toujours indiquer nom et rôle. Capitaliser via les sources et les retours d’expérience. La direction valide chaque modification de skill ou d’instruction. Sa [délégation exceptionnelle du 2 janvier 2027](installation-44.md#mandat-et-limites) vaut uniquement pour cette mission, avec revue et bilan. |
 | D12 · Autonomie de réalisation | Décisions techniques courantes déléguées à Archéo. Branche dédiée, commits et push autorisés dans le mandat. Fusion sur main réservée à la direction. TEST depuis main uniquement. |
 | D13 · Disponibilité de la direction | E-mail lisible sur téléphone pour action hors Factory, pull request pour le développement et les correctifs, briefing quotidien et relances paramétrables. |
 | D14 · Proactivité | Les améliorations vont au vivier d’idées. La direction choisit les suites. Les travaux autorisés indépendants peuvent être réaffectés. |
@@ -81,12 +83,12 @@ Les flèches représentent des responsabilités et des remises de dossiers, sans
 
 L’état de référence est celui du [guide Codex](../codex.md) à la révision `aa10416d7166`. Six profils y sont documentés, dont un développeur et cinq relecteurs. Les méthodes de cadrage, spécification, implémentation, évolution, correction, vérification et clôture existent déjà. Le [guide d’usage](../utiliser-workflows-codex.md) reste le point d’entrée des commandes actuelles.
 
-**Prochaine étape · LOT-04** — Les [sept profils et huit skills approuvés](validation-equipe-initiale.md) sont installés et visibles dans une nouvelle session Codex CLI depuis ce dépôt. Vérifier sur un cas inédit la délégation à Métio et à Méméo puis les avis Produit indépendants. L’animation de la console reste simulée tant que le parcours réel n’a pas été qualifié.
+**Qualification · LOT-04 à LOT-10** — Vérifier dans Codex CLI la délégation à Métio et à Méméo puis les avis Produit indépendants. Distinguer une fiche, un profil annoncé à la session, une exécution réelle sur cas fictif et un comportement validé par un tiers. Une démonstration de la console ne vaut pas preuve d’exécution.
 
-Le [plan de création](plan-agents.md) répartit les 44 profils entre 39 créations et cinq réutilisations à qualifier. Les essais de la première équipe doivent montrer qu’un échange libre peut devenir, sur demande, un besoin vérifiable.
+Le [plan de création](plan-agents.md) répartit les 44 profils entre 39 créations et cinq réutilisations. Les essais de la première équipe doivent montrer qu’un échange libre peut devenir, sur demande, un besoin vérifiable.
 
 ## Périmètre de cette livraison
 
 L’audit du LOT-01 sert de base au cadre de gouvernance, à l’index des connaissances, à la première console de démonstration et au routage hors ligne. Le [backlog](backlog.md) fait foi pour le statut et les contrôles restant à effectuer.
 
-Le code, les bases SQLite locales et les migrations de démonstration se trouvent exclusivement dans le dépôt voisin `localeo-ai`. Les quatre applications, leurs contrats, guides, migrations et générateurs restent inchangés. Le LOT-12 a vérifié une commande fixe en lecture seule sur le cas fictif du LOT-05 avec la session ChatGPT de la direction. Le LOT-13 ajoute les réunions au clavier sur trois sujets avec animation simulée et avis CLI facultatifs. La console de démonstration reste isolée du mode personnel. Aucun profil spécialisé ni skill n’a été modifié. Les missions libres, les connecteurs métier, l’accès à la production, la voix et le fonctionnement continu restent à qualifier.
+Le code, les bases SQLite locales et les migrations de démonstration se trouvent exclusivement dans `localeo-ai`. Les quatre applications, leurs contrats, guides, migrations et générateurs restent inchangés. Les recettes initiales des LOT-12 et LOT-13 portent respectivement sur une commande fixe en lecture seule et sur des réunions au clavier avec animation simulée et avis CLI facultatifs. Les preuves ultérieures se lisent par révision dans le [backlog](backlog.md).

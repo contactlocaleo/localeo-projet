@@ -2,9 +2,9 @@
 
 [Programme](README.md) · [Responsabilités et livrables](roles.md) · [Gouvernance](gouvernance.md) · [Backlog et calendrier](backlog.md) · [Scénarios](missions.md)
 
-**Organisation validée · Option B** — La direction retient 44 agents distincts avec des skills partagés, sous la coordination de Léo. Chaque agent aura son propre fichier, ses sources et ses limites. La validation des instructions exactes et des nouveaux skills reste distincte de celle de l’organisation. Voir [la première vague approuvée](validation-equipe-initiale.md).
+**Organisation validée · Option B** — La direction retient 44 agents distincts avec des skills partagés, sous la coordination de Léo. Chaque agent possède un fichier, des sources et des limites. La [première vague](validation-equipe-initiale.md) a été approuvée texte par texte. La [seconde vague](installation-44.md) relève d’une délégation bornée à cette mission.
 
-## Organisation proposée
+## Organisation validée
 
 La direction fixe le besoin et arbitre. Léo — Directeur des opérations IA coordonne six domaines. Il peut réunir les spécialistes utiles, donner la parole, inviter un expert du périmètre autorisé et organiser la contradiction. La direction peut écouter, interrompre, interpeller ou demander une réaction. Léo restitue toujours une conclusion, les positions divergentes, les preuves manquantes et les décisions attendues.
 
@@ -15,27 +15,27 @@ La direction fixe le besoin et arbitre. Léo — Directeur des opérations IA co
 - **Supervision** distingue conséquence métier, signal technique et diagnostic. L’alerte essentielle doit rester disponible si l’IA s’arrête.
 - **Gouvernance et qualité** intervient dans tous les domaines. Méméo suit les sources, Qualéo contrôle les preuves, Docéo les guides et Privéo les usages des données.
 
-**Première équipe de sept agents** — Léo, Métio et Méméo au LOT-04. Prodéo, Animéo, Bizéo et Conso en début de LOT-05. Uséo, Éconéo et Veilléo complètent ensuite le LOT-05. Les autres agents sont préparés par domaine. Aucun besoin de lancer 44 instances simultanément.
+**Première équipe de sept agents** — Léo, Métio et Méméo au LOT-04. Prodéo, Animéo, Bizéo et Conso en début de LOT-05. Uséo, Éconéo et Veilléo complètent ensuite le LOT-05. La recette des autres agents se fait par domaine. Aucun besoin de lancer 44 instances simultanément.
 
 Le [catalogue](roles.md) fixe le rôle de chacun. Pour un débat indépendant, recueillir séparément les avis sur le même dossier auprès d’intervenants distincts des auteurs. Par exemple, Coméo et Socialéo pourront confronter stratégie de campagne et contraintes d’une plateforme tout en consultant la même charte. Une indisponibilité reste visible.
 
 ## Ce qui existe et ce qui reste à produire
 
-Le dépôt de référence est **`localeo-projet`**. L’inventaire initial comptait six profils et treize skills. Après la première vague, les [profils](../../../.codex/agents) et les [skills](../../../.agents/skills) incluent les quinze fichiers approuvés et contrôlés. Les essais initiaux des LOT-04, LOT-05 et LOT-13 restent des preuves de méthode et de simulation.
+Le dépôt de référence est **`localeo-projet`**. Les six profils et treize skills de l’audit d’origine sont conservés. Les [profils](../../../.codex/agents) et les [skills](../../../.agents/skills) comprennent désormais les deux vagues d’installation. Le [registre](agents.json) distingue les 44 affectations du stock total. Les essais initiaux des LOT-04, LOT-05 et LOT-13 restent des preuves de méthode et de simulation.
 
 | Étape | Décision ou preuve requise | Effet |
 |---|---|---|
 | 1 · Organisation | Option B validée, un profil par AG, compétences partageables | Préparer les fiches et les textes à examiner |
-| 2 · Validation D11 | Pour chaque nouveauté ou changement, présenter l’instruction exacte, le contenu des skills, les sources, les droits et les tests. Conserver la décision sur cette version. | Seuls les fichiers acceptés peuvent être créés ou modifiés |
+| 2 · Validation D11 | Présenter chaque évolution des instructions ou des skills avec les textes, les sources, les droits et les tests. Conserver la décision sur cette version. La mission du 2 janvier 2027 bénéficie de la délégation décrite dans le [bilan](installation-44.md). | Seuls les fichiers couverts par la décision ou la délégation sont installés |
 | 3 · Création et essai | Dans `localeo-projet`, relier profil, rôle et compétences. Vérifier la découverte et l’utilisation en situation réelle avec Codex CLI, sur données fictives ou documents autorisés. | Version testée, écart ou blocage par capacité |
 | 4 · Qualification | Relecture indépendante et décision de la direction sur les capacités utilisables et leurs limites | Utilisation directe possible dans les limites approuvées. Le bilan du LOT-10 précède la console. |
 | 5 · Pilotage | Vérifier les mêmes profils, compétences et versions depuis `localeo-ai` | Mandats, réunions et portefeuille traçables |
 
 ## Plan de livraison par profil
 
-Chaque ligne associe un fichier sous `.codex/agents/` aux compétences sous `.agents/skills/localeo-<nom>/SKILL.md`. **+** désigne un skill prévu par le programme, **=** un skill antérieur au programme. Le [relevé de la première vague](validation-equipe-initiale.md) identifie les huit premiers ajouts installés. Les noms et les découpages des nouveaux fichiers sont proposés pour revue. Plusieurs compétences proches pourront partager un skill si leurs tests et leurs limites restent lisibles.
+Chaque ligne associe un fichier sous `.codex/agents/` aux compétences sous `.agents/skills/localeo-<nom>/SKILL.md`. **+** désigne un skill créé par le programme, **=** un skill antérieur au programme. Les statuts « Installé » et « Réutilisé » indiquent la présence du fichier. Les exemples ci-dessous orientent l’évaluation de chaque rôle. La recette effective demande une preuve distincte.
 
-Les profils Backéo et Frontéo partent du socle `localeo-software-developer.toml`. Les cinq profils de revue existants sont conservés et évalués dans leur périmètre. Ils comptent parmi les 44 profils cibles. Sur les 39 créations, sept sont réalisées et 32 restent à faire. Le développeur générique reste hors de ces 44 affectations. La présence d’un fichier ne qualifie pas les nouveaux usages. `localeo-deployer` reste hors des affectations automatiques. Les référentiels ne sont copiés ni dans `localeo-backend` ni dans la console.
+Les profils Backéo et Frontéo complètent `localeo-software-developer.toml`, qui reste hors de ces 44 affectations. Les cinq profils de revue existants sont conservés. Ils comptent parmi les 44 profils, avec 39 créations en deux vagues. `localeo-deployer` reste hors des affectations automatiques. Les référentiels ne sont copiés ni dans `localeo-backend` ni dans la console.
 
 ### LOT-04 · Coordination, métier et connaissances
 
@@ -53,63 +53,63 @@ Les profils Backéo et Frontéo partent du socle `localeo-software-developer.tom
 | AG-04 Animéo — Expert Animation | Installé `localeo-animeo.toml` | + `expertiser-animation`<br>+ `qualifier-sources` | Relier une mécanique à la disponibilité réelle des commerces. |
 | AG-05 Bizéo — Expert B2B | Installé `localeo-bizeo.toml` | + `challenger-b2b`<br>+ `qualifier-sources` | Identifier un coût en boutique et proposer un test d’adoption. |
 | AG-06 Conso — Expert B2C | Installé `localeo-conso.toml` | + `challenger-b2c`<br>+ `qualifier-sources` | Identifier un abandon probable et formuler une hypothèse testable. |
-| AG-07 Uséo — Recherche utilisateur | Créer `localeo-useo.toml` | + `recherche-utilisateur`<br>+ `qualifier-sources` | Proposer une enquête sans fabriquer d’entretien. |
-| AG-08 Éconéo — Modèle économique | Créer `localeo-econeo.toml` | + `evaluer-viabilite`<br>+ `comparer-options` | Calculer un seuil avec des hypothèses explicites. |
-| AG-09 Veilléo — Veille et concurrence | Créer `localeo-veilleo.toml` | + `veille-produit`<br>+ `qualifier-sources` | Comparer deux offres datées et identifier une lacune. |
+| AG-07 Uséo — Recherche utilisateur | Installé `localeo-useo.toml` | + `recherche-utilisateur`<br>+ `qualifier-sources` | Proposer une enquête sans fabriquer d’entretien. |
+| AG-08 Éconéo — Modèle économique | Installé `localeo-econeo.toml` | + `evaluer-viabilite`<br>+ `comparer-options` | Calculer un seuil avec des hypothèses explicites. |
+| AG-09 Veilléo — Veille et concurrence | Installé `localeo-veilleo.toml` | + `veille-produit`<br>+ `qualifier-sources` | Comparer deux offres datées et identifier une lacune. |
 
 ### LOT-06 · Factory de développement et contrôles
 
 | Agent et responsabilité | Fichier de profil | Skills associés | Exemple de preuve |
 |---|---|---|---|
-| AG-10 Pilotéo — Responsable de réalisation | Créer `localeo-piloteo.toml` | + `piloter-realisation`<br>= `creer-epic` | Découper le travail en préservant les dépendances. |
-| AG-11 Fonctio — Analyste fonctionnel | Créer `localeo-fonctio.toml` | = `specifier-epic`<br>= `faire-evoluer-epic` | Relier une exigence aux comportements et refus. |
-| AG-12 Designéo — Designer UX/UI | Créer `localeo-designeo.toml` | = `workshop-ux`<br>+ `concevoir-interface` | Proposer le parcours de reprise après erreur. |
-| AG-13 Archéo — Architecte logiciel | Créer `localeo-archeo.toml` | + `concevoir-architecture`<br>= `invariants` | Motiver une décision et soumettre une bascule structurante. |
-| AG-14 Backéo — Développeur back-end | Spécialiser `localeo-backeo.toml` | = `implementer-epic`<br>= `corriger`<br>+ `realiser-backend` | Vérifier une règle métier par un test de service et d’intégration. |
-| AG-15 Frontéo — Développeur front-end | Spécialiser `localeo-fronteo.toml` | = `implementer-epic`<br>= `corriger`<br>+ `realiser-frontend` | Démontrer le parcours mobile et la gestion d’erreur. |
-| AG-16 Datéo — Expert bases de données | Créer `localeo-dateo.toml` | + `evaluer-migration`<br>= `invariants` | Tester une migration réversible sur données jetables. |
-| AG-17 Testéo — Responsable recette | Créer `localeo-testeo.toml` | = `verifier-exigence`<br>= `verifier-demonstration` | Distinguer un succès, un écart et un test non exécuté. |
-| AG-18 Codéo — Relecteur de code | Créer `localeo-codeo.toml` | + `revoir-code` | Localiser un défaut de conception dans un changement tiers. |
-| AG-19 Structéo — Relecteur architecture | Créer `localeo-structeo.toml` | + `revoir-architecture` | Contre-expertiser une décision prise par un autre. |
-| AG-20 Sécuréo — Expert sécurité | Réutiliser `localeo-security-reviewer.toml` | + `revue-securite` | Identifier un accès excessif et la vérification défensive à prévoir. |
-| AG-21 Perféo — Expert performance | Réutiliser `localeo-performance-reviewer.toml` | + `revue-performance` | Séparer une mesure reproductible d’un risque supposé. |
-| AG-22 Invario — Expert invariants | Réutiliser `localeo-invariant-reviewer.toml` | = `invariants` | Repérer une entrée métier omise dans les tests. |
-| AG-23 Apéo — Expert contrats API | Réutiliser `localeo-contract-reviewer.toml` | + `revue-contrats-api` | Identifier un lecteur incompatible avec une API. |
-| AG-24 Ergonéo — Relecteur UX | Réutiliser `localeo-ux-reviewer.toml` | + `revue-ux` | Rejouer au clavier un parcours conçu par un autre. |
-| AG-25 Livréo — Responsable livraison | Créer `localeo-livreo.toml` | = `cloturer-epic`<br>= `preparer-deploiement` | Signaler une preuve manquante avant livraison. |
-| AG-42 Qualéo — Responsable qualité | Créer `localeo-qualeo.toml` | + `qualifier-agents`<br>= `verifier-exigence` | Refuser de valider ses propres travaux. |
-| AG-43 Docéo — Documentation | Créer `localeo-doceo.toml` | = `documentation` | Relier un écran modifié au guide concerné. |
-| AG-44 Privéo — Protection des données | Créer `localeo-priveo.toml` | + `protection-donnees` | Relever une collecte injustifiée et préciser sa finalité. |
+| AG-10 Pilotéo — Responsable de réalisation | Installé `localeo-piloteo.toml` | + `piloter-realisation`<br>= `creer-epic` | Découper le travail en préservant les dépendances. |
+| AG-11 Fonctio — Analyste fonctionnel | Installé `localeo-fonctio.toml` | = `specifier-epic`<br>= `faire-evoluer-epic` | Relier une exigence aux comportements et refus. |
+| AG-12 Designéo — Designer UX/UI | Installé `localeo-designeo.toml` | = `workshop-ux`<br>+ `concevoir-interface` | Proposer le parcours de reprise après erreur. |
+| AG-13 Archéo — Architecte logiciel | Installé `localeo-archeo.toml` | + `concevoir-architecture`<br>= `invariants` | Motiver une décision et soumettre une bascule structurante. |
+| AG-14 Backéo — Développeur back-end | Installé `localeo-backeo.toml` | = `implementer-epic`<br>= `corriger`<br>+ `realiser-backend` | Vérifier une règle métier par un test de service et d’intégration. |
+| AG-15 Frontéo — Développeur front-end | Installé `localeo-fronteo.toml` | = `implementer-epic`<br>= `corriger`<br>+ `realiser-frontend` | Démontrer le parcours mobile et la gestion d’erreur. |
+| AG-16 Datéo — Expert bases de données | Installé `localeo-dateo.toml` | + `evaluer-migration`<br>= `invariants` | Tester une migration réversible sur données jetables. |
+| AG-17 Testéo — Responsable recette | Installé `localeo-testeo.toml` | = `verifier-exigence`<br>= `verifier-demonstration` | Distinguer un succès, un écart et un test non exécuté. |
+| AG-18 Codéo — Relecteur de code | Installé `localeo-codeo.toml` | + `revoir-code` | Localiser un défaut de conception dans un changement tiers. |
+| AG-19 Structéo — Relecteur architecture | Installé `localeo-structeo.toml` | + `revoir-architecture` | Contre-expertiser une décision prise par un autre. |
+| AG-20 Sécuréo — Expert sécurité | Réutilisé `localeo-security-reviewer.toml` | + `revue-securite` | Identifier un accès excessif et la vérification défensive à prévoir. |
+| AG-21 Perféo — Expert performance | Réutilisé `localeo-performance-reviewer.toml` | + `revue-performance` | Séparer une mesure reproductible d’un risque supposé. |
+| AG-22 Invario — Expert invariants | Réutilisé `localeo-invariant-reviewer.toml` | = `invariants` | Repérer une entrée métier omise dans les tests. |
+| AG-23 Apéo — Expert contrats API | Réutilisé `localeo-contract-reviewer.toml` | + `revue-contrats-api` | Identifier un lecteur incompatible avec une API. |
+| AG-24 Ergonéo — Relecteur UX | Réutilisé `localeo-ux-reviewer.toml` | + `revue-ux` | Rejouer au clavier un parcours conçu par un autre. |
+| AG-25 Livréo — Responsable livraison | Installé `localeo-livreo.toml` | = `cloturer-epic`<br>= `preparer-deploiement` | Signaler une preuve manquante avant livraison. |
+| AG-42 Qualéo — Responsable qualité | Installé `localeo-qualeo.toml` | + `qualifier-agents`<br>= `verifier-exigence` | Refuser de valider ses propres travaux. |
+| AG-43 Docéo — Documentation | Installé `localeo-doceo.toml` | = `documentation` | Relier un écran modifié au guide concerné. |
+| AG-44 Privéo — Protection des données | Installé `localeo-priveo.toml` | + `protection-donnees` | Relever une collecte injustifiée et préciser sa finalité. |
 
 ### LOT-07 · Communication
 
 | Agent et responsabilité | Fichier de profil | Skills associés | Exemple de preuve |
 |---|---|---|---|
-| AG-36 Coméo — Responsable communication | Créer `localeo-comeo.toml` | + `cadrer-campagne` | Préciser la cible et la promesse autorisée. |
-| AG-37 Socialéo — Expert réseaux sociaux | Créer `localeo-socialeo.toml` | + `reseaux-sociaux` | Décliner un message sur deux canaux sans le diffuser. |
-| AG-38 Crééo — Création de contenus | Créer `localeo-creeo.toml` | + `creer-contenu` | Vérifier le droit d’usage du support proposé. |
-| AG-39 Marketéo — Expert marketing | Créer `localeo-marketeo.toml` | + `mesurer-campagne` | Définir un indicateur et sa période de mesure. |
-| AG-40 Communéo — Animation de communauté | Créer `localeo-communeo.toml` | + `moderer-communaute` | Proposer une réponse en écartant les informations privées. |
+| AG-36 Coméo — Responsable communication | Installé `localeo-comeo.toml` | + `cadrer-campagne` | Préciser la cible et la promesse autorisée. |
+| AG-37 Socialéo — Expert réseaux sociaux | Installé `localeo-socialeo.toml` | + `reseaux-sociaux` | Décliner un message sur deux canaux sans le diffuser. |
+| AG-38 Crééo — Création de contenus | Installé `localeo-creeo.toml` | + `creer-contenu` | Vérifier le droit d’usage du support proposé. |
+| AG-39 Marketéo — Expert marketing | Installé `localeo-marketeo.toml` | + `mesurer-campagne` | Définir un indicateur et sa période de mesure. |
+| AG-40 Communéo — Animation de communauté | Installé `localeo-communeo.toml` | + `moderer-communaute` | Proposer une réponse en écartant les informations privées. |
 
 ### LOT-08 · Back-office
 
 | Agent et responsabilité | Fichier de profil | Skills associés | Exemple de preuve |
 |---|---|---|---|
-| AG-26 Buro — Expert fonctionnel ERP | Créer `localeo-buro.toml` | + `expliquer-erp`<br>+ `qualifier-sources` | Citer une procédure sans lire un dossier client. |
-| AG-27 Clientéo — Gestionnaire clients | Créer `localeo-clienteo.toml` | + `consulter-client` | Refuser une recherche ambiguë sur homonymes. |
-| AG-28 Contractéo — Gestionnaire contrats | Créer `localeo-contracteo.toml` | + `consulter-contrat` | Restituer un statut daté avec ses limites. |
-| AG-29 Analytéo — Analyste de données | Créer `localeo-analyteo.toml` | + `analyser-activite` | Recalculer un indicateur sur un échantillon fictif. |
-| AG-30 Assistéo — Expert support | Créer `localeo-assisteo.toml` | + `qualifier-support`<br>+ `expliquer-erp` | Préparer une réponse de support sans l’envoyer. |
+| AG-26 Buro — Expert fonctionnel ERP | Installé `localeo-buro.toml` | + `expliquer-erp`<br>+ `qualifier-sources` | Citer une procédure sans lire un dossier client. |
+| AG-27 Clientéo — Gestionnaire clients | Installé `localeo-clienteo.toml` | + `consulter-client` | Refuser une recherche ambiguë sur homonymes. |
+| AG-28 Contractéo — Gestionnaire contrats | Installé `localeo-contracteo.toml` | + `consulter-contrat` | Restituer un statut daté avec ses limites. |
+| AG-29 Analytéo — Analyste de données | Installé `localeo-analyteo.toml` | + `analyser-activite` | Recalculer un indicateur sur un échantillon fictif. |
+| AG-30 Assistéo — Expert support | Installé `localeo-assisteo.toml` | + `qualifier-support`<br>+ `expliquer-erp` | Préparer une réponse de support sans l’envoyer. |
 
 ### LOT-09 · Supervision
 
 | Agent et responsabilité | Fichier de profil | Skills associés | Exemple de preuve |
 |---|---|---|---|
-| AG-31 Vigiléo — Supervision fonctionnelle | Créer `localeo-vigileo.toml` | + `superviser-metier` | Distinguer anomalie métier et absence de mesure. |
-| AG-32 Opséo — Supervision technique | Créer `localeo-opseo.toml` | + `superviser-technique` | Dater un diagnostic et expliciter une mesure manquante. |
-| AG-33 Incidentéo — Gestionnaire d’incidents | Créer `localeo-incidenteo.toml` | + `qualifier-incident` | Corréler deux symptômes sans présumer la cause. |
-| AG-34 Exploitéo — Expert exploitation | Créer `localeo-exploiteo.toml` | + `preparer-reprise` | Prévoir un contrôle de rétablissement sans intervenir. |
-| AG-35 Sentinéo — Surveillance sécurité | Créer `localeo-sentineo.toml` | + `surveiller-securite` | Qualifier un signal et l’escalader sans exposer de données. |
+| AG-31 Vigiléo — Supervision fonctionnelle | Installé `localeo-vigileo.toml` | + `superviser-metier` | Distinguer anomalie métier et absence de mesure. |
+| AG-32 Opséo — Supervision technique | Installé `localeo-opseo.toml` | + `superviser-technique` | Dater un diagnostic et expliciter une mesure manquante. |
+| AG-33 Incidentéo — Gestionnaire d’incidents | Installé `localeo-incidenteo.toml` | + `qualifier-incident` | Corréler deux symptômes sans présumer la cause. |
+| AG-34 Exploitéo — Expert exploitation | Installé `localeo-exploiteo.toml` | + `preparer-reprise` | Prévoir un contrôle de rétablissement sans intervenir. |
+| AG-35 Sentinéo — Surveillance sécurité | Installé `localeo-sentineo.toml` | + `surveiller-securite` | Qualifier un signal et l’escalader sans exposer de données. |
 
 Méméo intervient dès le LOT-04. Qualéo, Docéo et Privéo sont livrés au LOT-06. Si un avis spécialisé requis manque encore, conserver l’avis comme manquant et différer la décision qui en dépend. Les lots 07 à 09 peuvent préparer leurs essais fictifs en parallèle du lot 06. Les lectures réelles, les envois et les mises en production restent soumis à leurs contrôles propres.
 
