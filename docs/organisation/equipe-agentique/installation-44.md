@@ -2,7 +2,7 @@
 
 [Programme](README.md) · [Plan par agent](plan-agents.md) · [Registre v1](agents.json) · [Suivi](backlog.md)
 
-**2 janvier 2027 · Révision `6a5d8a1` de `localeo-projet`**. Les 44 responsabilités disposent chacune d’un profil local et d’au moins une compétence. Ce bilan couvre la configuration et les vérifications hors ligne. Les preuves d’exécution dans Codex CLI et les décisions d’admission par capacité relèvent du LOT-10.
+**2 janvier 2027 · Révision `6a5d8a1` de `localeo-projet`**. Les 44 responsabilités disposent chacune d’un profil local et d’au moins une compétence. Ce bilan couvre la configuration et les vérifications hors ligne. Les [preuves d’exécution dans Codex CLI et les réserves](recette-44.md) complètent ce bilan. La décision d’admission par capacité relève du LOT-10.
 
 ## Mandat et limites
 

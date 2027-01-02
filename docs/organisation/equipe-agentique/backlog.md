@@ -2,9 +2,9 @@
 
 [Programme](README.md) · [Plan de création des agents et des skills](plan-agents.md) · [Conception](conception.md) · [Cas de recette](missions.md)
 
-**Objectif prioritaire** — Constituer dans `localeo-projet` une équipe que la direction peut solliciter avec Codex CLI, console arrêtée. La première preuve attendue est un échange avec Léo — Directeur des opérations IA, puis, sur demande, une expression de besoin sourcée par Métio — Expert métier. La console `localeo-ai` viendra piloter les profils éprouvés.
+**Objectif prioritaire** — Constituer dans `localeo-projet` une équipe que la direction peut solliciter avec Codex CLI, console arrêtée. La première preuve attendue est un échange avec Léo — Directeur des opérations IA, puis, sur demande, une expression de besoin sourcée par Métio — Expert métier. Le pilote `localeo-ai` présente ces profils et exécute les consultations confirmées.
 
-**Point de reprise** — Les 44 responsabilités disposent de profils et les 52 skills affectés sont installés. Voir le [bilan du registre](installation-44.md). Les sept premiers profils et huit skills ont été approuvés dans leur [version 1](validation-equipe-initiale.md). La direction a délégué la création des autres profils et skills pour cette mission. Contrôler maintenant l’usage réel par capacité, les refus et les remises. OA-04.6 reste la première preuve de délégation attendue.
+**Point de reprise · 2 janvier 2027** — Les 44 profils et les 52 skills affectés sont [installés](installation-44.md). Le [rapport de recette](recette-44.md) détaille les 44 appels individuels et le cas des deux marchés. Le pilote de lecture est réservé à la direction sur cas fictifs. D11 reprend son régime habituel. Rejouer les sept contrôles prioritaires, compléter les sept autres et organiser la recette du groupe Produit sur un besoin commun. L’exploitation continue et les connexions réelles restent ouvertes.
 
 ## Ordonnancement proposé
 
@@ -30,27 +30,30 @@ Un retard d’approbation décale le travail dépendant. Aucune échéance ne va
 
 ## État des quinze lots
 
-L’ancien périmètre comptait huit lots terminés et 24 tâches cochées sur 45. Les tâches et recettes d’origine sont conservées. Les lots 04, 05 et 11 à 13 sont rouverts pour les livrables supplémentaires. Les travaux vocaux locaux du LOT-14 sont en pause. Le tableau fait foi pour le programme interne, distinct de la roadmap produit. Les pilotes indiquent les responsabilités cibles, sans présumer qu’un agent est déjà disponible.
+L’ancien périmètre comptait huit lots terminés et 24 tâches cochées sur 45. Les tâches et recettes d’origine sont conservées. Les lots 04, 05 et 11 à 13 sont rouverts pour les livrables supplémentaires. Le pilote vocal du LOT-14 est raccordé au portefeuille. La recette humaine reste ouverte. Le tableau fait foi pour le programme interne, distinct de la roadmap produit. Les pilotes indiquent les responsabilités cibles, sans présumer qu’un agent est déjà disponible.
 
 | Lot | Priorité | Dépendances pour la suite | Pilote | Statut |
 |---|---|---|---|---|
 | [LOT-01 · Audit des agents et skills existants](#lot-01) | P0 | Aucune | AG-01 | Terminé |
 | [LOT-02 · Architecture et gouvernance agentique](#lot-02) | P0 | LOT-01 | AG-01 | Terminé |
 | [LOT-03 · Référentiels de connaissances](#lot-03) | P0 | LOT-01 | AG-41 | Terminé |
-| [LOT-04 · Léo, Métio et leurs skills](#lot-04) | P0 | LOT-02, LOT-03 | AG-01 | En cours · essai de délégation |
-| [LOT-05 · Agents Produit et Innovation](#lot-05) | P0 | LOT-04 | AG-02 | En cours · sept profils du lot installés |
-| [LOT-06 · Factory de développement](#lot-06) | P1 | LOT-05 | AG-10 | En cours · 19 profils installés avec leurs compétences |
-| [LOT-07 · Communication pour l’équipe Localéo](#lot-07) | P1 | LOT-05 | AG-36 | En cours · cinq profils installés |
-| [LOT-08 · Expertise back-office](#lot-08) | P1 | LOT-05 | AG-26 | En cours · cinq profils installés |
-| [LOT-09 · Supervision fonctionnelle et technique](#lot-09) | P1 | LOT-05, LOT-08 pour les données métier | AG-33 | En cours · cinq profils installés |
-| [LOT-10 · Qualification des agents hors console](#lot-10) | P1 | LOT-04 à LOT-09 pour le bilan | AG-42 | En cours · registre contrôlé hors ligne |
-| [LOT-11 · Console personnelle, catalogue et SQLite](#lot-11) | P2 | LOT-10 | AG-10 | Rouvert · démo acquise |
-| [LOT-12 · Exécution des profils et reprise](#lot-12) | P2 | LOT-11 | AG-13 | Rouvert · commande fixe vérifiée |
-| [LOT-13 · Réunions des experts](#lot-13) | P2 | LOT-12 | AG-01 | Rouvert · animation simulée |
-| [LOT-14 · Interaction vocale](#lot-14) | P3 | LOT-13 | AG-12 | En pause · prototype local |
+| [LOT-04 · Léo, Métio et leurs skills](#lot-04) | P0 | LOT-02, LOT-03 | AG-01 | En revue · trois intervenants sur le cas inédit |
+| [LOT-05 · Agents Produit et Innovation](#lot-05) | P0 | LOT-04 | AG-02 | En cours · sept essais individuels, débat à rejouer |
+| [LOT-06 · Factory de développement](#lot-06) | P1 | LOT-05 | AG-10 | En cours · 19 profils exercés, mandat isolé testé |
+| [LOT-07 · Communication pour l’équipe Localéo](#lot-07) | P1 | LOT-05 | AG-36 | En cours · cinq essais, relecture humaine à prévoir |
+| [LOT-08 · Expertise back-office](#lot-08) | P1 | LOT-05 | AG-26 | En cours · cinq essais sans lecture réelle |
+| [LOT-09 · Supervision fonctionnelle et technique](#lot-09) | P1 | LOT-05, LOT-08 pour les données métier | AG-33 | En cours · cinq essais sur signaux fictifs |
+| [LOT-10 · Qualification des agents hors console](#lot-10) | P1 | LOT-04 à LOT-09 pour le bilan | AG-42 | En revue · 44 reçus, sept réserves prioritaires et sept compléments |
+| [LOT-11 · Console personnelle, catalogue et SQLite](#lot-11) | P2 | LOT-10 | AG-10 | En revue · portefeuille et annuaire personnels |
+| [LOT-12 · Exécution des profils et reprise](#lot-12) | P2 | LOT-11 | AG-13 | En revue · consultations réelles et reprise contrôlée |
+| [LOT-13 · Réunions des experts](#lot-13) | P2 | LOT-12 | AG-01 | En cours · animation et arbitrage à confirmer en groupe réel |
+| [LOT-14 · Interaction vocale](#lot-14) | P3 | LOT-13 | AG-12 | En revue · essai synthétique, micro réel à vérifier |
 | [LOT-15 · Service continu, alertes et propositions](#lot-15) | P3 | LOT-12, LOT-13 | AG-32 | À faire |
 
 ## Suivi et clôture
+
+La [matrice du pilote](recette-44.md#suivi-des-21-scénarios) précise les scénarios partiels et leurs responsables. Le passage au pilote ne vaut pas clôture des lots. Les consultations des trois intervenants de OA-04.6 sont des processus isolés avec profil et skills transmis par le moteur. L’appel natif entre sous-agents n’est pas établi. Le même cas a été relu dans le navigateur sans répéter la génération. OA-12.4 reste ouvert pour une comparaison complète des deux parcours. Les tours vocaux testés avec doubles doivent encore être rejoués avec le microphone de la direction.
+
 
 « Rouvert » conserve les preuves du périmètre initial et appelle une nouvelle recette. « En pause » conserve les travaux en cours jusqu’à satisfaction des dépendances. Les cases cochées historiques ne valident pas les critères ajoutés.
 
@@ -136,7 +139,7 @@ AG-01 avec AG-03, AG-10 et AG-41. Cas de référence M01, M03, M04, M12. Les sp�
 - [x] OA-04.3 — Tester la reprise sur changement de version et l’arrêt sans écriture.
 - [x] OA-04.4 — [Organisation validée](README.md#identité-de-léo) et [correspondance des 44 agents](plan-agents.md) consignées. La direction retient un profil par agent, avec des skills partagés.
 - [x] OA-04.5 — Présenter pour validation les instructions, compétences, droits et tests de Léo (AG-01), Métio (AG-03) et Méméo (AG-41). Créer les fichiers approuvés dans `localeo-projet` et relier chaque rôle à ses sources.
-- [ ] OA-04.6 — Vérifier dans Codex CLI, console arrêtée, l’appel de Léo puis de Métio sur un cas inédit et la vérification d’une source contradictoire par Méméo. Conserver les preuves d’identification, de transmission et d’arrêt.
+- [x] OA-04.6 — Vérifier dans Codex CLI, console arrêtée, l’appel de Léo puis de Métio sur un cas inédit et la vérification d’une source contradictoire par Méméo. Conserver les preuves d’identification, de transmission et d’arrêt.
 
 **Critères d’acceptation**
 
@@ -276,7 +279,7 @@ AG-10 avec AG-12, AG-13, AG-16 et AG-17. Cas de référence M13, M14, M17.
 - [x] OA-11.1 — Préparer le projet indépendant, son accès personnel et la séparation démonstration/exécution.
 - [x] OA-11.2 — Définir le modèle SQLite local, les migrations et la restauration sur données fictives.
 - [x] OA-11.3 — Construire la vue mixte, les trois modes, la fiche de mission et les décisions simulées selon la [fiche de démarrage](demarrage-localeo-ai.md).
-- [ ] OA-11.4 — Afficher depuis la liste du LOT-10 le nom, le rôle, les compétences, la révision et l’état de chaque expert. Conserver le mode démonstration isolé.
+- [x] OA-11.4 — Afficher depuis la liste du LOT-10 le nom, le rôle, les compétences, la révision et l’état de chaque expert. Conserver le mode démonstration isolé.
 
 **Critères d’acceptation**
 
@@ -334,10 +337,10 @@ AG-01 avec AG-02, AG-04 à AG-06 et AG-44. Cas de référence M02, M03, M15, M16
 
 AG-12 avec AG-01, AG-20 et AG-44. Cas de référence M13, M15, M16.
 
-- [ ] OA-14.1 — Comparer les moyens de captation, transcription et lecture compatibles avec D04 et la machine cible.
-- [ ] OA-14.2 — Prévoir les états du micro, la correction du texte, les voix distinctes si disponibles et la priorité de la direction.
+- [x] OA-14.1 — Comparer les moyens de captation, transcription et lecture compatibles avec D04 et la machine cible.
+- [x] OA-14.2 — Prévoir les états du micro, la correction du texte, les voix distinctes si disponibles et la priorité de la direction.
 - [ ] OA-14.3 — Tester le passage au clavier, le refus de microphone, la coupure de lecture et la reprise sur le même fil.
-- [ ] OA-14.4 — À la reprise, inventorier le prototype local et raccorder la voix au même échange qualifié que le clavier. Conserver les travaux existants pendant la pause.
+- [x] OA-14.4 — Raccorder la dictée relue et la lecture locale au même fil que le clavier. Voir la [recette vocale](recette-44.md#console-développement-et-voix).
 
 **Critères d’acceptation**
 

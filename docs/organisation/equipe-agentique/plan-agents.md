@@ -21,7 +21,7 @@ Le [catalogue](roles.md) fixe le rôle de chacun. Pour un débat indépendant, r
 
 ## Ce qui existe et ce qui reste à produire
 
-Le dépôt de référence est **`localeo-projet`**. Les six profils et treize skills de l’audit d’origine sont conservés. Les [profils](../../../.codex/agents) et les [skills](../../../.agents/skills) comprennent désormais les deux vagues d’installation. Le [registre](agents.json) distingue les 44 affectations du stock total. Les essais initiaux des LOT-04, LOT-05 et LOT-13 restent des preuves de méthode et de simulation.
+Le dépôt de référence est **`localeo-projet`**. Les six profils et treize skills de l’audit d’origine sont conservés. Les [profils](../../../.codex/agents) et les [skills](../../../.agents/skills) comprennent désormais les deux vagues d’installation. Le [registre](agents.json) distingue les 44 affectations du stock total. Les essais initiaux des LOT-04, LOT-05 et LOT-13 restent des preuves de méthode et de simulation. La [campagne réelle du 2 janvier](recette-44.md) couvre les 44 profils individuellement et une chaîne de cadrage, de formalisation et de restitution. Le bilan signale les réserves par agent et les exercices de groupe restants.
 
 | Étape | Décision ou preuve requise | Effet |
 |---|---|---|

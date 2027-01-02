@@ -1,12 +1,13 @@
 # Organisation agentique Localéo
 
-**Dossier de conception v3 · 44 profils installés · Qualification par capacité**
+**Dossier de conception v4 · 44 profils exercés en lecture · Pilote personnel**
 
 La direction conserve `localeo-projet` comme référence pour les rôles, les compétences, les instructions et les décisions. Elle retient `localeo-ai` pour la console locale et l’exécution personnelle supervisée sur le mini-PC. Le forfait ChatGPT actuel reste le cadre de consommation. Le registre décrit les affectations. Seuls une habilitation, un mandat et les preuves correspondantes autorisent l’usage d’une capacité.
 
 | Pour… | Consulter |
 |---|---|
 | Trouver un agent par son nom et son rôle | [Répartition des responsabilités](roles.md) · [Registre JSON](agents.json) |
+| Lire le bilan du pilote, les limites et les 21 scénarios | [Recette des 44 profils et de la console](recette-44.md) |
 | Vérifier le périmètre de la livraison | [Bilan des 44 profils et recette hors ligne](installation-44.md) |
 | Retrouver l’organisation validée | [Agents, compétences et preuves par profil](plan-agents.md) · [Calendrier sur quinze jours](backlog.md#calendrier-indicatif-sur-quinze-jours) |
 | Consulter le résultat du LOT-01 | [Inventaire et matrice de couverture des 44 rôles](../../comptes-rendus/audits/codex/lot-01-agents-skills-2027-01-01.md) |
@@ -83,7 +84,7 @@ Les flèches représentent des responsabilités et des remises de dossiers, sans
 
 L’état de référence est celui du [guide Codex](../codex.md) à la révision `aa10416d7166`. Six profils y sont documentés, dont un développeur et cinq relecteurs. Les méthodes de cadrage, spécification, implémentation, évolution, correction, vérification et clôture existent déjà. Le [guide d’usage](../utiliser-workflows-codex.md) reste le point d’entrée des commandes actuelles.
 
-**Qualification · LOT-04 à LOT-10** — Vérifier dans Codex CLI la délégation à Métio et à Méméo puis les avis Produit indépendants. Distinguer une fiche, un profil annoncé à la session, une exécution réelle sur cas fictif et un comportement validé par un tiers. Une démonstration de la console ne vaut pas preuve d’exécution.
+**2 janvier 2027 · Pilote de la direction** — La [recette des 44 profils](recette-44.md) trace les consultations Codex CLI, le passage de Léo à Métio et Méméo puis la restitution. Les avis sont disponibles pour des cas fictifs sur le forfait existant. Sept profils ont une réserve prioritaire et sept un contrôle complémentaire. Les revues métier, les essais de groupe et la décision d’élargir les capacités restent distincts de cette vérification.
 
 Le [plan de création](plan-agents.md) répartit les 44 profils entre 39 créations et cinq réutilisations. Les essais de la première équipe doivent montrer qu’un échange libre peut devenir, sur demande, un besoin vérifiable.
 
