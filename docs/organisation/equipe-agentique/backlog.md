@@ -6,6 +6,8 @@
 
 **Point de reprise · 2 janvier 2027** — Les 44 profils et les 52 skills affectés sont [installés](installation-44.md). Le [rapport de recette](recette-44.md) détaille les 44 appels individuels et le cas des deux marchés. Le pilote de lecture est réservé à la direction sur cas fictifs. D11 reprend son régime habituel. Rejouer les sept contrôles prioritaires, compléter les sept autres et organiser la recette du groupe Produit sur un besoin commun. L’exploitation continue et les connexions réelles restent ouvertes.
 
+**LOT-06 · 2 janvier 2027** — Le [mandat de développement personnel](mandat-developpement.md) couvre le correctif et l’évolution jusqu’aux PR en brouillon. Une validation initiale, puis arbitrage des choix structurants. Recette sur dépôts fictifs avec consultations et commits locaux réels. La qualification sur produit, la publication réelle par la console et la CI restent à vérifier.
+
 ## Ordonnancement proposé
 
 1. **Acquis · LOT-01 à LOT-03.** Conserver l’inventaire, les limites d’autorité et les sources. Les six profils Codex et les treize skills existants sont le point de départ.
@@ -39,7 +41,7 @@ L’ancien périmètre comptait huit lots terminés et 24 tâches cochées sur 4
 | [LOT-03 · Référentiels de connaissances](#lot-03) | P0 | LOT-01 | AG-41 | Terminé |
 | [LOT-04 · Léo, Métio et leurs skills](#lot-04) | P0 | LOT-02, LOT-03 | AG-01 | En revue · trois intervenants sur le cas inédit |
 | [LOT-05 · Agents Produit et Innovation](#lot-05) | P0 | LOT-04 | AG-02 | En cours · sept essais individuels, débat à rejouer |
-| [LOT-06 · Factory de développement](#lot-06) | P1 | LOT-05 | AG-10 | En cours · 19 profils exercés, mandat isolé testé |
+| [LOT-06 · Factory de développement](#lot-06) | P1 | LOT-05 | AG-10 | Réalisé en pilote · deux parcours fictifs, transport GitHub simulé |
 | [LOT-07 · Communication pour l’équipe Localéo](#lot-07) | P1 | LOT-05 | AG-36 | En cours · cinq essais, relecture humaine à prévoir |
 | [LOT-08 · Expertise back-office](#lot-08) | P1 | LOT-05 | AG-26 | En cours · cinq essais sans lecture réelle |
 | [LOT-09 · Supervision fonctionnelle et technique](#lot-09) | P1 | LOT-05, LOT-08 pour les données métier | AG-33 | En cours · cinq essais sur signaux fictifs |
@@ -179,10 +181,10 @@ Codex pour AG-02 Prodéo — Directeur produit et AG-03 Métio — Expert métie
 
 AG-10 avec AG-11 à AG-25. Cas de référence M05, M06, M07, M20.
 
-- [ ] OA-06.1 — Définir les remises fonctionnel, UX, QA et architecture sur une évolution représentative.
-- [ ] OA-06.2 — Préparer la spécialisation front et back, les contrats partagés et l’isolation des ressources selon la [convention WSL et worktrees](../sources-wsl.md).
-- [ ] OA-06.3 — Organiser les revues indépendantes, la correction, la contre-vérification et le bilan de livraison.
-- [x] OA-06.4 — Créer ou réutiliser les profils AG-10 à AG-25 et AG-42 à AG-44 et leurs skills. Les remises et les contrôles métier restent à démontrer.
+- [x] OA-06.1 — Définir les remises fonctionnel, UX, QA et architecture sur une évolution représentative.
+- [x] OA-06.2 — Préparer la spécialisation front et back, les contrats partagés et l’isolation des ressources selon la [convention WSL et worktrees](../sources-wsl.md).
+- [x] OA-06.3 — Organiser les revues indépendantes, la correction, la contre-vérification et le bilan de livraison.
+- [x] OA-06.4 — Créer ou réutiliser les profils AG-10 à AG-25 et AG-42 à AG-44 et leurs skills.
 
 **Critères d’acceptation**
 
@@ -190,7 +192,7 @@ AG-10 avec AG-11 à AG-25. Cas de référence M05, M06, M07, M20.
 - CA-06.2 — Les revues code, performance et sécurité sont traçables. Un correctif isolé suit le cycle court et aucun déploiement ne découle de la recette.
 - CA-06.3 — Une évolution témoin passe de Métio à Fonctio et Designéo, puis à Archéo, Backéo et Frontéo. Les avis de Codéo, Perféo et Sécuréo sont indépendants des auteurs. Fusion sur main et déploiement d’une branche sur TEST restent exclus.
 
-**Preuves attendues** — Matrice de traçabilité, revue d’un défaut témoin, procès-verbal et impacts sur les guides. Profils, skills et versions utilisés à chaque remise, identités des contrôleurs et refus M20.
+**Preuves** — [Mandat de développement et procès-verbal](mandat-developpement.md). Les remises, le parallélisme, les contrôles, les avis, le recontrôle après correction et les refus sont testés. Deux cas ont utilisé Codex CLI. La correction après revue et les incidents de publication ont utilisé des réponses simulées. Les preuves sur produit, le contrôle d’une PR réelle et la recette sur TEST restent ouverts. La direction choisira elle-même le premier périmètre produit.
 
 ## LOT-07
 

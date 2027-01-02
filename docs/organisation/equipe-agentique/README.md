@@ -8,6 +8,7 @@ La direction conserve `localeo-projet` comme référence pour les rôles, les co
 |---|---|
 | Trouver un agent par son nom et son rôle | [Répartition des responsabilités](roles.md) · [Registre JSON](agents.json) |
 | Lire le bilan du pilote, les limites et les 21 scénarios | [Recette des 44 profils et de la console](recette-44.md) |
+| Confier une évolution à l’équipe et vérifier son dernier acte autorisé | [Mandat de développement · LOT-06](mandat-developpement.md) |
 | Vérifier le périmètre de la livraison | [Bilan des 44 profils et recette hors ligne](installation-44.md) |
 | Retrouver l’organisation validée | [Agents, compétences et preuves par profil](plan-agents.md) · [Calendrier sur quinze jours](backlog.md#calendrier-indicatif-sur-quinze-jours) |
 | Consulter le résultat du LOT-01 | [Inventaire et matrice de couverture des 44 rôles](../../comptes-rendus/audits/codex/lot-01-agents-skills-2027-01-01.md) |
@@ -87,6 +88,8 @@ L’état de référence est celui du [guide Codex](../codex.md) à la révision
 **2 janvier 2027 · Pilote de la direction** — La [recette des 44 profils](recette-44.md) trace les consultations Codex CLI, le passage de Léo à Métio et Méméo puis la restitution. Les avis sont disponibles pour des cas fictifs sur le forfait existant. Sept profils ont une réserve prioritaire et sept un contrôle complémentaire. Les revues métier, les essais de groupe et la décision d’élargir les capacités restent distincts de cette vérification.
 
 Le [plan de création](plan-agents.md) répartit les 44 profils entre 39 créations et cinq réutilisations. Les essais de la première équipe doivent montrer qu’un échange libre peut devenir, sur demande, un besoin vérifiable.
+
+**2 janvier 2027 · Mandat de développement** — Une autorisation initiale couvre la réalisation jusqu’au niveau choisi. La direction conserve les arbitrages structurants. Le [procès-verbal](mandat-developpement.md) distingue les deux essais Codex réels sur dépôts fictifs, les commits locaux et les publications simulées. Les applications n’ont pas été modifiées.
 
 ## Périmètre de cette livraison
 
